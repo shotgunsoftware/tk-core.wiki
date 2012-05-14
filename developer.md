@@ -12,9 +12,9 @@ For information and details, see the following sections:
 
 ### API and Development
 
-* For a information on how to **resolve and create paths on disk**, [click here](core_api.html).
-* For a information on how to **launch engines and manage the context**, [click here](launch_engine.html).
-* For information on how to **develop your own apps**, [click here](developing_apps.html).
+* For a information on how to **resolve and create paths on disk**, [click here](core_api).
+* For a information on how to **launch engines and manage the context**, [click here](launch_engine).
+* For information on how to **develop your own apps**, [click here](developing_apps).
 
 ### Installation and Configuration 
 
