@@ -4,6 +4,8 @@ Developing new apps for Tank is easy! This page should contain the basic informa
 you need to get you started. In addition to this documentation, we also recommend that you look
 at some existing apps - sometimes the best way of learning is by looking at examples.
 
+[[hello]]
+
 Below is a summary of what an App is:
 
 * An app is a folder containing a set of particular files.
