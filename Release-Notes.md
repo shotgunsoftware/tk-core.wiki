@@ -12,5 +12,11 @@ The following features were added:
 * baz
 
 
+Another list test with spaces at the end:
+* foo  
+* bar   
+* baz  
+
+
 # v0.112.12
 Another release where we were doing lots of stuff.
