@@ -11,18 +11,17 @@ section further down in this document.
 For information and details, see the following sections:
 
 ### API and Development
-
 * For a information on how to **resolve and create paths on disk**, [click here](core_api).
 * For a information on how to **launch engines and manage the context**, [click here](launch_engine).
 * For information on how to **develop your own apps**, [click here](developing_apps).
 
 ### Installation and Configuration 
-
 * For information about **how to install Tank**, [click here](installing.html).
 * For information **how to configure Tank**, [click here](configuring.html).
 
 ### Upgrading your version of Tank
 
+This is what you need to do:
 * Have a Tank installation that you want to upgrade with new versions of the code? 
   [Read here](upgrading.html).
 
