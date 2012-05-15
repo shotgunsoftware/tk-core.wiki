@@ -11,9 +11,6 @@ The following features were added:
 * bar 
 * baz
 
-We also did this cool screencast:
-
-<iframe src="http://player.vimeo.com/video/39852421?title=0&amp;byline=0&amp;portrait=0" width="580" height="363" frameborder="0"></iframe>
 
 v0.112.12
 ===============
