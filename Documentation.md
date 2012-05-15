@@ -1,6 +1,4 @@
 
-# Technical Documentation
-
 This section of the documentation contains both reference material, suitable for users who 
 already knows a bit about Tank, and introductory material, explaining some of the base technical
 concepts of Tank. If you are new to Tank, we recommend that you start with the Technical overview
