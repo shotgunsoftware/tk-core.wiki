@@ -1,3 +1,9 @@
-Welcome to the tank_core wiki!
+Welcome to the Documentation for this Tank Compontent!
 
-[[developer]]
+# Documentation
+For documentation, check out the [[Documentation]] page. 
+
+# Release Notes
+For release notes and version history, check out the [[Release Notes]] page.
+
+# Documentation Guidelines
