@@ -39,6 +39,7 @@ in reality, this is probably a description that is a bit too simplistic. Tank is
 fundamentally different things. A more detailed summary of what Tank is would include a couple
 of different areas:
 
+
 * Tank helps artists find, organise and share their data.
 * Tank is a software platform that makes it easy to write pipeline tools and extensions.
 * Tank is a file system centric front-end to Shotgun.
@@ -64,6 +65,7 @@ to integrate into the host application. The engine also typically has a menu or 
 individual pieces of functionality can put various commands and actions. We call such an individual
 piece of functionality an *App*:
 
+1. 
 <center>
 ![Apps](images/intro_apps.png) 
 </center>
