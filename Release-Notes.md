@@ -3,7 +3,7 @@ Welcome to the Tank Core Release Notes!
 
 
 # v0.123.45
-This release is a test release just to check the system.
+This release is a test release just to check the system. As long as I don't add a line break this will all be part of what we refer to as the "short description" of the version.
 
 The following features were added:
 * foo
