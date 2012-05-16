@@ -1,5 +1,9 @@
 Welcome to the Tank Core Release Notes!
 
+# v1.2.4
+A wonderful release with lots of sunny moments.
+
+Details details.
 
 
 # v0.123.45
