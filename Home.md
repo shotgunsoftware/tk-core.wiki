@@ -1,4 +1,4 @@
-Welcome to the Documentation for this Tank Compontent!
+Welcome to the Tank Core API Documentation!
 
 # Documentation
 For documentation, check out the [[Documentation]] page. 
