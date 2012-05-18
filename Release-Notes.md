@@ -1,25 +1,54 @@
-Welcome to the Tank Core Release Notes!
-
-# v1.2.4
-A wonderful release with lots of sunny moments.
-
-Details details.
+This page holds the release Notes for the Tank Core API.
 
 
-# v0.123.45
-This release is a test release just to check the system. As long as I don't add a line break this will all be part of what we refer to as the "short description" of the version.
+# v0.9.0
+Dependency Handling and Tank Types support.
 
-The following features were added:  
-* foo
-* bar 
-* baz
+Details:
+* Improved dependency handling
+* Published data in shotgun now has a notion of type
+* Environments now contain multiple engines
+* Hooks are shared across environments
 
+# v0.8.4
+Fixed bugs.
 
-Another list test with spaces at the end:
-* foo  
-* bar   
-* baz  
+Details:
+* Exposed SequenceTemplate class in main Tank namespace.
+* Fixed a bug where external paths would produce an invalid Context.
+* Added an app location property to all apps which holds the path to the app code on disk.
+* Better error reporting when Shotgun data required by the folder creation is missing.
+* Better error reporting when apps error at startup.
+* Better error reporting when an environemnt cannot be initialized.
+      
+    
+# v0.8.3
+Fixed bugs.
 
+Details:
+* Fixed an issue where some context strings were returned as unicode rather than string.
+* Fixed an issue with windows paths being incorrectly compared if a windows application was using slashes even on windows.
+* Fixed a bug where a context factory method raised an exception in some cases rather than returning an empty context.
+      
+# v0.8.2
+Fixed bugs.
 
-# v0.112.12
-Another release where we were doing lots of stuff.
+Details:
+* Fixed a bug where paths were incorrectly stored in our cache database on windows machines.
+    
+    
+# v0.8.1
+Fixed bugs.
+
+Details:
+* Fixed a bug where context fields were returned in a generic way by Context.as_template_fields. The as_template_fields interface has changed to take a template as a parameter, and it will now generate fields suitable for that specific template.
+* The path database stores paths in a normalized form.
+* Added the ability to have compound fields in the folder creation, so that a folder name may consist of more than just a single shotgun field.
+* The template configuration syntax now supports whitespace.
+* Folder creation logic now suports Tasks.
+* Folder creation logic now supports more complex folder names.
+* Folder creation logic now validates the names and blocks illegal characters.
+   
+# v0.8.0
+The very first release of the Tank Core API.
+
