@@ -708,7 +708,7 @@ message and a standard python callstack.
 
 ## destroy()
 
-Destroys all apps, then destroys the engine. `tank.engine()` will return `None` once this 
+Destroys all apps, then destroys the engine. `tank.platform.current_engine()` will return `None` once this 
 call has been executed.
 
 * `None` **destroy**()

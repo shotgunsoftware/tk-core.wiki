@@ -97,11 +97,11 @@ engine typically tears itself down and restarts itself. If you need to do this e
 can always use `engine.destroy()`. 
 
     :::python
-    curr_engine = tank.engine()
+    curr_engine = tank.platform.current_engine()
     if curr_engine:
         curr_engine.destroy()
      
-Once this method has been called, `tank.engine()` always returns `None`.
+Once this method has been called, `tank.platform.current_engine()` always returns `None`.
 
 
 <a name="choose_environment"></a>
