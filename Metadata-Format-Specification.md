@@ -1,3 +1,118 @@
+# Examples
+
+```yaml
+    debug_logging: 
+        type: bool
+        description: Controls whether debug messages should be emitted to the logger
+        default_value: false
+    
+    template_project: 
+        type: template
+        description: Template to use to determine where to set the maya project location
+
+    write_nodes:
+        type: list
+        description: "bla bla bla"
+        allows_empty: True
+        values:
+            type: dict
+            items:
+                name: { type: str }
+                file_type: { type: str }
+                settings: { type: dict }
+                render_template:
+                    type: template
+                    required_fields: [name,channel,version,SEQ]
+                    optional_fields: [width,height,eye]
+                publish_template:
+                    type: template
+                    required_fields: [name,channel,version,SEQ]
+                    optional_fields: [width,height,eye]
+        
+    movies:
+        type: list
+        description: bla bla
+        allows_empty: True
+        values:
+            type: dict
+            items:
+                type: { type: str }
+                template:
+                    type: template
+                    required_fields: [name,channel,version]
+                    optional_fields: [width,height,eye]
+        
+    template_render_name:
+        type: template
+        description: bla bla. 
+        required_fields: []
+        optional_fields: [name, version, channel]
+    
+    template_version_name:
+        type: template
+        description: bla bla 
+        required_fields: []
+        optional_fields: [name, version, channel]
+        validate_context: False
+        
+    template_work: 
+        type: template
+        description: A reference to a template which locates a work file on disk. 
+        required_fields: [name, version]
+    template_snapshot:
+        type: template
+        description: A reference to a template which defines the location where snapshot
+                     backups will end up on disk.
+        required_fields: [name, version, timestamp]
+
+    # publish paths
+    template_publish: 
+        type: template
+        required_fields: [name, version]
+        description: Defines where publishes should go on disk.
+    
+    template_publish_name: 
+        type: template
+        required_fields: []
+        optional_fields: [name, version]
+        description: This template defines the name that will be given to the TankPublishedFile
+                     entity which is created in Shotgun for a publish. No fields are required,
+                     however the fields name and version are available and are typically used.
+    
+    
+    tank_types:
+        type: dict
+        description: bla bla
+        items:
+            script:
+                type: list
+                values: { type: tank_type }
+            renders:
+                type: list
+                values: { type: tank_type }
+    
+    input_templates_to_look_for:
+        type: list
+        description: bla
+        allows_empty: True
+        values:
+            type: template
+            required_fields: [version]
+            optional_fields: "*"
+
+    # hooks    
+    hook_publish_file:
+        type: hook
+        description: Called when a file is published, e.g. copied from a work area to a publish area.
+        parameters: [source_path, target_path]
+        
+    hook_generate_movie:
+        type: hook
+        description: bla bla                     
+        parameters: [source_path, targets]
+
+```
+
 # Data Types
 
 The following data types are supported for Tank parameters
