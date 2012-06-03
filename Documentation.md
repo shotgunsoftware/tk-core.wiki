@@ -1,3 +1,16 @@
+Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
+
+These are the main sections of the new documentation. Each section is a longer "document" which is meant to be read
+
+
+
+
+
+
+
+
+----------------------------------------
+old documentation below:
 
 This section of the documentation contains both reference material, suitable for users who 
 already knows a bit about Tank, and introductory material, explaining some of the base technical
