@@ -1,4 +1,3 @@
-
 # Data Types
 
 The following data types are supported for Tank parameters
@@ -48,8 +47,8 @@ values: { type: string }
 type: list
 allows_empty: true
 values:
-	type: list
-	values: { type: integer }
+    type: list
+    values: { type: integer }
 ```
 
 ### dict
@@ -65,10 +64,10 @@ In an engine/app config, any keys provided that do not have a corresponding entr
 ```yaml
 type: dict
 items:
-	fun: 
+    fun: 
 type: str
 default_value: Fun
-	times:
+    times:
 type: int
 display_name: Tank is Awesome
 ```
