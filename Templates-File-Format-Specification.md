@@ -1,4 +1,3 @@
-
 The `templates.yml` file contains definitions for templates and their keys. The file is divided into three sections: keys, paths and strings.
 
 # The Keys Section
@@ -17,6 +16,7 @@ Key type is either str, int, or sequence. str keys are keys whose values are str
 ```	 
 default: default value # Value used if none is supplied
 choices: [choice 1, choice 2,..] # An enumeration of possible values for this key
+alias: new name # Provides a name which will be used by templates using this key
 ```
 
 The filter_by option is currently only implemented for keys of type string. If it is given the value  “alphanumeric”, it will limits that keys possible values to alphanumeric characters.
