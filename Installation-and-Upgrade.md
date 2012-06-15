@@ -6,11 +6,9 @@
 
 # Managing a Project
 
-## Checking for upgrades to Apps and Engines
+## Checking for upgrades
 
-## Adding a new App or Engine to an Environment
-
-## Deleting an App or Engine from an Environment
+## Installing new items
 
 
 

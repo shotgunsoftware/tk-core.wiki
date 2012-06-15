@@ -1,2 +1,11 @@
-# App Development Howto
+
+
+
+# Configuring the app metadata
+
+# Documenting
+
+
+# Writing code
+
 
