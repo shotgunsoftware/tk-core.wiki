@@ -1,4 +1,4 @@
-# Introduction
+# Tank Platform API Reference
 
 The Tank API is responsible for manipulating paths to files on disk. As far as Tank is concerned,
 this kind of functionality sits at the very heart of an asset management system.

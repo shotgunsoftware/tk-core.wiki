@@ -1,4 +1,4 @@
-# Introduction to Tank Apps
+# App Development Howto
 
 Developing new apps for Tank is easy! This page should contain the basic information
 you need to get you started. In addition to this documentation, we also recommend that you look
