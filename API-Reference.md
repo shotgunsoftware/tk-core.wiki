@@ -7,116 +7,149 @@
 
 
 
-tank.tank_from_path()
+### tank.tank_from_path()
+
+### project_path property
+
+### shotgun property
+
+### version property
+
+### documentation_url property
+
+### template_from_path(self, path)
+
+### paths_from_template(self, template, fields, skip_keys=None)
+
+### paths_from_entity(self, entity_type, entity_id)
+
+### context_empty(self)
+
+### context_from_path(self, path)
+
+### context_from_entity(self, entity_type, entity_id)
+
+### create_filesystem_structure(self, entity_type, entity_id)
+
+### preview_filesystem_structure(self, entity_type, entity_id)
+
+### execute_hook(self, hook_name, **kwargs)
 
 
 
 
-project_path
-
-shotgun
-
-version
-
-documentation_url
-
-
-
-template_from_path(self, path)
-
-
-paths_from_template(self, template, fields, skip_keys=None)
-
-paths_from_entity(self, entity_type, entity_id)
-
-context_empty(self)
-
-
-context_from_path(self, path)
-
-
-context_from_entity(self, entity_type, entity_id)
-
-
-
-create_filesystem_structure(self, entity_type, entity_id)
-
-
-preview_filesystem_structure(self, entity_type, entity_id)
-
-execute_hook(self, hook_name, **kwargs)
 
 
 ## The Context Object
 
 
-project
+### project property
 
-entity
+### entity property
 
-step
+### step property
 
-task
+### task property
 
-additional_entities
+### additional_entities property
 
+### entity_locations property
 
-entity_locations
+### tank property
 
-tank
-
-
-as_template_fields(self, template)
+### as_template_fields(self, template)
 
 
 
 
 ## The Template Object
 
+The template class represents a particular file system pattern, as defined in the 
+templates configuration file. An example of a template might be
 
-definition
+    :::yaml
+    sequences/%(Sequence)s/%(Shot)s/%(Step)s/work/%(name)s.v%(version)03d.ma
+    
+A template is always project specific and therefore all paths definitions are project
+centric. The template class provides methods and accessors to make it easy to compare
+paths against a template pattern, to break a path into different fields according to the 
+template definition etc.
 
+### definition property
 
-keys
+A property which holds the string definition of the current template
 
-parent
-
-
-missing_keys(self, fields, skip_defaults=False)
-
-
-apply_fields(self, fields)
-
-
-validate(self, path, fields=None, skip_keys=None)
-
-
-get_fields(self, input_path, skip_keys=None)
-
-
-# Exceptions
+    :::python
+    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
+    >>> t.definition
+    'sequences/%(Sequence)s/%(Shot)s/%(Step)s/work'
 
 
-tank.TankError()
+### parent property
+
+The Template instance for parent directory of current Template.
+
+    :::python
+    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
+    >>> t.parent
+    <Tank Template None: sequences/%(Sequence)s/%(Shot)s/%(Step)s>
+
+
+### keys property
+
+All the keys for this template, in dictionary form. They keys are the dynamic fields.
+
+    :::python
+    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
+    >>> t.keys
+    {'Step': <Tank TemplateKeyString Step>, 'Shot': <Tank TemplateKeyString Shot>, 'Sequence': <Tank TemplateKeyString Sequence> }
+
+For more information on how to use the returned objects, see the [Template Keys](#template_key)
+Documentation.
+
+
+### missing_keys(self, fields, skip_defaults=False)
+
+
+### apply_fields(self, fields)
+
+
+### validate(self, path, fields=None, skip_keys=None)
+
+
+### get_fields(self, input_path, skip_keys=None)
+
 
 
 ## TemplateKey Object
 
-name
+A TemplateKey object contains the details for a dynamic field in a template. It allows a user to 
+take a closer look at how it has been defined in the configuration and can be used for example
+when doing validation or other more introspective tasks.
 
-default
+    :::text
+    nuke_shot_render: %(seq)s/%(shot)s/renders/%(name)s_v%(version)03d.%(SEQ)04d.exr
 
-choices
+The configuration line above shows how several dynamic fields have been defined along with
+data type definitions (s for string, 03d for zero padded 3 digit integer). In addition to the
+forms shown  in the example above, other features such as enums and default values are also
+supported. All the properties and data around a dynamic field is captured in a **TemplateKey**
+object.
+
+The normal way to retrieve a **TemplateKey** object is via the **template.keys** property.
 
 
+### name property
 
+### default property
 
-str_from_value(self, value=None, ignore_type=False)
+### choices property
 
-value_from_str(self, str_value)
+### str_from_value(self, value=None, ignore_type=False)
 
+### value_from_str(self, str_value)
 
-validate(self, value, messages=None)
+### validate(self, value, messages=None)
 
 
 
@@ -137,242 +170,135 @@ validate(self, value, messages=None)
 
 ## Launching and accessing the platform
 
-def start_engine(engine_name, tk, context):
-    """
-    Creates an engine and makes it the current engine.
-    Returns the newly created engine object.
-    
-    Raises TankEngineInitError if an engine could not be started 
-    for the passed context.    
-    """
+### start_engine(engine_name, tk, context)
 
-def current_engine():
-    """
-    Returns the current engine
-    """
+### current_engine()
 
 
+
+
+
+-------------------------------
 
 ## Application Base Class
 
 
 
-name
+### name property
 
-display_name
+### display_name property
 
-version
+### version property
 
-documentation_url
+### documentation_url property
 
+### disk_location property
 
-disk_location
+### engine property
 
+### tank property
 
-engine
+### shotgun property
 
-
-tank
-
-
-shotgun
+### context property
 
 
-context
+### init_app()
+
+### destroy_app()
+
+### get_setting(key, default=None)
+
+### get_template(self, key)
+
+### get_template_by_name(self, template_name)
+
+### execute_hook(self, key, **kwargs)
+
+### execute_hook_by_name(self, hook_name, **kwargs)
+
+### log_debug(self, msg)
+
+### log_info(self, msg)
+
+### log_warning(self, msg)
+
+### log_error(self, msg)
+
+### log_exception(self, msg)
 
 
 
-init_app()
 
-destroy_app()
-
-
-get_setting(key, default=None)
-
-
-    def get_template(self, key):
-        """
-        A shortcut for looking up which template is referenced in the given setting, and
-        calling get_template_by_name() on it.
-        """
-
-
-    def get_template_by_name(self, template_name):
-        """
-        Find the named template.
-        """
-        return self.tank.templates.get(template_name)
-    
-    def execute_hook(self, key, **kwargs):
-        """
-        Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
-        """
-        hook_name = self.get_setting(key)
-        return self.execute_hook_by_name(hook_name, **kwargs)
-    
-    def execute_hook_by_name(self, hook_name, **kwargs):
-        """
-        Execute the named hook.
-        """
-
-
-    def log_debug(self, msg):
-        self.engine.log_debug(msg)
-
-    def log_info(self, msg):
-        self.engine.log_info(msg)
-
-    def log_warning(self, msg):
-        self.engine.log_warning(msg)
-
-    def log_error(self, msg):
-        self.engine.log_error(msg)
-
-    def log_exception(self, msg):
-        self.engine.log_exception(msg)
-
+-------------------------------
 
 
 ## Engine Base Class
 
-name
+### name property
 
-display_name
+### display_name  property
 
-version
+### version property
 
-instance_name
+### instance_name property
 
-disk_location
+### disk_location property
 
-context
+### context property
 
-apps
+### apps property
 
-shotgun
+### shotgun property
 
-tank
+### tank property
 
-commands
+### commands property
 
-documentation_url
-
-
-
-init_engine()
-
-destroy()
-
-destroy_engine()
+### documentation_url property
 
 
 
-register_command(self, name, callback, properties=None):
+### init_engine()
 
-get_setting(self, key, default=None):
+### destroy()
 
-execute_hook(self, key, **kwargs):
-
-execute_hook_by_name(self, hook_name, **kwargs):
-
-create_folder(self, path):
+### destroy_engine()
 
 
+
+### register_command(self, name, callback, properties=None)
+
+### get_setting(self, key, default=None)
+
+### execute_hook(self, key, **kwargs)
+
+### execute_hook_by_name(self, hook_name, **kwargs)
+
+
+### add_to_queue(self, name, method, args)
+
+### report_progress(self, percent)
+
+### execute_queue(self)
+
+
+
+-------------------------------
 
 
 
 # Utility Functions
 
 
-get_shotgun_user(sg):
-    """
-    Retrieves a shotgun user dict (with keys for id and type)
-    for the current user. Returns None if the user is not found in shotgun.
-    
-    This method connects to shotgun.
+### get_shotgun_user(sg)
 
 
 
-def find_publish(tk, list_of_paths, filters=None, fields=None):
-    """
-    Finds publishes in Shotgun given paths on disk.
-    This method is similar to the find method in the Shotgun API,
-    except that instead of an Entity type, a list of files is 
-    passed into the function.
-    
-    In addition to a list of files, shotgun filters can also be specified.
-    This may be useful if for example all publishes with a certain status
-    should be retrieved.
-    
-    By default, the shotgun id is returned for each successfully identified path.
-    If you want to retrieve additional fields, you can specify these using
-    the fields parameter. 
-    
-    The method will return a dictionary, keyed by path. The value will be 
-    a standard shotgun query result dictionary, for example
-    
-    {
-        "/foo/bar" : { "id": 234, "code": "some data" },
-        "/foo/baz" : { "id": 23,  "code": "some more data" }
-    }
-    
-    Fields that are not found, or filtered out by the filters parameter,
-    is not returned in the dictionary.
-    
-    :param tk: Tank API Instance
-    :param list_of_paths: List of full paths for which information should be retrieved
-    :param fields: Optional list of shotgun filters to apply.
-    :param fields: Optional list of fields from the matched entities to 
-                   return. Defaults to id.
-    :returns: dictionary keyed by path
-    """
+### find_publish(tk, list_of_paths, filters=None, fields=None)
  
 
 
-def register_publish(tk, context, path, name, version_number, **kwargs):
-    """
-    Creates a Tank Published File in Shotgun.
-    
-    Required parameters:
-    
-        tk - a Tank API instance
-        
-        context - the context we want to associate with the publish
-        
-        path - the path to the file or sequence we want to publish
-        
-        name - a name, without version number, which helps distinguish 
-               this publish from other publishes. This is typically
-               used for grouping inside of Shotgun so that all the
-               versions of the same "file" can be grouped into a cluster.
-               For example, for a maya publish, where we track only
-               the scene name, the name would simply be that: the scene
-               name. For something like a render, it could be the scene
-               name, the name of the AOV and the name of the render layer.
-               
-        version_number - the verison numnber of the item we are publishing.
-    
-    Optional arguments:
-    
-        task - a shotgun entity dictionary with id and type (which should always be Task).
-               if no value is specified, the task will be grabbed from the context object.
-    
-        comment - a string containing a description of the comment
-        
-        thumbnail_path - a path to a thumbnail (png or jpeg) which will be uploaded to shotgun
-                         and associated with the publish.
-        
-        dependency_paths - a list of file system paths that should be attempted to be registered
-                           as dependencies. Files in this listing that do not appear as publishes
-                           in shotgun will be ignored.
-        
-        tank_type - a tank type in the form of a string which should match a tank type
-                    that is registered in Shotgun.
-        
-    Future:
-    - error handling
-    - look at a project level config to see if publish should succeed if Shotgun is down?
-    - if Shotgun is down, log to sqlite and try again later?
-    """
+### register_publish(tk, context, path, name, version_number, **kwargs)
 
 
