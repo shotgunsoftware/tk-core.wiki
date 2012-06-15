@@ -3,7 +3,9 @@
 
 # Tank Core API 
 
+<a name="tank"></a>
 ## The Tank Object
+
 
 
 
@@ -17,7 +19,29 @@
 
 ### documentation_url property
 
-### template_from_path(self, path)
+### template_from_path()
+
+Attempts to resolve a file system path into a `Template` object. 
+
+`Template` *tank_api_obj*.**template_from_path**( `string` **input_path** )
+
+#### Parameters 
+
+*   `string` **input_path** -- The file path to try to find a template for.
+
+#### Returns
+
+* Returns a [Template Object](#template).
+* Returns `None` if no object could be found.
+
+#### Example
+
+    :::python
+    >>> import tank
+    >>> tk = tank.Tank("/studio/project_root")    
+    >>> tk.resolve("/studio/my_proj/assets/Car/Anim/work")
+    <Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
+
 
 ### paths_from_template(self, template, fields, skip_keys=None)
 
@@ -39,7 +63,7 @@
 
 
 
-
+<a name="context"></a>
 ## The Context Object
 
 
@@ -61,7 +85,7 @@
 
 
 
-
+<a name="template"></a>
 ## The Template Object
 
 The template class represents a particular file system pattern, as defined in the 
@@ -120,7 +144,7 @@ Documentation.
 ### get_fields(self, input_path, skip_keys=None)
 
 
-
+<a name="templatekeyk"></a>
 ## TemplateKey Object
 
 A TemplateKey object contains the details for a dynamic field in a template. It allows a user to 
@@ -178,8 +202,7 @@ The normal way to retrieve a **TemplateKey** object is via the **template.keys**
 
 
 
--------------------------------
-
+<a name="app"></a>
 ## Application Base Class
 
 
@@ -230,9 +253,7 @@ The normal way to retrieve a **TemplateKey** object is via the **template.keys**
 
 
 
--------------------------------
-
-
+<a name="engine"></a>
 ## Engine Base Class
 
 ### name property
@@ -284,10 +305,10 @@ The normal way to retrieve a **TemplateKey** object is via the **template.keys**
 
 
 
--------------------------------
 
 
 
+<a name="util"></a>
 # Utility Functions
 
 
