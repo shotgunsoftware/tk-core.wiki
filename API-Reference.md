@@ -25,16 +25,16 @@ Attempts to resolve a file system path into a `Template` object.
 
 `Template` *tank_api_obj*.**template_from_path**( `string` **input_path** )
 
-#### Parameters 
+**Parameters** 
 
 *   `string` **input_path** -- The file path to try to find a template for.
 
-#### Returns
+**Returns**
 
 * Returns a [Template Object](#template).
 * Returns `None` if no object could be found.
 
-#### Example
+**Example**
 
 ```python
 >>> import tank
