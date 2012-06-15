@@ -1,4 +1,4 @@
-Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
+Welcome to Tank! This is the new doc    umentation and it is a **WORK IN PROGRESS**
 
 These are the main sections of the new documentation. Each section is a longer "document".
 
@@ -13,12 +13,12 @@ These are the main sections of the new documentation. Each section is a longer "
 
 # Technical
 
-* [[Platform Reference]]
+* [[API Reference]]
 * [[Templates File Format Specification]]
 * [[Metadata File Format Specification]]
 
 * [[App Howto]]
-* [[App Reference]] 
+ 
 
 
 
