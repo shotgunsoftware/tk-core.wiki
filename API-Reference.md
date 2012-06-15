@@ -36,12 +36,12 @@ Attempts to resolve a file system path into a `Template` object.
 
 #### Example
 
-    :::python
-    >>> import tank
-    >>> tk = tank.Tank("/studio/project_root")    
-    >>> tk.resolve("/studio/my_proj/assets/Car/Anim/work")
-    <Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
-
+```python
+>>> import tank
+>>> tk = tank.Tank("/studio/project_root")    
+>>> tk.resolve("/studio/my_proj/assets/Car/Anim/work")
+<Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
+```
 
 ### paths_from_template(self, template, fields, skip_keys=None)
 
