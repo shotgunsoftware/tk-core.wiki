@@ -3,21 +3,20 @@ Welcome to Tank! This is the new doc    umentation and it is a **WORK IN PROGRES
 These are the main sections of the new documentation. Each section is a longer "document".
 
 
-* [[Overview]] - how tank works
-* [[Getting Started]] - first steps
+* [[Getting Started with Tank]] - first steps
+
+* [[Tank Overview]] - how tank works
+
+* [[Tank Installation and Upgrade]]
+
+* [[Tank Configuration]]
 
 
-* [[Installation and Upgrade]]
-* [[Configuration]]
 
+* [[Tank API Reference]]
+* [[Tank File Formats]]
 
-# Technical
-
-* [[API Reference]]
-* [[Templates File Format Specification]]
-* [[Metadata File Format Specification]]
-
-* [[App Howto]]
+* [[Tank App Howto]]
  
 
 
