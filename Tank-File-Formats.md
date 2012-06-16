@@ -205,7 +205,7 @@ display_name: Tank is Awesome
 
 The `templates.yml` file contains definitions for templates and their keys. The file is divided into three sections: keys, paths and strings.
 
-# The Keys Section
+## The Keys Section
 
 Keys define what values are acceptable for fields. In the template config file keys are defined in the form:
 
@@ -236,7 +236,7 @@ The format_spec option is implemented for keys of type int or sequence. It repre
 format_spec: spec # Currently accepts a string in quotes of a zero followed by digits   
 ```
 
-# The Paths Section 
+## The Paths Section 
 
 All paths consist of at least a name and a definition. If this is all that is supplied, it may be done so in the form:
 
@@ -266,7 +266,7 @@ Currently the only optional attribute root_name, which can be used to specify a 
 root_name: name of project root
 ```
 
-# The Strings Section
+## The Strings Section
 
 Strings are similar to paths in that they must include a name and definition, which can be supplied in the simple form:
 

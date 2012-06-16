@@ -7,9 +7,7 @@ These are the main sections of the new documentation. Each section is a longer "
 
 * [[Tank Overview]] - how tank works
 
-* [[Tank Installation and Upgrade]]
-
-* [[Tank Configuration]]
+* [[Tank Setup and Configuration]]
 
 
 
