@@ -291,11 +291,7 @@ Currently the only optional attribute accepted for strings is validate_with, whi
 
 ```
 validate_with: name of path template
-```         
-
-
-
-
+```
 
 
 
