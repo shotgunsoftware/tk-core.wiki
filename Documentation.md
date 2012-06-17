@@ -3,7 +3,7 @@ Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
 These are the main sections of the new documentation. Each section is a longer "document".
 
 
-<table>
+<table border=0>
 
 <tr>
 <td>
@@ -21,15 +21,12 @@ These are the main sections of the new documentation. Each section is a longer "
 <img src='images/configuration.png' width=150>
 </td>
 <td>
-<h2>
-
-[Tank Setup & Configuration](Tank-Setup-and-Configuration)
-
-</h2>
-<i>
-How to set up and Configure Tank
-</i>
-
+  <h3>
+  [[Tank Setup and Configuration]]
+  </h3>
+  <i>
+  How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.
+  </i>
 </td>
 </tr>
 
