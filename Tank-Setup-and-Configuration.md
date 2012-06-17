@@ -68,10 +68,27 @@ Once you have [activated Tank](#activating_tank), it is time to create your firs
 ![Storage](images/setup_project.png) 
 </center>
 
+In order to create a new project, you use the *setup_project.py* script shown in the image above.
+This script will set up a new Tank project and do all the things you need in order to run 
+Tank for that project. When you set up a new project, you need to tell tank about all the various
+apps, engines and configuration parameters you want for your new project. We call this a 
+**starter config**. There are two ways to supply this starter config, either you can pull it 
+directly from an existing Tank Project or you can supply one via a zip file. We describe both ways
+in the following sections.
+
+## From Starter Config zip Bundle
 
 <center>
 ![Storage](images/starter_config.png) 
 </center>
+
+
+## Cloning an existing project
+
+
+
+
+
 
 
 # Managing a Project
