@@ -143,16 +143,59 @@ and it will copy the configuration across to the new project:
 ```
 
 
-
-
 # Managing a Project
 
+Once you have done you initial setup of your project, you probably continue by doing some 
+configuration adjustments. For smaller projects, it is probably fine to leave it at that. However,
+for larger projects it may be necessary to do some smaller maintenance during production.
+ 
 ## Checking for upgrades
+
+Similar to other App stores out there, The Tank app store constantly gets new versions for apps
+and engines. These new versions may contain important bug fixes, or interesting new features.
+Upgrading your apps and engines is completely optional. It is normally a quick process and 
+the upgrade scripts will always prompt you before making any changes. Likewise, it is straight
+forward to roll back, should you have acidentally installed a unsatisfactory version.
+
+A single script handles the upgrade process. It is located in the **core/scripts** folder and is 
+called **check_for_updates.py**. Each environment is managed separately, and you run an update
+check for an environment by issuing the following command:
+
+```
+> python check_for_updates.py /mnt/projects/my_project shot
+``` 
+
+In addition to checking the app store, this script checks all other registered locations too, 
+so it may query your local git, a github repository, a file on disk and the app store, depending
+on where you have deployed your apps.
+
+Please note that a new version of an app may introduce changes to the app configuration. 
+For example, there may be a new feature which requires a new configuration parameter. In that case,
+the tank upgrade script will prompt you to type in values for these parameters. 
+
 
 ## Installing new items
 
+Installing a brand new app or engine is similar to the upgrade process. The two scripts
+**install_app.py** and **install_engine.py** are located in the **core/scripts** folder just 
+like the update script, and they too operate on an environment. For more information about
+how to add an app to your environment, just run the install scripts mentioned above with no 
+parameters specified.
+
+
+
 
 # Configuring a Project
+
+Once your project has been set up, it will contain a special Tank folder. This Tank folder contains
+all Tank specific things - most importantly the Tank configuration for the project.
+
+<center>
+![Storage](images/project_config.png) 
+</center>
+
+Currently, the configuration is something which is edited by hand 
+
 
 ## Folder Creation
 
