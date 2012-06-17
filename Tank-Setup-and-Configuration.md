@@ -267,7 +267,7 @@ Templates describe various locations in the file system, using placeholder token
 then use these templates to figure out where they should read or write their data. Typically, 
 the output from one app may be the same as the input of another app (that's why it's called a 
 pipeline!). This basically means that those two apps share the same template to describe 
-the location for that shared data. The following figure tries to illutrate it:
+the location for that shared data. The following figure tries to illustrate it:
 
 <center>
 ![configuration](images/templates_yml.png) 
@@ -282,10 +282,19 @@ For a complete file format reference, see our [Reference Documentation](Tank-Fil
 
 
 ## Hooks
- 
+Sometimes it is not enough to have configuration parameters for an app or an engine. Sometimes
+you want to go a bit deeper and allow for some customisation of the behaviour of something.
+Examples of this include:
 
-## Code Locations
+* Allow a studio to configure how new folders are written to disk (with regard to for example
+  permissions).
+* Allow a studio to customize the way a scene inputs are detected when an app is presenting 
+  a list of outdated objects in the scene.
+* Allow a studio to control how to validate scenes prior to publishing them.
 
+Tank supports a special settings type called a Hook. Instead of being a value, a Hook is a 
+small python script which is being executed. There are two hook folders for each project, one
+for system hooks and one for app hooks. 
 
 ## Multiple Content Roots
 It is possible to configure a project to have more than one root path. To so one must create a 
