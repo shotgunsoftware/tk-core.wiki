@@ -125,6 +125,138 @@ in the following sections.
 
 ## Folder Creation
 
+The folder configuration controls the high level folder scaffold that Tank creates via its
+create folder functionality. (Either via an App in Shotgun or via the API). 
+
+**The configuration resides in the folder PROJECT_ROOT/tank/config/core/project**
+
+This configuration basically maps entities in Shotgun to locations on disk. Rather than
+using a configuration file, the configuration is in the form of a "mini file system" which is 
+expanded for each unit which is configured. Some folders in this mini file system represents
+a static folder on disk, that is essentially just copied across into the target area as 
+folders are created. But more importantly, some folders represent a shotgun query, and therefore
+multiple folders on disk.
+
+<center>
+![configuration](images/folders.png) 
+</center>
+
+The above image shows the configuration. It always starts with a folder named "project". 
+This always represents the connected project in Shotgun. Below this level we have static 
+folders which the folder creator will automatically create, for example the **assets** folder.
+
+However, inside the assets folder, there is an **asset** folder and a **asset.yml** file. Whenever
+Tank detects a yml file with the same name as a folder, it will read the contents of the yml file
+and add the desired dynamic behaviour. In this case, the **asset.yml** file contains the following
+
+    :::yaml
+    # the type of dynamic content
+    type: shotgun_entity
+    
+    # the shotgun field to use for the folder name
+    name: code
+    
+    # the shotgun entity type to connect to
+    entity_type: Asset
+    
+    # shotgun filters to apply when getting the list of items
+    # this should be a list of dicts, each dict containing 
+    # three fields: path, relation and values
+    # (this is std shotgun API syntax)
+    # any values starting with $ are resolved into path objects
+    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+
+This file tells us that the **asset** folder actually represents a shotgun query. 
+The folder creation app will look for all assets in shotgun belonging to the project
+and create a folder for each one, using the *code* field as the name of the folder.
+    
+
+### Previewing the folder structure
+
+When designing the folder structure, it is handy to be able to preview the folder output of a 
+given configuration without actually creating any folders on disk. The script 
+`preview_folder_structure.py`, residing in the scripts location of the Tank install will handle this.
+
+Passing a Shotgun entity type to this script (e.g. `Shot`, `Asset` etc) will cause it to 
+output all folder that would be created for all entities of that type belonging to the 
+given project. 
+
+Or, practically speaking, running the preview 
+script with a `Shot` parameter is the same as going into shotgun, selecting all shots for your
+project and run the Create Folders action. Except the preview script doesn't actually create the 
+folders, it just prints out the paths on screen.
+
+
+### Configuration Syntax
+
+The structure underneath the project folder can consist of two types of items:
+
+* Normal Folders - these are simply copied across to the target location.
+* A folder with a yml file (having the same name as the folder) - This represents 
+  dynamic content - for example, it may be **shot** and **shot.yml** and when folders
+  are created, this **shot** folder is expanded into a number of folders, one folder
+  per shot. 
+
+Other files are currently ignored. Hidden files (starting with a ".") are also ignored.
+
+The yaml file contains the following parts:
+
+First, we define what type of dynamic content is defined - currently, the only type that is 
+supported is **shotgun_entity**.
+
+    :::yaml
+    # the type of dynamic content
+    type: shotgun_entity
+
+For shotgun entity content, we need to define what entity type this folder should pull its 
+values from. This is typically something like Shot, Asset, Step or Task:
+
+    # the shotgun entity type to connect to
+    entity_type: Asset
+
+Next, we need to define what the folder name on disk should be.
+Either, we can have a *simple* setup, where a folder on disk is the same as a field in shotgun.
+In that case, just refer to the field:
+
+    :::yaml    
+    # the shotgun field to use for the folder name
+    name: code
+    
+Alternatively, you can use a more *complex* form, where you can pull in several shotgun fields.
+For example, an **asset** folder may be prefixed by its asset type. In this case, the format would
+look like this:
+
+    :::yaml    
+    # the shotgun field to use for the folder name
+    name: "{asset_type}_{code}"
+    
+Of course, you could also pull in deep linked fields, such as the sequence name for a **shot**:
+
+    :::yaml    
+    # the shotgun field to use for the folder name
+    name: "{sg_sequence.Sequence.code}_{code}"
+
+Lastly, we need to decide which items to create folders for. This is in the form of a standard
+Shotgun API Filter:
+    
+    
+    :::yaml
+    # shotgun filters to apply when getting the list of items
+    # this should be a list of dicts, each dict containing 
+    # three fields: path, relation and values
+    # (this is std shotgun API syntax)
+    # any values starting with $ are resolved into path objects
+    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+
+The filters dictionary is a list of filters and works like the Shotgun API. When you are creating
+your filters, it may be useful to refer to other items in the file system (like the current project
+or the current shot). Do this by using the syntax `$reference`, where reference is the name of the 
+dynamic folder you want to refer to. The tank folder creator will replace this with the appropriate
+entity link reference as it iterates over the folder structure.
+
+
+
+
 ## Templates
 
 ## Environments
