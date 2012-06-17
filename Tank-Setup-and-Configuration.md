@@ -209,19 +209,46 @@ configuration UI later. The configuration is split into the following sections:
   to the studio pipeline requirements.
 
 
-
-
 ## Tank Templates and Folder Creation
+
+Tank makes it easy to create a consistent folder structure for Shots, Assets and other objects.
+It is easy to configure and once folders on disk have been created, Tank "knows its way around"
+the file system and understands that a folder named "ABC_123", is not just any other folder, but 
+in fact represents a particular shot in Shotgun.
 
 <center>
 ![configuration](images/core_config.png) 
 </center>
 
+The **core** configuration folder consists of three important pieces:
+
+* The **templates.yml** is a configuration file which lists all the key file locations
+  for this project.
+* The **hooks** folder contains small snippets of python code for handling core
+  operations such as folder creation. These can be customized to line up with the 
+  studio requirements.
+* The **schema** folder contains the configuraiton for Tank's automatic folder creation.
+
+
+### Automatic Folder Creation
 
 The folder configuration controls the high level folder scaffold that Tank creates via its
-create folder functionality. (Either via an App in Shotgun or via the API). 
+create folder functionality. You typically trigger this from inside of Shotgun, but there are 
+other ways to do it too.
 
-**The configuration resides in the folder PROJECT_ROOT/tank/config/core/project**
+<center>
+![configuration](images/create_folders.png) 
+</center>
+
+When designing the folder structure, it is handy to be able to preview the folder output of a 
+given configuration without actually creating any folders on disk. As illustrated in the 
+image above, you can do this by right clicking
+on something in Shotgun and select **Preview Create Folders**.
+
+
+
+
+
 
 This configuration basically maps entities in Shotgun to locations on disk. Rather than
 using a configuration file, the configuration is in the form of a "mini file system" which is 
@@ -263,13 +290,6 @@ and create a folder for each one, using the *code* field as the name of the fold
 
 ### Previewing the folder structure
 
-When designing the folder structure, it is handy to be able to preview the folder output of a 
-given configuration without actually creating any folders on disk. You can do this by right clicking
-on something in Shotgun and select **Preview Create Folders**.
-
-<center>
-![configuration](images/preview_folders.png) 
-</center>
 
 
 ### Configuration Syntax
