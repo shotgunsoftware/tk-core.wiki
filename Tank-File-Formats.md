@@ -1,7 +1,5 @@
-
-
-
-
+This document contains specifications for the various file formats that Tank uses for its 
+configuration and settings. 
 
 
 
@@ -33,11 +31,11 @@ The templates file is divided into three sections: keys, paths and strings.
 Keys define what values are acceptable for fields. In the template config file keys 
 are defined in the form:
 
-```
+```yaml
 key_name:
    type: key_type
-   <option>: option value
-   <option>: option value
+   option: option_value
+   option: option_value
 ```
 
 Key type is either `str`, `int`, or `sequence`. Str keys are keys whose values are strings, 
@@ -47,7 +45,7 @@ sequences of integers.
 In addition to specifying the type, you can also specify additional options. The following options
 exist:
 
-* `default: default value` - Value used if no value was supplied. This can happen if you are 
+* `default: default_value` - Value used if no value was supplied. This can happen if you are 
   using the Tank API and trying to resolve a set of field values into a path for example.
 * `choices: choice 1, choice 2, etc` - An enumeration of possible values for this key.
 * `alias: new_name` - Provides a name which will be used by templates using this key rather than
@@ -64,34 +62,56 @@ exist:
 
 ### Examples
 
-```
+A name that defaults to "comp" and that is alphanumeric
+
+```yaml
 name:
+    type: str
+    default: "comp"
+    filter_by: alphanumeric
+```
+
+A version number that would match numbers such as 002, 102, 034, 12341
+
+```yaml
+version:
+    type: int
+    format_spec: "03"
+```
+
+Two definitions of version number that can both be used by code that expects a 
+key which is named "version"
+
+```yaml
+pipeline_version:
+    type: int
+    format_spec: "03"
+    alias: version
+client_version:
+    type: int
+    format_spec: "04"
+    alias: version
 ```
 
 
 ## The Paths Section 
 
-All paths consist of at least a name and a definition. If this is all that is supplied, 
-it may be done so in the form:
-
-```
-path_name: definition
-```
-
-Where the definition is a combination of key names in brackets intersperced with non-key 
+All paths consist of at least a name and a definition,
+where the definition is a combination of key names in brackets intersperced with non-key 
 values representing a path. For example, a definition for a shot work file might look like:
 
-```
-sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
+```yaml
+shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
 ```
 
-With Sequence, Shot, Step and version being keys defined in the same file.
+With Sequence, Shot, Step and version being keys defined in the same template file.
+
 An alternate form for paths is:
 
-```
+```yaml
 path_name:
   definition: path_definition
-  <option>: option value
+  option: option value
 ```
 
 This form is required if any optional attributes are to be defined. 
