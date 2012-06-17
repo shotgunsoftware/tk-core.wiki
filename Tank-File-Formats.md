@@ -111,7 +111,7 @@ An alternate form for paths is:
 ```yaml
 path_name:
   definition: path_definition
-  option: option value
+  option: option_value
 ```
 
 This form is required if any optional attributes are to be defined. 
@@ -119,7 +119,7 @@ Currently the only optional attribute root_name, which can be used to specify a 
 root for a path in a project that has multiple roots.
 
 ```yaml
-root_name: name of project root
+root_name: name_of_project_root
 ```
 
 ## The Strings Section
@@ -128,29 +128,34 @@ Strings are similar to paths in that they must include a name and definition, wh
 be supplied in the simple form:
 
 ```yaml
-string_name: string definition
+string_name: string_definition
 ```
 
 String definitions are templates consisting of key names and other values which together 
-resolve to a string. An example might the name used in shotgun for a publish:
+resolve to a string rather than a file system path. 
+An example might the name used in Shotgun for a publish:
 
-"Maya publish, {Shot}, {version}"
+```yaml
+maya_publish_sg_name: "Maya publish, {name}, v{version}"
+```
 
-With Shot and version as key names defined in the same file.
+With name and version as key names defined in the same file.
+
 If optional attributes are to be set for a string, the more complicated form is required:
 
 ```yaml
 string_name:
-  definition: string definition
-  <option>: option value
+  definition: string_definition
+  option: option_value
 ```
 
 Currently the only optional attribute accepted for strings is validate_with, which is 
 used to indicate a template path who should be used to validate a string for a 
-particular engine or app. 
+particular engine or app. Unless validate_with is specified, no validaton will take
+place for string templates. 
 
 ```yaml
-validate_with: name of path template
+validate_with: name_of_path_template
 ```
 
 
@@ -165,23 +170,70 @@ validate_with: name of path template
 
 # Tank App Metadata File (info.yml)
 
+Apps and engines each have a metadata file. It always resides in the root of the app or engine
+and is always named **info.yml**. This metadata file contains important information about the item:
+
+* All the settings that the app or engine expects to have been specified in any environment
+  where the item is loaded.
+* All custom Shotgun fields that are required by the app or engine code
+
+The file therefore contains two main sections:
+
+```yaml
+# sample metadata file
+configuration:
+    # Configuration settings definitions
+
+requires_shotgun_fields:
+    # Shotgun fields that this app expects
+```
 
 
-## Data Types
 
-The following data types are supported for Tank parameters
+## Settings Definitions
+
+If an app requires a setting in its code, it should be defined in the info.yml. 
+The Tank Platform will keep tabs on all requested settings and make sure that they 
+have all been defined and are valid before apps are launched. It will also use this
+metadata when performing upgrades and installations.
+
+A configuration entry typically looks like this:
+
+```yaml
+setting_name:
+    type: some_type
+    description: "description of the setting"
+    default_value: some_value
+    option: option_value
+    option: option_value
+```
+
+Data types typically have specific optional settings. All data types and their options are 
+outlines in the following sections.
 
 ### Simple Data Types
 
+A number of simple data types are supported. These do not have any special options.
 
-* str
-* int
-* float
-* bool
+* str - a string value
+* int - an integer
+* float - a floating point value
+* bool - a boolean, expecting values true or false
 
+Example:
+
+```yaml
+debug_logging: 
+    type: bool
+    default_value: false
+    description: Controls whether debug messages should be emitted to the logger 
+```
 
 ### tank_type
+A setting which expects a 
 Value is a string matching TankType.code, but giving it a type allows for UI goodness / validation.
+
+
 
 ### shotgun_entity_type
 Value is a string that’s a Shotgun entity type like Task, Sequence, Shot. 
