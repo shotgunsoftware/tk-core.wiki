@@ -298,7 +298,7 @@ validate_with: name of path template
 
 
 
-<a name="folder_creation_syntax"></a>
+
 # Tank Folder Creation Syntax
 
 
