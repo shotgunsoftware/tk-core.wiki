@@ -6,7 +6,7 @@
 </td>
 <td>
 <h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
-<i>Want to get up and running quickly? Then this is the section for you!</i>
+<p><i>Want to get up and running quickly? Then this is the section for you!</i></p>
 
 <h3>[[Tank Overview]]</h3>
 <i>In this section we try to give a brief overview of how Tank works and 
