@@ -190,6 +190,28 @@ requires_shotgun_fields:
 
 
 
+
+## Shotgun fields
+
+Shotgun fields that are required for any app are defined in the following way:
+
+```yaml
+entity_type:
+    - { "system_name": "sg_xxx", "type": "sg_type" }
+    - { "system_name": "sg_yyy", "type": "sg_type" }
+    - { "system_name": "sg_zzz", "type": "sg_type" }
+```
+
+Tank's deploy system will ensure that these fields all exist once the app or engine has been 
+installed. A real example could look like this:
+
+```yaml
+Version:
+    - { "system_name": "sg_movie_type", "type": "text" }
+```
+
+
+
 ## Settings Definitions
 
 If an app requires a setting in its code, it should be defined in the info.yml. 
@@ -260,16 +282,50 @@ permissions_group:
 
 
 ### template
-Value is a string matching an entry in templates.yml. In info.yml, optionally supply 
-“required_fields” and “optional_fields” as lists for validation purposes. 
-optional_fields can also be “*” which means that we want to validate that the required 
-fields are present, but no further validation is required.
+Value is a string matching an entry in templates.yml. Using the two options
+**optional_fields** and **required_fields** you can tell Tank to check that 
+the template that is being used in a configuration has the fields that the 
+code expects.
 
 ```yaml
-type: template
-required_fields: [name, version]
-optional_fields: [eye]
+template_work: 
+    type: template
+    description: A reference to a template which locates a work file on disk. 
+    required_fields: [name, version]
 ```
+
+```yaml
+output_render:
+    description: Render output location
+    type: template
+    required_fields: [name,channel,version]
+    optional_fields: [width,height,eye]
+```
+
+In addition to the fields specified via the **optional_fields** and **required_fields** parameters,
+Tank will also make sure that the template matches the current context - e.g. if you are currently
+working on a Shot and your setting requires a template with a required field "name", tank will also
+verify that the template has a "Shot" field because this is part of the context. This is the 
+desirable behaviour most of the time since you typically operate on fields (either reading or
+writing) that are associated with your current context. However, there are situations when this is 
+not true. One of them is when you are handling input references to a scene - input references may
+come from any part of the pipeline. In this case it is useful to be able to tell tank to skip the 
+context validation that it performs. This is done by setting optional fields to the value `*`:
+
+```yaml
+input_templates_to_look_for:
+    type: list
+    description: List of templates to look for when scanning the scene for inputs. 
+                A template listed here needs to have a field called version. This field
+                will be used in the comparison to determine what is out of date.
+    allows_empty: True
+    values:
+        type: template
+        required_fields: [version]
+        optional_fields: "*"
+```
+
+
 
 ### hook
 
