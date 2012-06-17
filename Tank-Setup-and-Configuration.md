@@ -294,13 +294,6 @@ The structure underneath the project folder can consist of two types of items:
   are created, this **shot** folder is expanded into a number of folders, one folder
   per shot. 
 
-
-
-
-
-
-### Dynamic Configuration Options
-
 The dynamic configuration setup expressed in the yml files currently supports two different
 modes:
 
@@ -314,22 +307,23 @@ modes:
 When you want a dynamic folder which corresponds to a Shotgun query, use the following syntax 
 in your yml file:
 
-    :::yaml
-    # the type of dynamic content
-    type: shotgun_entity
+```yaml
+# the type of dynamic content
+type: shotgun_entity
 
-    # the shotgun entity type to connect to
-    entity_type: Asset
-    
-    # the shotgun field to use for the folder name
-    name: code    
-    
-    # shotgun filters to apply when getting the list of items
-    # this should be a list of dicts, each dict containing 
-    # three fields: path, relation and values
-    # (this is std shotgun API syntax)
-    # any values starting with $ are resolved into path objects
-    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+# the shotgun entity type to connect to
+entity_type: Asset
+
+# the shotgun field to use for the folder name
+name: code    
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
 
 * Set type **type** field to be **shotgun_entity**
 * The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
@@ -353,28 +347,29 @@ the current project. Because there is a project level higher up in the configura
 system, we can refer to this via the $syntax - tank will automatically create this to a 
 shotgun entity link reference.
 
-    :::yaml
-    entity_type: Shot
-    filters: 
-        - { "path": "project", "relation": "is", "values": [ "$project" ] }
-        - { "path": "status", "relation": "is", "values": [ "ip" ] }  
-
+```yaml
+entity_type: Shot
+filters: 
+    - { "path": "project", "relation": "is", "values": [ "$project" ] }
+    - { "path": "status", "relation": "is", "values": [ "ip" ] }  
+```
 
 If you have a Sequence folder higher up the tree and want to create folders for all shots
 which belong to that sequence, you could create the following filters:
 
-    :::yaml
-    entity_type: Shot
-    filters: 
-        - { "path": "project", "relation": "is", "values": [ "$project" ] }
-        - { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] }
-
+```yaml
+entity_type: Shot
+filters: 
+    - { "path": "project", "relation": "is", "values": [ "$project" ] }
+    - { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] }
+```
 
 To find all *assets* use this syntax:
 
-    :::yaml
-    entity_type: Asset
-    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```yaml
+entity_type: Asset
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
 
 There are also more complicated filter syntaxes that can be used in the Shotgun API.
 For example, we may want to create a folder for every pipeline Step that we have 
@@ -385,11 +380,10 @@ no Lighting Steps, we probably shouldn't create any Lighting folders. So basical
 want to create a Shotgun query which returns the Steps that are in some way associated 
 to the current Shot. For this we can use the special **$FROM** syntax:
     
-    :::yaml
-    entity_type: Step
-    filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]}]
-
-
+```yaml
+entity_type: Step
+filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]}]
+```
     
 
 #### A Dynamic folder representing a Shotgun List Field
