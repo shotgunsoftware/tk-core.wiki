@@ -248,44 +248,8 @@ using a single configuration file, the configuration is in the form of a "mini f
 expanded for each unit which is configured. Some folders in this mini file system represents
 a static folder on disk, that is essentially just copied across into the target area as 
 folders are created. But more importantly, some folders represent a shotgun query, and therefore
-become multiple folders on disk .
-
-The image at the beginning of this section shows the configuration. 
-It always starts with a folder named "project". 
-This always represents the connected project in Shotgun. Below this level we have static 
-folders which the folder creator will automatically create, for example the **sequences** folder.
-
-However, inside the sequences folder, there is an **sequence** folder and a **sequence.yml** file. 
-Whenever Tank detects a yml file with the same name as a folder, it will read the contents of the yml file
-and add the desired dynamic behaviour. In this case, the **sequence.yml** file contains the following
-
-```yaml
-# the type of dynamic content
-type: "shotgun_entity"
-
-# the shotgun field to use for the folder name
-name: "code"
-
-# the shotgun entity type to connect to
-entity_type: "Sequence"
-
-# shotgun filters to apply when getting the list of items
-# this should be a list of dicts, each dict containing 
-# three fields: path, relation and values
-# (this is std shotgun API syntax)
-# any values starting with $ are resolved into path objects
-filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
-```
-
-This file tells us that the **sequence** folder actually represents a shotgun query. 
-The folder creation system will look for all sequences in shotgun belonging to the project
-and create a folder for each one, using the *code* field as the name of the folder.
-    
-Several different types of dynamic behaviour is supported. For a complete file format reference,
+become multiple folders on disk . For a complete file format reference,
 see our [Reference Documentation](Tank-File-Formats).
-
-
-
 
 
 ## Templates
@@ -294,6 +258,9 @@ see our [Reference Documentation](Tank-File-Formats).
 
 ## Hooks
  
+
+## Code Locations
+
 
 ## Multiple Content Roots
 It is possible to configure a project to have more than one root path. To so one must create a 
@@ -342,9 +309,6 @@ primary:
 
 
 
-
-
-## Code Locations
 
 
 
