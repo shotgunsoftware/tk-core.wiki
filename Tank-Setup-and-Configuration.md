@@ -282,7 +282,7 @@ The folder creation system will look for all sequences in shotgun belonging to t
 and create a folder for each one, using the *code* field as the name of the folder.
     
 Several different types of dynamic behaviour is supported. For a complete file format reference,
-see our Reference Documentation.(Tank-File-Formats#folder_creation_syntax).
+see our [Reference Documentation](Tank-File-Formats#folder_creation_syntax).
 
 
 
