@@ -254,7 +254,32 @@ see our [Reference Documentation](Tank-File-Formats).
 
 ## Templates
 
+Templates are a critical part of Tank's configuration. For every project, there is file
+called **templates.yml** which contains all the templates for the entire project. This
+file is located in the core area.
+
+<center>
+![configuration](images/core_config.png) 
+</center>
+
+Templates describe various locations in the file system, using placeholder tokens such as 
+`{Shot}`, `{name}` or `{version}`. You can configure it any way you like. Different Tank apps
+then use these templates to figure out where they should read or write their data. Typically, 
+the output from one app may be the same as the input of another app (that's why it's called a 
+pipeline!). This basically means that those two apps share the same template to describe 
+the location for that shared data. The following figure tries to illutrate it:
+
+<center>
+![configuration](images/templates_yml.png) 
+</center>
+
+For a complete file format reference, see our [Reference Documentation](Tank-File-Formats).
+
+
 ## Environments
+
+
+
 
 ## Hooks
  
