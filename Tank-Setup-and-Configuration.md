@@ -177,6 +177,11 @@ When designing the folder structure, it is handy to be able to preview the folde
 given configuration without actually creating any folders on disk. The script 
 `preview_folder_structure.py`, residing in the scripts location of the Tank install will handle this.
 
+<center>
+![configuration](images/preview_folders.png) 
+</center>
+
+
 Passing a Shotgun entity type to this script (e.g. `Shot`, `Asset` etc) will cause it to 
 output all folder that would be created for all entities of that type belonging to the 
 given project. 
