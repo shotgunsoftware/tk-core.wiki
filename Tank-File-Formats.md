@@ -278,7 +278,7 @@ permissions_group:
     type: shotgun_permission_group
     default_value: Artist
     description: "Permissions group to use when performing the operation" 
-````
+```
 
 
 ### template
