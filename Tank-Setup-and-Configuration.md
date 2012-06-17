@@ -188,17 +188,35 @@ parameters specified.
 
 # Configuring a Project
 
-Once your project has been set up, it will contain a special Tank folder. This Tank folder contains
+Once your project has been set up, it will contain a special **Tank** folder. This folder contains
 all Tank specific things - most importantly the Tank configuration for the project.
 
 <center>
 ![Storage](images/project_config.png) 
 </center>
 
-Currently, the configuration is something which is edited by hand 
+Currently, the configuration is something which is edited by hand -- we will be adding a
+configuration UI later. The configuration is split into the following sections:
+
+* The **core** folder contains project wide settings for how the file system 
+  should be organized.
+* The **env** folder contains a number of *environment configs*. Each environment defines
+  a special set of apps and engines and a project typically has different environment for 
+  shot and asset production - alternatively, for larger projects, there may be different
+  environments for lighting, rigging, modeling etc.
+* The **hooks** folder contains all the hooks that the project is using. A hook is a little
+  code snippet that makes it possible to tailor certain aspects of an app or an engine
+  to the studio pipeline requirements.
 
 
-## Folder Creation
+
+
+## Tank Templates and Folder Creation
+
+<center>
+![configuration](images/core_config.png) 
+</center>
+
 
 The folder configuration controls the high level folder scaffold that Tank creates via its
 create folder functionality. (Either via an App in Shotgun or via the API). 
@@ -212,9 +230,6 @@ a static folder on disk, that is essentially just copied across into the target 
 folders are created. But more importantly, some folders represent a shotgun query, and therefore
 multiple folders on disk.
 
-<center>
-![configuration](images/folders.png) 
-</center>
 
 The above image shows the configuration. It always starts with a folder named "project". 
 This always represents the connected project in Shotgun. Below this level we have static 
