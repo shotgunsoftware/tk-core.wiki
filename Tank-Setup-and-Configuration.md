@@ -52,7 +52,30 @@ order to do this step. And if you are using a proxy server to connect to the int
 activation script supports that too -- just run it with a --help option to see all the
 various extra options it supports. 
 
-## Step 5. Activation Complete!
+## Step 5. Tweak your Shotgun
+
+Some things cannot be automatically configured as part of the Tank install and need to be 
+manually handled. The areas where it is difficult to automate setup and modifications are typically
+Shotgun UI setup - The UI Setup in Shotgun may have been modified locally by the studio installing
+Tank, so there is no way of easily automating this process.
+
+The recommended tweaks for Tank are straight forward: Tank introduces a new Shotgun Entity, called 
+a **Tank Published File**, which is automatically enabled when the Shotgun *Enable Tank* preference is turned 
+on. This entity needs to be made visible in Shotgun - in particular on the detail pages for 
+Entities that are being operated on. Typically this means adding a new tab to the detail pages
+for Shot, Asset and Sequence. Just go into the design mode of those pages and add the tab:
+
+<center>
+![Design](images/sg_design.png) 
+</center>
+ 
+The recommended final result looks like this:
+
+<center>
+![Detail](images/sg_detail.png) 
+</center>
+
+## Step 6. Activation Complete!
 
 Activation is now complete! Congratulations! The next step is to set up a **project** to 
 use with Tank. Keep reading for details on how to do that.
