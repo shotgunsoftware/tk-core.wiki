@@ -418,7 +418,7 @@ filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]
 ```
     
 
-#### Shotgun List Field Folders
+## Shotgun List Field Folders
 
 When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
 following syntax in your yml file:
