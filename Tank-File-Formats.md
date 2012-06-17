@@ -175,7 +175,7 @@ and is always named **info.yml**. This metadata file contains important informat
 
 * All the settings that the app or engine expects to have been specified in any environment
   where the item is loaded.
-* All custom Shotgun fields that are required by the app or engine code
+* All custom Shotgun fields that are required by the app or engine code.
 
 The file therefore contains two main sections:
 
@@ -220,8 +220,6 @@ A number of simple data types are supported. These do not have any special optio
 * float - a floating point value
 * bool - a boolean, expecting values true or false
 
-Example:
-
 ```yaml
 debug_logging: 
     type: bool
@@ -230,18 +228,36 @@ debug_logging:
 ```
 
 ### tank_type
-A setting which expects a 
-Value is a string matching TankType.code, but giving it a type allows for UI goodness / validation.
+Use this when you want a setting which expects a **Tank Type** - these are typically used 
+when publishing data to Shotgun. Value is a string matching TankType.code.
 
-
+```yaml
+published_script_tank_type:
+    type: tank_type
+    description: The string value of the TankType used for published Nuke scripts.
+```
 
 ### shotgun_entity_type
-Value is a string that’s a Shotgun entity type like Task, Sequence, Shot. 
-Useful for UI purposes to know that this is a special string.
+Value is a string that represents a Shotgun entity type like Task, Sequence, Shot. 
+
+```yaml
+entity_type:
+    type: shotgun_entity_type
+    default_value: Shot
+    description: "The entity type to attach to" 
+```
 
 ### shotgun_permission_group
-Value is a string that’s the display name of a Shotgun permission group like Admin, 
-Artist. Useful for UI purposes to know that this is a special string.
+Value is a string that represents the display name of a Shotgun permission group like Admin, 
+Artist. 
+
+```yaml
+permissions_group:
+    type: shotgun_permission_group
+    default_value: Artist
+    description: "Permissions group to use when performing the operation" 
+````
+
 
 ### template
 Value is a string matching an entry in templates.yml. In info.yml, optionally supply 
