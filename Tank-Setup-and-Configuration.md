@@ -278,6 +278,44 @@ For a complete file format reference, see our [Reference Documentation](Tank-Fil
 
 ## Environments
 
+An **environment** is probably the most central piece of the Tank configuration. Environments
+are the actual configuration files where you specify all the parameters that all apps and engines 
+require. 
+
+<center>
+![configuration](images/env_location.png) 
+</center>
+
+An environment defines all the engines and apps that should run inside that environment, and 
+it contains all the parameters for those items. You can organize your environments in 
+many different ways, but it is likely that you have something like a shot and an asset 
+environemnt - alternatively you may have a rigging, modeling and a surfacing environment on 
+larger projects.
+
+### Picking a suitabe Environment
+
+Before talking about the contents of the environment file, we need to take a step back and 
+explain how tank starts up and how it decides what environment to use.
+
+When we talk about Tank "starting up", we refer to the launch of an Engine. This happens inside 
+an application, for example Maya or Nuke, typically by some startup script running a series
+of python commands to start up tank (we provide such scripts in the form of apps!).
+
+In order to start the engine, we need to pass a Context to it. A context is the Tank concept for
+the current Shot, Asset or Task. You can get a context either from a Shotgun entity or from a path 
+on disk, but this is all handled automatically behind the scenes in the launcher apps.
+
+Once there is a context, we can start the Engine. The first thing the engine needs to do is to
+figure out which environment to load - if the context is a Shot for example, it may load the 
+shot environment. If the context is an asset, it will load the asset environment. If the current 
+user is part of the R&D team and the context is a shot, it may load up the Shot Dev environment.
+Choosing which environment to load is done inside a **hook**, a customizable piece of python 
+script that you can modify as part of the configuration process. It is located in the core 
+config location.
+
+### The Environment file
+
+
 
 
 
