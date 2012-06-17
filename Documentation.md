@@ -10,9 +10,13 @@ These are the main sections of the new documentation. Each section is a longer "
 <img src='images/start_here.png' width=150>
 </td>
 <td>
-[[Getting Started with Tank]]
+<h3>[[Getting Started with Tank]]</h3>
+*What to get up and running quickly? Then this is the section for you!*
 
-[[Tank Overview]]
+<h3>[[Tank Overview]]</h3>
+*In this section we try to give a brief overview of how Tank works and 
+how you can use it to help make your pipeline and workflows more awesome!*
+
 </td>
 </tr>
 
@@ -21,12 +25,8 @@ These are the main sections of the new documentation. Each section is a longer "
 <img src='images/configuration.png' width=150>
 </td>
 <td>
-  <h3>
-  [[Tank Setup and Configuration]]
-  </h3>
-  <i>
-  How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.
-  </i>
+<h3>[[Tank Setup and Configuration]]</h3>
+*How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.*
 </td>
 </tr>
 
