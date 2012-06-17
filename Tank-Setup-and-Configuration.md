@@ -1,5 +1,15 @@
-This document describes how to activate Tank for the first time
-and how to manage projects and configuration.
+
+This document describes how you install and configure Tank.
+First, we go through the initial activation steps that you only need to do once for your 
+Tank setup. Then we explain how you handle the setup of a brand new project.
+Once we have explained how to get a project up and running, we can move on to 
+*configuration* - how to add new apps to your project, how to set up your configuration files 
+so that each department can get their own suite of apps. We also explain how to configure 
+Tank to work with the studio file system and how it can be set up to automatically create folders
+and files for disk for a new Shot or Asset.
+
+
+
 
 <a name="activating_tank"></a>
 # Installing Tank for the First time
@@ -95,21 +105,42 @@ In order to create a new project, you use the *setup_project.py* script shown in
 This script will set up a new Tank project and do all the things you need in order to run 
 Tank for that project. When you set up a new project, you need to tell tank about all the various
 apps, engines and configuration parameters you want for your new project. We call this a 
-**starter config**. There are two ways to supply this starter config, either you can pull it 
+**starter config**. There are two ways to supply this starter config: Either you can pull it 
 directly from an existing Tank Project or you can supply one via a zip file. We describe both ways
 in the following sections.
 
 ## From Starter Config zip Bundle
 
+The very first time you set up a Tank project, you need a starter configuration to bootstrap
+the configuration process. Starter configurations are typically just zip files containing all 
+the Tank settings for a project. If you don't have another starter config zip that you intend
+to use, we supply a standard config as part of the Tank platform installation. It is automatically
+installed when you activate tank and you can find it in the configuration location:
+
 <center>
 ![Storage](images/starter_config.png) 
 </center>
 
+Once you have decided what starter config to use, execute the setup_project script:
+
+```
+> python setup_project.py /mnt/projects/tank/config/starter_config_v1.0.12.zip
+```
+
+The script will guide you through the setup process, download all the apps and engines required 
+in order to run the configuration and at the end there are typically instructions being displayed
+telling you what the recommended next steps are. 
+
 
 ## Cloning an existing project
 
+If you already have a project which is using Tank, and you simply want to create a new project 
+with the same settings, it is easy! Simply point the setup_project script at the existing project,
+and it will copy the configuration across to the new project:
 
-
+```
+> python setup_project.py old_project_name
+```
 
 
 
