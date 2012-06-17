@@ -242,6 +242,7 @@ A number of simple data types are supported. These do not have any special optio
 * float - a floating point value
 * bool - a boolean, expecting values true or false
 
+
 ```yaml
 debug_logging: 
     type: bool
@@ -288,13 +289,6 @@ the template that is being used in a configuration has the fields that the
 code expects.
 
 ```yaml
-template_work: 
-    type: template
-    description: A reference to a template which locates a work file on disk. 
-    required_fields: [name, version]
-```
-
-```yaml
 output_render:
     description: Render output location
     type: template
@@ -329,58 +323,107 @@ input_templates_to_look_for:
 
 ### hook
 
-Value is a string, we’ll append “.py” to it and then look for the file in the hooks directory.
+Value is a string. Tank will automatically append the py extension to it and then look for the 
+file in the hooks directory. Hook settings need to specify a list of parameters that need to
+be defined by the hook which is being specified in the configuration.
 
-Info info.yml, optionally supply “parameters” (list of param names) and “returns” 
-(a written description of the expected result).
+```yaml
+hook_publish_file:
+    type: hook
+    description: Called when a file is published, e.g. copied from a work area to a publish area.
+    parameters: [source_path, target_path]
+```
+
 
 ### list
 
 Value is a list, all values in the list must be of the same data type.
-
-In info.yml, must supply “values” dict that describes the data type of the list items. 
-Needs to be a dict so it can support types w/ options (like dict inside a list, or list 
-inside a list). Optionally provide “allows_empty” to say that zero entries is a valid 
-result (default is false).
+You must supply values dict that describes the data type of the list items. 
+Optionally you can also specify an allows_empty option if an empty list is a valid value.
 
 ```yaml
-type: list
-values: { type: string }
-
-type: list
-allows_empty: true
-values:
+entity_types:
     type: list
-    values: { type: integer }
+    values: {type: shotgun_entity_type}
+    default_value: [Sequence,Shot,Asset,Task]
+    description: "List of Shotgun entity types where this 
+                 tank action should be visible on the Actions menu." 
 ```
 
 ### dict
 
 Value is a dictionary, keys are always strings, values can be of mixed types.
 
-In info.yml, optionally provide “items” dict. Used to mark what keys must be in the config, 
+In info.yml, optionally provide an **items** dict. Used to mark what keys must be in the config, 
 default values, and type info for the values which will be used for validation. 
 
-For these keys, you can optionally provide a display_name that’ll be used in the UI. Otherwise, 
-we’ll apply some predictable logic like converting underscores to spaces and capitalize the
- first letter of each word.
-
-In an engine/app config, any keys provided that do not have a corresponding entry in the “items” dict will be passed through to the engine/app but will not be validated. The UI will assume all the values are strings?
-
 ```yaml
-type: dict
-items:
-    fun: 
-type: str
-default_value: Fun
-    times:
-type: int
-display_name: Tank is Awesome
+write_nodes:
+    type: list
+    description: "A list of dictionaries in which you define the Tank write nodes that 
+                 are supported in this configuration. Each dictionary entry needs to have
+                 the following keys: name - a descriptive name for this node. file_type -
+                 the file type to use for the renders (exr, cin, dpx etc). This will be 
+                 passed to the Nuke write node when rendering. settings - configuration
+                 settings for the given file type, as a dictionary. This too will be 
+                 passed to the write node when rendering. Lastly, you need two entries 
+                 named render_template and publish_template 
+                 - these control the locations where data is written to at various stages 
+                 of the workflow. These templates need to include the fields 
+                 name, channel and version, and can optionally include the fields width and
+                 height which reflect the image resolution of the render. If you are doing
+                 stereo rendering and want to use Nuke's %V flag, include an eye field. 
+                 This will be replaced by %V in the paths when the tank write node 
+                 computes them."
+    allows_empty: True
+    values:
+        type: dict
+        items:
+            name: { type: str }
+            file_type: { type: str }
+            settings: { type: dict }
+            tank_type: { type: tank_type }
+            render_template:
+                type: template
+                required_fields: [name,channel,version,SEQ]
+                optional_fields: [width,height,eye]
+            publish_template:
+                type: template
+                required_fields: [name,channel,version,SEQ]
+                optional_fields: [width,height,eye]
 ```
 
+### Complex Examples
 
+A list of dictionaries, each with keyes **type**, **tank_type**, **template**
 
+```yaml
+movies:
+    type: list
+    description: list of dictionaries. This list should contain one entry for every type
+                 of movies that needs to be rendered at publish time. Each list item
+                 should be a dictionary with the keys type and template, defining the name
+                 of the movies to make and the template to base its path on. This template
+                 should have a subset of the fields available to the render template.
+    allows_empty: True
+    values:
+        type: dict
+        items:
+            type: { type: str }
+            tank_type: { type: tank_type }
+            template:
+                type: template
+                required_fields: [name,channel,version]
+                optional_fields: [width,height,eye]
+```
 
+A valid setting could look like this:
+
+```yaml
+movies:
+- {tank_type: Quicktime, template: shot_quicktime_full_res, type: standard}
+- {tank_type: Quicktime, template: shot_quicktime_half_res, type: half_res}
+```
 
 
 # Tank Folder Creation Syntax
