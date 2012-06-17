@@ -163,7 +163,8 @@ check for an environment by issuing the following command:
 
 ```
 > python check_for_updates.py /mnt/projects/my_project shot
-``` 
+```
+
 
 In addition to checking the app store, this script checks all other registered locations too, 
 so it may query your local git, a github repository, a file on disk and the app store, depending
