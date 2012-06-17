@@ -67,21 +67,126 @@ Attempts to resolve a file system path into a `Template` object.
 ## The Context Object
 
 
+The context method is used to collect a set of key fields describing the current Context.
+Typically this would be the current shot or asset that someone is working on.
+
+Context objects are not constructed by hand but are fabricated by the class methods
+`tank.context_from_entity()` and `tank.context_from_path()`.
+
+### tank property
+
+Returns the tank API object associated with this Context object.
+
 ### project property
+
+A property which holds the project associated with this context. If the context is incomplete,
+it is possible that the property is `None`.
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
+>>> ctx.project
+{'type': 'Project', 'id': 4, 'name': 'demo_project'}
+```
 
 ### entity property
 
+A property which holds the entity associated with this context. If the context is incomplete,
+it is possible that the property is `None`.
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
+>>> ctx.entity
+{'type': 'Shot', 'id': 2, 'name': 'shot_010'}
+```
+    
 ### step property
 
+A property which holds the step associated with this context. If the context is incomplete,
+it is possible that the property is `None`.
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
+>>> ctx.step
+{'type': 'Step', 'id': 1, 'name': 'Client'}
+```
+
 ### task property
+
+A property which holds the task associated with this context. If the context is incomplete,
+it is possible that the property is `None`.
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/first_pass_lgt/work")
+>>> ctx.task
+{'type': 'Task', 'id': 212, 'name': 'first_pass_lgt'}
+```
 
 ### additional_entities property
 
 ### entity_locations property
 
-### tank property
+A property which holds a list of paths on disk which correspond to the entity which this context
+represents. If no folders have been created for this context yet, the value of this property will
+be an empty list. 
+    
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_entity("Task", 8)
+>>> ctx.entity_locations
+['/studio.08/demo_project/sequences/AAA/ABC']    
+```
 
 ### as_template_fields(self, template)
+
+Returns the context object as a dictionary of template fields. This is useful if you want to 
+use a Context object as part of a call to the Tank API. In order for the system to pass suitable
+values, you need to pass the template you intend to use the data with as a parameter 
+to this method.
+
+`dict` **as_template_fields**( `Template` **template_obj** )
+
+#### Parameters 
+
+*   `Template` **template_obj** - A template for which suitable values should be returned.
+
+#### Returns
+
+* Dictionary of template files representing the context. The dictionary is matched to the 
+  specified template and can be used for example as an input to the `apply_fields()` method. 
+
+#### Example
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
+>>> 
+>>> templ = tk.templates["maya_publish_file"]
+>>>
+>>> fields = ctx.as_template_fields(templ)
+>>> fields
+{'Step': 'Lighting', 'Shot': 'ABC', 'Sequence': 'AAA'}
+```
+
+
+
+
+
+
+
+
+
+
+
 
 
 
