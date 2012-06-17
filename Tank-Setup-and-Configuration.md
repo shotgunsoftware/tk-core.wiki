@@ -322,7 +322,7 @@ example:
 alt_work_path:
     definition: work/{definition}/of/somesort
     root_name: alternate_root_1
-``` 
+```
 
 ### Roots file
 A roots.yml file should be added to the project configuration area (where the schema and tempalte.yml file are located). This file contains the key value pairs of root name to root paths for each platform.
