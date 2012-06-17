@@ -118,7 +118,7 @@ This form is required if any optional attributes are to be defined.
 Currently the only optional attribute root_name, which can be used to specify a project 
 root for a path in a project that has multiple roots.
 
-```
+```yaml
 root_name: name of project root
 ```
 
@@ -127,7 +127,7 @@ root_name: name of project root
 Strings are similar to paths in that they must include a name and definition, which can 
 be supplied in the simple form:
 
-```
+```yaml
 string_name: string definition
 ```
 
@@ -139,7 +139,7 @@ resolve to a string. An example might the name used in shotgun for a publish:
 With Shot and version as key names defined in the same file.
 If optional attributes are to be set for a string, the more complicated form is required:
 
-```
+```yaml
 string_name:
   definition: string definition
   <option>: option value
@@ -149,7 +149,7 @@ Currently the only optional attribute accepted for strings is validate_with, whi
 used to indicate a template path who should be used to validate a string for a 
 particular engine or app. 
 
-```
+```yaml
 validate_with: name of path template
 ```
 
