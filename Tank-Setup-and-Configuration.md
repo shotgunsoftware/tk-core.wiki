@@ -245,107 +245,85 @@ given configuration without actually creating any folders on disk. As illustrate
 image above, you can do this by right clicking
 on something in Shotgun and select **Preview Create Folders**.
 
-
-
-
-
-
-This configuration basically maps entities in Shotgun to locations on disk. Rather than
-using a configuration file, the configuration is in the form of a "mini file system" which is 
+The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
+using a single configuration file, the configuration is in the form of a "mini file system" which is 
 expanded for each unit which is configured. Some folders in this mini file system represents
 a static folder on disk, that is essentially just copied across into the target area as 
 folders are created. But more importantly, some folders represent a shotgun query, and therefore
-multiple folders on disk.
+become multiple folders on disk .
 
 
-The above image shows the configuration. It always starts with a folder named "project". 
+The above image at the beginning of this section shows the configuration. 
+It always starts with a folder named "project". 
 This always represents the connected project in Shotgun. Below this level we have static 
-folders which the folder creator will automatically create, for example the **assets** folder.
+folders which the folder creator will automatically create, for example the **sequences** folder.
 
-However, inside the assets folder, there is an **asset** folder and a **asset.yml** file. Whenever
-Tank detects a yml file with the same name as a folder, it will read the contents of the yml file
-and add the desired dynamic behaviour. In this case, the **asset.yml** file contains the following
+However, inside the sequences folder, there is an **sequence** folder and a **sequence.yml** file. 
+Whenever Tank detects a yml file with the same name as a folder, it will read the contents of the yml file
+and add the desired dynamic behaviour. In this case, the **sequence.yml** file contains the following
 
-    :::yaml
-    # the type of dynamic content
-    type: shotgun_entity
-    
-    # the shotgun field to use for the folder name
-    name: code
-    
-    # the shotgun entity type to connect to
-    entity_type: Asset
-    
-    # shotgun filters to apply when getting the list of items
-    # this should be a list of dicts, each dict containing 
-    # three fields: path, relation and values
-    # (this is std shotgun API syntax)
-    # any values starting with $ are resolved into path objects
-    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```yaml
+# the type of dynamic content
+type: "shotgun_entity"
 
-This file tells us that the **asset** folder actually represents a shotgun query. 
-The folder creation app will look for all assets in shotgun belonging to the project
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Sequence"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
+
+This file tells us that the **sequence** folder actually represents a shotgun query. 
+The folder creation system will look for all sequences in shotgun belonging to the project
 and create a folder for each one, using the *code* field as the name of the folder.
     
-
-### Previewing the folder structure
-
-
-
-### Configuration Syntax
+### Syntax for Folder Creation Control Files
 
 The structure underneath the project folder can consist of two types of items:
 
-* Normal Folders - these are simply copied across to the target location.
+* Normal Folders and files - these are simply copied across to the target location.
 * A folder with a yml file (having the same name as the folder) - This represents 
   dynamic content - for example, it may be **shot** and **shot.yml** and when folders
   are created, this **shot** folder is expanded into a number of folders, one folder
   per shot. 
 
-Other files are currently ignored. Hidden files (starting with a ".") are also ignored.
 
-The yaml file contains the following parts:
 
-First, we define what type of dynamic content is defined - currently, the only type that is 
-supported is **shotgun_entity**.
+
+
+
+### Dynamic Configuration Options
+
+The dynamic configuration setup expressed in the yml files currently supports two different
+modes:
+
+* Dynamic fields based on a Shotgun Database Query. For example, this mode can be used to create
+  a folder for every shot in a project.
+* Dynamic fields based on a Shotgun List Field. For example, this mode can be used to create a 
+  folder for every value in the Shotgun List field Asset Type found on the Asset Entity.
+
+#### A Dynamic folder representing a Shotgun Query
+
+When you want a dynamic folder which corresponds to a Shotgun query, use the following syntax 
+in your yml file:
 
     :::yaml
     # the type of dynamic content
     type: shotgun_entity
 
-For shotgun entity content, we need to define what entity type this folder should pull its 
-values from. This is typically something like Shot, Asset, Step or Task:
-
     # the shotgun entity type to connect to
     entity_type: Asset
-
-Next, we need to define what the folder name on disk should be.
-Either, we can have a *simple* setup, where a folder on disk is the same as a field in shotgun.
-In that case, just refer to the field:
-
-    :::yaml    
+    
     # the shotgun field to use for the folder name
-    name: code
+    name: code    
     
-Alternatively, you can use a more *complex* form, where you can pull in several shotgun fields.
-For example, an **asset** folder may be prefixed by its asset type. In this case, the format would
-look like this:
-
-    :::yaml    
-    # the shotgun field to use for the folder name
-    name: "{asset_type}_{code}"
-    
-Of course, you could also pull in deep linked fields, such as the sequence name for a **shot**:
-
-    :::yaml    
-    # the shotgun field to use for the folder name
-    name: "{sg_sequence.Sequence.code}_{code}"
-
-Lastly, we need to decide which items to create folders for. This is in the form of a standard
-Shotgun API Filter:
-    
-    
-    :::yaml
     # shotgun filters to apply when getting the list of items
     # this should be a list of dicts, each dict containing 
     # three fields: path, relation and values
@@ -353,11 +331,92 @@ Shotgun API Filter:
     # any values starting with $ are resolved into path objects
     filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
-The filters dictionary is a list of filters and works like the Shotgun API. When you are creating
-your filters, it may be useful to refer to other items in the file system (like the current project
-or the current shot). Do this by using the syntax `$reference`, where reference is the name of the 
-dynamic folder you want to refer to. The tank folder creator will replace this with the appropriate
-entity link reference as it iterates over the folder structure.
+* Set type **type** field to be **shotgun_entity**
+* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
+* The **name** field is the name that should be given to each folder. 
+    * You can use a single
+  field, like in the example above (e.g. `name: code`). 
+    * You can use multiple fields in brackets (e.g. `name: "{asset_type}_{code}"`). 
+    * If you want to include fields from other linked entities,
+      you can use the standard Shotgun dot syntax (e.g `name: "{sg_sequence.Sequence.code}_{code}"`).
+* The **filters** field is a Shotgun Query. It follows the Shotgun API syntax relatively closely.
+  It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation* and
+  *values*. For shotgun entity links, you can use the $syntax to refer to a parent folder in the 
+  configuration - this is explained more in depth in the examples below.
+  
+Below are a collection of examples showing how to use the filters syntax:
+
+To find all *shots* which belong to the current project and are in progress, use the syntax below.
+Note that the Shotgun Shot Entity has a link field named *project* which connects a shot to a 
+project. We want to make sure that we only create folders for the shots that are associated with 
+the current project. Because there is a project level higher up in the configuration file 
+system, we can refer to this via the $syntax - tank will automatically create this to a 
+shotgun entity link reference.
+
+    :::yaml
+    entity_type: Shot
+    filters: 
+        - { "path": "project", "relation": "is", "values": [ "$project" ] }
+        - { "path": "status", "relation": "is", "values": [ "ip" ] }  
+
+
+If you have a Sequence folder higher up the tree and want to create folders for all shots
+which belong to that sequence, you could create the following filters:
+
+    :::yaml
+    entity_type: Shot
+    filters: 
+        - { "path": "project", "relation": "is", "values": [ "$project" ] }
+        - { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] }
+
+
+To find all *assets* use this syntax:
+
+    :::yaml
+    entity_type: Asset
+    filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+
+There are also more complicated filter syntaxes that can be used in the Shotgun API.
+For example, we may want to create a folder for every pipeline Step that we have 
+in Shotgun. A step often represents a department (e.g. Lighting) and is often represented
+in some form in the file system. However, it would be elegant if only *relevant* Steps
+were created. For example, if a Shot does not have any Lighting Tasks, and therefore 
+no Lighting Steps, we probably shouldn't create any Lighting folders. So basically, we 
+want to create a Shotgun query which returns the Steps that are in some way associated 
+to the current Shot. For this we can use the special **$FROM** syntax:
+    
+    :::yaml
+    entity_type: Step
+    filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]}]
+
+
+    
+
+#### A Dynamic folder representing a Shotgun List Field
+
+When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
+following syntax in your yml file:
+
+    :::yaml
+    # the type of dynamic content
+    type: "shotgun_list_field"
+    
+    # the shotgun entity type to connect to
+    entity_type: "Asset"
+    
+    # the shotgun field to use for the folder name
+    field_name: "sg_asset_type"
+
+* Set type **type** field to be **shotgun_list_field**
+* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
+* The **field_name** field should be set to the shotgun field from which we should pull the data.
+  This shotgun field must be of type list.
+
+
+
+
+
+
 
 
 
