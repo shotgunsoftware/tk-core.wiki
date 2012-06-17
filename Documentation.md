@@ -21,7 +21,15 @@ These are the main sections of the new documentation. Each section is a longer "
 <img src='images/configuration.png' width=150>
 </td>
 <td>
-[[Tank Setup and Configuration]]
+<h2>
+
+[Tank Setup & Configuration](Tank-Setup-and-Configuration)
+
+</h2>
+<i>
+How to set up and Configure Tank
+</i>
+
 </td>
 </tr>
 
