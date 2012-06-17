@@ -1,8 +1,7 @@
-
 <table>
 
 <tr>
-<td>
+<td width=160>
 <img src='images/start_here.png' width=150>
 </td>
 <td>
