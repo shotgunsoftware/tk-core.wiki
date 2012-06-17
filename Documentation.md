@@ -1,9 +1,5 @@
-Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
 
-These are the main sections of the new documentation. Each section is a longer "document".
-
-
-<table border=0>
+<table>
 
 <tr>
 <td>
