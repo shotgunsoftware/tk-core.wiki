@@ -295,7 +295,7 @@ see our [Reference Documentation](Tank-File-Formats).
 ## Hooks
  
 
-## Configuring for Project with multiple roots
+## Multiple Content Roots
 It is possible to configure a project to have more than one root path. To so one must create a roots.yml file, add alternative project directories to the schema and add root_name attributes to templates which represent paths not in the primary root. 
 
 ### Primary root
