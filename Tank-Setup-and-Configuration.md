@@ -391,15 +391,16 @@ filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]
 When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
 following syntax in your yml file:
 
-    :::yaml
-    # the type of dynamic content
-    type: "shotgun_list_field"
-    
-    # the shotgun entity type to connect to
-    entity_type: "Asset"
-    
-    # the shotgun field to use for the folder name
-    field_name: "sg_asset_type"
+```yaml
+# the type of dynamic content
+type: "shotgun_list_field"
+
+# the shotgun entity type to connect to
+entity_type: "Asset"
+
+# the shotgun field to use for the folder name
+field_name: "sg_asset_type"
+```
 
 * Set type **type** field to be **shotgun_list_field**
 * The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
