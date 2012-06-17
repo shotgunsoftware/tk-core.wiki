@@ -5,7 +5,7 @@
 <img src='images/start_here.png' width=150>
 </td>
 <td>
-<h3>[[Getting Started with Tank]]</h3>
+<h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
 <i>Want to get up and running quickly? Then this is the section for you!</i>
 
 <h3>[[Tank Overview]]</h3>
