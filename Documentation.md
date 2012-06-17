@@ -8,9 +8,9 @@
 <h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
 <p>Want to get up and running quickly? Then this is the section for you!</p>
 
-<h3>[[Tank Overview]]</h3>
-<i>In this section we try to give a brief overview of how Tank works and 
-how you can use it to help make your pipeline and workflows more awesome!</i>
+<h3><a href='Tank-Overview'>Tank Overview</a></h3>
+<p>In this section we try to give a brief overview of how Tank works and 
+how you can use it to help make your pipeline and workflows more awesome!</p>
 
 </td>
 </tr>
@@ -20,8 +20,8 @@ how you can use it to help make your pipeline and workflows more awesome!</i>
 <img src='images/configuration.png' width=150>
 </td>
 <td>
-<h3>[[Tank Setup and Configuration]]</h3>
-<i>How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.</i>
+<h3><a href='Tank-Setup-and-Configuration'>Setup & Configuration</a></h3>
+<p>How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.</p>
 </td>
 </tr>
 
@@ -30,7 +30,8 @@ how you can use it to help make your pipeline and workflows more awesome!</i>
 <img src='images/api_reference.png' width=150>
 </td>
 <td>
-[[Tank API Reference]]
+<h3><a href='Tank-API-Reference'>Tank API Reference</a></h3>
+<p>A reference of all the various parts of the Tank Platform APIs.</p>
 </td>
 </tr>
 
