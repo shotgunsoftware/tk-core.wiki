@@ -174,22 +174,12 @@ and create a folder for each one, using the *code* field as the name of the fold
 ### Previewing the folder structure
 
 When designing the folder structure, it is handy to be able to preview the folder output of a 
-given configuration without actually creating any folders on disk. The script 
-`preview_folder_structure.py`, residing in the scripts location of the Tank install will handle this.
+given configuration without actually creating any folders on disk. You can do this by right clicking
+on something in Shotgun and select **Preview Create Folders**.
 
 <center>
 ![configuration](images/preview_folders.png) 
 </center>
-
-
-Passing a Shotgun entity type to this script (e.g. `Shot`, `Asset` etc) will cause it to 
-output all folder that would be created for all entities of that type belonging to the 
-given project. 
-
-Or, practically speaking, running the preview 
-script with a `Shot` parameter is the same as going into shotgun, selecting all shots for your
-project and run the Create Folders action. Except the preview script doesn't actually create the 
-folders, it just prints out the paths on screen.
 
 
 ### Configuration Syntax

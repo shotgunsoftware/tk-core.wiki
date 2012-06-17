@@ -1,20 +1,60 @@
-Welcome to Tank! This is the new doc    umentation and it is a **WORK IN PROGRESS**
+Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
 
 These are the main sections of the new documentation. Each section is a longer "document".
 
 
-* [[Getting Started with Tank]] - first steps
+<table border=1>
 
-* [[Tank Overview]] - how tank works
+<tr>
+<td>
+<img src='images/start_here.png'>
+</td>
+<td>
+[[Getting Started with Tank]]
 
-* [[Tank Setup and Configuration]]
+[[Tank Overview]]
+</td>
+</tr>
+
+<tr>
+<td>
+<img src='images/configuration.png'>
+</td>
+<td>
+[[Tank Setup and Configuration]]
+</td>
+</tr>
+
+<tr>
+<td>
+<img src='images/api_reference.png'>
+</td>
+<td>
+[[Tank API Reference]]
+</td>
+</tr>
+
+<tr>
+<td>
+<img src='images/app_development.png'>
+</td>
+<td>
+[[Tank App Howto]]
+</td>
+</tr>
+
+<tr>
+<td>
+<img src='images/format_spec.png'>
+</td>
+<td>
+[[Tank File Formats]]
+</td>
+</tr>
 
 
+</table>
 
-* [[Tank API Reference]]
-* [[Tank File Formats]]
-
-* [[Tank App Howto]]
  
 
 
