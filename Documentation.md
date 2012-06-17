@@ -1,13 +1,9 @@
-<table>
-
-<tr>
-<td></td>
-<td>
-<p>Warmly welcome to the Tank Documentation! We have split the documentation in a handful of sections,
+Warmly welcome to the Tank Documentation! We have split the documentation in a handful of sections,
 which are all shown below. Each of the sections below is a longer document that you can read, print, 
 browse or search through. As always, if you have any questions, do not hesitate to drop us a line
-on tanksupport@shotgunsoftware.com.</p>
+on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.com.
 
+<table>
 
 <tr>
 <td width=160>
