@@ -289,10 +289,10 @@ require.
 An environment defines all the engines and apps that should run inside that environment, and 
 it contains all the parameters for those items. You can organize your environments in 
 many different ways, but it is likely that you have something like a shot and an asset 
-environemnt - alternatively you may have a rigging, modeling and a surfacing environment on 
+environment - alternatively you may have a rigging, modeling and a surfacing environment on 
 larger projects.
 
-### Picking a suitabe Environment
+### Picking a suitable Environment
 
 Before talking about the contents of the environment file, we need to take a step back and 
 explain how tank starts up and how it decides what environment to use.
@@ -313,10 +313,17 @@ Choosing which environment to load is done inside a **hook**, a customizable pie
 script that you can modify as part of the configuration process. It is located in the core 
 config location.
 
-### The Environment file
+### The Environment File
 
+The environment file will contain all the settings that an app or engine needs. If you upgrade
+an app or an engine, any new settings will automatically be added to the environment. The 
+environment file is easily edited by hand, however we are planning on providing an environment
+editor UI at some point soon.
 
+### Environment Documentation
 
+Each app and engine comes with documentation that describes all the various settings that needs
+to be in the environment in order for the app to successfully start. 
 
 
 ## Hooks
