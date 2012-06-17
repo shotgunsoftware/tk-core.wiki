@@ -1,6 +1,7 @@
 This document describes how to activate Tank for the first time
 and how to manage projects and configuration.
 
+<a name="activating_tank"></a>
 # Installing Tank for the First time
 
 Every Tank install is connected to a single Shotgun Instance. A tank installation is basically
@@ -39,9 +40,8 @@ Shotgun server, navigate to the Preferences and create a local file storage name
 </center>
 
 If you are using tank on multiple platforms, specify the install location for all of them.
-Also make sure that the folder exists.
-
-**Note! It is very important that this storage is named Tank (with a capital T) - otherwise
+Also make sure that the folder exists. **Please Note! It is very important that 
+this storage is named Tank (with a capital T) - otherwise
 the tank installer scripts wont be able to locate it!**
 
 ## Step 4. Run the activation script
@@ -57,10 +57,16 @@ various extra options it supports.
 Activation is now complete! Congratulations! The next step is to set up a **project** to 
 use with Tank. Keep reading for details on how to do that.
 
-
-
+If you followed our example above, you will find the Tank Core installation located
+in `/mnt/projects/tank/install/core`.
 
 # Setting up a new Project
+
+Once you have [activated Tank](#activating_tank), it is time to create your first Tank Project. 
+
+<center>
+![Storage](images/install_storage.png) 
+</center>
 
 
 # Managing a Project
