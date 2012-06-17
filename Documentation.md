@@ -3,11 +3,11 @@ Welcome to Tank! This is the new documentation and it is a **WORK IN PROGRESS**
 These are the main sections of the new documentation. Each section is a longer "document".
 
 
-<table border=1>
+<table border=0>
 
 <tr>
 <td>
-<img src='images/start_here.png'>
+<img src='images/start_here.png' width=150>
 </td>
 <td>
 [[Getting Started with Tank]]
@@ -18,7 +18,7 @@ These are the main sections of the new documentation. Each section is a longer "
 
 <tr>
 <td>
-<img src='images/configuration.png'>
+<img src='images/configuration.png' width=150>
 </td>
 <td>
 [[Tank Setup and Configuration]]
@@ -27,7 +27,7 @@ These are the main sections of the new documentation. Each section is a longer "
 
 <tr>
 <td>
-<img src='images/api_reference.png'>
+<img src='images/api_reference.png' width=150>
 </td>
 <td>
 [[Tank API Reference]]
@@ -36,7 +36,7 @@ These are the main sections of the new documentation. Each section is a longer "
 
 <tr>
 <td>
-<img src='images/app_development.png'>
+<img src='images/app_development.png' width=150>
 </td>
 <td>
 [[Tank App Howto]]
@@ -45,7 +45,7 @@ These are the main sections of the new documentation. Each section is a longer "
 
 <tr>
 <td>
-<img src='images/format_spec.png'>
+<img src='images/format_spec.png' width=150>
 </td>
 <td>
 [[Tank File Formats]]
