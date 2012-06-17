@@ -40,7 +40,8 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 <img src='images/app_development.png' width=150>
 </td>
 <td>
-[[Tank App Howto]]
+<h3><a href='Tank-App-Howto'>How to write Tank Apps</a></h3>
+<p>Want to extend Tank with your own apps? This guide walks you through the basics.</p>
 </td>
 </tr>
 
@@ -49,7 +50,10 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 <img src='images/format_spec.png' width=150>
 </td>
 <td>
-[[Tank File Formats]]
+
+<h3><a href='Tank-File-Formats'>File Format Reference</a></h3>
+<p>All the nitty gritty details of our various configuration file formats.</p>
+
 </td>
 </tr>
 
