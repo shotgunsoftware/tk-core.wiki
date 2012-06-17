@@ -65,7 +65,12 @@ in `/mnt/projects/tank/install/core`.
 Once you have [activated Tank](#activating_tank), it is time to create your first Tank Project. 
 
 <center>
-![Storage](images/install_storage.png) 
+![Storage](images/setup_project.png) 
+</center>
+
+
+<center>
+![Storage](images/starter_config.png) 
 </center>
 
 
