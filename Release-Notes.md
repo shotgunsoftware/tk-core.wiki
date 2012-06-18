@@ -1,5 +1,11 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.1
+Minor tweaks following the big 0.10 release.
+
+* Fixed a bug in the installer which caused some scripts not to have executable permissions after install.
+* Tweaks to our standard starter configuration
+
 # v0.10.0
 API Platform Refactor and new App Store Concept.
 
