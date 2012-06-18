@@ -6,10 +6,28 @@
 <a name="tank"></a>
 ## The Tank Object
 
-
+The Tank object is the main object in the Tank API and the starting point for all operations.
+You don't instantiate it via its constructor, but instead use the tank_from_path() factory method
+to create a tank object.
 
 
 ### tank.tank_from_path()
+
+Factory method that constructs and returns a Tank API object.
+
+`Tank` **tank.tank_from_path**( `str` **path** )
+
+#### Parameters 
+
+* `str` **path** - A path for which we want to retrieve a suitable Tank API object.
+  Typically this is the project path, but it can be also be a path that goes deeper
+  into the file system, alternatively points to an entirely different file tree or 
+  drive in the case of multiple roots being associated with the project.
+
+#### Returns
+
+* Tank API Object. 
+
 
 ### project_path property
 
@@ -70,8 +88,8 @@ Attempts to resolve a file system path into a `Template` object.
 The context method is used to collect a set of key fields describing the current Context.
 Typically this would be the current shot or asset that someone is working on.
 
-Context objects are not constructed by hand but are fabricated by the class methods
-`tank.context_from_entity()` and `tank.context_from_path()`.
+Context objects are not constructed by hand but are fabricated by the methods
+`tank_obj.context_from_entity()` and `tank_obj.context_from_path()`.
 
 ### tank property
 
