@@ -1,11 +1,13 @@
 
 
+<center>
+![configuration](images/docs_coming_soon.png) 
+</center>
 
-# Configuring the app metadata
+Planned sections in this document:
 
-# Documenting
-
-
-# Writing code
+* Configuring the app metadata
+* Documenting
+* Writing code
 
 
