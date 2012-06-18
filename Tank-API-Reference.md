@@ -3,14 +3,6 @@
 
 # Tank Core API 
 
-<a name="tank"></a>
-## The Tank Object
-
-The Tank object is the main object in the Tank API and the starting point for all operations.
-You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
-to create a tank object.
-
-
 ### tank.tank_from_path()
 
 Factory method that constructs and returns a Tank API object.
@@ -23,6 +15,19 @@ Factory method that constructs and returns a Tank API object.
   drive in the case of multiple roots being associated with the project.
 
 * **Returns:** Tank API Object. 
+
+
+
+
+
+<a name="tank"></a>
+## The Tank Object
+
+The Tank object is the main object in the Tank API and the starting point for all operations.
+You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
+to create a tank object.
+
+
 
 
 ### project_path property
@@ -168,16 +173,9 @@ to this method.
 
 `dict` **as_template_fields**( `Template` **template_obj** )
 
-#### Parameters 
-
-*   `Template` **template_obj** - A template for which suitable values should be returned.
-
-#### Returns
-
-* Dictionary of template files representing the context. The dictionary is matched to the 
+* `Template` **template_obj** - A template for which suitable values should be returned.
+* **Returns:** Dictionary of template files representing the context. The dictionary is matched to the 
   specified template and can be used for example as an input to the `apply_fields()` method. 
-
-#### Example
 
 ```python
 >>> import tank
