@@ -1,7 +1,7 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.10.0
-API Platform Refactor and new App Store Concept
+API Platform Refactor and new App Store Concept.
 
 This release contains a large number of major changes. It is not compatible with previous versions 
 of Tank and the entire distribution and deployment model is different as of v0.10.0. In addition 
