@@ -9,11 +9,12 @@ Factory method that constructs and returns a Tank API object.
 
 `Tank` **tank.tank_from_path**( `str` **path** )
 
+**Parameters & Return Value** 
+
 * `str` **path** - A path for which we want to retrieve a suitable Tank API object.
   Typically this is the project path, but it can be also be a path that goes deeper
   into the file system, alternatively points to an entirely different file tree or 
   drive in the case of multiple roots being associated with the project.
-
 * **Returns:** Tank API Object. 
 
 
@@ -32,11 +33,19 @@ to create a tank object.
 
 ### project_path property
 
+Path to the primary root directory for a project.
+
 ### shotgun property
+
+Lazily create a Shotgun API handle
 
 ### version property
 
+The version of the tank Core API (e.g. v0.2.3)
+
 ### documentation_url property
+
+Return the relevant documentation url for this app.
 
 ### template_from_path()
 
@@ -44,12 +53,9 @@ Attempts to resolve a file system path into a `Template` object.
 
 `Template` *tank_api_obj*.**template_from_path**( `string` **input_path** )
 
-**Parameters** 
+**Parameters & Return Value** 
 
-*   `string` **input_path** -- The file path to try to find a template for.
-
-**Returns**
-
+* `string` **input_path** -- The file path to try to find a template for.
 * Returns a [Template Object](#template).
 * Returns `None` if no object could be found.
 
@@ -171,6 +177,16 @@ use a Context object as part of a call to the Tank API. In order for the system 
 values, you need to pass the template you intend to use the data with as a parameter 
 to this method.
 
+`dict` **as_template_fields**( `Template` **template_obj** )
+
+**Parameters & Return Value** 
+
+* `Template` **template_obj** - A template for which suitable values should be returned.
+* **Returns:** Dictionary of template files representing the context. The dictionary is matched to the 
+  specified template and can be used for example as an input to the `apply_fields()` method. 
+
+**Example**
+
 ```python
 >>> import tank
 >>> tk = tank.tank_from_path("/studio.08/demo_project")
@@ -183,11 +199,7 @@ to this method.
 {'Step': 'Lighting', 'Shot': 'ABC', 'Sequence': 'AAA'}
 ```
 
-`dict` **as_template_fields**( `Template` **template_obj** )
 
-* `Template` **template_obj** - A template for which suitable values should be returned.
-* **Returns:** Dictionary of template files representing the context. The dictionary is matched to the 
-  specified template and can be used for example as an input to the `apply_fields()` method. 
 
 
 
