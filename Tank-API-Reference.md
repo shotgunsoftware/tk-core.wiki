@@ -73,7 +73,13 @@ Attempts to resolve a file system path into a `Template` object.
 
 ### paths_from_template()
 
-Finds paths that match a template using field values passed.
+Finds paths that match a template using field values passed. This is useful if you want to get a
+list of files matching a particular template and set of fields. One common pattern is when 
+you are dealing with versions, and you want to retrieve all the 
+different versions for a file. In that case just resolve all the fields for the file you want 
+to operate on, then pass those in to the *paths_from_template()* method. By passing version
+to the skip_keys parameter, the method will return all the versions associated with your 
+original file.
 
 `list` *tank_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
@@ -85,9 +91,11 @@ Finds paths that match a template using field values passed.
 * Returns a matching list of file paths
 
 
+
+
 ### paths_from_entity(self, entity_type, entity_id)
 
-Finds paths associated with an entity.
+Finds paths associated with a Shotgun entity.
 
 `list` *tank_api_obj*.**paths_from_entity**(`str` **entity_type**, `int` **entity_id**)
 
@@ -101,9 +109,37 @@ Finds paths associated with an entity.
 
 ### context_empty(self)
 
+Factory method that constructs an empty Context object.
+
+`Context` *tank_api_obj*.**context_empty()**
+
+**Parameters & Return Value** 
+
+* Returns a [Context](#context) object
+
+
+
 ### context_from_path(self, path)
 
+Factory method that constructs an empty Context object.
+
+`Context` *tank_api_obj*.**context_empty()**
+
+**Parameters & Return Value** 
+
+* Returns a [Context](#context) object
+
+
 ### context_from_entity(self, entity_type, entity_id)
+
+Factory method that constructs an empty Context object.
+
+`Context` *tank_api_obj*.**context_empty()**
+
+**Parameters & Return Value** 
+
+* Returns a [Context](#context) object
+
 
 ### create_filesystem_structure(self, entity_type, entity_id)
 
