@@ -19,14 +19,12 @@ Factory method that constructs and returns a Tank API object.
 
 
 
-
-
 <a name="tank"></a>
 ## The Tank Object
 
 The Tank object is the main object in the Tank API and the starting point for all operations.
 You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
-to create a tank object.
+to create a Tank object.
 
 
 
@@ -37,15 +35,21 @@ Path to the primary root directory for a project.
 
 ### shotgun property
 
-Lazily create a Shotgun API handle
+A Shotgun API Handle that is connected to the shotgun server 
+associated with this Tank API instance.
 
 ### version property
 
-The version of the tank Core API (e.g. v0.2.3)
+The version of the tank Core API (e.g. 'v0.2.3')
 
 ### documentation_url property
 
-Return the relevant documentation url for this app.
+Return the relevant documentation url for this app. May return None
+if no documentation exists.
+
+
+
+
 
 ### template_from_path()
 
@@ -68,9 +72,33 @@ Attempts to resolve a file system path into a `Template` object.
 <Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
 ```
 
-### paths_from_template(self, template, fields, skip_keys=None)
+### paths_from_template()
+
+Finds paths that match a template using field values passed.
+
+`list` *tank_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+
+**Parameters & Return Value** 
+
+* `Template` **template** -- The template to look for
+* `dict` **fields** -- Fields to constrain the search by
+* `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
+* Returns a matching list of file paths
+
 
 ### paths_from_entity(self, entity_type, entity_id)
+
+Finds paths associated with an entity.
+
+`list` *tank_api_obj*.**paths_from_entity**(`str` **entity_type**, `int` **entity_id**)
+
+**Parameters & Return Value** 
+
+* `str` **entity_type** -- The Shotgun Entity type to look for 
+* `int` **entity_id** -- The Shotgun Entity id to look for
+* Returns a list of paths
+
+
 
 ### context_empty(self)
 
