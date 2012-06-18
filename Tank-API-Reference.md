@@ -39,7 +39,7 @@ associated with this Tank API instance.
 
 ### version property
 
-The version of the tank Core API (e.g. 'v0.2.3')
+The version of the tank Core API (e.g. 'v0.2.3').
 
 ### documentation_url property
 
@@ -85,15 +85,15 @@ original file.
 
 **Parameters & Return Value** 
 
-* `Template` **template** -- The template to look for
-* `dict` **fields** -- Fields to constrain the search by
+* `Template` **template** -- The [template object](#template) to look for.
+* `dict` **fields** -- Fields to constrain the search by.
 * `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
-* Returns a matching list of file paths
+* Returns a matching list of file paths.
 
 
 
 
-### paths_from_entity(self, entity_type, entity_id)
+### paths_from_entity()
 
 Finds paths associated with a Shotgun entity.
 
@@ -101,25 +101,13 @@ Finds paths associated with a Shotgun entity.
 
 **Parameters & Return Value** 
 
-* `str` **entity_type** -- The Shotgun Entity type to look for 
-* `int` **entity_id** -- The Shotgun Entity id to look for
-* Returns a list of paths
+* `str` **entity_type** -- The Shotgun Entity type to look for. 
+* `int` **entity_id** -- The Shotgun Entity id to look for.
+* Returns a matching list of paths.
 
 
 
-### context_empty(self)
-
-Factory method that constructs an empty Context object.
-
-`Context` *tank_api_obj*.**context_empty()**
-
-**Parameters & Return Value** 
-
-* Returns a [Context](#context) object
-
-
-
-### context_from_path(self, path)
+### context_empty()
 
 Factory method that constructs an empty Context object.
 
@@ -127,25 +115,80 @@ Factory method that constructs an empty Context object.
 
 **Parameters & Return Value** 
 
-* Returns a [Context](#context) object
+* Returns a [Context](#context) object.
 
 
-### context_from_entity(self, entity_type, entity_id)
 
-Factory method that constructs an empty Context object.
+### context_from_path()
 
-`Context` *tank_api_obj*.**context_empty()**
+Factory method that constructs a context object from a path on disk.
+
+`Context` *tank_api_obj*.**context_empty(`str` **path**)**
 
 **Parameters & Return Value** 
 
+* `str` **path** -- Path to a file or a folder for which we want to create a Context.
 * Returns a [Context](#context) object
 
 
-### create_filesystem_structure(self, entity_type, entity_id)
 
-### preview_filesystem_structure(self, entity_type, entity_id)
+### context_from_entity()
 
-### execute_hook(self, hook_name, **kwargs)
+Factory method that constructs a context object from a Shotgun entity. 
+
+`Context` *tank_api_obj*.**context_empty(`str` **entity_type**, `int` **entity_id**)**
+
+**Parameters & Return Value** 
+
+* `str` **entity_type** -- The Shotgun Entity type to look for. 
+* `int` **entity_id** -- The Shotgun Entity id to look for.
+* Returns a [Context](#context) object
+
+
+
+
+### create_filesystem_structure()
+
+Create folders and associated data on disk to reflect branches in the project tree
+related to a specific entity.
+
+`int` *tank_api_obj*.**create_filesystem_structure(`str` **entity_type**, `int` **entity_id**)**
+    
+**Parameters & Return Value** 
+
+* `str` **entity_type** -- The Shotgun Entity type to create folders for. 
+* `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* Returns a the number of folders that were processed.
+    
+
+
+
+### preview_filesystem_structure()
+
+Preview what folders the folder creation method would create on disk.
+
+`int` *tank_api_obj*.**preview_filesystem_structure(`str` **entity_type**, `int` **entity_id**)**
+    
+**Parameters & Return Value** 
+
+* `str` **entity_type** -- The Shotgun Entity type to create folders for. 
+* `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* Returns a list of folders and files that would be created on disk if the 
+  *create_filesystem_strcture()* method was to be executed.
+    
+
+
+### execute_hook()
+
+Executes a core level hook, passing it any any keword arguments supplied.
+
+`data` *tank_api_obj*.**execute_hook(`str` **hook_name**, `**kwargs`)**
+
+**Parameters & Return Value** 
+
+* `str` **hook_name** -- The file name of the core hook with no extension. 
+* `**kwargs** -- all the parameters expected by the hook.
+* Returns the return value returned by the hook
 
 
 
