@@ -1,13 +1,12 @@
 
 
-
 # Tank Core API 
 
 ### tank.tank_from_path()
 
 Factory method that constructs and returns a Tank API object.
 
-`Tank` **tank.tank_from_path**( `str` **path** )
+`Tank` *tank*.**tank_from_path**( `str` **path** )
 
 **Parameters & Return Value** 
 
@@ -67,8 +66,8 @@ Attempts to resolve a file system path into a `Template` object.
 
 ```python
 >>> import tank
->>> tk = tank.Tank("/studio/project_root")    
->>> tk.resolve("/studio/my_proj/assets/Car/Anim/work")
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> tk.template_from_path("/studio/my_proj/assets/Car/Anim/work")
 <Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
 ```
 
