@@ -283,7 +283,7 @@ be an empty list.
 ['/studio.08/demo_project/sequences/AAA/ABC']    
 ```
 
-### as_template_fields(self, template)
+### as_template_fields()
 
 Returns the context object as a dictionary of template fields. This is useful if you want to 
 use a Context object as part of a call to the Tank API. In order for the system to pass suitable
@@ -344,16 +344,16 @@ to this method.
 
 
 
-### missing_keys(self, fields, skip_defaults=False)
+### missing_keys()
 
 
-### apply_fields(self, fields)
+### apply_fields()
 
 
-### validate(self, path, fields=None, skip_keys=None)
+### validate()
 
 
-### get_fields(self, input_path, skip_keys=None)
+### get_fields()
 
 
 <a name="templatekey"></a>
@@ -367,11 +367,11 @@ to this method.
 
 ### choices property
 
-### str_from_value(self, value=None, ignore_type=False)
+### str_from_value()
 
-### value_from_str(self, str_value)
+### value_from_str()
 
-### validate(self, value, messages=None)
+### validate()
 
 
 
@@ -392,7 +392,7 @@ to this method.
 
 ## Launching and accessing the platform
 
-### start_engine(engine_name, tk, context)
+### start_engine()
 
 ### current_engine()
 
@@ -428,25 +428,25 @@ to this method.
 
 ### destroy_app()
 
-### get_setting(key, default=None)
+### get_setting()
 
-### get_template(self, key)
+### get_template()
 
-### get_template_by_name(self, template_name)
+### get_template_by_name()
 
-### execute_hook(self, key, **kwargs)
+### execute_hook()
 
-### execute_hook_by_name(self, hook_name, **kwargs)
+### execute_hook_by_name()
 
-### log_debug(self, msg)
+### log_debug()
 
-### log_info(self, msg)
+### log_info()
 
-### log_warning(self, msg)
+### log_warning()
 
-### log_error(self, msg)
+### log_error()
 
-### log_exception(self, msg)
+### log_exception()
 
 
 
@@ -486,20 +486,20 @@ to this method.
 
 
 
-### register_command(self, name, callback, properties=None)
+### register_command()
 
-### get_setting(self, key, default=None)
+### get_setting()
 
-### execute_hook(self, key, **kwargs)
+### execute_hook()
 
-### execute_hook_by_name(self, hook_name, **kwargs)
+### execute_hook_by_name()
 
 
-### add_to_queue(self, name, method, args)
+### add_to_queue()
 
-### report_progress(self, percent)
+### report_progress()
 
-### execute_queue(self)
+### execute_queue()
 
 
 
@@ -509,15 +509,10 @@ to this method.
 <a name="util"></a>
 # Utility Functions
 
+### get_shotgun_user()
 
-### get_shotgun_user(sg)
+### find_publish()
 
-
-
-### find_publish(tk, list_of_paths, filters=None, fields=None)
- 
-
-
-### register_publish(tk, context, path, name, version_number, **kwargs)
+### register_publish()
 
 
