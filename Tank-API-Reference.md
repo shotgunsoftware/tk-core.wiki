@@ -7,7 +7,7 @@
 ## The Tank Object
 
 The Tank object is the main object in the Tank API and the starting point for all operations.
-You don't instantiate it via its constructor, but instead use the tank_from_path() factory method
+You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
 to create a tank object.
 
 
@@ -17,16 +17,12 @@ Factory method that constructs and returns a Tank API object.
 
 `Tank` **tank.tank_from_path**( `str` **path** )
 
-#### Parameters 
-
 * `str` **path** - A path for which we want to retrieve a suitable Tank API object.
   Typically this is the project path, but it can be also be a path that goes deeper
   into the file system, alternatively points to an entirely different file tree or 
   drive in the case of multiple roots being associated with the project.
 
-#### Returns
-
-* Tank API Object. 
+* **Returns:** Tank API Object. 
 
 
 ### project_path property
