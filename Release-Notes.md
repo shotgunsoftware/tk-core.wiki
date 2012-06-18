@@ -1,9 +1,19 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.10.3.DEV
-Short comment of changes. Note - this is a test!
+# v0.10.0
+API Platform Refactor and new App Store Concept
 
-Lots of details can go later on in the text
+This release contains a large number of major changes. It is not compatible with previous versions 
+of Tank and the entire distribution and deployment model is different as of v0.10.0. In addition 
+to making changes to the way the Tank infrastructure works, we have also added a number of new features:
+
+* Tank work works with multiple roots on disk, so you can have assets located on one disk mount and 
+  shots on another.
+* We have improved and changed the configuration formats for templates and metadata to make them
+  more flexible and future proof.
+* The Shotgun Actions have been refactored and are now more flexible and powerful.
+* We have added new API calls for retrieving data from shotgun for published items.
+
 
 # v0.9.0
 Dependency Handling and Tank Types support.
