@@ -187,7 +187,7 @@ Executes a core level hook, passing it any any keword arguments supplied.
 **Parameters & Return Value** 
 
 * `str` **hook_name** -- The file name of the core hook with no extension. 
-* `**kwargs** -- all the parameters expected by the hook.
+* `**kwargs**` -- all the parameters expected by the hook.
 * Returns the return value returned by the hook
 
 
@@ -262,6 +262,13 @@ it is possible that the property is `None`.
 
 ### additional_entities property
 
+List of entities that are required to provide a full context in non-standard configurations.
+The "context_additional_entities" core hook gives the context construction code hints about
+how this data should be populated.
+        
+Returns a list of std shotgun link dictionaries. Will be an empty list in most cases.
+
+
 ### entity_locations property
 
 A property which holds a list of paths on disk which correspond to the entity which this context
@@ -324,48 +331,17 @@ to this method.
 <a name="template"></a>
 ## The Template Object
 
-The template class represents a particular file system pattern, as defined in the 
-templates configuration file. An example of a template might be
-
-    :::yaml
-    sequences/%(Sequence)s/%(Shot)s/%(Step)s/work/%(name)s.v%(version)03d.ma
-    
-A template is always project specific and therefore all paths definitions are project
-centric. The template class provides methods and accessors to make it easy to compare
-paths against a template pattern, to break a path into different fields according to the 
-template definition etc.
 
 ### definition property
 
-A property which holds the string definition of the current template
-
-    :::python
-    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
-    >>> t.definition
-    'sequences/%(Sequence)s/%(Shot)s/%(Step)s/work'
 
 
 ### parent property
 
-The Template instance for parent directory of current Template.
-
-    :::python
-    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
-    >>> t.parent
-    <Tank Template None: sequences/%(Sequence)s/%(Shot)s/%(Step)s>
 
 
 ### keys property
 
-All the keys for this template, in dictionary form. They keys are the dynamic fields.
-
-    :::python
-    >>> t = tk.resolve("/studio.08/demo_project/sequences/Sequence_1/shot_010/Client/work")
-    >>> t.keys
-    {'Step': <Tank TemplateKeyString Step>, 'Shot': <Tank TemplateKeyString Shot>, 'Sequence': <Tank TemplateKeyString Sequence> }
-
-For more information on how to use the returned objects, see the [Template Keys](#template_key)
-Documentation.
 
 
 ### missing_keys(self, fields, skip_defaults=False)
@@ -380,23 +356,9 @@ Documentation.
 ### get_fields(self, input_path, skip_keys=None)
 
 
-<a name="templatekeyk"></a>
+<a name="templatekey"></a>
 ## TemplateKey Object
 
-A TemplateKey object contains the details for a dynamic field in a template. It allows a user to 
-take a closer look at how it has been defined in the configuration and can be used for example
-when doing validation or other more introspective tasks.
-
-    :::text
-    nuke_shot_render: %(seq)s/%(shot)s/renders/%(name)s_v%(version)03d.%(SEQ)04d.exr
-
-The configuration line above shows how several dynamic fields have been defined along with
-data type definitions (s for string, 03d for zero padded 3 digit integer). In addition to the
-forms shown  in the example above, other features such as enums and default values are also
-supported. All the properties and data around a dynamic field is captured in a **TemplateKey**
-object.
-
-The normal way to retrieve a **TemplateKey** object is via the **template.keys** property.
 
 
 ### name property
