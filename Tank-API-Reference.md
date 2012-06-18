@@ -171,12 +171,6 @@ use a Context object as part of a call to the Tank API. In order for the system 
 values, you need to pass the template you intend to use the data with as a parameter 
 to this method.
 
-`dict` **as_template_fields**( `Template` **template_obj** )
-
-* `Template` **template_obj** - A template for which suitable values should be returned.
-* **Returns:** Dictionary of template files representing the context. The dictionary is matched to the 
-  specified template and can be used for example as an input to the `apply_fields()` method. 
-
 ```python
 >>> import tank
 >>> tk = tank.tank_from_path("/studio.08/demo_project")
@@ -188,6 +182,13 @@ to this method.
 >>> fields
 {'Step': 'Lighting', 'Shot': 'ABC', 'Sequence': 'AAA'}
 ```
+
+`dict` **as_template_fields**( `Template` **template_obj** )
+
+* `Template` **template_obj** - A template for which suitable values should be returned.
+* **Returns:** Dictionary of template files representing the context. The dictionary is matched to the 
+  specified template and can be used for example as an input to the `apply_fields()` method. 
+
 
 
 
