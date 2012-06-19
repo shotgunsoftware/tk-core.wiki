@@ -411,7 +411,7 @@ The missing keys method return a list of key names of keys required by the templ
 **Parameters & Return Value** 
 
 * `dict` **fields** -- A dictionary of key names to key values.
-* Returns a list of key names which are required by the template but missing as keys in the fields parameter.
+* **Returns:** A list of key names which are required by the template but missing as keys in the fields parameter.
 
 **Example**
 
@@ -437,7 +437,7 @@ conjunction with the template pattern.
 **Parameters & Return Value** 
 
 * `dict` **fields** -- A dictionary of key names to key values.
-* Returns a string representation of the template pattern using the field values.
+* **Returns:** a string representation of the template pattern using the field values.
 
 **Example**
 
@@ -462,7 +462,7 @@ strings this method will be implemented in a future version of Tank, it currentl
 * `str` **path** -- The string to validate.
 * `dict` **fields** -- An optional dictionary of key names to key values. If supplied these values will need to be present in the input path.
 * `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation.
-* Returns bool
+* **Returns:** bool
 
 **Example**
 
@@ -560,62 +560,148 @@ Test if a value is valid for this key.
 ## Launching and accessing the platform
 
 ### start_engine()
+Creates an engine and makes it the current engine.
+
+* **Returns:** The newly created engine object.
 
 ### current_engine()
+Returns the currently active engine.
 
-
+* **Returns:** The current engine object.
 
 
 
 <a name="app"></a>
 ## Application Base Class
-
+Base class for an app in Tank.
 
 
 ### name property
+The short name of the app (e.g. tk-maya-publish)
 
 ### display_name property
+The displayname of the app (e.g. Maya Publish)
 
 ### version property
+The version of the app (e.g. v0.2.3)
 
 ### documentation_url property
+Return the relevant documentation url for this app.
 
 ### disk_location property
+The folder on disk where this app is located.
 
 ### engine property
+The engine to which this app is connected.
 
 ### tank property
+A shortcut to retrieve the Tank API instance from the current engine
 
 ### shotgun property
+A shortcut to retrieve the Shotgun API instance from the current engine
 
 ### context property
+A shortcut to retrieve the context from the current engine
 
 
 ### init_app()
+Implemented by deriving classes in order to initialize the app Called by the engine as it loads the app.
 
 ### destroy_app()
+Implemented by deriving classes in order to tear down the app Called by the engine as it is being 
+destroyed.
 
 ### get_setting()
+Get a value from the app's settings.
+
+`setting type` *Application*.**get_setting**( `str` **key**, **default** )
+
+**Parameters and Return Value**
+* `str` **str key** --  settings key
+* **default** --  default value to return
+* **Returns:** Value for the setting.
+
 
 ### get_template()
+A shortcut for looking up which template is referenced in the given setting, and calling 
+get_template_by_name() on it.
+
+`Template`  *Application*.**get_template**( `str` **key** )
+
+**Parameters and Return Value**
+
+* `str` **key** -- Settings key.
+* **Returns:** A [Template Object](#template)
 
 ### get_template_by_name()
+Find the named template.
+
+`Template`  *Application*.**get_template_by_name**( `str` **key** )
+
+**Parameters and Return Value**
+* `str` **key** -- Name of template.
+* **Returns:** A [Template Object](#template)
 
 ### execute_hook()
+Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+
+*Application*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** -- The hook as named in settings.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
 
 ### execute_hook_by_name()
+Execute the named hook.
+
+*Application*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **hook_name** -- The hook name.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
 
 ### log_debug()
+Uses the current engines logging to log a debug message.
+
+*Application*.**log_debug**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
 
 ### log_info()
+Uses the current engines logging to log a info message.
+
+*Application*.**log_info**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
 
 ### log_warning()
+Uses the current engines logging to log a warning message.
+
+*Application*.**log_warning**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
 
 ### log_error()
+Uses the current engines logging to log a error message.
+
+*Application*.**log_error**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
 
 ### log_exception()
+Uses the current engines logging to log a exception message.
 
+*Application*.**log_exception**( `str` **msg** )
 
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
 
 
 <a name="engine"></a>
