@@ -706,44 +706,83 @@ Uses the current engines logging to log a exception message.
 
 <a name="engine"></a>
 ## Engine Base Class
+Base class for an engine in Tank.
 
 ### name property
+The short name of the engine (e.g. tk-maya)
 
 ### display_name  property
+The displayname of the engine (e.g. Maya Engine)
 
 ### version property
+The version of the engine (e.g. v0.2.3)
 
 ### instance_name property
+The instance name for this engine. The instance name is the entry that is defined in the environment 
+file.
 
 ### disk_location property
+The folder on disk where this engine is located.
 
 ### context property
+The current context associated with this engine.
 
 ### apps property
+Dictionary of apps associated with this engine
 
 ### shotgun property
+Delegates to the Tank API instance's shotgun connection, which is lazily created the first time it is 
+requested.
 
 ### tank property
+Returns a Tank API instance associated with this engine.
 
 ### commands property
+Returns a dictionary representing all the commands that have been registered by apps in this engine. 
+Each dictionary item contains the following keys:
+        
+    *callback* - function pointer to function to execute for this command
+    *properties* - dictionary with free form options - these are typically engine specific and driven 
+                   by convention.
 
 ### documentation_url property
-
+Return the relevant documentation url for this engine.
 
 
 ### init_engine()
+Sets up the engine into an operational state. Implemented by deriving classes.
 
 ### destroy()
+Destroy all apps, then call destroy_engine so subclasses can add their own tear down code.
+This method should not be subclassed.
 
 ### destroy_engine()
+Called when the engine should tear down itself and all its apps. Implemented by deriving classes.
 
 
 
 ### register_command()
+Register a command with a name and a callback function. Properties can store implementation specific 
+configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
+
+`None` *Engine*.**register_command**( `str` **name**, `fucntion` **callback**, `dict` **properties** )
+
+**Parameters and Return Value**
+* `str` **name**
+* `fucntion` **callback**
+* `dict` **properties** 
 
 ### get_setting()
+Get a value from the engine's settings
+
+*Engine*.**get_setting**( `str` **key**, **default** )
+
+* **key** --  config name
+* **default** --  default value to return
+* **Returns:** The setting.
 
 ### execute_hook()
+Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
 
 ### execute_hook_by_name()
 
