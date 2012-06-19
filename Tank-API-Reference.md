@@ -1,5 +1,4 @@
 
-
 # Tank Core API 
 
 ### tank.tank_from_path()
@@ -25,6 +24,13 @@ The Tank object is the main object in the Tank API and the starting point for al
 You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
 to create a Tank object.
 
+### roots property
+
+**TODO: DOCUMENT THIS!**
+
+### templates property
+
+Dictionary of all templates in the system, keyed by template name.
 
 
 
