@@ -486,7 +486,7 @@ for template paths. The template string implementation will occur in a future ve
 **Parameters & Return Value** 
 * `str` **input_path** -- The path from which to extract field values.
 * `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation (they will be treated as strings).
-* Returns dictionary of key names to values.
+* **Returns:** dictionary of key names to values.
 
 **Example**
 
@@ -503,27 +503,48 @@ for template paths. The template string implementation will occur in a future ve
 
 <a name="templatekey"></a>
 ## TemplateKey Object
-The TemplateKey object 
-
-
+TemplateKeys are used by Template object to move between key values and resolved strings. The template keys 
+handle the manner in which this conversion should occur. Template keys come in three flavors: string, integer, aand sequence, see [file formats](Tank-file-formats) for more details.
 
 ### name property
+The name that the template will use to refer to the key.
 
 ### default property
+The value this key will use if no value is provided.
 
 ### choices property
+A list of values that this key may use. Any value not in this list will be considered invalid.
 
 ### str_from_value()
+Returns a string version of a value as appropriate for the key's type and settings.
+
+`str` *TemplateKey*.**str_from_value**( `str` **value**, `ignore_type` **bool** )
+
+**Parameters and Return Value**
+* **value** -- The value to turn into a string. If not supplied the key's default value will be used.
+* `bool` **ignore_type** -- If true, will just cast the value to a string.
+* **Returns:** A string version of the value formatted as specified by the key.
 
 ### value_from_str()
+Validates and translates a string into an appropriate value for this key.
+
+`key type` *TemplateKey*.**value_from_str**( `str` **str_value** )
+
+**Parameters and Return Value**
+* `str` **str_value** -- The string to translate.
+
+* **Returns:** The translated value.
 
 ### validate()
+Test if a value is valid for this key.
 
+`bool` *TemplateKey*.**validate**( **value**, `list` **messages** )
 
+**Parameters and Return Value**
+* **value** -- Value to test.
+* `list` **messages** -- (Optional) A list to which error messages will be appended.
 
-
-
-
+* **Returns** Bool
 
 
 
