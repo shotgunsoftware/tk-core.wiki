@@ -323,41 +323,187 @@ to this method.
 
 
 
-
-
-
-
-
 <a name="template"></a>
 ## The Template Object
+Template objects represent patterns that can be used to move between field value pairs and resolved 
+strings (usually project related paths). These patterns come in two flavors, those resolving to paths 
+and those resolving to non-path strings and are defined in the template configuration file 
+[Configuration Documentation](Tank-Setup-and-Configuration).
 
+**Example**
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
+>>> 
+>>> template_path = tk.templates['maya_shot_publish']
+>>> template_path
+<Tank TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
+
+>>> template_str = tk.templates['maya_publish_name']
+>>> template_str
+<Tank TemplateString maya_publish_name: Maya Scene {name}, v{version}>
+
+```
 
 ### definition property
+The definition is the original pattern on which the template is based. It will match the definition as
+seen in the [template configuration file](Tank-File-Formats). This definition is only used during the
+template's initialization and is offered as a property only as a reference to the template's origins.
 
+**Example**
 
+```python
+>>> template_path.definition
+'sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma'
+
+>>> template_str.definition
+'Maya Scene {name}, v{version}'
+
+```
 
 ### parent property
+The parent property returns a template representing the parent path of the current template. This
+is equivalent to creating a template on the fly from the parent directory path of the current template.
+This template is unnamed and may represent a pattern not directly defined for the project. Template 
+strings do not represent paths and as such will always return None as a parent.
 
+
+**Example**
+
+```python
+>>> template_path
+<Tank TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
+
+>>> template_path.parent
+<Tank TemplatePath sequences/{Sequence}/{Shot}/{Step}/publish>
+
+>>> template_str.parent
+
+```
 
 
 ### keys property
+The keys property returns the keys used in this templates definition. It is in the form of a mapping of key
+names to [key objects](TemplateKey). 
 
+**Example**
 
+```python
+>>> template_path
+>>> template_path.keys
+{'Sequence': <Tank StringKey Sequence>,
+ 'Shot': <Tank StringKey Shot>,
+ 'Step': <Tank StringKey Step>,
+ 'name': <Tank StringKey name>,
+ 'version': <Tank IntegerKey version>}
+
+>>> template_str.keys
+{'name': <Tank StringKey name>, 'version': <Tank IntegerKey version>}
+```
 
 ### missing_keys()
+The missing keys method return a list of key names of keys required by the template minus those passed to the method.
 
+`list` *TemplatePath*.**missing_keys**( `dict` **fields** )
+
+**Parameters & Return Value** 
+
+* `dict` **fields** -- A dictionary of key names to key values.
+* Returns a list of key names which are required by the template but missing as keys in the fields parameter.
+
+**Example**
+
+```python
+>>> template_str.keys
+{'name': <Tank StringKey name>, 'version': <Tank IntegerKey version>}
+
+>>> fields = {"Shot":"shot 1", "name": "henry"}
+
+>>> template_path.missing_keys(fields)
+['Step', 'version', 'Sequence']
+
+>>> template_str.missing_keys(fields)
+['version']
+```
 
 ### apply_fields()
+The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in 
+conjunction with the template pattern.
+
+`str` *TemplatePath*.**apply_fields**( `dict` **fields** )
+
+**Parameters & Return Value** 
+
+* `dict` **fields** -- A dictionary of key names to key values.
+* Returns a string representation of the template pattern using the field values.
+
+**Example**
+
+```python
+>>> fields = {"Sequence":"seq_1", "Shot":"shot_2", "Step":"comp", "name":"henry", "version":3}
+
+>>> template_path.apply_fields(fields)
+'/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+
+>>> template_str.apply_fields(fields)
+'Maya Scene henry, v003'
+```
 
 
 ### validate()
+The validate method take an input string and determines whether it can be mapped to the template pattern. For template
+strings this method will be implemented in a future version of Tank, it currently will raise an exception if called.
+
+`bool` *TemplatePath*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
+
+**Parameters & Return Value** 
+* `str` **path** -- The string to validate.
+* `dict` **fields** -- An optional dictionary of key names to key values. If supplied these values will need to be present in the input path.
+* `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation.
+* Returns bool
+
+**Example**
+
+```python
+>>> good_path = '/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> template_path.validate(good_path)
+True
+
+>>> bad_path = '//Users/kennedy/tmp/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
+>>> template_path.validate(bad_path)
+False
+```
 
 
 ### get_fields()
+The get_fields method returns a mapping of fields to values based on an input path. This method is currently only implemented
+for template paths. The template string implementation will occur in a future version of Tank.
 
+`dict` *TemplatePath*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
+
+**Parameters & Return Value** 
+* `str` **input_path** -- The path from which to extract field values.
+* `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation (they will be treated as strings).
+* Returns dictionary of key names to values.
+
+**Example**
+
+```python
+>>> input_path = '/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> template_path.get_fields(input_path)
+
+{'Sequence': 'seq_1',
+ 'Shot': 'shot_2',
+ 'Step': 'comp',
+ 'name': 'henry',
+ 'version': 3}
+```
 
 <a name="templatekey"></a>
 ## TemplateKey Object
+The TemplateKey object 
 
 
 
