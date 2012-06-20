@@ -26,7 +26,8 @@ to create a Tank object.
 
 ### roots property
 
-**TODO: DOCUMENT THIS!**
+Returns a dictionary of root names to root paths. In the case of a single project root, there
+will only be one entry.
 
 ### templates property
 
@@ -341,8 +342,6 @@ and those resolving to non-path strings and are defined in the template configur
 ```python
 >>> import tank
 >>> tk = tank.tank_from_path("/studio.08/demo_project")
->>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
->>> 
 >>> template_path = tk.templates['maya_shot_publish']
 >>> template_path
 <Tank TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
@@ -512,6 +511,26 @@ for template paths. The template string implementation will occur in a future ve
 TemplateKeys are used by Template object to move between key values and resolved strings. The template keys 
 handle the manner in which this conversion should occur. Template keys come in three flavors: string, integer, aand sequence, see [file formats](Tank-file-formats) for more details.
 
+**Example**
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> template_path = tk.templates['nuke_asset_render']
+>>> str_key = template_path.keys['Asset']
+>>> str_key
+<Tank StringKey Asset>
+
+>>> int_key = template_path.keys['height']
+>>> int_key
+<Tank IntegerKey height>
+
+>>> seq_key = template_path.keys['frame']
+>>> seq_key
+<Tank SequenceKey frame>
+
+```
+
 ### name property
 The name that the template will use to refer to the key.
 
@@ -531,6 +550,20 @@ Returns a string version of a value as appropriate for the key's type and settin
 * `bool` **ignore_type** -- If true, will just cast the value to a string.
 * **Returns:** A string version of the value formatted as specified by the key.
 
+
+**Example**
+
+```python
+>>> str_key.str_from_value('henry')
+'henry'
+
+>>> int_key.str_from_value(4)
+'4'
+
+>>> seq_key.str_from_value(4)
+'0004'
+```
+
 ### value_from_str()
 Validates and translates a string into an appropriate value for this key.
 
@@ -540,6 +573,19 @@ Validates and translates a string into an appropriate value for this key.
 * `str` **str_value** -- The string to translate.
 
 * **Returns:** The translated value.
+
+**Example**
+
+```python
+>>> str_key.value_from_str('henry')
+'henry'
+
+>>> int_key.value_from_str('4')
+4
+
+>>> seq_key.value_from_str('0004')
+4
+```
 
 ### validate()
 Test if a value is valid for this key.
@@ -552,12 +598,24 @@ Test if a value is valid for this key.
 
 * **Returns** Bool
 
+**Example**
 
+```python
+>>> str_key.validate('henry')
+True
 
+>>> int_key.validate(2)
+True
 
+>>> int_key.validate('henry')
+False
 
+>>> seq_key.validate(3)
+True
 
-
+>>> seq_key.validate('henry')
+False
+```
 
 
 
@@ -568,19 +626,57 @@ Test if a value is valid for this key.
 ### start_engine()
 Creates an engine and makes it the current engine.
 
+`Engine` *tank*.*platform*.**start_engine**( `str` **engine_name**, `Tank` **tk**, `Context` **context** )
+
+* `str` **engine_name** -- Name of engine to start.
+* `Tank` **tk** -- Tank instance.
+* `Context` **context** -- Context object.
 * **Returns:** The newly created engine object.
+
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
 
 ### current_engine()
 Returns the currently active engine.
 
+`Engine` *tank*.*platform*.**current_engine**()
+
 * **Returns:** The current engine object.
 
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine = tank.platform.current_engine()
+>>> engine
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
 
 
 <a name="app"></a>
 ## Application Base Class
 Base class for an app in Tank.
 
+**Example**
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> app = engine.apps['tk-shotgun-folders']
+>>> app
+<Tank App 0x10451e190: tk-shotgun-folders, engine: <Tank Engine 0x10451b690: tk-shotgun, env: shotgun>>
+```
 
 ### name property
 The short name of the app (e.g. tk-maya-publish)
@@ -627,6 +723,11 @@ Get a value from the app's settings.
 * **default** --  default value to return
 * **Returns:** Value for the setting.
 
+**Example**
+```python
+>>> app.get_setting('entity_types')
+['Sequence', 'Shot', 'Asset', 'Task']
+```
 
 ### get_template()
 A shortcut for looking up which template is referenced in the given setting, and calling 
@@ -714,6 +815,15 @@ Uses the current engines logging to log a exception message.
 ## Engine Base Class
 Base class for an engine in Tank.
 
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
+
 ### name property
 The short name of the engine (e.g. tk-maya)
 
@@ -783,21 +893,40 @@ Get a value from the engine's settings
 
 *Engine*.**get_setting**( `str` **key**, **default** )
 
-* **key** --  config name
-* **default** --  default value to return
+**Parameters and Return Value**
+* **key** -- config name
+* **default** -- default value to return
 * **Returns:** The setting.
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
 
+*Engine*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** -- The name used for the hook in settings.
+* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* **Returns:** The return value from executing the hook.
+
 ### execute_hook_by_name()
+Executes the named engine level hook. 
+
+*Engine*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **hook_name** -- The name used for the hook in settings.
+* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* **Returns:** The return value from executing the hook.
 
 
 ### add_to_queue()
+Add to batch queue. Implemented by child class as needed.
 
 ### report_progress()
+Report on progress of batch queue. Implemented by child class as needed.
 
 ### execute_queue()
+Run a batch queue. Implemented by child class as needed.
 
 
 
@@ -808,9 +937,78 @@ Shortcut for grabbing the hook name used in the settings, then calling execute_h
 # Utility Functions
 
 ### get_shotgun_user()
+Retrieves a shotgun user dict (with keys for id and type) for the current user. Returns None if the 
+user is not found in shotgun. This method connects to shotgun.
+
+`dict` *tank.util*.**get_shotgun_user**(`shotgun api instance` **sg** )
+
+**Parameters and Return Value**
+* `shotgun api instance` **sg** -- Shotgun connection.
+* **Returns:**  Dictionary of user data.
 
 ### find_publish()
+Finds publishes in Shotgun given paths on disk.
+This method is similar to the find method in the Shotgun API,
+except that instead of an Entity type, a list of files is 
+passed into the function.
+
+In addition to a list of files, shotgun filters can also be specified.
+This may be useful if for example all publishes with a certain status
+should be retrieved.
+
+By default, the shotgun id is returned for each successfully identified path.
+If you want to retrieve additional fields, you can specify these using
+the fields parameter. 
+
+The method will return a dictionary, keyed by path. The value will be 
+a standard shotgun query result dictionary, for example:
+
+    {
+        "/foo/bar" : { "id": 234, "code": "some data" },
+        "/foo/baz" : { "id": 23,  "code": "some more data" }
+    }
+
+Fields that are not found, or filtered out by the filters parameter,
+is not returned in the dictionary.
+
+`dict` *tank*.*util*.**find_publish**( `Tank` **tk**, `list` **list_of_paths**, `list` **filters**, `lsit` **fields** )
+
+**Parameters and Return Value**
+* `Tank` **tk** -- Tank API Instance
+* `list` **list_of_paths** -- List of full paths for which information should be retrieved
+* `list` **filters** -- Optional list of shotgun filters to apply.
+* `lsit` **fields** --  Optional list of fields from the matched entities to
+                        return. Defaults to id.
+* **Returns:** dictionary keyed by path
+
 
 ### register_publish()
+Creates a Tank Published File in Shotgun.
 
+`dict` *tank*.*util*.**register_publish**( `Tank` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, **\*\*kwargs )
+* `Tank` **tk** -- a Tank API instance
+* `Context` **context** -- the context we want to associate with the publish
+* `str` **path** -- the path to the file or sequence we want to publish
+* `str` **name** -- a name, without version number, which helps distinguish 
+                    this publish from other publishes. This is typically
+                    used for grouping inside of Shotgun so that all the
+                    versions of the same "file" can be grouped into a cluster.
+                    For example, for a maya publish, where we track only
+                    the scene name, the name would simply be that: the scene
+                    name. For something like a render, it could be the scene
+                    name, the name of the AOV and the name of the render layer.
+
+* `int` **version_number** -- the verison numnber of the item we are publishing.
+* **\*\*kwargs  -- Optional arguments(following)
+* `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
+           if no value is specified, the task will be grabbed from the context object.
+* `str` **comment** -- a string containing a description of the comment
+* `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
+                              and associated with the publish.
+`list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
+                       as dependencies. Files in this listing that do not appear as publishes
+                       in shotgun will be ignored.
+* `str` **tank_type** -- a tank type in the form of a string which should match a tank type
+                         that is registered in Shotgun.
+* **Returns:** Dictionary with PublishedFile entity information.
 
