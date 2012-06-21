@@ -65,8 +65,8 @@ Attempts to resolve a file system path into a `Template` object.
 **Parameters & Return Value** 
 
 * `string` **input_path** -- The file path to try to find a template for.
-* Returns a [Template Object](#template).
-* Returns `None` if no object could be found.
+* **Returns:** a [Template Object](#template).
+* **Returns:** `None` if no object could be found.
 
 **Example**
 
@@ -94,7 +94,7 @@ original file.
 * `Template` **template** -- The [template object](#template) to look for.
 * `dict` **fields** -- Fields to constrain the search by.
 * `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
-* Returns a matching list of file paths.
+* **Returns:** a matching list of file paths.
 
 
 
@@ -109,7 +109,7 @@ Finds paths associated with a Shotgun entity.
 
 * `str` **entity_type** -- The Shotgun Entity type to look for. 
 * `int` **entity_id** -- The Shotgun Entity id to look for.
-* Returns a matching list of paths.
+* **Returns:** a matching list of paths.
 
 
 
@@ -121,7 +121,7 @@ Factory method that constructs an empty Context object.
 
 **Parameters & Return Value** 
 
-* Returns a [Context](#context) object.
+* **Returns:** a [Context](#context) object.
 
 
 
@@ -134,7 +134,7 @@ Factory method that constructs a context object from a path on disk.
 **Parameters & Return Value** 
 
 * `str` **path** -- Path to a file or a folder for which we want to create a Context.
-* Returns a [Context](#context) object
+* **Returns:** a [Context](#context) object
 
 
 
@@ -148,7 +148,7 @@ Factory method that constructs a context object from a Shotgun entity.
 
 * `str` **entity_type** -- The Shotgun Entity type to look for. 
 * `int` **entity_id** -- The Shotgun Entity id to look for.
-* Returns a [Context](#context) object
+* **Returns:** a [Context](#context) object
 
 
 
@@ -164,7 +164,7 @@ related to a specific entity.
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
 * `int` **entity_id** -- The Shotgun Entity id to create folders for.
-* Returns a the number of folders that were processed.
+* **Returns:** a the number of folders that were processed.
     
 
 
@@ -179,7 +179,7 @@ Preview what folders the folder creation method would create on disk.
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
 * `int` **entity_id** -- The Shotgun Entity id to create folders for.
-* Returns a list of folders and files that would be created on disk if the 
+* **Returns:** a list of folders and files that would be created on disk if the 
   *create_filesystem_strcture()* method was to be executed.
     
 
@@ -194,7 +194,7 @@ Executes a core level hook, passing it any any keword arguments supplied.
 
 * `str` **hook_name** -- The file name of the core hook with no extension. 
 * **\*\*kwargs** -- all the parameters expected by the hook.
-* Returns the return value returned by the hook
+* **Returns:** the return value returned by the hook
 
 
 
@@ -371,7 +371,7 @@ template's initialization and is offered as a property only as a reference to th
 The parent property returns a template representing the parent path of the current template. This
 is equivalent to creating a template on the fly from the parent directory path of the current template.
 This template is unnamed and may represent a pattern not directly defined for the project. Template 
-strings do not represent paths and as such will always return None as a parent.
+strings do not represent paths and as such will always return `None` as a parent.
 
 
 **Example**
@@ -595,7 +595,7 @@ Test if a value is valid for this key.
 * **value** -- Value to test.
 * `list` **messages** -- (Optional) A list to which error messages will be appended.
 
-* **Returns** Bool
+* **Returns:** `Bool`
 
 **Example**
 
@@ -969,7 +969,7 @@ Run a batch queue. Implemented by child class as needed.
 # Utility Functions
 
 ### get_shotgun_user()
-Retrieves a shotgun user dict (with keys for id and type) for the current user. Returns None if the 
+Retrieves a shotgun user dict (with keys for id and type) for the current user. Returns `None` if the 
 user is not found in shotgun. This method connects to shotgun.
 
 `dict` *tank.util*.**get_shotgun_user**(`shotgun api instance` **sg** )
@@ -1044,16 +1044,46 @@ Creates a Tank Published File in Shotgun.
                     name, the name of the AOV and the name of the render layer.
 
 * `int` **version_number** -- the verison numnber of the item we are publishing.
-* **\*\*kwargs  -- Optional arguments(following)
-* `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
-           if no value is specified, the task will be grabbed from the context object.
-* `str` **comment** -- a string containing a description of the comment
-* `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
-                              and associated with the publish.
-`list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
-                       as dependencies. Files in this listing that do not appear as publishes
-                       in shotgun will be ignored.
-* `str` **tank_type** -- a tank type in the form of a string which should match a tank type
-                         that is registered in Shotgun.
+* **\*\*kwargs  -- Optional arguments
+    * `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
+               if no value is specified, the task will be grabbed from the context object.
+    * `str` **comment** -- a string containing a description of the comment
+    * `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
+                                  and associated with the publish.
+    `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
+                           as dependencies. Files in this listing that do not appear as publishes
+                           in shotgun will be ignored.
+    * `str` **tank_type** -- a tank type in the form of a string which should match a tank type
+                             that is registered in Shotgun.
 * **Returns:** Dictionary with PublishedFile entity information.
 
+**Example**
+
+```python
+
+>>> version_number = 1
+>>> file_path = '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'
+>>> name = 'henry'
+>>> tank.util.register_publish(tk, ctx, file_path, name, version_number)
+{'code': 'henry.v001.ma',
+ 'created_by': {'id': 40, 'name': 'kennedy behrman', 'type': 'HumanUser'},
+ 'description': None,
+ 'entity': {'id': 2, 'name': 'shot_010', 'type': 'Shot'},
+ 'id': 2,
+ 'name': 'henry',
+ 'path': {'content_type': None,
+  'link_type': 'local',
+  'local_path': '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
+  'local_path_linux': '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
+  'local_path_mac': '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
+  'local_path_windows': 'c:\\studio\\demo_project\\sequences\\Sequence-1\\shot_010\\Anm\\publish\\henry.v001.ma',
+  'local_storage': {'id': 1, 'name': 'Tank', 'type': 'LocalStorage'},
+  'name': 'henry.v001.ma',
+  'url': 'file:///studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'},
+ 'path_cache': 'demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
+ 'project': {'id': 4, 'name': 'Demo Project', 'type': 'Project'},
+ 'task': None,
+ 'type': 'TankPublishedFile',
+ 'version_number': 1}
+
+ ```
