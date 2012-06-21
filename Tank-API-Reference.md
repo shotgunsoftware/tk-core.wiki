@@ -352,9 +352,8 @@ and those resolving to non-path strings and are defined in the template configur
 ```
 
 ### definition property
-The definition is the original pattern on which the template is based. It will match the definition as
-seen in the [template configuration file](Tank-File-Formats). This definition is only used during the
-template's initialization and is offered as a property only as a reference to the template's origins.
+The definition is the pattern on which the template is based. It will match the definition as seen in 
+the [template configuration file](Tank-File-Formats) with any aliased key names replacing their original names.
 
 **Example**
 
