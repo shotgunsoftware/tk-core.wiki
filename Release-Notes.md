@@ -1,5 +1,15 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.2
+Minor tweaks and a bug fix relating to template aliases.
+
+* Added documentation urls to all github connected projects - whenever an app is installed from 
+  github, the documentation will now point to the github wiki for that repository.
+* Made the environment parameter for check_for_updates script optional, so that if you run 
+  check_for_updates on a project, it will update all environments. 
+* Fixed a bug which caused template aliasing to fail if a template containing and alias was
+  contained inside a nested data structure in the configuration.
+
 # v0.10.1
 Minor tweaks following the big 0.10 release.
 
