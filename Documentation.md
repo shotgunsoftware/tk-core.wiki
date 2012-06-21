@@ -7,7 +7,9 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td width=160>
+<a href='Getting-Started-with-Tank'>
 <img src='images/start_here.png' width=150>
+</a>
 </td>
 <td>
 <h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
@@ -22,7 +24,9 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 
 <tr>
 <td>
+<a href='Tank-Setup-and-Configuration'>
 <img src='images/configuration.png' width=150>
+</a>
 </td>
 <td>
 <h3><a href='Tank-Setup-and-Configuration'>Setup & Configuration</a></h3>
@@ -32,7 +36,9 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 
 <tr>
 <td>
+<a href='Tank-API-Reference'>
 <img src='images/api_reference.png' width=150>
+</a>
 </td>
 <td>
 <h3><a href='Tank-API-Reference'>Tank API Reference</a></h3>
@@ -42,7 +48,9 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 
 <tr>
 <td>
+<a href='Tank-App-Howto'>
 <img src='images/app_development.png' width=150>
+</a>
 </td>
 <td>
 <h3><a href='Tank-App-Howto'>How to write Tank Apps</a></h3>
@@ -52,7 +60,9 @@ how you can use it to help make your pipeline and workflows more awesome!</p>
 
 <tr>
 <td>
+<a href='Tank-File-Formats'>
 <img src='images/format_spec.png' width=150>
+</a>
 </td>
 <td>
 
