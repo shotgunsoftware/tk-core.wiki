@@ -1,4 +1,3 @@
-
 # Tank Core API 
 
 ### tank.tank_from_path()
@@ -189,12 +188,12 @@ Preview what folders the folder creation method would create on disk.
 
 Executes a core level hook, passing it any any keword arguments supplied.
 
-`data` *tank_api_obj*.**execute_hook(`str` **hook_name**, `**kwargs`)**
+`data` *tank_api_obj*.**execute_hook**(`str` **hook_name**, **\*\*kwargs**)
 
 **Parameters & Return Value** 
 
 * `str` **hook_name** -- The file name of the core hook with no extension. 
-* `**kwargs**` -- all the parameters expected by the hook.
+* **\*\*kwargs** -- all the parameters expected by the hook.
 * Returns the return value returned by the hook
 
 
@@ -730,8 +729,9 @@ Get a value from the app's settings.
 ```
 
 ### get_template()
-A shortcut for looking up which template is referenced in the given setting, and calling 
-get_template_by_name() on it.
+Returns a template object for a particular template setting in the app configuration.
+This method will look at the app configuration, determine which template is being referred to 
+in the setting, go into the main platform Template API and fetch that particular template object.
 
 `Template`  *Application*.**get_template**( `str` **key** )
 
@@ -741,7 +741,14 @@ get_template_by_name() on it.
 * **Returns:** A [Template Object](#template)
 
 ### get_template_by_name()
-Find the named template.
+Note: This is for advanced use cases - Most of the time you should probably use **get_template()**.
+Find a particular template, the way it is named in the master config file `templates.yml`.
+This method will access the master templates file directly and pull out a specifically named
+template without using the app config. Note that using this method may result in code which
+is less portable across studios, since it makes assumptions about how templates are named
+and defined in the master config. Generally speaking, it is often better to access
+templates using the app configuration and the **get_template()** method.
+
 
 `Template`  *Application*.**get_template_by_name**( `str` **key** )
 
