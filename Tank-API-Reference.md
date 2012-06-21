@@ -450,7 +450,7 @@ conjunction with the template pattern.
 >>> fields = {"Sequence":"seq_1", "Shot":"shot_2", "Step":"comp", "name":"henry", "version":3}
 
 >>> template_path.apply_fields(fields)
-'/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+'/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 
 >>> template_str.apply_fields(fields)
 'Maya Scene henry, v003'
@@ -472,11 +472,11 @@ strings this method will be implemented in a future version of Tank, it currentl
 **Example**
 
 ```python
->>> good_path = '/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> good_path = '/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.validate(good_path)
 True
 
->>> bad_path = '//Users/kennedy/tmp/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
+>>> bad_path = '//studio_root/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.validate(bad_path)
 False
 ```
@@ -496,7 +496,7 @@ for template paths. The template string implementation will occur in a future ve
 **Example**
 
 ```python
->>> input_path = '/Users/kennedy/tmp/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> input_path = '/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.get_fields(input_path)
 
 {'Sequence': 'seq_1',
@@ -888,6 +888,13 @@ configuration, like if a tooltip is supported.  Typically called from the init_a
 * `fucntion` **callback**
 * `dict` **properties** 
 
+**Example**
+```python
+>>> engine.register_command('my new command', foo)
+>>> engine.commands['my new command']
+{'callback': <function __main__.foo>, 'properties': {}}
+```
+
 ### get_setting()
 Get a value from the engine's settings
 
@@ -897,6 +904,13 @@ Get a value from the engine's settings
 * **key** -- config name
 * **default** -- default value to return
 * **Returns:** The setting.
+
+**Example**
+
+```python
+>>> engine.get_setting('debug_logging')
+False
+```
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
@@ -908,16 +922,27 @@ Shortcut for grabbing the hook name used in the settings, then calling execute_h
 * **\*\*kwargs** -- Keyword arguments to pass to the hook. 
 * **Returns:** The return value from executing the hook.
 
+**Example**
+```python
+>>> engine.execute_hook('hook_settings_name')
+< hook return value>
+```
+
 ### execute_hook_by_name()
 Executes the named engine level hook. 
 
 *Engine*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** -- The name used for the hook in settings.
+* `str` **hook_name** -- The name of the hook.
 * **\*\*kwargs** -- Keyword arguments to pass to the hook. 
 * **Returns:** The return value from executing the hook.
 
+**Example**
+```python
+>>> engine.execute_hook('hook_name')
+< hook return value>
+```
 
 ### add_to_queue()
 Add to batch queue. Implemented by child class as needed.
@@ -945,6 +970,13 @@ user is not found in shotgun. This method connects to shotgun.
 **Parameters and Return Value**
 * `shotgun api instance` **sg** -- Shotgun connection.
 * **Returns:**  Dictionary of user data.
+
+**Example**
+
+```python
+>>> tank.util.get_shotgun_user(sg)
+{'id': 40, 'type': 'HumanUser'}
+```
 
 ### find_publish()
 Finds publishes in Shotgun given paths on disk.
@@ -981,6 +1013,12 @@ is not returned in the dictionary.
                         return. Defaults to id.
 * **Returns:** dictionary keyed by path
 
+**Example**
+```python
+>>> pub_path = '/studio_root/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'
+>>> tank.util.find_publish(tk, [pub_path])
+{'/studio_root/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma': {'id': 1, 'type': 'TankPublishedFile'}}
+```
 
 ### register_publish()
 Creates a Tank Published File in Shotgun.
