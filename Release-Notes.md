@@ -7,7 +7,7 @@ Minor tweaks and a bug fix relating to template aliases.
   github, the documentation will now point to the github wiki for that repository.
 * Made the environment parameter for check_for_updates script optional, so that if you run 
   check_for_updates on a project, it will update all environments. 
-* Fixed a bug which caused template aliasing to fail if a template containing and alias was
+* Fixed a bug which caused template aliasing to fail if a template containing an alias was
   contained inside a nested data structure in the configuration.
 
 # v0.10.1
