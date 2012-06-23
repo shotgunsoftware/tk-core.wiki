@@ -1,4 +1,3 @@
-
 This document describes how you install and configure Tank.
 First, we go through the initial activation steps that you only need to do once for your 
 Tank setup. Then we explain how you handle the setup of a brand new project.
@@ -149,7 +148,7 @@ Once you have done you initial setup of your project, you probably continue by d
 configuration adjustments. For smaller projects, it is probably fine to leave it at that. However,
 for larger projects it may be necessary to do some smaller maintenance during production.
  
-## Checking for upgrades
+## Checking for upgrades for a Projects
 
 Similar to other App stores out there, The Tank app store constantly gets new versions for apps
 and engines. These new versions may contain important bug fixes, or interesting new features.
@@ -158,13 +157,23 @@ the upgrade scripts will always prompt you before making any changes. Likewise, 
 forward to roll back, should you have acidentally installed a unsatisfactory version.
 
 A single script handles the upgrade process. It is located in the **core/scripts** folder and is 
-called **check_for_updates.py**. Each environment is managed separately, and you run an update
-check for an environment by issuing the following command:
+called **check_for_updates.py**. Each project is managed completely separately, and you run an update
+check for a project by issuing the following command:
 
 ```
-> python check_for_updates.py /mnt/projects/my_project shot
+> python check_for_updates.py /mnt/projects/my_project
 ```
 
+This will go through all the environments for the projects and check if there are more recent versions
+for apps and engines. If you only want to process a single environment, you can use the following syntax:
+
+```
+> python check_for_updates.py /mnt/projects/my_project env_name
+```
+
+**Note!** Please note that the updates you make are local - if you upgrade an app for an environment,
+it will only change for that environment - all other environments will still be using the old
+version of the appp.
 
 In addition to checking the app store, this script checks all other registered locations too, 
 so it may query your local git, a github repository, a file on disk and the app store, depending
@@ -174,6 +183,21 @@ Please note that a new version of an app may introduce changes to the app config
 For example, there may be a new feature which requires a new configuration parameter. In that case,
 the tank upgrade script will prompt you to type in values for these parameters. 
 
+## Checking if there are new versions of the Tank Platform
+
+Sometimes we release new versions of the Tank Platform. A separate script is used to update the 
+Tank Platform. It is located in the **core/scripts** folder and is 
+called **check_for_platform_updates.py**. 
+
+**Note!** Since the platform is shared between all the projects in a Tank installation, updating 
+the platform affects all projects.
+
+```
+> python check_for_platform_updates.py /mnt/projects/my_project
+```
+
+The above command will check for updates to the Tank Platform associated with the specified
+project. Note that all projects would be affected by and upgrade, not just the specified project.
 
 ## Installing new items
 
