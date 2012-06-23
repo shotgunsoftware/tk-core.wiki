@@ -237,7 +237,10 @@ at the same time, you need to specify the path in a platform specific fashion. I
 use the following syntax:
 
 ```yaml
-location: {"type": "dev", "windows_path": "c:\\path\\to\\app", "linux_path": "/path/to/app", "mac_path": "/path/to/app"}
+location: {"type": "dev", 
+           "windows_path": "c:\\path\\to\\app", 
+           "linux_path": "/path/to/app", 
+           "mac_path": "/path/to/app"}
 ```
 
 For production configurations, we recommend one of the other location specifiers.
@@ -261,7 +264,6 @@ When you install and app with this location, tank will look for a repository in 
 specified and download the tag version specified into its local app storage. Note that you only
 need access to the git repository when you perform app maintenance such as updates and 
 installation. During normal tank operation, tank will load the app from a local app storage.
-
 When looking for updates, tank will retrieve all tags from the repository and run a version 
 comparison, trying to determine the highest number.
 
