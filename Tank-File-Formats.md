@@ -164,9 +164,53 @@ validate_with: name_of_path_template
 
 # Tank Environments
 
+A tank environment file contains the configuration settings for a collection of engines and apps.
+Such a collection is called an Environment. Tank launches different environments for different files
+or different people. You can for example have an environment for Shot production and environment 
+for Rigging. Each environment is a single yaml file.
+
+The yaml file has the following basic format:
+
+```yaml
+engines:
+    tk-maya:
+        location
+        engine settings
+
+        apps:
+            tk-maya-publish:
+                location
+                app settings
+
+            tk-maya-revolver:
+                location
+                app settings
+
+    tk-nuke:
+        location
+        engine settings
+
+        apps:
+            tk-nuke-setframerange:
+                location
+                app settings
+
+            tk-nuke-nukepub:
+                location
+                app settings
+``` 
+
+Each app and engine defined a bunch of settings. These settings need to correspond with the list of
+settings that the app expects. This list is defined in the app metadata file called info.yml.
+
+In addition to the various app and engine specific settings that needs to be defined, each app
+and engine also needs to define where its code is located. This is done using a special location 
+parameter.
+
 
 ## Code Locations
 
+Tank currently supports app installation and management using the following sources:
 
 <center>
 ![configuration](images/folder_location.png)
@@ -175,7 +219,18 @@ validate_with: name_of_path_template
 ![configuration](images/app_store_location.png) 
 </center>
  
+Each of the above has a slightly different Location definition in the environment file.
 
+### Apps in the local file system
+
+ 
+### Apps in git
+
+
+### Apps in github
+
+
+### Apps in the Tank App Store
 
 
 
