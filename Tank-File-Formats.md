@@ -169,7 +169,7 @@ validate_with: name_of_path_template
 
 
 <center>
-![configuration](images/foder_location.png)
+![configuration](images/folder_location.png)
 ![configuration](images/git_location.png)
 ![configuration](images/github_location.png)
 ![configuration](images/app_store_location.png) 
