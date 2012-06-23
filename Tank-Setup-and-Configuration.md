@@ -53,6 +53,21 @@ Also make sure that the folder exists. **Please Note! It is very important that
 this storage is named Tank (with a capital T) - otherwise
 the tank installer scripts wont be able to locate it!**
 
+The Tank file storage should point to the folder where projects are normally created on disk.
+The screenshot above reflects the following setup on disk:
+
+```
+/mnt/projects
+         |---- project_x
+         |---- project_y
+         \---- project_z
+```
+
+If your configuration is more complex than this, for example using different or multiple roots,
+we also provide funtionality to support this. In that case, please drop us a line 
+on tanksupport@shotgunsoftware.com and we'll help you out.
+
+
 ## Step 4. Run the activation script
 
 Now execute the activation script that we emailed you. This will set up Tank and download 
