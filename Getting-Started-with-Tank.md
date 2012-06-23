@@ -10,14 +10,14 @@ starting!
 
 # Setting up a Test Install
 
-### Install Tank to a Temp Location
+## Install Tank to a Temp Location
 
 Follow the instructions on **[Installing Tank](Tank-Setup-and-Configuration)**, but when 
 setting up the Tank Storage, temporarily point Tank to a scratch area on 
 disk (like `/tmp/tank`) for testing.
 
 
-### Create a Test Project
+## Create a Test Project
 
 Now create a test project in Shotgun that can be used to validate your Tank install. Once you
 have created the project, run the Tank project setup script and set up tank for this new test 
