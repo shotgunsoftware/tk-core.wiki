@@ -198,7 +198,8 @@ engines:
             tk-nuke-nukepub:
                 location
                 app settings
-``` 
+```
+
 
 Each app and engine defined a bunch of settings. These settings need to correspond with the list of
 settings that the app expects. This list is defined in the app metadata file called info.yml.
