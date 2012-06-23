@@ -62,7 +62,7 @@ You will need to edit the shotgun.yml configuration file, which resides in the f
 
 ```
 TEMP_LOCATION/TEST_PROJECT_FOLDER/tank/config/env/shotgun.yml
-``` 
+```
 
 and make sure the launch paths for for various applications are correct. You can see 
 a number of various entries on the following form, each containing default paths
@@ -96,4 +96,5 @@ Once you are up and running with Tank, you probably want to install it in a more
 permanent location rather than in a temp location. Just change the Tank storage in 
 your Shotgun setup to point at your real production root and go through the activation
 process described above once again. Never hesitate to drop us a line on 
-tanksupport@shotgunsoftware.com if you have any questions or need assistance!
+[tanksupport@shotgunsoftware.com](mailto:tanksupport@shotgunsoftware.com) 
+if you have any questions or need assistance!

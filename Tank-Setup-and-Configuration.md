@@ -65,7 +65,8 @@ The screenshot above reflects the following setup on disk:
 
 If your configuration is more complex than this, for example using different or multiple roots,
 we also provide funtionality to support this. In that case, please drop us a line 
-on tanksupport@shotgunsoftware.com and we'll help you out.
+on [tanksupport@shotgunsoftware.com](mailto:tanksupport@shotgunsoftware.com) 
+and we'll help you out.
 
 
 ## Step 4. Run the activation script
