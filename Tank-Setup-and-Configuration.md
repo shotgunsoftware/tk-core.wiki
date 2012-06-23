@@ -148,7 +148,7 @@ Once you have done you initial setup of your project, you probably continue by d
 configuration adjustments. For smaller projects, it is probably fine to leave it at that. However,
 for larger projects it may be necessary to do some smaller maintenance during production.
  
-## Checking for upgrades for a Projects
+## Checking for updates
 
 Similar to other App stores out there, The Tank app store constantly gets new versions for apps
 and engines. These new versions may contain important bug fixes, or interesting new features.
@@ -183,7 +183,7 @@ Please note that a new version of an app may introduce changes to the app config
 For example, there may be a new feature which requires a new configuration parameter. In that case,
 the tank upgrade script will prompt you to type in values for these parameters. 
 
-## Checking if there are new versions of the Tank Platform
+## Checking for updates to the Platform
 
 Sometimes we release new versions of the Tank Platform. A separate script is used to update the 
 Tank Platform. It is located in the **core/scripts** folder and is 
@@ -342,12 +342,25 @@ config location.
 The environment file will contain all the settings that an app or engine needs. If you upgrade
 an app or an engine, any new settings will automatically be added to the environment. The 
 environment file is easily edited by hand, however we are planning on providing an environment
-editor UI at some point soon.
+editor UI at some point soon. For more specific information about the environment file, please
+see the [Reference Documentation](Tank-File-Formats).
+
+### Code Locations
+
+All the apps and engines defined in the environment configuration files contains a special
+configuration parameter which tells tank where to look for the code (and updates) for that 
+app or engine. Currently we support a number of locations from which Tank can automatically
+download, install and upgrade apps and engines: The Tank App Store, Github, local Git servers
+or just a folder in the local file system. For more information about the syntax for these
+various alternatives, see the [Reference Documentation](Tank-File-Formats).
 
 ### Environment Documentation
 
 Each app and engine comes with documentation that describes all the various settings that needs
 to be in the environment in order for the app to successfully start. 
+
+
+
 
 
 ## Hooks
