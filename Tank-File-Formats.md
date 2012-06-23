@@ -224,14 +224,73 @@ Each of the above has a slightly different Location definition in the environmen
 
 ### Apps in the local file system
 
- 
+Pointing tank to an app that resides in the local file system is typically something you do 
+when you do development. Use the following syntax:
+
+```yaml
+location: {"type": "dev", "path": "/path/to/app"}
+```
+
+The above syntax means that tank will look for the app in the location specified by path.
+This normally works fine, however, if you need to do development on multiple platforms
+at the same time, you need to specify the path in a platform specific fashion. In that case,
+use the following syntax:
+
+```yaml
+location: {"type": "dev", "windows_path": "c:\\path\\to\\app", "linux_path": "/path/to/app", "mac_path": "/path/to/app"}
+```
+
+For production configurations, we recommend one of the other location specifiers.
+
+
 ### Apps in git
+
+If you manage your apps in a local git repository, this location syntax will let you 
+work with multiple versions of an app in Tank easily! Use the following syntax in the environment
+file:
+
+```yaml
+location: {"type": "git", "path": "/path/to/repo.git", "version": "v0.2.1"}
+```
+
+Typically, you point tank to your master repository (the one usually suffixed with .git), but
+any git repository will work. The version number corresponds to a tag that is defined in the 
+repository. 
+
+When you install and app with this location, tank will look for a repository in the path 
+specified and download the tag version specified into its local app storage. Note that you only
+need access to the git repository when you perform app maintenance such as updates and 
+installation. During normal tank operation, tank will load the app from a local app storage.
+
+When looking for updates, tank will retrieve all tags from the repository and run a version 
+comparison, trying to determine the highest number.
 
 
 ### Apps in github
 
+You can also point tank to look at a github repository for apps. Note that this currently
+only works for public repsitories. Use the following syntax:
+
+```yaml
+location: {"type": "github", "vendor": "shotgunsoftware", "repo": "tk-nuke", "version": "v0.2.1"}
+```
+
+Similar to the git location, tank will locate the repository, download the specified tag into a 
+local app storage and execute the code from there.
+
 
 ### Apps in the Tank App Store
+
+We also provide a special app store for Tank Apps and Engines. If you want to use an app
+from the app store, use the following syntax:
+
+```yaml
+location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0"}
+```
+
+Similar to the git location, tank will locate the repository, download the specified tag into a 
+local app storage and execute the code from there.
+
 
 
 
