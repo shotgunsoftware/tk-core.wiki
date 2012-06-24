@@ -1,6 +1,6 @@
 
 
-What is Tank? In summary, one could say that *Tank is an asset management extension to Shotgun*. However,
+What is the Tank Platform? In summary, one could say that *Tank is an asset management extension to Shotgun*. However,
 in reality, this is probably a description that is a bit too simplistic. Tank is really a couple of 
 fundamentally different things. A more detailed summary of what Tank is would include a couple
 of different areas:
@@ -77,5 +77,25 @@ While this is sometimes a great approach, Tank attempts something somewhat more 
 attempt to take ownership of the data**. Instead, Tank tries to understand the data and be a helper that
 sits on the side and can be used by scripts as a convenience. Tank knows where things should go, 
 Tank knows how to work with the data, communicate with teams etc. 
+
+
+# Tank Features
+
+## Apps and Engines
+
+* github, tank app store etc.
+
+## Environments
+
+* per studio
+
+## Template System
+
+
+
+
+
+
+
 
 
