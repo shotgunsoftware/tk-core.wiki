@@ -968,8 +968,18 @@ Run a batch queue. Implemented by child class as needed.
 # Utility Functions
 
 ### get_shotgun_user()
-Retrieves a shotgun user dict (with keys for id and type) for the current user. Returns `None` if the 
+Retrieves a shotgun user dict for the current user. Returns `None` if the 
 user is not found in shotgun. This method connects to shotgun.
+
+Returns the following fields:
+
+* type
+* id
+* name
+* image (thumbnail url)
+* email
+* login
+
 
 `dict` *tank.util*.**get_shotgun_user**(`shotgun api instance` **sg** )
 
@@ -981,7 +991,13 @@ user is not found in shotgun. This method connects to shotgun.
 
 ```python
 >>> tank.util.get_shotgun_user(sg)
-{'id': 40, 'type': 'HumanUser'}
+
+{'name': 'Tank Platform', 
+ 'image': 'http://some_url/files/0000/0000/0482/232/image.jpg', 
+ 'email': 'tank.platform@shotgunsoftware.com', 
+ 'login': 'tank', 
+ 'type': 'HumanUser', 
+ 'id': 39}
 ```
 
 ### find_publish()
