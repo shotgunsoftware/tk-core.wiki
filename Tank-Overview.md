@@ -51,6 +51,8 @@ attempt to take ownership of the data**. Instead, Tank tries to understand the d
 sits on the side and can be used by scripts as a convenience. Tank knows where things should go, 
 Tank knows how to work with the data, communicate with teams etc. 
 
+## It's a *Platform*
+
 ## The social pipeline
 * notes at checkin
 * message when someone else works on your scene
