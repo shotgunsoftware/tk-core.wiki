@@ -1,5 +1,13 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.3
+Minor changes to update scripts. Shotgun user retrieval method returns more data.
+
+* Split the update checking process into two scripts - one for the platform API
+  and one for apps and engines.
+* The current user retrieval method in tank.util now returns more fields. Previously
+  it would only return id and type, now it returns name, email, thumbnail path.
+
 # v0.10.2
 Minor tweaks and a bug fix relating to template aliases.
 
