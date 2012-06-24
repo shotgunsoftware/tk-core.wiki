@@ -7,30 +7,12 @@ of different areas:
 * Tank is a software platform that makes it easy to write pipeline tools and extensions.
 * Tank is a file system centric front-end to Shotgun.
 
-Tank is modular. In fact, Tank is a collection of relatively independent components held together
-by a thin foundation framework. Each application that Tank supports has an *Engine*. The engine 
-integrates tank into the host application and makes it easy for individual pieces of functionality 
-to integrate into the host application. The engine also typically has a menu or shelf where these 
-individual pieces of functionality can put various commands and actions. We call such an individual
-piece of functionality an *App*:
-
-In addition to this, Tank has a very light weight API which handles resolution of file paths on disk
-to a list of all relevant locations in the pipeline. In order to do this, Tank keeps a configuration 
-file **per project** which holds all the relevant locations in the pipeline. Each of these is a 
-name-value pair, where the value is a pattern containing wild card entries such as `%(Shot)s` or 
-`%(Name)s`. This file provides a central place for all key locations that Tank needs to know about.
-
-Finally, Tank needs to configure the settings which are available for each App and Engine.
-Typically the options which can be configured relate to where files are stored on disk.
-Therefore, multiple configurations are typically needed for a single project. You may 
-want to store asset files in a particular way and Shot files in a different way. In addition to 
-this, you probably want to use a slightly different set of apps. Or perhaps you want to split
-it up so that different departments use different tools. Each engine and collection of apps 
-is configured using a simple config file. We call this an **environment**. 
 
 
 
-# Basics
+
+
+# Tank Platform Basics
 
 ## The Tank philosophy
 
@@ -53,12 +35,24 @@ Tank knows how to work with the data, communicate with teams etc.
 
 ## It's a *Platform*
 
+* modules, apps, engines
+* install upgrade
+* project configuratoin, management
+* our code vs your code vs other people's code. All works together
+* integrate your old stuff
+* or just let your old stuff b where it is
+* gradual adoption
+
 ## The social pipeline
 * notes at checkin
 * message when someone else works on your scene
 * tracking your context - tank knows what a file is attached to
 * 
 
+
+## Extends shotgun into the File System
+
+## Extends the file system into the Cloud
 
 ## Multiple solutions
 
