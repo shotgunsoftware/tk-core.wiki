@@ -43,6 +43,17 @@ Tank knows how to work with the data, communicate with teams etc.
 * or just let your old stuff b where it is
 * gradual adoption
 
+## Multiple solutions
+
+* There are many ways to solve the same problem
+
+
+## Configuration
+
+* Clone project
+* Configuration holds the "glue" between the apps
+* Share an "ingest" environent for complex multi studio projects
+
 ## The social pipeline
 * notes at checkin
 * message when someone else works on your scene
@@ -53,10 +64,6 @@ Tank knows how to work with the data, communicate with teams etc.
 ## Extends shotgun into the File System
 
 ## Extends the file system into the Cloud
-
-## Multiple solutions
-
-* There are many ways to solve the same problem
 
 
 # Tank Features
