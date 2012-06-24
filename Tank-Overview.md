@@ -1,5 +1,4 @@
 
-
 What is the Tank Platform? In summary, one could say that *Tank is an asset management extension to Shotgun*. However,
 in reality, this is probably a description that is a bit too simplistic. Tank is really a couple of 
 fundamentally different things. A more detailed summary of what Tank is would include a couple
@@ -8,17 +7,6 @@ of different areas:
 * Tank helps artists find, organise and share their data.
 * Tank is a software platform that makes it easy to write pipeline tools and extensions.
 * Tank is a file system centric front-end to Shotgun.
-
-## Technical details
-
-Tank is written in Python and is essentially a series of scripts that are installed on the
-client machine. Integrations may not be entirely written in Python, this depends on the 
-application that we are integrating into (e.g. we use some small snippets of `mel` code 
-in our Maya integration but the majority of it is Python). Target platforms are Windows, Linux
-and Macosx.
-
-Most asset management systems have a database for storage of metadata. Tank does not have a 
-database of its own, instead it uses the Shotgun database for storage and context management.
 
 
 ## Brief Design Overview
@@ -52,12 +40,12 @@ this, you probably want to use a slightly different set of apps. Or perhaps you 
 it up so that different departments use different tools. Each engine and collection of apps 
 is configured using a simple config file. We call this an **environment**. 
 
-<center>
-![Overview](images/intro_envs.png) 
-</center>
-
 When the engine starts up (typically at the same time as the host application itself starts up), 
 it will try to figure out which environment to use. This process is configurable.
+
+
+
+# Basics
 
 ## The Tank philosophy
 
@@ -78,22 +66,58 @@ attempt to take ownership of the data**. Instead, Tank tries to understand the d
 sits on the side and can be used by scripts as a convenience. Tank knows where things should go, 
 Tank knows how to work with the data, communicate with teams etc. 
 
+## The social pipeline
+* notes at checkin
+* message when someone else works on your scene
+* tracking your context - tank knows what a file is attached to
+* 
+
+
+## Multiple solutions
+
+* There are many ways to solve the same problem
+
 
 # Tank Features
 
 ## Apps and Engines
 
 * github, tank app store etc.
+* different versions for different projects
 
 ## Environments
 
-* per studio
+* per department
 
 ## Template System
 
+* paths 
+* inputs and outputs
+
+
+# Extending Tank
+
+* converting existing apps
+* forking
+* designed for collaboration
+* reuse between projects / fork from project to project
+* 
 
 
 
+# Technical Details
+
+
+## Code and Database
+
+Tank is written in Python and is essentially a series of scripts that are installed on the
+client machine. Integrations may not be entirely written in Python, this depends on the 
+application that we are integrating into (e.g. we use some small snippets of `mel` code 
+in our Maya integration but the majority of it is Python). Target platforms are Windows, Linux
+and Macosx.
+
+Most asset management systems have a database for storage of metadata. Tank does not have a 
+database of its own, instead it uses the Shotgun database for storage and context management.
 
 
 
