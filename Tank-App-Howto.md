@@ -17,7 +17,7 @@ First step before you can start doing development is to setup your development e
 This is relatively simple in Tank, just do the following:
 
 First of all, install Tank and set up a project. (see 
-[Installing Tank](Tank-Setup-and-Configuration) for more details).
+[Installing Tank](Tank-Setup-and-Configuration).
 
 Now make sure that you can start an engine, such as nuke or maya. This may be done either via
 Shotgun, or by launching the engine directly via the `tank.platform.start_engine()` command.
