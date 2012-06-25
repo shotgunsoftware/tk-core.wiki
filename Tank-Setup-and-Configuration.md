@@ -400,6 +400,7 @@ Tank and we highly recommend that you contact our support team prior to setting 
 In order to set up multiple roots for a project with Tank, you will need to 
 
 * Create a **roots.yml** file that lists all the alternative Roots
+* Add an Local File Storage for each root in Shotgun.
 * Add alternative project directories to the folder creation config 
 * Add **root_name attributes** to templates which represent paths not in the primary root. 
 
