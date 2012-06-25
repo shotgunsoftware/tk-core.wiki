@@ -9,12 +9,12 @@ This section describes how to get started with App Development. In a nutshell, a
 do is to create a class that derives from an application class. The following sections describes
 how to do that and how to implement basic app functionality.
 
-## Dev Setup
+
+
+## Get Tank up and running
 
 First step before you can start doing development is to setup your development environment.
 This is relatively simple in Tank, just do the following:
-
-### Get Tank up and running
 
 First of all, install Tank and set up a project. (see 
 [Installing Tank](Tank-Setup-and-Configuration) for more details).
@@ -22,7 +22,7 @@ First of all, install Tank and set up a project. (see
 Now make sure that you can start an engine, such as nuke or maya. This may be done either via
 Shotgun, or by launching the engine directly via the `tank.platform.start_engine()` command.
 
-### Hello, World!
+## Hello, World!
 
 Now we can go ahead and add the beginnings of an App. 
 
@@ -74,7 +74,7 @@ Some scaffold structure has been added above to indicate the location of the con
 entries. Now start your engine (tk-nuke) and you should see the app starting and stopping.
 
 
-### Add Configuration 
+## Add Configuration 
 
 Great, so we now got an app that is loaded by the Tank engine and that prints out Hello World.
 Now, how can we make it do something useful?
@@ -140,7 +140,7 @@ For more information about what configuration options are available, see
 the `template`, which lets you work with generic paths. You can also configure
 which type of template an app requires and which fields should be included.
 
-### Add menu
+## Add menu
 
 Once you have your configuration nailed down, it is time to add some items to the menu.
 Each application has a differnt concept here - some applications have toolbars and panes,
@@ -166,7 +166,7 @@ class MyApp(Application):
 This will register a menu item called **Hello, World** and print the greeting once it is clicked.
 
 
-### Add sub modules
+## Add sub modules
 
 For more complex apps, we need a lot more code. Typically, `app.py` merely functions as a boot
 strapper which registers commands, sets up paths etc. The actual payload normally resides inside a 
@@ -230,7 +230,7 @@ class MyApp(Application):
 
 Note that this engine setup also often makes it easy to port existing code across to Tank.
 
-### Beyond the basics - Shotgun
+## Beyond the basics - Shotgun
 
 * The app object has a shotgun handle API handle which lets you issue queries to Shotgun.
 * The tank.util API has a number of convenience methods to make it easy to read and write
@@ -239,7 +239,7 @@ Note that this engine setup also often makes it easy to port existing code acros
   shotgun association is. Via the context object you can request items such as the project,
   the current entity, task or step.
 
-### Beyond the basics - Hooks
+## Beyond the basics - Hooks
 
 Hooks are special configuration parameter that can be handy. Rather than representing a value
 such an int or a string, they represent a small piece of code that gets executed. Configuring your
