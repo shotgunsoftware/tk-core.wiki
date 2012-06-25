@@ -157,6 +157,12 @@ and it will copy the configuration across to the new project:
 > python setup_project.py old_project_name
 ```
 
+## Check for updates
+
+Last but not least, once you have your brand new project created, go ahead and run the tank updater!
+New versions of apps and engines are released constantly, and it is likely that there are more
+recent versions of the apps than the ones that are specified in your project starter configs!
+(For details on how to do this, see the next section!)
 
 # Managing a Project
 
