@@ -1,6 +1,6 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.10.4
+# v0.10.5
 Configuration updates.
 
 # v0.10.3
