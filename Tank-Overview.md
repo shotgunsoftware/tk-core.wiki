@@ -102,31 +102,18 @@ Apps can tell you when something is out of date in your scene (and why!). Tank L
 making it easy to find relevant data on disk. Tank Review Apps makes it easy to send things to review
 and later pass those files on to Clients.
 
-
-# Tank Features
-
-## Apps and Engines
-
-* github, tank app store etc.
-* different versions for different projects
-
 ## Environments
 
-* per department
+Tank groups its configuration into environments. Wherever your project needs a different collection
+of tools, you have a specific environment. Smaller projects may have an Asset and Shot environment.
+Larger projects may have a Modeling, Rigging and Lighting environment. Each of the environments
+have their own collection of Apps installed and you can configure them independently, so that 
+Modeling can upgrade their environment without breaking the work done in the Rigging environment.
 
-## Template System
+Developers typically work in a development environment where they can test our the latest 
+versions of the code - and they can do it using production data, but without risking breaking
+the pipeline for everybody else.
 
-* paths 
-* inputs and outputs
-
-
-# Extending Tank
-
-* converting existing apps
-* forking
-* designed for collaboration
-* reuse between projects / fork from project to project
-* 
 
 
 
