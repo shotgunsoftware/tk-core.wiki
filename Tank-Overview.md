@@ -1,15 +1,14 @@
-What is the Tank Platform? In summary, one could say that *Tank is an asset management extension to Shotgun*. However,
-in reality, this is probably a description that is a bit too simplistic. Tank is really a couple of 
-fundamentally different things. A more detailed summary of what Tank is would include a couple
-of different areas:
+What is the Tank Platform? In summary, one could say that *Tank is an asset management extension to Shotgun*. However, in reality, this is probably a description that is a bit too simplistic. Tank is really a couple of 
+fundamentally different things. Here are the highlights:
 
 * Tank helps artists find, organise and share their data.
-* Tank is a software platform that makes it easy to write pipeline tools and extensions.
-* Tank is a file system centric front-end to Shotgun.
+* Tank is a software platform that makes it easy to write and share pipeline tools.
+* Tank connects Shotgun and the file system.
+* Tank makes it quick to start up a new Project.
 
-
-
-
+In the following sections, this document tries to give a more detailed overview of
+the main high level features of Tank. What is it? How does it differ from other 
+asset management sytems? And most importantly, what value can it add to your studio?
 
 
 # Tank Platform Basics
