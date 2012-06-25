@@ -210,7 +210,6 @@ class Greeter(object):
         self._app = app
     
     def hello(self):
-        self._app.
         w = self._app.get_setting("width")
         h = self._app.get_setting("height")
         self._app.log_warning("Width: %d, Height: %d" % (w, h)) 
@@ -246,30 +245,16 @@ such an int or a string, they represent a small piece of code that gets executed
 app to use hooks can be quite powerful and you can run things such as pre-publish validation,
 post-event scripts, customizable I/O operations. All via hooks. 
 
+## Beyond Development
 
+Once you get to the point where you want to start formally track development, Tank natively
+supports a number of source control setups. Tank can check for updates automatically and 
+gracefully upgrade your projects when you want to release a new version of the code.
 
-# Tank App Workflows
+This is basically all handled by the **location** key in the config. Currently, we have 
+it set to **dev** which menans that tank will read the app code from a folder on disk. 
 
-## Why do app development?
-
-* easy migration between project
-* configuraotn and function separated
-* sharing is easier
-* hooking up to other parts of the pipeline
-
-## Basic workflow
-
-* Create a config and the app.py
-* Hook it up to a dev environment
-* start iterating
-
-## App / Logic separation
-
-* Business logic lives in a module
-
-## Release
-
-* publish to git/github/app store
-
-
+Once you are ready to use the app in production, the workflow is typically to tag up a version
+in source control and point Tank to this specific version. For more information about 
+how this works, see the [File Format Section](Tank-File-Formats).
 
