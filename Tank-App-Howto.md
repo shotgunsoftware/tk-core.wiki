@@ -16,8 +16,7 @@ how to do that and how to implement basic app functionality.
 First step before you can start doing development is to setup your development environment.
 This is relatively simple in Tank, just do the following:
 
-First of all, install Tank and set up a project. (see 
-[Installing Tank](Tank-Setup-and-Configuration).
+First of all, [install Tank](Tank-Setup-and-Configuration) and set up a project.
 
 Now make sure that you can start an engine, such as nuke or maya. This may be done either via
 Shotgun, or by launching the engine directly via the `tank.platform.start_engine()` command.
@@ -143,7 +142,7 @@ which type of template an app requires and which fields should be included.
 ## Add menu
 
 Once you have your configuration nailed down, it is time to add some items to the menu.
-Each application has a differnt concept here - some applications have toolbars and panes,
+Each application has a different concept here - some applications have toolbars and panes,
 others have right click menus. So each engine implements things slightly differently.
 
 For documentation on how the engine you work with functions, please see its documentation.
@@ -252,7 +251,7 @@ supports a number of source control setups. Tank can check for updates automatic
 gracefully upgrade your projects when you want to release a new version of the code.
 
 This is basically all handled by the **location** key in the config. Currently, we have 
-it set to **dev** which menans that tank will read the app code from a folder on disk. 
+it set to **dev** which means that tank will read the app code from a folder on disk. 
 
 Once you are ready to use the app in production, the workflow is typically to tag up a version
 in source control and point Tank to this specific version. For more information about 

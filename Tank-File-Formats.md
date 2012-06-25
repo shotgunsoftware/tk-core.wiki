@@ -6,7 +6,7 @@ configuration and settings.
 
 # Tank Templates File
 
-The Tank tempalates file is one of the hubs of the Tank configuration. There is always one
+The Tank templates file is one of the hubs of the Tank configuration. There is always one
 of these files per project and it resides inside the **tank/config/core** folder.
 
 <center>
@@ -151,7 +151,7 @@ string_name:
 
 Currently the only optional attribute accepted for strings is validate_with, which is 
 used to indicate a template path who should be used to validate a string for a 
-particular engine or app. Unless validate_with is specified, no validaton will take
+particular engine or app. Unless validate_with is specified, no validation will take
 place for string templates. 
 
 ```yaml
@@ -271,7 +271,7 @@ comparison, trying to determine the highest number.
 ### Apps in github
 
 You can also point tank to look at a github repository for apps. Note that this currently
-only works for public repsitories. Use the following syntax:
+only works for public repositories. Use the following syntax:
 
 ```yaml
 location: {"type": "github", "vendor": "shotgunsoftware", "repo": "tk-nuke", "version": "v0.2.1"}

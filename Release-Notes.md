@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.4
+Configuration updates.
+
 # v0.10.3
 Minor changes to update scripts. Shotgun user retrieval method returns more data.
 
