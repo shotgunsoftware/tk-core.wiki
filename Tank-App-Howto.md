@@ -163,22 +163,88 @@ class MyApp(Application):
 
 ```
 
-This will register a menu item called Hello, World and print the greeting once it is clicked.
+This will register a menu item called **Hello, World** and print the greeting once it is clicked.
 
 
 ### Add sub modules
 
+For more complex apps, we need a lot more code. Typically, `app.py` merely functions as a boot
+strapper which registers commands, sets up paths etc. The actual payload normally resides inside a 
+python folder:
 
-### Beyond the basics
+```
+tk-nuke-myapp
+    |
+    |- app.py
+    |- info.yml
+    |
+    |- python
+          \- tk_nuke_myapp
+                     |- __init__.py
+                     \- hello_world.py
+```
 
-* Hooks
-* engine Queue
-*  
+If you create a `python` folder, this gets automatically added to the python path.
+The convention is to call the module inside the pythonpath the same name as the
+app itself, with dashes replaced with underscores, but it is entirely up to you.
+
+You can put the app logic inside of the module rather than in `app.py`: 
+
+```python
+class MyApp(Application):
+    
+    def init_app(self):
+        import tk_nuke_app
+        self.engine.register_command("Hello, world!", tk_nuke_app.hello_world.greeting)        
+```
+
+A more realistic example would look like this:
 
 
+```python
+
+# hello_world.py
+class Greeter(object):
+    
+    def __init__(self, app):
+        self._app = app
+    
+    def hello(self):
+        self._app.
+        w = self._app.get_setting("width")
+        h = self._app.get_setting("height")
+        self._app.log_warning("Width: %d, Height: %d" % (w, h)) 
 
 
+# app.py
+class MyApp(Application):
+    
+    def init_app(self):
+        import tk_nuke_app
+        # instantiate object
+        self._greeter = tk_nuke_app.hello_world.Greeter(self)
+        # add to menu
+        self.engine.register_command("Hello, world!", self._greeter.hello)        
 
+```
+
+Note that this engine setup also often makes it easy to port existing code across to Tank.
+
+### Beyond the basics - Shotgun
+
+* The app object has a shotgun handle API handle which lets you issue queries to Shotgun.
+* The tank.util API has a number of convenience methods to make it easy to read and write
+  to Shotgun.
+* The context object (`applicaton_obj.context`) contains a description of what the current
+  shotgun association is. Via the context object you can request items such as the project,
+  the current entity, task or step.
+
+### Beyond the basics - Hooks
+
+Hooks are special configuration parameter that can be handy. Rather than representing a value
+such an int or a string, they represent a small piece of code that gets executed. Configuring your
+app to use hooks can be quite powerful and you can run things such as pre-publish validation,
+post-event scripts, customizable I/O operations. All via hooks. 
 
 
 
