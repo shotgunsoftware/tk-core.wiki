@@ -79,20 +79,28 @@ greater audience.
 
 ## Configuration
 
-* Clone project
-* Configuration holds the "glue" between the apps
-* Share an "ingest" environent for complex multi studio projects
+We want to make it easy to get up and running, so we have tried to make the configuration and 
+setup quick and flexible. Creating a new project in Tank is just a matter of creating a 
+Shotgun project and then clone the configuration of an existing project.
+
+The Tank configuration for a project contains information about the file system layout
+and Tank can help you create folder structure for Shots and Assets on Disk. It uses 
+Shotgun to drive this process, so once you have created the Shots or Assets in Shotgun,
+you can press a button and they will appear on the file system.
+
+Once you start work, Tank understands that a location on Disk is connected to a Shot or 
+Asset in Shotgun and any work you do will be associated with that item.
 
 ## The social pipeline
-* notes at checkin
-* message when someone else works on your scene
-* tracking your context - tank knows what a file is attached to
-* 
 
+Apart from helping with keeping the file system organized and providing Tools in the form of Apps,
+Tank also provides a connection between data that is being produced and in tools such as Nuke and Maya,
+and data in Shotgun such as Shots, Assets, Tasks and Review items.
 
-## Extends shotgun into the File System
-
-## Extends the file system into the Cloud
+Tank contains apps that takes advantage of having a deep knowledge about your data. Tank Breakdown
+Apps can tell you when something is out of date in your scene (and why!). Tank Loader apps helps
+making it easy to find relevant data on disk. Tank Review Apps makes it easy to send things to review
+and later pass those files on to Clients.
 
 
 # Tank Features
