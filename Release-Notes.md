@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.6
+Upgraded the github backend connector to use v3 of the github API rather than v2 which has been deprecated.
+
 # v0.10.5
 Configuration updates.
 
