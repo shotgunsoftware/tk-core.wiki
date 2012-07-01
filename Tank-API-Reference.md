@@ -111,6 +111,22 @@ Finds paths associated with a Shotgun entity.
 * `int` **entity_id** -- The Shotgun Entity id to look for.
 * **Returns:** a matching list of paths.
 
+### entity_from_path()
+
+Returns the Shotgun entity associated with a path.
+
+`list` *tank_api_obj*.**entity_from_path**(`str` **path**)
+
+**Parameters & Return Value** 
+
+* `str` **path** -- A path on disk
+* **Returns:** A Shotgun dictionary containing the keys type, name and id. None if no Shotgun 
+  Entity was associated.
+
+**Example**
+
+>>> tank_object.entity_from_path("/studio/demo_project")
+{'type': 'Project', 'id': 4, 'name': 'Demo Project'}
 
 
 ### context_empty()
