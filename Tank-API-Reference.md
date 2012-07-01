@@ -125,9 +125,10 @@ Returns the Shotgun entity associated with a path.
 
 **Example**
 
+```python
 >>> tank_object.entity_from_path("/studio/demo_project")
 {'type': 'Project', 'id': 4, 'name': 'Demo Project'}
-
+```
 
 ### context_empty()
 
