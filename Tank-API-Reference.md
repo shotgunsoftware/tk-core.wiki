@@ -1042,13 +1042,13 @@ a standard shotgun query result dictionary, for example:
 Fields that are not found, or filtered out by the filters parameter,
 is not returned in the dictionary.
 
-`dict` *tank*.*util*.**find_publish**( `Tank` **tk**, `list` **list_of_paths**, `list` **filters**, `lsit` **fields** )
+`dict` *tank*.*util*.**find_publish**( `Tank` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
 
 **Parameters and Return Value**
 * `Tank` **tk** -- Tank API Instance
 * `list` **list_of_paths** -- List of full paths for which information should be retrieved
 * `list` **filters** -- Optional list of shotgun filters to apply.
-* `lsit` **fields** --  Optional list of fields from the matched entities to
+* `list` **fields** --  Optional list of fields from the matched entities to
                         return. Defaults to id.
 * **Returns:** dictionary keyed by path
 
@@ -1062,7 +1062,9 @@ is not returned in the dictionary.
 ### register_publish()
 Creates a Tank Published File in Shotgun.
 
-`dict` *tank*.*util*.**register_publish**( `Tank` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, **\*\*kwargs )
+`dict` *tank*.*util*.**register_publish**( `Tank` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
+
+**Required Parameters**
 * `Tank` **tk** -- a Tank API instance
 * `Context` **context** -- the context we want to associate with the publish
 * `str` **path** -- the path to the file or sequence we want to publish
@@ -1076,22 +1078,24 @@ Creates a Tank Published File in Shotgun.
                     name, the name of the AOV and the name of the render layer.
 
 * `int` **version_number** -- the verison numnber of the item we are publishing.
-* **\*\*kwargs  -- Optional arguments
-    * `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
-      if no value is specified, the task will be grabbed from the context object.
-    * `str` **comment** -- a string containing a description of the comment
-    * `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
-      and associated with the publish.
-    * `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
-      as dependencies. Files in this listing that do not appear as publishes
-      in shotgun will be ignored.
-    * `str` **tank_type** -- a tank type in the form of a string which should match a tank type
-      that is registered in Shotgun.
-    * `bool` **update_entity_thumbnail** -- if a thumbnail has been provided, try to upload it 
-      to the associated entity (e.g. the associated Shot or Asset).
-    * `bool` **update_task_thumbnail** -- if a thumbnail has been provided, try to uploade it
-      to the associated task.
-                                
+
+**Optional Parameters**
+* `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
+  if no value is specified, the task will be grabbed from the context object.
+* `str` **comment** -- a string containing a description of the comment
+* `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
+  and associated with the publish.
+* `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
+  as dependencies. Files in this listing that do not appear as publishes
+  in shotgun will be ignored.
+* `str` **tank_type** -- a tank type in the form of a string which should match a tank type
+  that is registered in Shotgun.
+* `bool` **update_entity_thumbnail** -- if a thumbnail has been provided, try to upload it 
+  to the associated entity (e.g. the associated Shot or Asset).
+* `bool` **update_task_thumbnail** -- if a thumbnail has been provided, try to uploade it
+  to the associated task.
+
+**Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
 
 **Example**
