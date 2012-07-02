@@ -1078,15 +1078,20 @@ Creates a Tank Published File in Shotgun.
 * `int` **version_number** -- the verison numnber of the item we are publishing.
 * **\*\*kwargs  -- Optional arguments
     * `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
-               if no value is specified, the task will be grabbed from the context object.
+      if no value is specified, the task will be grabbed from the context object.
     * `str` **comment** -- a string containing a description of the comment
     * `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
-                                  and associated with the publish.
-    `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
-                           as dependencies. Files in this listing that do not appear as publishes
-                           in shotgun will be ignored.
+      and associated with the publish.
+    * `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
+      as dependencies. Files in this listing that do not appear as publishes
+      in shotgun will be ignored.
     * `str` **tank_type** -- a tank type in the form of a string which should match a tank type
-                             that is registered in Shotgun.
+      that is registered in Shotgun.
+    * `bool` **update_entity_thumbnail** -- if a thumbnail has been provided, try to upload it 
+      to the associated entity (e.g. the associated Shot or Asset).
+    * `bool` **update_task_thumbnail** -- if a thumbnail has been provided, try to uploade it
+      to the associated task.
+                                
 * **Returns:** Dictionary with PublishedFile entity information.
 
 **Example**
