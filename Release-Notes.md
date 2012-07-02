@@ -1,5 +1,16 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.7
+Bug fixes and tweaks. Polish of the Starter Configuration.
+
+* Improvements and polish to the Starter Configuration. 
+* Bug: Fixed a bug which sometimes caused the wrong dependency chain to be generated
+  in the case the same file was published multiple times.
+* Bug: Fixed an issue with permissions and the core installer on Windows
+* Feature: Ability to bubble up thumbnails on publish to associated Task and/or Entity
+* Feature: Added a new method to the core API: tank_obj.entity_from_path() which lets
+  you resolve the Shotgun entity that may be associated with a path on disk.
+
 # v0.10.6
 Upgraded the github backend connector to use v3 of the github API rather than v2 which has been deprecated.
 
