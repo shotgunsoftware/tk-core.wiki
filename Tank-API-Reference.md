@@ -699,6 +699,9 @@ The short name of the app (e.g. tk-maya-publish)
 ### display_name property
 The displayname of the app (e.g. Maya Publish)
 
+### description property
+A short description of the app
+
 ### version property
 The version of the app (e.g. v0.2.3)
 
@@ -852,6 +855,9 @@ The short name of the engine (e.g. tk-maya)
 
 ### display_name  property
 The displayname of the engine (e.g. Maya Engine)
+
+### description property
+A short description of the engine
 
 ### version property
 The version of the engine (e.g. v0.2.3)
