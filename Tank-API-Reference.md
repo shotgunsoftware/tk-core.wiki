@@ -869,6 +869,12 @@ file.
 ### disk_location property
 The folder on disk where this engine is located.
 
+### environment property
+Dictionary with information about the current environment. Returns the following keys:
+* name - the name of the environment
+* disk_location - the location of the environment file
+* description - a description of the environment
+
 ### context property
 The current context associated with this engine.
 
