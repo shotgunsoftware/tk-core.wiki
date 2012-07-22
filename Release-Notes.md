@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.9
+Fixed a bug where tank.util.find_publish() would sometimes not return all matched records.
+
 # v0.10.8
 Tweaks and bug fixes.
 
