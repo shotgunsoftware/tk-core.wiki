@@ -243,6 +243,12 @@ location: {"type": "dev",
            "mac_path": "/path/to/app"}
 ```
 
+You can also include environment variables in the syntax -- this is handy if you want to set up a generic dev area for a small team. Typically, it would look something like this:
+
+```yaml
+location: {"type": "dev", "path": "${HOME}/dev/tank/tk-nuke-myapp"}
+```
+
 For production configurations, we recommend one of the other location specifiers.
 
 
