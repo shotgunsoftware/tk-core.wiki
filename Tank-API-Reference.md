@@ -146,7 +146,7 @@ Factory method that constructs an empty Context object.
 
 Factory method that constructs a context object from a path on disk.
 
-`Context` *tank_api_obj*.**context_empty(`str` **path**, `Context` **previous_context** = None)**
+`Context` *tank_api_obj*.**context_empty**(`str` **path**, `Context` **previous_context**=None)
 
 **Parameters & Return Value** 
 
@@ -164,7 +164,7 @@ Factory method that constructs a context object from a path on disk.
 
 Factory method that constructs a context object from a Shotgun entity. 
 
-`Context` *tank_api_obj*.**context_empty(`str` **entity_type**, `int` **entity_id**)**
+`Context` *tank_api_obj*.**context_empty**(`str` **entity_type**, `int` **entity_id**)
 
 **Parameters & Return Value** 
 
@@ -180,7 +180,7 @@ Factory method that constructs a context object from a Shotgun entity.
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
 
-`int` *tank_api_obj*.**create_filesystem_structure(`str` **entity_type**, `int` **entity_id**)**
+`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**)
     
 **Parameters & Return Value** 
 
@@ -195,7 +195,7 @@ related to a specific entity.
 
 Preview what folders the folder creation method would create on disk.
 
-`int` *tank_api_obj*.**preview_filesystem_structure(`str` **entity_type**, `int` **entity_id**)**
+`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**)
     
 **Parameters & Return Value** 
 
