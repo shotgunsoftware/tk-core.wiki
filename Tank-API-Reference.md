@@ -146,11 +146,16 @@ Factory method that constructs an empty Context object.
 
 Factory method that constructs a context object from a path on disk.
 
-`Context` *tank_api_obj*.**context_empty(`str` **path**)**
+`Context` *tank_api_obj*.**context_empty(`str` **path**, `Context` **previous_context** = None)**
 
 **Parameters & Return Value** 
 
 * `str` **path** -- Path to a file or a folder for which we want to create a Context.
+* `Context` **previous_context** (Optional) -- You can pass in a previous context object to this
+  method, in which case Tank will try to populate the new context both based on the path and on
+  the previous context -- if, for example, the previous context contains a Task and the specified
+  path maps to the same entity as the previous context, the task will automatically be carried 
+  across from the previous context to the new one.
 * **Returns:** a [Context](#context) object
 
 
