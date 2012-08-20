@@ -1,5 +1,15 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.10
+A bigger release with a number of bug fixes and improvements.
+
+* Hooks now support default values and can be bundled with apps. (17818)
+* Fixed various case sensitivity issues. (18116)
+* String templates no longer omit leading slashes (18290)
+* Fixed a bug which caused errors when unicode characters were used (18289)
+* Better, smarter preserving of context when switching (18530)
+* Fixed a bug where some query filters in the folder creation configs were ignored (18548)
+
 # v0.10.9
 Fixed a bug where tank.util.find_publish() would sometimes not return all matched records.
 
