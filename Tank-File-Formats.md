@@ -311,8 +311,9 @@ and is always named **info.yml**. This metadata file contains important informat
 * All the settings that the app or engine expects to have been specified in any environment
   where the item is loaded.
 * All custom Shotgun fields that are required by the app or engine code.
+* An optional field defining a display name for the app.
 
-The file therefore contains two main sections:
+The file therefore contains two main sections and one optional field:
 
 ```yaml
 # sample metadata file
@@ -321,9 +322,12 @@ configuration:
 
 requires_shotgun_fields:
     # Shotgun fields that this app expects
+
+display_name: "App Name"
 ```
 
-
+## Display name
+The optional display_name field defines the name that the user will see for the app.
 
 
 ## Shotgun fields
