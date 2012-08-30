@@ -1,5 +1,11 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.10.11
+Bug fixes.
+
+* Fixed yaml serialization of the Context objects.
+* Fixed issue with Version folder creation.
+
 # v0.10.10
 A bigger release with a number of bug fixes and improvements.
 
