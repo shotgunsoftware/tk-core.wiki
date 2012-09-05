@@ -122,6 +122,16 @@ root for a path in a project that has multiple roots.
 root_name: name_of_project_root
 ```
 
+Optional sections can be defined using square brackets:
+
+```yaml
+shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.[v{version}.]ma
+```
+
+The optional section must contain at least one key. If the path is resolved with no value
+for the key(s) in an optional section, the path will resolve as if that section did not
+exist in the definition.
+
 ## The Strings Section
 
 Strings are similar to paths in that they must include a name and definition, which can 
@@ -159,7 +169,15 @@ validate_with: name_of_path_template
 ```
 
 
+Optional sections can be defined using square brackets:
 
+```yaml
+maya_publish_sg_name: "Maya publish, {name}, [v{version}]"
+```
+
+The optional section must contain at least one key. If the string is resolved with no value
+for the key(s) in an optional section, the string will resolve as if that section did not
+exist in the definition.
 
 
 # Tank Environments
