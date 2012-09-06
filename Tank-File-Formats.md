@@ -718,6 +718,9 @@ type: "shotgun_list_field"
 # the shotgun entity type to connect to
 entity_type: "Asset"
 
+# only create for values which are used in this project.
+skip_unused: True
+
 # the shotgun field to use for the folder name
 field_name: "sg_asset_type"
 ```
@@ -726,6 +729,8 @@ field_name: "sg_asset_type"
 * The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
 * The **field_name** field should be set to the shotgun field from which we should pull the data.
   This shotgun field must be of type list.
+* The optional **skip_unused** will prevent the creation of directories for list field values 
+  which are not used.
 
 
 
