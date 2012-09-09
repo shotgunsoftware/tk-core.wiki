@@ -86,6 +86,7 @@ to making changes to the way the Tank infrastructure works, we have also added a
 * The Shotgun Actions have been refactored and are now more flexible and powerful.
 * We have added new API calls for retrieving data from shotgun for published items.
 
+------------------------------------------
 
 # v0.9.0
 Dependency Handling and Tank Types support.
@@ -95,6 +96,8 @@ Details:
 * Published data in shotgun now has a notion of type
 * Environments now contain multiple engines
 * Hooks are shared across environments
+
+------------------------------------------
 
 # v0.8.4
 Fixed bugs.
@@ -137,4 +140,3 @@ Details:
    
 # v0.8.0
 The very first release of the Tank Core API.
-
