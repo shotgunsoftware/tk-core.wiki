@@ -733,5 +733,19 @@ field_name: "sg_asset_type"
   which are not used.
 
 
+## Files
+Files which are placed in the schema which are not yaml will be copied to the corresponding location
+when folders are created. If there are files which you do not want to have copied, a file named
+**ignore_files** can be placed in the root of the schema. This file should contain glob style
+patterns to define files not to copy. Each pattern should be on a seperate line.
+
+```
+# comments start with a '#'
+
+*.py  # * is any number of character wildcard
+r?.px # ? is single character wildcard
+
+
+```
 
 
