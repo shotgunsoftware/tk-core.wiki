@@ -316,7 +316,9 @@ be an empty list.
 Returns the context object as a dictionary of template fields. This is useful if you want to 
 use a Context object as part of a call to the Tank API. In order for the system to pass suitable
 values, you need to pass the template you intend to use the data with as a parameter 
-to this method.
+to this method. The values are derived from existing paths on disk, or in the case of keys
+with `shotgun_entity_type` and `shotgun_entity_field` settings, direct queries to the Shotgun
+server.
 
 `dict` **as_template_fields**( `Template` **template_obj** )
 
