@@ -59,6 +59,10 @@ exist:
 * `format_spec: "04"` - Only works for keys of type int or sequence. This setting means that
   the int or sequence number will be zero padded. Specifying "04" like in the example will result
   in four zeroes padding. Specifying "03" would result in three zeroes padding, etc.
+* `shotgun_entity_type` - When used in conjunction with the `shotgun_field_name` option, will
+  cause contexts to query shotgun directly for values. This allows using values from fields not
+  seen in the folder structure to be used in file names.
+* `shotgun_field_name` - Only used in conjunction with `shotgun_entity_type`.
 
 ### Examples
 
@@ -91,6 +95,16 @@ client_version:
     type: int
     format_spec: "04"
     alias: version
+```
+
+A definition that will map to a Project field not used in a directory name:
+
+```yaml
+project_short_name:
+    type: str
+    shotgun_entity_type: Project
+    shotgun_field_name: sg_short_name
+
 ```
 
 
