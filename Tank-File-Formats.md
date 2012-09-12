@@ -47,7 +47,9 @@ exist:
 
 * `default: default_value` - Value used if no value was supplied. This can happen if you are 
   using the Tank API and trying to resolve a set of field values into a path for example.
-* `choices: choice 1, choice 2, etc` - An enumeration of possible values for this key.
+* `choices: [choice 1, choice 2, etc]` - An enumeration of possible values for this key.
+* `invalid_choices: [bad 1, bad 2, etc]` - An enumeration of forbidden values for this key. If
+  key is of type sequence, frame spec values cannot be invalidated with this setting.
 * `alias: new_name` - Provides a name which will be used by templates using this key rather than
   the key_name. For example if you have two concepts of a version number, one is four zero padded
   because that is how the client wants it, and one is three zero padded because that how it is 
