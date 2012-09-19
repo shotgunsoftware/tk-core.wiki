@@ -113,7 +113,7 @@ A string value with two valid values:
 ```yaml
 maya_file_extension:
     type: str
-    choices: [ma, mb]
+    choices: ["ma", "mb"]
 ```
 
 A string field for which the value "assets" is not allowed. This is useful if you for example have two
@@ -135,7 +135,7 @@ the sequence template.
 ```yaml
 sequence:
     type: str
-    exclusions: [assets]
+    exclusions: ["assets"]
 ```
 
 The exclusions field above allows us to define two templates that both correctly resolves:
