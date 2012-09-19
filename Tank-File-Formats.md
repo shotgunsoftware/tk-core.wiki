@@ -370,6 +370,18 @@ Similar to the git location, tank will locate the repository, download the speci
 local app storage and execute the code from there.
 
 
+## Disabling Tank Apps and Engines
+
+Sometimes it can be useful to temporarily disable an app or an engine. The recommended way of doing
+this is to to add a `disabled: true` parameter to the location dictionary that
+specifies where the app or engine should be loaded from. This syntax is supported by all the different
+location types. It may look like this for example:
+
+```yaml
+location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", disabled: true}
+```
+
+
 
 
 
