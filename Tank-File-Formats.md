@@ -378,7 +378,7 @@ specifies where the app or engine should be loaded from. This syntax is supporte
 location types. It may look like this for example:
 
 ```yaml
-location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", disabled: true}
+location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", "disabled": true}
 ```
 
 
