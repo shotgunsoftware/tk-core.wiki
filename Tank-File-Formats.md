@@ -47,8 +47,8 @@ exist:
 
 * `default: default_value` - Value used if no value was supplied. This can happen if you are 
   using the Tank API and trying to resolve a set of field values into a path for example.
-* `choices: [choice 1, choice 2, etc]` - An enumeration of possible values for this key.
-* `invalid_choices: [bad 1, bad 2, etc]` - An enumeration of forbidden values for this key. If
+* `choices: [choice1, choice2, etc]` - An enumeration of possible values for this key.
+* `exclusions: [bad1, bad2, etc]` - An enumeration of forbidden values for this key. If
   key is of type sequence, frame spec values cannot be invalidated with this setting.
 * `alias: new_name` - Provides a name which will be used by templates using this key rather than
   the key_name. For example if you have two concepts of a version number, one is four zero padded
@@ -99,14 +99,50 @@ client_version:
     alias: version
 ```
 
-A definition that will map to a Project field not used in a directory name:
+A definition that will map to a Project field (Project.sg_short_name) not used in a directory name:
 
 ```yaml
 project_short_name:
     type: str
     shotgun_entity_type: Project
     shotgun_field_name: sg_short_name
+```
 
+A string value with two valid values:
+
+```yaml
+maya_file_extension:
+    type: str
+    choices: [ma, mb]
+```
+
+A string field for which the value "assets" is not allowed. This is useful if you for example have two
+a folder which contains folders for all the sequences for a project alongside with a single "assets"
+folder where all the assets are kept:
+
+```
+project
+  |--- sequence1
+  |--- sequence2
+  |--- sequence3
+  \--- assets 
+```
+
+In order for tank to correctly understand that the assets folder 
+is not just another sequence, we can define that "assets" is not a valid value for 
+the sequence template. 
+
+```yaml
+sequence:
+    type: str
+    exclusions: [assets]
+```
+
+The exclusions field above allows us to define two templates that both correctly resolves:
+
+```yaml
+sequence_work_area: {sequence}/{shot}/work
+asset_work_area: assets/{asset}/work 
 ```
 
 
@@ -763,5 +799,4 @@ r?.px # ? is single character wildcard
 
 
 ```
-
 
