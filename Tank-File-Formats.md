@@ -785,10 +785,16 @@ field_name: "sg_asset_type"
   which are not used.
 
 
-## Files
-Files which are placed in the schema which are not yaml will be copied to the corresponding location
-when folders are created. If there are files which you do not want to have copied, a file named
-**ignore_files** can be placed in the root of the schema. This file should contain glob style
+## Ignoring files and folders
+Files that are placed in the schema scaffold will be copied across into the target
+area as part of the folder creation. This copy process is handled by a core hook
+so for example permissions handling can be customized for a project or studio.
+
+Sometimes it can be useful to exclude certain files and folders from being copied across as 
+part of the folder creation. For example, if you store your folder creation configs
+in git or svn, you will have `.git` and `.svn` folders that you don't want to copy
+to each shot or asset folder. If there are files which you do not want to have copied, a file named
+`ignore_files` can be placed in the root of the schema. This file should contain glob style
 patterns to define files not to copy. Each pattern should be on a seperate line.
 
 ```
@@ -797,6 +803,9 @@ patterns to define files not to copy. Each pattern should be on a seperate line.
 *.py  # * is any number of character wildcard
 r?.px # ? is single character wildcard
 
+.svn
+.git
+.DS_Store
 
 ```
 
