@@ -400,6 +400,14 @@ Tank supports a special settings type called a Hook. Instead of being a value, a
 small python script which is being executed. There are two hook folders for each project, one
 for system hooks and one for app hooks. 
 
+### Core(System) hooks
+Core hooks are supplied with the tank core code. These hooks may be overridden by placing a
+file of the same name in the project core hooks directory.
+
+### App hooks
+Various apps and engines depend on hooks to function. To override the functionality of an
+app or engine hook, change the hook file in the project hooks directory.
+
 ## Multiple Content Roots
 It is possible to configure a project to have more than one root path. This is advanced usage of 
 Tank and we highly recommend that you contact our support team prior to setting this up. 
