@@ -177,12 +177,29 @@ root_name: name_of_project_root
 Optional sections can be defined using square brackets:
 
 ```yaml
-shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.[v{version}.]ma
+shot_work: sequences/{Shot}/work/{Shot}.[v{version}.]ma
 ```
 
 The optional section must contain at least one key. If the path is resolved with no value
 for the key(s) in an optional section, the path will resolve as if that section did not
-exist in the definition.
+exist in the definition. The example above can be thought of as two templates baked into 
+a single definition;
+
+```yaml
+shot_work: sequences/{Shot}/work/{Shot}.v{version}.ma
+shot_work: sequences/{Shot}/work/{Shot}.ma
+```
+
+As you pass in a dictionary of fields, Tank will choose the right version of the template 
+depending on the values:
+
+```python
+>>> template = tk.templates["shot_work"]
+>>> template.apply_fields({"Shot":"ABC_123", "version": 12}
+/project/sequences/ABC_123/work/ABC_123.v12.ma
+>>> template.apply_fields({"Shot":"ABC_123"}
+/project/sequences/ABC_123/work/ABC_123.ma
+```
 
 ## The Strings Section
 
@@ -820,4 +837,3 @@ r?.px # ? is single character wildcard
 .DS_Store
 
 ```
-
