@@ -414,6 +414,7 @@ requires_shotgun_fields:
 display_name: "App Name"
 ```
 
+
 ## Display name
 The optional display_name field defines the name that the user will see for the app.
 
@@ -459,6 +460,10 @@ setting_name:
 
 Data types typically have specific optional settings. All data types and their options are 
 outlines in the following sections.
+
+### A note about default values
+In the configuration you can define default value for the various app parameters that you define. Please note that these default values are not being read at run-time, but only used to populate the environment configuration when an app is being installed or upgraded. Tank's configuration files are non-sparse, meaning that all parameters need to be populated in the configuration. A default value effectively means a value which will be set at install or upgrade time in case no other value is provided.
+
 
 ### Simple Data Types
 
