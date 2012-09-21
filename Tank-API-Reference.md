@@ -908,7 +908,12 @@ Return the relevant documentation url for this engine.
 
 
 ### init_engine()
-Sets up the engine into an operational state. Implemented by deriving classes.
+Sets up the engine into an operational state. Executed by the system and typically 
+implemented by deriving classes. This method called before any apps are loaded.
+
+### post_app_init()
+Executed by the system and typically implemented by deriving classes. 
+This method called after all apps have been loaded.
 
 ### destroy()
 Destroy all apps, then call destroy_engine so subclasses can add their own tear down code.
