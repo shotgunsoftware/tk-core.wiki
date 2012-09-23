@@ -257,3 +257,29 @@ Once you are ready to use the app in production, the workflow is typically to ta
 in source control and point Tank to this specific version. For more information about 
 how this works, see the [File Format Section](Tank-File-Formats).
 
+# Multi Engine Apps
+
+It is sometimes useful to create an app that runs in multiple engines. For example, there may be extensive shared functionality and only a tiny bit of host app-specific code. In order to avoid code duplication, it may in that case be better to write an App that can run in more than one engine.
+
+Doing this is straight forward. We recommend that these Apps are prefixed with tk-multi, so for example
+tk-multi-setframerange. In the `info.yml` manifest file, just add a new section:
+
+```yaml
+supported_engines: [tk-nuke, tk-maya]
+```
+
+This will validate that the app is executed in a supported engine at runtime.
+
+Finally, in the app code you can use the engine name to branch the code:
+
+```python
+if self.engine.name == "tk-maya":
+    # import maya libs
+    # do maya stuff
+elif self.engine.name == "tk-nuke":
+    # do more stuff...
+```
+
+
+
+
