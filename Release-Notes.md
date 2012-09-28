@@ -1,8 +1,39 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.11.0
+A number of new features and a couple of smaller bug fixes.
 
-The 
+**Features**
+* Multi Engine Apps - Tank how officially supports the notion of an app that 
+  can execute in more than one engine. This makes it easy to build apps that 
+  work across a range of applications.
+* Filter shotgun list fields to only include used values (e.g. asset type)
+* Folder creation: We added a `tank_ignore` file which lets a user define 
+  things that should not be copied across from the template location when
+  folders are being created.
+* Templates can now define certain fields as optional using a special syntax. 
+  For example: `{shot}/{sequence}/work/{shot}[_{name}].v{version}.ext`
+* We have added an 'exclusions' pattern to templates, indicating that in 
+  order for a value to be valid it must not include that particular pattern.
+  This can be handy when you for example have an assets folder and a collection
+  of shot folders in the same location in the file system and you want to tell 
+  them apart.
+* Templates can contain arbitrary shotgun fields. These are automatically populated
+  by the context object. 
+
+**Tweaks**
+* exception messages now contains the environment name.
+* It is now possible to turn off engines and applications
+  in the environment configurations using a disabled flag. 
+* The platform comes with its own set of core hooks which can be overridden.
+
+
+**Fixed Bugs**
+* Fixed an invalid context computation that would happen when using a configuration
+  using the additional_entities hook.
+* It is now possible to now use HumanUser in the folder creation configuration.
+
+
 
 ------------------------------------------
 
