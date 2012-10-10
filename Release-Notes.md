@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.11.2
+Fixed a bug where templates with no keys were causing errors. Fixed a bug which caused incorrect behaviour for complex folder creation setups.
+
 # v0.11.1
 Added a new standard configuration.
 
