@@ -961,7 +961,7 @@ Called when the engine should tear down itself and all its apps. Implemented by 
 ### import_module()
 Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
 
-*Engine*.**import_module**( `str` **module_name** )
+module_object *Engine*.**import_module**( `str` **module_name** )
 
 **Parameters and Return Value**
 * `str` **module_name** -- The name of the module to return. The module name
