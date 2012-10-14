@@ -178,23 +178,26 @@ tk-nuke-myapp
     |- info.yml
     |
     |- python
+          |- __init__.py   <-- 'from . import tk_nuke_myapp'
           \- tk_nuke_myapp
                      |- __init__.py
                      \- hello_world.py
 ```
 
-If you create a `python` folder, this gets automatically added to the python path.
+If you create a `python` folder, this can easily be accessed from inside the app.
 The convention is to call the module inside the pythonpath the same name as the
 app itself, with dashes replaced with underscores, but it is entirely up to you.
+Note that the `python` folder also as an `__init__.py` and this should contain
+a relative import statement referring to the module that is to be imported.
 
-You can put the app logic inside of the module rather than in `app.py`: 
+You can now put the app logic inside of the module rather than in `app.py`: 
 
 ```python
 class MyApp(Application):
     
     def init_app(self):
-        import tk_nuke_app
-        self.engine.register_command("Hello, world!", tk_nuke_app.hello_world.greeting)        
+        tk_nuke_myapp = self.import_module("tk_nuke_myapp")
+        self.engine.register_command("Hello, world!", tk_nuke_myapp.hello_world.greeting)        
 ```
 
 A more realistic example would look like this:
@@ -218,9 +221,9 @@ class Greeter(object):
 class MyApp(Application):
     
     def init_app(self):
-        import tk_nuke_app
+        tk_nuke_myapp = self.import_module("tk_nuke_myapp")
         # instantiate object
-        self._greeter = tk_nuke_app.hello_world.Greeter(self)
+        self._greeter = tk_nuke_myapp.hello_world.Greeter(self)
         # add to menu
         self.engine.register_command("Hello, world!", self._greeter.hello)        
 
@@ -279,7 +282,6 @@ if self.engine.name == "tk-maya":
 elif self.engine.name == "tk-nuke":
     # do more stuff...
 ```
-
 
 
 
