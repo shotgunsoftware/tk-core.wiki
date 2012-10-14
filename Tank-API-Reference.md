@@ -738,6 +738,40 @@ Implemented by deriving classes in order to initialize the app Called by the eng
 Implemented by deriving classes in order to tear down the app Called by the engine as it is being 
 destroyed.
 
+### import_module()
+Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
+
+module_object *Application*.**import_module**( `str` **module_name** )
+
+**Parameters and Return Value**
+* `str` **module_name** -- The name of the module to return. The module name
+  corresponds to the name of a folder in the python sub-folder.
+* **Returns:** A python module object
+
+Each Tank App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Tank can run multiple versions of the same app, as well as
+being able to reload app code if it changes, it is recommended that this method is used
+whenever you want to access code in the python location.
+
+For example, imagine you had the following structure:
+
+```
+tk-multi-myapp
+   |- app.py
+   |- info.yml
+   \- python
+       |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
+       \- tk_multi_myapp 
+```
+
+The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you want to load the payload module inside of `app.py`:
+
+```python
+module_obj = self.import_module("tk_multi_myapp")
+```
+
+
 ### get_setting()
 Get a value from the app's settings.
 
@@ -946,12 +980,12 @@ tk-multi-myapp
    |- app.py
    |- info.yml
    \- python
-       |- __init__.py   <--- Needs to contain 'from . import tk_multi_app'
+       |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
        \- tk_multi_myapp 
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following:
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you want to load the payload module inside of `app.py`:
 
 ```python
 module_obj = self.import_module("tk_multi_myapp")
