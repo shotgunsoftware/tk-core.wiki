@@ -924,6 +924,40 @@ Called when the engine should tear down itself and all its apps. Implemented by 
 
 
 
+### import_module()
+Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
+
+*Engine*.**import_module**( `str` **module_name** )
+
+**Parameters and Return Value**
+* `str` **module_name** -- The name of the module to return. The module name
+  corresponds to the name of a folder in the python sub-folder.
+* **Returns:** A python module object
+
+Each Tank App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Tank can run multiple versions of the same app, as well as
+being able to reload app code if it changes, it is recommended that this method is used
+whenever you want to access code in the python location.
+
+For example, imagine you had the following structure:
+
+```
+tk-multi-myapp
+   |- app.py
+   |- info.yml
+   \- python
+       |- __init__.py   <--- Needs to contain 'from . import tk_multi_app'
+       \- tk_multi_myapp 
+```
+
+The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following:
+
+```python
+module_obj = self.import_module("tk_multi_myapp")
+```
+
+
 ### register_command()
 Register a command with a name and a callback function. Properties can store implementation specific 
 configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
