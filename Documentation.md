@@ -15,10 +15,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 <h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
 <p>Want to get up and running quickly? Then this is the section for you!</p>
 
-<h3><a href='Tank-Overview'>Tank Overview</a></h3>
-<p>In this section we try to give a brief overview of how Tank works and 
-how you can use it to help make your pipeline and workflows more awesome!</p>
-
 </td>
 </tr>
 
