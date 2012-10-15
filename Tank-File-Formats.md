@@ -485,6 +485,7 @@ A number of simple data types are supported. These do not have any special optio
 * float - a floating point value
 * bool - a boolean, expecting values true or false
 
+An example declaration for a simple data type may look like this:
 
 ```yaml
 debug_logging: 
