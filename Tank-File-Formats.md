@@ -403,6 +403,7 @@ and is always named **info.yml**. This metadata file contains important informat
 * An optional field to specify which engines this app works with.
 
 
+Below is an example of what such a file may look like:
 
 ```yaml
 # sample metadata file
