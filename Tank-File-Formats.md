@@ -402,6 +402,8 @@ and is always named **info.yml**. This metadata file contains important informat
 * An optional field defining a display name for the app.
 * An optional field to specify which engines this app works with.
 
+
+
 ```yaml
 # sample metadata file
 configuration:
