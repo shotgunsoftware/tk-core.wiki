@@ -194,7 +194,7 @@ Once you have set up the above structure, with the `python` folder, your module 
 and an `__init__.py` file which does a local import (`from . import module_name`), you can 
 import it into your app using Tank's special `app_object.import_module()` method.
 
-You can now put the app logic inside of the module rather than in `app.py`: 
+You can now put your app's business logic inside of the `tk_nuke_myapp` module rather than in `app.py`: 
 
 ```python
 class MyApp(Application):
