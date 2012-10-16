@@ -165,11 +165,11 @@ class MyApp(Application):
 This will register a menu item called **Hello, World** and print the greeting once it is clicked.
 
 
-## Add sub modules
+## Add Submodules
 
 For more complex apps, we need a lot more code. Typically, `app.py` merely functions as a boot
 strapper which registers commands, sets up paths etc. The actual payload normally resides inside a 
-python folder:
+`python` folder:
 
 ```
 tk-nuke-myapp
@@ -185,10 +185,14 @@ tk-nuke-myapp
 ```
 
 If you create a `python` folder, this can easily be accessed from inside the app.
-The convention is to call the module inside the pythonpath the same name as the
+The convention is to call the module inside the `python` folder the same name as the
 app itself, with dashes replaced with underscores, but it is entirely up to you.
-Note that the `python` folder also as an `__init__.py` and this should contain
+Note that the `python` folder also needs to contain a `__init__.py` file and this needs to contain
 a relative import statement referring to the module that is to be imported.
+
+Once you have set up the above structure, with the `python` folder, your module (or modules) inside
+and an `__init__.py` file which does a local import (`from . import module_name`), you can 
+import it into your app using Tank's special `app_object.import_module()` method.
 
 You can now put the app logic inside of the module rather than in `app.py`: 
 
