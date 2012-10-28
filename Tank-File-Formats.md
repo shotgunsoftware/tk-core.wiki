@@ -65,8 +65,11 @@ exist:
   cause contexts to query shotgun directly for values. This allows using values from fields not
   seen in the folder structure to be used in file names.
 * `shotgun_field_name` - Only used in conjunction with `shotgun_entity_type`.
+* `abstract` - Denotes that the field is abstract. Abstract fields are used when a pattern is
+  needed to describe a path - for example image sequences (%04d) or stereo (%V). Abstract fields
+  require a default value.
 
-### Examples
+### Example - An alphanumeric name
 
 A name that defaults to "comp" and that is alphanumeric
 
@@ -77,6 +80,8 @@ name:
     filter_by: alphanumeric
 ```
 
+### Example - Version number
+
 A version number that would match numbers such as 002, 102, 034, 12341
 
 ```yaml
@@ -84,6 +89,36 @@ version:
     type: int
     format_spec: "03"
 ```
+
+### Example - A stereo eye
+
+A typical stereo eye setup. The eye field is either L or R, but when used in software, it is 
+often referred to in a generic, abstract fashion as %V. Since %V does not really refer to a file
+name but rather a collection of files, we set the *abstract* flag. Abstract fields need to have a
+default value that is pulled in whenever the abstract representation is being requested.
+
+```yaml
+eye:
+    type: str
+    choices: ["L", "R", "%V"]
+    default: "%V"
+    abstract: true
+```
+
+### Example - Image sequences
+
+Image sequences are abstract by definition and they have a default value set to %0Xd unless
+otherwise specified. The below sequence spec would identify frame numbers such as 0001, 1234
+and 12345.
+
+```yaml
+SEQ:
+    type: sequence
+    format_spec: "04"
+```
+
+
+### Example - Two fields both named 'version' via an alias
 
 Two definitions of version number that can both be used by code that expects a 
 key which is named "version"
@@ -99,6 +134,8 @@ client_version:
     alias: version
 ```
 
+### Example - Shotgun mappings
+
 A definition that will map to a Project field (Project.sg_short_name) not used in a directory name:
 
 ```yaml
@@ -108,6 +145,8 @@ project_short_name:
     shotgun_field_name: sg_short_name
 ```
 
+### Example - String field with two valid values
+
 A string value with two valid values:
 
 ```yaml
@@ -115,6 +154,8 @@ maya_file_extension:
     type: str
     choices: ["ma", "mb"]
 ```
+
+### Example - Disallowing a value
 
 A string field for which the value "assets" is not allowed. This is useful if you for example have two
 a folder which contains folders for all the sequences for a project alongside with a single "assets"
