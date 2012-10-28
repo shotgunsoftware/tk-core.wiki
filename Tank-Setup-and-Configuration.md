@@ -120,26 +120,20 @@ In order to create a new project, you use the *setup_project.py* script shown in
 This script will set up a new Tank project and do all the things you need in order to run 
 Tank for that project. When you set up a new project, you need to tell tank about all the various
 apps, engines and configuration parameters you want for your new project. We call this a 
-**starter config**. There are two ways to supply this starter config: Either you can pull it 
-directly from an existing Tank Project or you can supply one via a zip file. We describe both ways
-in the following sections.
+**starter config**. There are different ways to supply this starter config: Either you can pull it 
+directly from an existing Tank Project, download a config from the Tank App Store or 
+you can supply one via a zip file. We describe this in detail in the following sections.
 
-## From Starter Config zip Bundle
+## Creating a project using a config from the Tank App Store
 
 The very first time you set up a Tank project, you need a starter configuration to bootstrap
-the configuration process. Starter configurations are typically just zip files containing all 
-the Tank settings for a project. If you don't have another starter config zip that you intend
-to use, we supply a standard config as part of the Tank platform installation. It is automatically
-installed when you activate tank and you can find it in the configuration location:
-
-<center>
-![Storage](images/starter_config.png) 
-</center>
-
-Once you have decided what starter config to use, execute the setup_project script:
+the configuration process. The Tank App store contains a number of configurations that you can 
+try out - you can browse them over at https://tank.shotgunsoftware.com. The starter config
+we recommend that you try first is called `tk-config-default`. Creating a new project based on
+this configuration is as simple as running the following comman in a shell:
 
 ```
-> python setup_project.py /mnt/projects/tank/config/starter_config_v1.0.12.zip
+> python setup_project.py tk-config-default
 ```
 
 The script will guide you through the setup process, download all the apps and engines required 
@@ -228,8 +222,6 @@ Installing a brand new app or engine is similar to the upgrade process. The two 
 like the update script, and they too operate on an environment. For more information about
 how to add an app to your environment, just run the install scripts mentioned above with no 
 parameters specified.
-
-
 
 
 # Configuring a Project
