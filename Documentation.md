@@ -57,12 +57,12 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td>
-<a href='Tank-File-Formats-Envs'>
+<a href='Environment-Configuration'>
 <img src='images/format_spec.png' width=150>
 </a>
 </td>
 <td>
-<h3><a href='Tank-File-Formats-Envs'>File Format Reference - Configuring Apps and Engines</a></h3>
+<h3><a href='Environment-Configuration'>File Format Reference - Configuring Apps and Engines</a></h3>
 <p>Configuring Tank's environments, apps and engines.</p>
 </td>
 </tr>
@@ -72,7 +72,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </table>
 
  
-
 
 
 
