@@ -179,21 +179,32 @@ field_name: "sg_asset_type"
 
 ## Current User Folder
 
-When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
-following syntax in your yml file:
+The current user folder is a special construct that let's you set up user work areas for different users.
+The configuration file needs to include the following options:
 
 ```yaml
 # the type of dynamic content
 type: "user_workspace"
+
+name: "login"
 ```
 
-* Set type **type** field to be **shotgun_list_field**
-* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
-* The **field_name** field should be set to the shotgun field from which we should pull the data.
-  This shotgun field must be of type list.
-* The optional **skip_unused** will prevent the creation of directories for list field values 
-  which are not used.
+* Set type **type** field to be **user_workspace**
+* The **name** field is the name that should be given to a user folder. It must consist of a combination
+  of fields fetched from the Shotgun `HumanUser` entity. 
+    * You can use a single field, like in the example above (e.g. `name: login`). 
+    * You can use multiple fields in brackets (e.g. `name: "{firstname}_{surname}"`). 
+    * If you want to include fields from other linked entities,
+      you can use the standard Shotgun dot syntax (e.g `name: "{sg_group.Group.code}_{login}"`).
 
+The current user folder is created as a deferred folder by default, meaning that it will only be executed
+when a second folder creation pass is requested via the optional `engine` parameter in the create folders
+method in the Tank API. Typically, this method is executed by Tank's various application launchers, just
+prior to starting up an application, meaning that a user folder is created on disk just before the 
+application starts up.
+
+
+## Work Spaces and Deferred Folder Creation
 
 
 ## Ignoring files and folders
