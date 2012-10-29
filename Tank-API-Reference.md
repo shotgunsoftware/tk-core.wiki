@@ -365,6 +365,24 @@ it is possible that the property is `None`.
 {'type': 'Task', 'id': 212, 'name': 'first_pass_lgt'}
 ```
 
+### user property
+
+A property which holds the user associated with this context. If the context is incomplete,
+it is possible that the property is `None`.
+
+The user property is a bit special -- either it represents a user value that was baked into a 
+template path upon folder creation, or it represents the current user. The current user will
+only be correctly resolved if Tank is able to match the user's login against a login record
+in Shotgun. If the match fails, the user is set to None.
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/dirk.gently/work")
+>>> ctx.user
+{'type': 'HumanUser', 'id': 23, 'name': 'Dirk Gently'}
+```
+
 ### additional_entities property
 
 List of entities that are required to provide a full context in non-standard configurations.
