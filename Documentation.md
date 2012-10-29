@@ -33,23 +33,45 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td>
-<a href='Tank-File-Formats'>
+<a href='Tank-File-Formats-Folders'>
 <img src='images/format_spec.png' width=150>
 </a>
 </td>
 <td>
-
-<h3><a href='Tank-File-Formats'>File Format Reference</a></h3>
-<p>All the nitty gritty details of our various configuration file formats.</p>
-
+<h3><a href='Tank-File-Formats-Folders'>File Format Reference - Folder Creation</a></h3>
+<p>Configuring Tank's folder creation</p>
 </td>
 </tr>
+
+<tr>
+<td>
+<a href='Tank-File-Formats-Templates'>
+<img src='images/format_spec.png' width=150>
+</a>
+</td>
+<td>
+<h3><a href='Tank-File-Formats-Templates'>File Format Reference - File System Templates</a></h3>
+<p>Configuring the templates that Tank uses to locate and manage files on disk</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href='Tank-File-Formats-Envs'>
+<img src='images/format_spec.png' width=150>
+</a>
+</td>
+<td>
+<h3><a href='Tank-File-Formats-Envs'>File Format Reference - Configuring Apps and Engines</a></h3>
+<p>Configuring Tank's environments, apps and engines.</p>
+</td>
+</tr>
+
 
 
 </table>
 
  
-
 
 
 
