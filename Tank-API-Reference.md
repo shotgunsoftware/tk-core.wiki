@@ -466,6 +466,28 @@ conjunction with the template pattern.
 * `dict` **fields** -- A dictionary of key names to key values.
 * **Returns:** a string representation of the template pattern using the field values.
 
+**Special formatting for sequence fields**
+If a field is of type SequenceKey, special formatting options are available.
+
+With image sequences, there are many ways of representing a set of images. Different applications
+use different representations, so it is often necessary to be able to extract image sequences
+on a particular format so that it works with a particular application environment.
+
+In Tank, this can be done using a special FORMAT directive. This format directive only works with 
+abstract image sequence fields and supports a number of different formats. For example, an app
+may need to reconstruct a path, but the app doesn't know if the user has configured the input paths
+to use eight zero padded paths or four zero padded paths. However, the app runs in Nuke, so it needs
+path on the form `%04d` (for four zero padded paths). In order to get the correct padding, pass 
+`FORMAT: %d` and Tank will format this with the correct padding. 
+
+The following conversions are supported for sequence keys:
+ 
+* `FORMAT: %d` - Turns format_spec 04 into `%04d` and format_spec 1 into `%d` 
+* `FORMAT: @`  - Turns format_spec 04 into `@@@@` and format_spec 1 into `@`
+* `FORMAT: #`  - Turns format_spec 04 into `####` and format_spec 1 into `#`
+* `FORMAT: $F` - Turns format_spec 04 into `$F4` and format_spec 1 into `$F`
+ 
+
 **Example**
 
 ```python
@@ -561,6 +583,11 @@ The value this key will use if no value is provided.
 
 ### choices property
 A list of values that this key may use. Any value not in this list will be considered invalid.
+
+### is_abstract property
+A boolean value indicating if this key is abstract. Abstract keys are typically used in conjunction
+with path elements which represent clusters of files, for example when you want to represent a 
+sequence of frames using a %04d syntax or a left and right eye using a %v syntax.
 
 ### str_from_value()
 Returns a string version of a value as appropriate for the key's type and settings.
