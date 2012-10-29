@@ -257,12 +257,22 @@ Factory method that constructs a context object from a Shotgun entity.
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
 
-`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**)
-    
+`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str **engine** = None)
+
+It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. Typically, the primary pass is used to create the high level folder structure and the deferred 
+is executed just before launching an application environment. It can be used to create application specific
+folders or to create a user workspace based on the user launching the application. By setting the optional
+engine parameter to a string value (typically the engine name, for example `tk-maya`) you can indicate to 
+the system that it should trigger the deferred pass and recurse down in the part of the configuration that 
+has been marked as being deferred in the configuration.
+
 **Parameters & Return Value** 
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
 * `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* `str` **engine** -- Indicates that a second folder creation pass should be executed for 
+                      a particular engine.
+
 * **Returns:** a the number of folders that were processed.
     
 
@@ -272,12 +282,16 @@ related to a specific entity.
 
 Preview what folders the folder creation method would create on disk.
 
-`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**)
-    
+`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str **engine** = None)
+
 **Parameters & Return Value** 
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
 * `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* `str` **engine** -- Indicates that a second folder creation pass should be executed for 
+                      a particular engine. For more information about this, see the 
+                      `create_filesystem_structure()` documentation.
+
 * **Returns:** a list of folders and files that would be created on disk if the 
   *create_filesystem_strcture()* method was to be executed.
     
