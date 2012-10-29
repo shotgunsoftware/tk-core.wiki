@@ -81,6 +81,27 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
   *values*. For shotgun entity links, you can use the $syntax to refer to a parent folder in the 
   configuration - this is explained more in depth in the examples below.
   
+
+## Create With Parent Folder
+A shotgun_entity folder also supports an optional flag to control whether the folder creation process
+should try recurse down into it:
+
+```yaml
+# recurse down from parent folder
+create_with_parent: true
+```
+
+This setting is optional and set to *false* by default. If you set it to *true*, Tank will try to create folders for any child entities it finds. This setting is useful whenever there is nesting inside shotgun data structures. For example:
+
+* Sequences are typically parents to Shots in the file system. If you want Shots to be created whenever 
+  their parent sequence is created, set `create_with_parent` to true for the shot. The default setting
+  in Tank is false, meaning that if you create folders for a sequence, it wont create shot folders 
+  automatically.
+* Pipeline Steps or Tasks for a Shot or Sequence are often useful to create when the Shot is created.
+  In this case, just set `create_with_parent` to true for the Step or Task folder config.
+
+### Examples
+
 Below are a collection of examples showing how to use the filters syntax:
 
 To find all *shots* which belong to the current project and are in progress, use the syntax below.
