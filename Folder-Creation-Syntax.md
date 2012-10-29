@@ -213,6 +213,25 @@ application starts up.
 
 ## Work Spaces and Deferred Folder Creation
 
+Most folder types support a deferred flag, which is false by default.
+
+```yaml
+# only create this folder for folders maya and nuke
+defer_creation: ["tk-maya", "tk-nuke"]
+
+# always create this folder in the deferred pass:
+defer_creation: true
+```
+
+This flag makes it possible to split the folder creation in half - one part that runs in a first "global" 
+pass and a second pass that runs at a later point. Typically, this pass is associated with the engine
+launching (although it does not happen automatically) and allows for a user to create folders just before
+engine startup. This allows for two primary workflows:
+
+* **Workspaces** - application specific folder setups - can be created just before an application launches. 
+* **User folders** - a user folder is created just before application launch. The user folder config
+  construct (described above) is deferred by default.
+
 
 ## Ignoring files and folders
 Files that are placed in the schema scaffold will be copied across into the target
