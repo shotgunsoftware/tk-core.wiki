@@ -42,17 +42,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </td>
 </tr>
 
-<tr>
-<td>
-<a href='Tank-App-Howto'>
-<img src='images/app_development.png' width=150>
-</a>
-</td>
-<td>
-<h3><a href='Tank-App-Howto'>How to write Tank Apps</a></h3>
-<p>Want to extend Tank with your own apps? This guide walks you through the basics.</p>
-</td>
-</tr>
 
 <tr>
 <td>
