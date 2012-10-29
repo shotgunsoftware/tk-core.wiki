@@ -89,12 +89,89 @@ original file.
 
 `list` *tank_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
+
+**Example**
+
+Imagine you have a template `maya_work: sequences/{Sequence}/{Shot}/work/{name}.v{version}.ma`
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/my_proj")    
+>>> maya_work = tk.templates["maya_work"]
+```
+
+All fields that you don't specify will be searched for. So if we want to search for all names
+and versions for a particular sequence and shot, we can do:
+
+```python
+>>> import tank
+>>> tk.paths_from_template(maya_work, {"Sequence": "AAA", "Shot": "001"})
+/studio/my_proj/sequences/AAA/001/work/background.v001.ma
+/studio/my_proj/sequences/AAA/001/work/background.v002.ma
+/studio/my_proj/sequences/AAA/001/work/background.v003.ma
+/studio/my_proj/sequences/AAA/001/work/mainscene.v001.ma
+/studio/my_proj/sequences/AAA/001/work/mainscene.v002.ma
+/studio/my_proj/sequences/AAA/001/work/mainscene.v003.ma
+```
+
+
 **Parameters & Return Value** 
 
 * `Template` **template** -- The [template object](#template) to look for.
 * `dict` **fields** -- Fields to constrain the search by.
 * `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
 * **Returns:** a matching list of file paths.
+
+
+
+
+### abstract_paths_from_template()
+
+Similar to `paths_from_template()`, but optimized for abstract fields such as image sequences
+and stereo patterns. 
+
+An abstract fields is for example an image sequence pattern token, such as `%04d` or `@@@@@`.
+This token represents a large collection of files. This method will return abstract fields 
+whenever it can, and it will attempt to optimize the calls based on abstract pattern matching, 
+trying to avoid doing a thousand file lookups for a thousand frames in a sequence.
+
+It works exactly like `paths_from_template` with the difference that any field marked as
+abstract in the configuration will use its default value rather than any matched file values.
+Sequence fields are abstract by default.
+
+`list` *tank_api_obj*.**abstract_paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+
+
+**Example**
+
+Imagine you have a template `render: sequences/{Sequence}/{Shot}/images/{eye}/{name}.{SEQ}.exr`
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/my_proj")    
+>>> render = tk.templates["render"]
+```
+
+All fields that you don't specify will be searched for. So if we want to search for all names
+and versions for a particular sequence and shot, we can do:
+
+```python
+>>> import tank
+>>> tk.abstract_paths_from_template(maya_work, {"Sequence": "AAA", "Shot": "001"})
+/studio/my_proj/sequences/AAA/001/images/%V/render_1.%04d.exr
+/studio/my_proj/sequences/AAA/001/images/%V/render_2.%04d.exr
+/studio/my_proj/sequences/AAA/001/images/%V/render_3.%04d.exr
+```
+
+
+**Parameters & Return Value** 
+
+* `Template` **template** -- The [template object](#template) to look for.
+* `dict` **fields** -- Fields to constrain the search by. You can only specify real values here,
+                       not abstract fields such as `%04d` or `%v`.
+* `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
+* **Returns:** a matching list of *abstract* file paths.
+
 
 
 
@@ -467,6 +544,7 @@ conjunction with the template pattern.
 * **Returns:** a string representation of the template pattern using the field values.
 
 **Special formatting for sequence fields**
+
 If a field is of type SequenceKey, special formatting options are available.
 
 With image sequences, there are many ways of representing a set of images. Different applications
@@ -482,10 +560,10 @@ path on the form `%04d` (for four zero padded paths). In order to get the correc
 
 The following conversions are supported for sequence keys:
  
-* `FORMAT: %d` - Turns format_spec 04 into `%04d` and format_spec 1 into `%d` 
-* `FORMAT: @`  - Turns format_spec 04 into `@@@@` and format_spec 1 into `@`
-* `FORMAT: #`  - Turns format_spec 04 into `####` and format_spec 1 into `#`
-* `FORMAT: $F` - Turns format_spec 04 into `$F4` and format_spec 1 into `$F`
+* `FORMAT: %d` - Turns format_spec 04 into `%04d` and a non-zero padded format_spec into `%d` 
+* `FORMAT: @`  - Turns format_spec 04 into `@@@@` and a non-zero padded format_spec into `@`
+* `FORMAT: #`  - Turns format_spec 04 into `####` and a non-zero padded format_spec into `#`
+* `FORMAT: $F` - Turns format_spec 04 into `$F4` and a non-zero padded format_spec into `$F`
  
 
 **Example**
