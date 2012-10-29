@@ -163,7 +163,8 @@ type: "shotgun_list_field"
 entity_type: "Asset"
 
 # only create for values which are used in this project.
-skip_unused: True
+# this is optional and will be set to false if not specified.
+skip_unused: false
 
 # the shotgun field to use for the folder name
 field_name: "sg_asset_type"
@@ -176,6 +177,12 @@ field_name: "sg_asset_type"
 * The optional **skip_unused** will prevent the creation of directories for list field values 
   which are not used.
 
+This folder type can be useful if you for example want to create one folder for every asset type
+in Shotgun. Asset types are just a list field in Shotgun, and this folder config type makes it possible
+to define a layer in the file system that reflects those asset type listings.
+
+Please note that once folders have been created on disk, we strongly advise not to change the value
+(e.g. the asset type) on the associated data. 
 
 ## Current User Folder
 
