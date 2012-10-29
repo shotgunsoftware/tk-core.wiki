@@ -35,13 +35,15 @@ The structure underneath the project folder can consist of two types of items:
   are created, this **shot** folder is expanded into a number of folders, one folder
   per shot. 
 
-The dynamic configuration setup expressed in the yml files currently supports two different
+The dynamic configuration setup expressed in the yml files currently supports the following
 modes:
 
 * Dynamic fields based on a Shotgun Database Query. For example, this mode can be used to create
   a folder for every shot in a project.
 * Dynamic fields based on a Shotgun List Field. For example, this mode can be used to create a 
   folder for every value in the Shotgun List field Asset Type found on the Asset Entity.
+* Deferred folders which are only executed during a second folder creation pass.
+* A special folder, typically created in a second folder creation pass, which represents the current user.
 
 ## Shotgun Query Folders
 
@@ -152,6 +154,25 @@ field_name: "sg_asset_type"
   This shotgun field must be of type list.
 * The optional **skip_unused** will prevent the creation of directories for list field values 
   which are not used.
+
+
+## Current User Folder
+
+When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
+following syntax in your yml file:
+
+```yaml
+# the type of dynamic content
+type: "user_workspace"
+```
+
+* Set type **type** field to be **shotgun_list_field**
+* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
+* The **field_name** field should be set to the shotgun field from which we should pull the data.
+  This shotgun field must be of type list.
+* The optional **skip_unused** will prevent the creation of directories for list field values 
+  which are not used.
+
 
 
 ## Ignoring files and folders
