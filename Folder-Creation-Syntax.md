@@ -82,7 +82,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
   configuration - this is explained more in depth in the examples below.
   
 
-## Create With Parent Folder
+### Create With Parent Folder
 A shotgun_entity folder also supports an optional flag to control whether the folder creation process
 should try recurse down into it:
 
