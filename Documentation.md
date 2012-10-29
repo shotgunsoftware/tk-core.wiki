@@ -44,18 +44,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td>
-<a href='Folder-Creation-Syntax'>
-<img src='images/format_spec.png' width=150>
-</a>
-</td>
-<td>
-<h3><a href='Folder-Creation-Syntax'>File Format Reference - Folder Creation</a></h3>
-<p>Configuring Tank's folder creation</p>
-</td>
-</tr>
-
-<tr>
-<td>
 <a href='Environment-Configuration'>
 <img src='images/format_spec.png' width=150>
 </a>
@@ -66,6 +54,17 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </td>
 </tr>
 
+<tr>
+<td>
+<a href='Folder-Creation-Syntax'>
+<img src='images/format_spec.png' width=150>
+</a>
+</td>
+<td>
+<h3><a href='Folder-Creation-Syntax'>File Format Reference - Folder Creation</a></h3>
+<p>Configuring Tank's folder creation</p>
+</td>
+</tr>
 
 
 </table>
