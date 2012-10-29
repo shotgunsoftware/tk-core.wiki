@@ -5,18 +5,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <table>
 
-<tr>
-<td width=160>
-<a href='Getting-Started-with-Tank'>
-<img src='images/start_here.png' width=150>
-</a>
-</td>
-<td>
-<h3><a href='Getting-Started-with-Tank'>Getting Started</a></h3>
-<p>Want to get up and running quickly? Then this is the section for you!</p>
-
-</td>
-</tr>
 
 <tr>
 <td>
