@@ -12,7 +12,7 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   of a user, meaning that templates now can contain {HumanUser} tokens, and these will be populated
   with the current user.
 
-* **
+* **Folder Creation Transforms and Validation**
 
 * **Workspaces** - 
 
@@ -27,7 +27,13 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   a versioned library which can be included in apps and engines in order to share
   and encapsulate functionality. For more information, see the API docs.
 
-* **Configuration Management** 
+* **Configuration Management** - When creating a new project, you need a starter configuration.
+  These were previously managed alongside the core code. We have now pushed configurations into
+  the app store, making it much easier to browse and install starter configurations.
+
+* **App Store and Community** - As part of Tank v0.12, we are launching a much improvement
+  App, Documentation and Community Site over at https://tank.shotgunstudio.com. We invite
+  to go have a look!
 
 
 ### Tweaks
