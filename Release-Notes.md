@@ -8,13 +8,22 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
 
 * **User Folders** - Tank now supports a user sandbox workflow. In the folder creation setup,
   you can add a special node in the configuration which represents the current user. This folder
-  is created at engine startup (e.g. at application launch). The context also supports the concept
+  is created at engine startup (e.g. at application launch). The Context object also supports the concept
   of a user, meaning that templates now can contain {HumanUser} tokens, and these will be populated
   with the current user.
 
-* **Folder Creation Transforms and Validation**
+* **Folder Creation Transforms and Validation** - When creating folders on disk, Tank previously
+  used a fixed set rules when transforming Shotgun names into file system names. For example, spaces
+  where replaced by dashes. This has now been moved into a Core Hook, making it completely configurable.
+  The hook also supports validation - by raising an exception in the hook (for example if a shot or asset
+  in Shotgun does not use the correct naming convention), folder creation is aborted and an error message
+  is passed to the user.
 
-* **Workspaces** - 
+* **Workspaces** - Folder creation is now split into two distinct phases, one that can run at any time,
+  and one that runs at application (engine) startup. This can not only be used for creating user 
+  sandbox folders, but can also be used to create workspaces at runtime - in some workflows this can 
+  be a powerful feature - rather than creating folder structures on disk for every possible application
+  at folder creation time, application specific folders are created just at engine startup.
 
 * **Hot Reload** - Tank supports a new way of importing and manage code inside of apps
   which makes everything fully reloadable. When an engine is restarted, all the code
@@ -31,24 +40,25 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   These were previously managed alongside the core code. We have now pushed configurations into
   the app store, making it much easier to browse and install starter configurations.
 
+* **Improved Sequence Handling** - We have added methods and features to make it easier and
+  more efficient to work with image sequences in Tank. There is now a way to tell Tank that 
+  you want the sequence paths represented on a particular form (for example frame numbers
+  represented as %04d, %08d, %d etc depending on how the data is stored on disk). We have
+  also added a new file listing method which more efficiently handles 'abstract' paths, e.g.
+  paths which contain tokens such as `%v` or `%04d`. It is now also possible to mark certain
+  template fields as abstract, meaning that they can be returned in their abstract form from
+  some API methods. For more info, see the API docs. 
+
 * **App Store and Community** - As part of Tank v0.12, we are launching a much improvement
   App, Documentation and Community Site over at https://tank.shotgunsoftware.com. We invite
   to go have a look!
 
-
 ### Tweaks
-
-* exception messages now contains the environment name.
-* It is now possible to turn off engines and applications
-  in the environment configurations using a disabled flag. 
-* The platform comes with its own set of core hooks which can be overridden.
-
+* Better logging output. 
 
 ### Fixed Bugs
+* Multi engine apps now properly disable themselves when initialized into an unsupported engine.
 
-* Fixed an invalid context computation that would happen when using a configuration
-  using the additional_entities hook.
-* It is now possible to now use HumanUser in the folder creation configuration.
 
 
 
