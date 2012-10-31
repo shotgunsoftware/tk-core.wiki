@@ -1,5 +1,56 @@
 This page holds the release Notes for the Tank Core API.
 
+
+# v0.12.0
+Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User Sandboxes.
+
+### Features
+
+* **User Folders** - Tank now supports a user sandbox workflow. In the folder creation setup,
+  you can add a special node in the configuration which represents the current user. This folder
+  is created at engine startup (e.g. at application launch). The context also supports the concept
+  of a user, meaning that templates now can contain {HumanUser} tokens, and these will be populated
+  with the current user.
+
+* **
+
+* **Workspaces** - 
+
+* **Hot Reload** - Tank supports a new way of importing and manage code inside of apps
+  which makes everything fully reloadable. When an engine is restarted, all the code
+  is reloaded. This is not only useful for development, but also means that for example
+  two versions of the app can run concurrently in the system. A new method called
+  `import_module(module_name)` has been added to the engine and app base classes to 
+  administer imports in apps and engines. For more information, see the API docs.
+ 
+* **Frameworks** - Tank supports a new concept alongside engines and apps; a framework is 
+  a versioned library which can be included in apps and engines in order to share
+  and encapsulate functionality. For more information, see the API docs.
+
+* **Configuration Management** 
+
+
+### Tweaks
+
+* exception messages now contains the environment name.
+* It is now possible to turn off engines and applications
+  in the environment configurations using a disabled flag. 
+* The platform comes with its own set of core hooks which can be overridden.
+
+
+### Fixed Bugs
+
+* Fixed an invalid context computation that would happen when using a configuration
+  using the additional_entities hook.
+* It is now possible to now use HumanUser in the folder creation configuration.
+
+
+
+------------------------------------------
+
+
+
+
 # v0.11.3
 Fixed a bug which caused problems for studios connecting to Shotgun using a proxy server.
 
@@ -12,7 +63,7 @@ Added a new standard configuration.
 # v0.11.0
 A number of new features and a couple of smaller bug fixes.
 
-**Features**
+### Features
 * Multi Engine Apps - Tank how officially supports the notion of an app that 
   can execute in more than one engine. This makes it easy to build apps that 
   work across a range of applications.
@@ -30,14 +81,14 @@ A number of new features and a couple of smaller bug fixes.
 * Templates can contain arbitrary shotgun fields. These are automatically populated
   by the context object. 
 
-**Tweaks**
+### Tweaks
 * exception messages now contains the environment name.
 * It is now possible to turn off engines and applications
   in the environment configurations using a disabled flag. 
 * The platform comes with its own set of core hooks which can be overridden.
 
 
-**Fixed Bugs**
+### Fixed Bugs
 * Fixed an invalid context computation that would happen when using a configuration
   using the additional_entities hook.
 * It is now possible to now use HumanUser in the folder creation configuration.
