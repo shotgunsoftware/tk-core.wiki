@@ -2,12 +2,24 @@ This document contains specifications for the various file formats that Tank use
 configuration and settings. 
 
 
-
-
-
 # Tank Environments
 
-A tank environment file contains the configuration settings for a collection of engines and apps.
+Three major components exists in Tank:
+
+* *An engine* provides a translation layer or an adapter between a host application (such as Maya
+  or Nuke) and Tank Apps. Tank Apps typically use python and PySide, and it is the responsibility
+  of the engine to present the host application in a standardized fashion and for example
+  add pyside on top of the host application if this doesn't exist already.
+  
+* *An app* provides a piece of business logic, it is essentially a tool that does something.
+  Apps can be hand crafted to work in a specific host application, or they can be designed
+  to run in more than one host application.
+
+* *A framework* is a library which can be used by engines, apps or other frameworks. A framework
+  makes it possible to more easily manage code or behaviour which is shared between multiple
+  apps. 
+
+A *tank environment file* contains the configuration settings for a collection of engines, apps and frameworks.
 Such a collection is called an Environment. Tank launches different environments for different files
 or different people. You can for example have an environment for Shot production and environment 
 for Rigging. Each environment is a single yaml file.
@@ -41,14 +53,19 @@ engines:
             tk-nuke-nukepub:
                 location
                 app settings
+                
+frameworks:
+    tk-framework-tools:
+        location
+        framework settings
 ```
 
 
 Each app and engine defined a bunch of settings. These settings need to correspond with the list of
-settings that the app expects. This list is defined in the app metadata file called info.yml.
+settings that the app expects. This list is defined in a manifest file called `info.yml`.
 
-In addition to the various app and engine specific settings that needs to be defined, each app
-and engine also needs to define where its code is located. This is done using a special location 
+In addition to the various specific settings that needs to be defined for each item, each app,
+ engine and framework also needs to define where its code is located. This is done using a special `location` 
 parameter.
 
 
@@ -160,7 +177,7 @@ location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", "
 
 # Tank App Metadata File (info.yml)
 
-Apps and engines each have a metadata file. It always resides in the root of the app or engine
+Apps, engines and frameworks each have a metadata file. It always resides in the root of the app or engine
 and is always named **info.yml**. This metadata file contains important information about the item:
 
 * All the settings that the app or engine expects to have been specified in any environment
@@ -168,7 +185,7 @@ and is always named **info.yml**. This metadata file contains important informat
 * All custom Shotgun fields that are required by the app or engine code.
 * An optional field defining a display name for the app.
 * An optional field to specify which engines this app works with.
-
+* An optional set of frameworks that are required in order for this app to run.
 
 Below is an example of what such a file may look like:
 
@@ -186,15 +203,20 @@ display_name: "App Name"
 # List of engines with which this app works (optional)
 supported_engines: ["tk-nuke", "tk-maya"]
 
+# List of frameworks which are needed to run the app (optional)
+frameworks:
+    - {"name": "tk-framework-widget", "version": "v0.1.2"}
+    - {"name": "tk-framework-tools", "version": "v0.1.5"}
+
+
 ```
 
 
 ## Display name
-The optional display_name field defines the name that the user will see for the app.
+The optional `display_name` field defines the name that the user will see for the app.
 
 
 ## Shotgun fields
-
 Shotgun fields that are required for any app are defined in the following way:
 
 ```yaml
@@ -217,6 +239,11 @@ Normally, for apps that are designed to run in a single engine, this parameter c
 However, if your app supports multiple engines, you can specify them as a list and Tank will 
 validate that the engine which is loading the app is supported. 
 
+## Frameworks
+If a framework is being used by the app, declare it in the info.yml and tank will keep track
+and make sure that it is installed and available. Once inside the app, use the call
+`module_name = tank.platform.import_framework("tk-framework-name", "module_name")` instead
+of a local import (e.g. `from . import module_name`).
 
 ## Settings Definitions
 
