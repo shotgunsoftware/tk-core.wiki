@@ -32,7 +32,7 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   the app store, making it much easier to browse and install starter configurations.
 
 * **App Store and Community** - As part of Tank v0.12, we are launching a much improvement
-  App, Documentation and Community Site over at https://tank.shotgunstudio.com. We invite
+  App, Documentation and Community Site over at https://tank.shotgunsoftware.com. We invite
   to go have a look!
 
 
