@@ -1,7 +1,7 @@
 This page holds the release Notes for the Tank Core API.
 
 
-# v0.12.1
+# v0.12.2
 Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User Sandboxes.
 
 ### Features
