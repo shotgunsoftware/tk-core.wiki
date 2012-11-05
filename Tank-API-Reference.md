@@ -1075,7 +1075,7 @@ class MyBrowser(widgets.BrowserWidget):
 
 Note that this only works inside of code which has been imported via the `import_module`
 command - e.g. the way we recommend that Tank code is being imported into apps. For other
-scenarios, use the frameworks dictionary in conjunction with the `import_module` commnad,
+scenarios, use the frameworks dictionary in conjunction with the `import_module` command,
 as shown above.
 
 Frameworks are imported in an individual fashion, meaning that even though a framework
