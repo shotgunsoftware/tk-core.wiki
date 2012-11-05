@@ -1041,6 +1041,42 @@ Base class for a framework in Tank.
 Frameworks are automatically imported into the system whenever Tank
 finds a framework defined in the `info.yml` for an app or an engine.
 Once imported, it will be available in the `frameworks` dictionary on the host object.
+For example, an app or engine (or framework) may have the following definition in its 
+`info.yml`:
+
+```yaml
+frameworks:
+    - {"name": "tk-framework-widget", "version": "v0.1.2"}
+    - {"name": "tk-framework-tools", "version": "v0.1.5"}
+```
+
+When Tank loads the app, it will verify that the two frameworks are present in the 
+environment and initialize them. Once initialized, the app that needs them can
+access them via the `self.frameworks` property:
+
+```ymal
+foo_bar_module = self.frameworks["tk-framework-widget"].import_module("foo_bar")
+```
+
+In order to import a framework module into app or engine code, use the convenience method 
+`module_name = tank.platform.import_framework(framework_name, module_name)`. This method
+is typically executed right in the beginning of the file, before you create any methods 
+or classes:
+
+```python
+import os
+import sys
+import tank
+widgets = tank.platform.import_framework("tk-framework-widget", "widgets")
+
+class MyBrowser(widgets.BrowserWidget):
+    ...
+```
+
+Note that this only works inside of code which has been imported via the `import_module`
+command - e.g. the way we recommend that Tank code is being imported into apps. For other
+scenarios, use the frameworks dictionary in conjunction with the `import_module` commnad,
+as shown above.
 
 Frameworks are imported in an individual fashion, meaning that even though a framework
 is used in two apps, each app will import its own instance of the framework. This is to 
@@ -1050,10 +1086,6 @@ A framework works just like an app or an engine - it has an `info.yml` manifest,
 `framework.py` file which typically contains a class which derives from the Framework 
 base class, etc.
 
-In order to import a framework module into app or engine code, use the convenience method 
-`module_name = tank.platform.import_framework(framework_name, module_name)`. This method
-is typically executed right in the beginning of the file, before you create any methods 
-or classes.
 
 ### name property
 The short name of the framework (e.g. tk-framework-widget)
