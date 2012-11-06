@@ -1,5 +1,18 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.3
+Experimental Python 2.5 support.
+
+We made a first pass on changes to make Tank Python 2.5 compatible. We are hoping that we 
+have covered most cases and situations where we were previously seeing compatibility
+issues, however there may be things we haven't yet encountered! If you want to run
+Tank in conjunction with Python 2.5, this is now possible, however proceed with 
+slight caution!
+
+### Bugs Fixed
+
+* Tank now also works with Python 2.6 versions earlier than 2.6.3
+
 
 # v0.12.2
 Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User Sandboxes.
