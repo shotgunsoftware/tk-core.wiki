@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.4
+Fixed a bug which would sometimes cause the wrong config to be downloaded at new project creation.
+
 # v0.12.3
 Experimental Python 2.5 support.
 
@@ -11,7 +14,9 @@ slight caution!
 
 ### Bugs Fixed
 
-* Tank now also works with Python 2.6 versions earlier than 2.6.3
+* Tank now also works with Python 2.6 versions earlier than 2.6.3. Note however that there is still
+  a known bug relating to some proxy servers not connecting properly to the app store in python
+  versions earlier than 2.6.3. 
 
 
 # v0.12.2
