@@ -372,6 +372,13 @@ hook_publish_file:
     parameters: [source_path, target_path]
 ```
 
+If you specify a default value for a hook, Tank will try to create a default hook when you 
+install or upgrade an app. if you have specified a default hook value of `maya_copy`, Tank will
+look for a `hooks` folder in the app and a file `hooks/maya_copy.py`. If this is found, it will
+be copied across into the project hooks location (if there is already a hook named `maya_copy` 
+in the install location, Tank will rename the new hook file prior to copying it, thereby ensuring
+uniqueness). 
+
 
 ### list
 
