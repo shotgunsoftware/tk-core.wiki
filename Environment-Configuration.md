@@ -190,15 +190,12 @@ and is always named **info.yml**. This metadata file contains important informat
 Below is an example of what such a file may look like:
 
 ```yaml
-# sample metadata file
+
 configuration:
     # Configuration settings definitions
 
 requires_shotgun_fields:
     # Shotgun fields that this app expects
-
-# The app name, formatted for use in UIs (optional)
-display_name: "App Name"
 
 # List of engines with which this app works (optional)
 supported_engines: ["tk-nuke", "tk-maya"]
@@ -208,12 +205,18 @@ frameworks:
     - {"name": "tk-framework-widget", "version": "v0.1.2"}
     - {"name": "tk-framework-tools", "version": "v0.1.5"}
 
+# More verbose description of this item 
+display_name: "Nicely formatted name"
+description: "One line description of what the app does."
+
+# Required minimum versions for this item to run
+requires_shotgun_version: "v4.2"
+requires_engine_version: "v0.2.21"
+requires_core_verson: "v0.12.4"
+ 
+
 
 ```
-
-
-## Display name
-The optional `display_name` field defines the name that the user will see for the app.
 
 
 ## Shotgun fields
@@ -244,6 +247,16 @@ If a framework is being used by the app, declare it in the info.yml and tank wil
 and make sure that it is installed and available. Once inside the app, use the call
 `module_name = tank.platform.import_framework("tk-framework-name", "module_name")` instead
 of a local import (e.g. `from . import module_name`).
+
+## Display name
+The optional `display_name` field defines the name that the user will see for the app.
+The optional `description` field is a brief one line description of what the app does.
+
+## Version constraints
+If your app or engine requires specific versions of shotgun, the core or other things, 
+you can specify this using the three parameters `requires_shotgun_version`, `requires_core_verson`
+and (for apps only) `requires_engine_version`.
+
 
 ## Settings Definitions
 
