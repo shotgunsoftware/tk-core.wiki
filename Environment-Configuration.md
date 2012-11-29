@@ -109,6 +109,15 @@ You can also include environment variables in the syntax -- this is handy if you
 location: {"type": "dev", "path": "${HOME}/dev/tank/tk-nuke-myapp"}
 ```
 
+Since Tank does not know what version of the app is being run, it will return `Undefined` for 
+an app referenced using the dev type. Sometimes, especially when doing framework development,
+it can be useful to be able to specify a version number. In that case, you can specify 
+a specific version number and Tank will associate this version number with the app:
+
+```yaml
+location: {"type": "dev", "path": "/path/to/app", "version": "v0.2.1"}
+```
+
 For production configurations, we recommend one of the other location specifiers.
 
 
