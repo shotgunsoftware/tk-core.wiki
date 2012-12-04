@@ -259,7 +259,8 @@ related to a specific entity.
 
 `int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str **engine** = None)
 
-It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. Typically, the primary pass is used to create the high level folder structure and the deferred 
+It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. 
+Typically, the primary pass is used to create the high level folder structure and the deferred 
 is executed just before launching an application environment. It can be used to create application specific
 folders or to create a user workspace based on the user launching the application. By setting the optional
 engine parameter to a string value (typically the engine name, for example `tk-maya`) you can indicate to 
@@ -542,7 +543,7 @@ names to [key objects](TemplateKey).
 ### missing_keys()
 The missing keys method return a list of key names of keys required by the template minus those passed to the method.
 
-`list` *TemplatePath*.**missing_keys**( `dict` **fields** )
+`list` *Template*.**missing_keys**( `dict` **fields** )
 
 **Parameters & Return Value** 
 
@@ -568,7 +569,7 @@ The missing keys method return a list of key names of keys required by the templ
 The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in 
 conjunction with the template pattern.
 
-`str` *TemplatePath*.**apply_fields**( `dict` **fields** )
+`str` *Template*.**apply_fields**( `dict` **fields** )
 
 **Parameters & Return Value** 
 
@@ -612,10 +613,9 @@ The following conversions are supported for sequence keys:
 
 
 ### validate()
-The validate method take an input string and determines whether it can be mapped to the template pattern. For template
-strings this method will be implemented in a future version of Tank, it currently will raise an exception if called.
+The validate method take an input string and determines whether it can be mapped to the template pattern. 
 
-`bool` *TemplatePath*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
+`bool` *Template*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
 * `str` **path** -- The string to validate.
@@ -630,17 +630,16 @@ strings this method will be implemented in a future version of Tank, it currentl
 >>> template_path.validate(good_path)
 True
 
->>> bad_path = '//studio_root/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
+>>> bad_path = '/studio_root/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.validate(bad_path)
 False
 ```
 
 
 ### get_fields()
-The get_fields method returns a mapping of fields to values based on an input path. This method is currently only implemented
-for template paths. The template string implementation will occur in a future version of Tank.
+The get_fields method returns a mapping of fields to values based on an input string. 
 
-`dict` *TemplatePath*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
+`dict` *Template*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
 * `str` **input_path** -- The path from which to extract field values.
@@ -663,7 +662,8 @@ for template paths. The template string implementation will occur in a future ve
 <a name="templatekey"></a>
 ## TemplateKey Object
 TemplateKeys are used by Template object to move between key values and resolved strings. The template keys 
-handle the manner in which this conversion should occur. Template keys come in three flavors: string, integer, aand sequence, see [file formats](Tank-file-formats) for more details.
+handle the manner in which this conversion should occur. Template keys come in three flavors: string, 
+integer, and sequence.
 
 **Example**
 
@@ -910,7 +910,8 @@ tk-multi-myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you want to load the payload module inside of `app.py`:
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+following when you want to load the payload module inside of `app.py`:
 
 ```python
 module_obj = self.import_module("tk_multi_myapp")
@@ -1403,7 +1404,8 @@ tk-multi-myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you want to load the payload module inside of `app.py`:
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+following when you want to load the payload module inside of `app.py`:
 
 ```python
 module_obj = self.import_module("tk_multi_myapp")
