@@ -1576,7 +1576,7 @@ is not returned in the dictionary.
 ### create_event_log_entry()
 Creates an event log entry in Shotgun.
 
-`dict` *tank*.*util*.**create_event_log_entry**( `Tank` **tk**, `Context` **context**, `str` **event_type**, `str` **description**)
+`dict` *tank*.*util*.**create_event_log_entry**( `Tank` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
 
 **Required Parameters**
 * `Tank` **tk** -- a Tank API instance
@@ -1586,6 +1586,9 @@ Creates an event log entry in Shotgun.
   `Shotgun_Asset_Change` and `Shotgun_User_Login`.
 * `str` **description** -- Verbose description of the event log entry.
 
+**Optional Parameters**
+* `dict` **metadata** -- A dictionary containing arbitrary metadata. You can only use simple types
+  such as strings and its in this dictionary.
 
 **Return Value**
 * **Returns:** Dictionary with event log information.
