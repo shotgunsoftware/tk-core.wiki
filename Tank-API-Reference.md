@@ -1569,6 +1569,42 @@ is not returned in the dictionary.
 {'/studio_root/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma': {'id': 1, 'type': 'TankPublishedFile'}}
 ```
 
+
+
+### create_event_log_entry()
+Creates an event log entry in Shotgun.
+
+`dict` *tank*.*util*.**create_event_log_entry**( `Tank` **tk**, `Context` **context**, `str` **event_type**, `str` **description**)
+
+**Required Parameters**
+* `Tank` **tk** -- a Tank API instance
+* `Context` **context** -- the context we want to associate with the event log entry
+* `str` **event_type** -- String which defines the event type. The Shotgun standard suggests
+  that this should be on the form `Company_Item_Action`. Examples include: `Shotgun_Asset_New`,
+  `Shotgun_Asset_Change` and `Shotgun_User_Login`.
+* `str` **description** -- Verbose description of the event log entry.
+
+
+**Return Value**
+* **Returns:** Dictionary with event log information.
+
+**Example**
+
+```python
+
+>>> tank.util.create_event_log_entry(tk, ctx, "MyStudio_Maya_Startup, "Maya was launched from Shotgun.")
+{   'description': 'Maya was launched from Shotgun.', 
+    'entity': None,
+    'project': {'type': 'Project', 'id': 69, 'name': 'test'}, 
+    'user': {'type': 'HumanUser', 'id': 39, 'name': 'Manne Ohrstrom'}, 
+    'type': 'EventLogEntry', 
+    'id': 47501, 
+    'event_type': 'MyStudio_Maya_Startup'
+    }
+```
+
+
+
 ### register_publish()
 Creates a Tank Published File in Shotgun.
 
