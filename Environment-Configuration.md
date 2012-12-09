@@ -244,7 +244,14 @@ requires_shotgun_version: "v4.2"
 requires_engine_version: "v0.2.21"
 requires_core_verson: "v0.12.4"
  
+# what operating systems are supported?
+# leaving this out, or blank means that all operating systems
+# are supported. Valid choices are windows, linux and mac
+supported_platforms: ["windows", "linux"]
 
+# what parts of the context are required for this app?
+# possible choices are project, entity, step, task, user
+required_context: ["project", "entity", "user"]
 
 ```
 
@@ -263,8 +270,10 @@ Tank's deploy system will ensure that these fields all exist once the app or eng
 installed. A real example could look like this:
 
 ```yaml
-Version:
-    - { "system_name": "sg_movie_type", "type": "text" }
+requires_shotgun_fields:
+    # Shotgun fields that this app expects
+    Version:
+        - { "system_name": "sg_movie_type", "type": "text" }
 ```
 
 ## Supported Engines
@@ -278,7 +287,7 @@ and make sure that it is installed and available. Once inside the app, use the c
 `module_name = tank.platform.import_framework("tk-framework-name", "module_name")` instead
 of a local import (e.g. `from . import module_name`).
 
-## Display name
+## Display name and Description
 The optional `display_name` field defines the name that the user will see for the app.
 The optional `description` field is a brief one line description of what the app does.
 
@@ -287,9 +296,20 @@ If your app or engine requires specific versions of shotgun, the core or other t
 you can specify this using the three parameters `requires_shotgun_version`, `requires_core_verson`
 and (for apps only) `requires_engine_version`.
 
+## Supported Operating Systems
+If your app or engine only supports a particular operating system, you can define this
+using a `supported_platforms` parameter. Valid values are `linux`, `windows` and `mac`.
+This is an optional setting - omitting it or leaving it blank means that the app
+or engine will work on all platforms.
 
-## Settings Definitions
+## Required Context Fields
+Tank has a *Context* which it uses to determine what the current Shot, Project or Asset is.
+Apps may require a particular feature to be present in the context - for example, a 
+Loader App may require an entity to be present in order to show a list of items for the 
+current Asset or Shot. The `required_context` settings help defining what fields are needed.
+Possible values are project, entity, step, task and user.
 
+## The Configuration Section
 If an app requires a setting in its code, it should be defined in the info.yml. 
 The Tank Platform will keep tabs on all requested settings and make sure that they 
 have all been defined and are valid before apps are launched. It will also use this
