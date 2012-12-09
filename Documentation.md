@@ -13,7 +13,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h3><a href='Tank-Setup-and-Configuration'>Setup & Configuration</a></h3>
+<h4><a href='Tank-Setup-and-Configuration'>Setup & Configuration</a></h4>
 <p>How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.</p>
 </td>
 </tr>
@@ -25,7 +25,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h3><a href='Tank-API-Reference'>Tank API Reference</a></h3>
+<h4><a href='Tank-API-Reference'>Tank API Reference</a></h4>
 <p>A reference of all the various parts of the Tank Platform APIs.</p>
 </td>
 </tr>
@@ -37,7 +37,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h3><a href='File-System-Templates'>File Format Reference - File System Templates</a></h3>
+<h4><a href='File-System-Templates'>File Format Reference - File System Templates</a></h4>
 <p>Configuring the templates that Tank uses to locate and manage files on disk</p>
 </td>
 </tr>
@@ -49,7 +49,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h3><a href='Environment-Configuration'>File Format Reference - Configuring Apps and Engines</a></h3>
+<h4><a href='Environment-Configuration'>File Format Reference - Configuring Apps and Engines</a></h4>
 <p>Configuring Tank's environments, apps and engines.</p>
 </td>
 </tr>
@@ -61,7 +61,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h3><a href='Folder-Creation-Syntax'>File Format Reference - Folder Creation</a></h3>
+<h4><a href='Folder-Creation-Syntax'>File Format Reference - Folder Creation</a></h4>
 <p>Configuring Tank's folder creation</p>
 </td>
 </tr>
