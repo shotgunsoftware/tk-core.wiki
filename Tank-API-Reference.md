@@ -257,7 +257,7 @@ Factory method that constructs a context object from a Shotgun entity.
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
 
-`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str **engine** = None)
+`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
 
 It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. 
 Typically, the primary pass is used to create the high level folder structure and the deferred 
