@@ -337,10 +337,10 @@ In the configuration you can define default value for the various app parameters
 
 A number of simple data types are supported. These do not have any special options.
 
-* str - a string value
-* int - an integer
-* float - a floating point value
-* bool - a boolean, expecting values true or false
+* `str` - a string value
+* `int` - an integer
+* `float` - a floating point value
+* `bool` - a boolean, expecting values true or false
 
 An example declaration for a simple data type may look like this:
 

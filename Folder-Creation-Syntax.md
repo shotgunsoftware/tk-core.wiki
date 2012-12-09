@@ -241,18 +241,18 @@ so for example permissions handling can be customized for a project or studio.
 Sometimes it can be useful to exclude certain files and folders from being copied across as 
 part of the folder creation. For example, if you store your folder creation configs
 in git or svn, you will have `.git` and `.svn` folders that you don't want to copy
-to each shot or asset folder. If there are files which you do not want to have copied, a file named
-`ignore_files` can be placed in the root of the schema. This file should contain glob style
-patterns to define files not to copy. Each pattern should be on a seperate line.
+to each shot or asset folder. *If there are files which you do not want to have copied, a file named
+`ignore_files` can be placed in the root of the schema.* This file should contain glob style
+patterns to define files not to copy. Each pattern should be on a separate line.
 
 ```
-# comments start with a '#'
+# This is a good example of a standard ignore_files file
 
-*.py  # * is any number of character wildcard
-r?.px # ? is single character wildcard
-
-.svn
-.git
-.DS_Store
-
+.svn                # no svn temp files to be copied across at folder creation time 
+.git                # no git temp files to be copied across at folder creation time
+.DS_Store           # no mac temp files to be copied across at folder creation time
 ```
+
+You can also use wild cards, for example if you need to exclude all files with the 
+`tmp` extension, just add a `*.tmp` line to the file.  
+
