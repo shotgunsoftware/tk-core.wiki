@@ -1679,3 +1679,7 @@ Creates a Tank Published File in Shotgun.
  'version_number': 1}
 
 ```
+
+The above example shows a basic publish. In addition to the required parameters, it is also
+common to supply at least a description and a Tank Type.
+
