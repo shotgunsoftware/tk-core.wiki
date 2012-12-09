@@ -180,8 +180,14 @@ location types. It may look like this for example:
 location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", "disabled": true}
 ```
 
+Alternatively, if you want an app to only run on certain platforms, you can specify this using the 
+special `deny_platforms` setting:
 
+```yaml
+location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", "deny_platforms": [windows, linux]}
+```
 
+Possible values for the *deny_platforms* parameter are `windows`, `linux`, and `mac`.
 
 
 # Tank App Metadata File (info.yml)
