@@ -156,7 +156,7 @@ Similar to the git location, tank will locate the repository, download the speci
 local app storage and execute the code from there.
 
 
-### Apps in the Tank App Store
+### Apps in the Tank Store
 
 We also provide a special app store for Tank Apps and Engines. If you want to use an app
 from the app store, use the following syntax:
@@ -167,6 +167,21 @@ location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0"}
 
 Similar to the git location, tank will locate the repository, download the specified tag into a 
 local app storage and execute the code from there.
+
+
+### Manual management of Apps and Engines
+
+We also provide a `manual` mode to make it easy to manage production installations of apps
+and engines without any automation. This is similar to the Tank Store approach described above,
+except it contains no automation whatsoever; it is up to you to install the code in the right 
+place and no automated update checks can take place. The manual mode uses the following syntax:
+
+```yaml
+location: {"type": "manual", "name": "tk-nuke-publish", "version": "v0.5.0"}
+```
+
+It will look for the code in a `manual` folder, so with the example above, Tank will look 
+for the code in the `install/apps/manual/tk-nuke-publish/v0.5.0` folder.
 
 
 ## Disabling Tank Apps and Engines
