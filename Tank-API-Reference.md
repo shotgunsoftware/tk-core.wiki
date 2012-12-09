@@ -283,7 +283,7 @@ has been marked as being deferred in the configuration.
 
 Preview what folders the folder creation method would create on disk.
 
-`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str **engine** = None)
+`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
 
 **Parameters & Return Value** 
 
