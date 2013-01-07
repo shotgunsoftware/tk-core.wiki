@@ -91,7 +91,9 @@ should try recurse down into it:
 create_with_parent: true
 ```
 
-This setting is optional and set to *false* by default. If you set it to *true*, Tank will try to create folders for any child entities it finds. This setting is useful whenever there is nesting inside shotgun data structures. For example:
+This setting is optional and set to *false* by default. If you set it to *true*, Tank will try to 
+create folders for any child entities it finds. This setting is useful whenever there is nesting 
+inside shotgun data structures. For example:
 
 * Sequences are typically parents to Shots in the file system. If you want Shots to be created whenever 
   their parent sequence is created, set `create_with_parent` to true for the shot. The default setting
@@ -134,20 +136,6 @@ To find all *assets* use this syntax:
 entity_type: Asset
 filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
-
-There are also more complicated filter syntaxes that can be used in the Shotgun API.
-For example, we may want to create a folder for every pipeline Step that we have 
-in Shotgun. A step often represents a department (e.g. Lighting) and is often represented
-in some form in the file system. However, it would be elegant if only *relevant* Steps
-were created. For example, if a Shot does not have any Lighting Tasks, and therefore 
-no Lighting Steps, we probably shouldn't create any Lighting folders. So basically, we 
-want to create a Shotgun query which returns the Steps that are in some way associated 
-to the current Shot. For this we can use the special **$FROM** syntax:
-    
-```yaml
-entity_type: Step
-filters: [{"path":"$FROM$Task.step.entity", "relation": "is", "values":["$shot"]}]
-```
     
 
 ## Shotgun List Field Folders
@@ -167,13 +155,14 @@ entity_type: "Asset"
 skip_unused: false
 
 # the shotgun field to use for the folder name
-field_name: "sg_asset_type"
+field_name: "{sg_asset_type}_type"
 ```
 
 * Set type **type** field to be **shotgun_list_field**
 * The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
 * The **field_name** field should be set to the shotgun field from which we should pull the data.
-  This shotgun field must be of type list.
+  This shotgun field must be of type list. You can use expressions if you want to add 
+  static text alongside the dynamic content.
 * The optional **skip_unused** will prevent the creation of directories for list field values 
   which are not used.
 
@@ -183,6 +172,69 @@ to define a layer in the file system that reflects those asset type listings.
 
 Please note that once folders have been created on disk, we strongly advise not to change the value
 (e.g. the asset type) on the associated data. 
+
+## Pipeline Step Folder
+
+The pipeline step folder represents a pipeline step in Shotgun. 
+
+```yaml
+# the type of dynamic content
+type: "shotgun_step"
+
+# the shotgun field to use for the folder name. This field needs to come from a step entity.
+name: "short_name"    
+```
+
+Note that you can use name expressions, just like you can with the Shotgun entity described above.
+
+By default, the step folder will try to create all the relevant steps for a particular 
+entity automatically. For example, if the folder creation is triggered for a shot which has a
+step node associated, steps folders will automatically be created. 
+
+You can, however, turn this off by using the following syntax:
+
+```yaml
+# recurse down from parent folder
+create_with_parent: false
+```
+
+Adding this setting to the configuration means that no step folders will be created when 
+a shot folder is created. Instead, only when you run the folder creation for a task,
+folders will be created. This can be useful if you want to configure user sandboxes 
+and other structure which is created just before work starts.
+
+
+
+
+
+## Shotgun Task Folder
+
+ 
+The task folder represents a task in Shotgun. 
+
+```yaml
+# the type of dynamic content
+type: "shotgun_task"
+
+# the shotgun field to use for the folder name. This field needs to come from a task entity.
+name: "content"    
+```
+
+Note that you can use name expressions, just like you can with the Shotgun entity described above.
+
+By default, the task folder will not recurse down - for example, if the folder creation is triggered 
+for a shot which has a task node associated, task folders will not automatically be created. Instead,
+these folders would only be created when the folder creation is executed for that task.
+
+You can, however, turn on creation so that tasks are created with their parent entity 
+by using the following syntax:
+
+```yaml
+# recurse down from parent folder
+create_with_parent: true
+```
+
+
 
 ## Current User Folder
 
