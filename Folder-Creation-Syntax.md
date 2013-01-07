@@ -186,6 +186,10 @@ name: "short_name"
 ```
 
 Note that you can use name expressions, just like you can with the Shotgun entity described above.
+The node will look at its parent, grand parent etc. until a Shotgun Entity Folder configuration is
+found. This entity folder will be associated with the step and will be used to determine which 
+steps to create. (If you want to create a top level folder with pipeline steps, just use 
+the shotgun entity node and set the associated type to be step!).   
 
 By default, the step folder will try to create all the relevant steps for a particular 
 entity automatically. For example, if the folder creation is triggered for a shot which has a
@@ -221,6 +225,9 @@ name: "content"
 ```
 
 Note that you can use name expressions, just like you can with the Shotgun entity described above.
+The node will look at its parent, grand parent etc. until a Shotgun Entity Folder configuration is
+found. This entity folder will be associated with the task and will be used to determine which 
+task folders to create. 
 
 By default, the task folder will not recurse down - for example, if the folder creation is triggered 
 for a shot which has a task node associated, task folders will not automatically be created. Instead,
