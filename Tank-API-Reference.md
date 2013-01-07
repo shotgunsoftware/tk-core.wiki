@@ -270,11 +270,12 @@ has been marked as being deferred in the configuration.
 **Parameters & Return Value** 
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
-* `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* `int` **entity_id** -- The Shotgun Entity id to create folders for, alternatively a list of ids
+  if you want to create folders for multiple items.
 * `str` **engine** -- Indicates that a second folder creation pass should be executed for 
                       a particular engine.
 
-* **Returns:** a the number of folders that were processed.
+* **Returns:** a the number of folders processed.
     
 
 
@@ -288,12 +289,13 @@ Preview what folders the folder creation method would create on disk.
 **Parameters & Return Value** 
 
 * `str` **entity_type** -- The Shotgun Entity type to create folders for. 
-* `int` **entity_id** -- The Shotgun Entity id to create folders for.
+* `int` **entity_id** -- The Shotgun Entity id to create folders for, alternatively a list of ids
+  if you want to create folders for multiple items.
 * `str` **engine** -- Indicates that a second folder creation pass should be executed for 
                       a particular engine. For more information about this, see the 
                       `create_filesystem_structure()` documentation.
 
-* **Returns:** a list of folders and files that would be created on disk if the 
+* **Returns:** a list of folders and files that would be processed if the 
   *create_filesystem_strcture()* method was to be executed.
     
 
