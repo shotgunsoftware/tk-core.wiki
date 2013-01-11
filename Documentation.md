@@ -32,12 +32,12 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td>
-<a href='Tank-API-EngineApps-Reference'>
+<a href='Tank-API-App-Platform-Reference'>
 <img src='images/api_reference.png' width=150>
 </a>
 </td>
 <td>
-<h4><a href='Tank-API-EngineApps-Reference'>Tank Engines and Apps API Reference</a></h4>
+<h4><a href='Tank-API-App-Platform-Reference'>Tank App Platform API Reference</a></h4>
 <p>APIs needed when you develop engines, apps or frameworks.</p>
 </td>
 </tr>
