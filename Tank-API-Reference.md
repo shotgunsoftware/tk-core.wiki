@@ -1,5 +1,10 @@
 # Tank Core API 
 
+Welcome to the Core API documentation! This part of the documentation covers the part of the 
+API that deals with the core part of tank, for example file system manipulation, how to 
+identify the key sections in a path and how to access Shotgun.
+
+
 ### tank.tank_from_path()
 
 Factory method that constructs and returns a Tank API object.

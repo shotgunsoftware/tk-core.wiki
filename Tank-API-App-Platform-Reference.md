@@ -1,7 +1,21 @@
 
 # The Apps and Engines API
 
+Welcome to the Apps and Engines documentation! This part of the API documentation covers
+all the classes and methods used when dealing with Engines, Apps and Frameworks.
+
+If you are interested in developing your own apps, engines or frameworks, the base classes
+needed to be derived from are outlined below. The documentation also covers how to 
+initialize and shut down the Tank engine platform.
+
 ## Launching and accessing the platform
+
+The methods in this sections are used when you want to start up a Tank engine.
+This typically happens first thing once a host application (e.g. Maya or Nuke) has been launched.
+
+A running engine typically needs to be terminated before a new engine can be started. 
+The method for terminating an engine can be found on the engine class itself.
+
 
 ### start_engine()
 Creates an engine and makes it the current engine.
@@ -44,7 +58,8 @@ Returns the currently active engine.
 
 <a name="app"></a>
 ## Application Base Class
-Base class for an app in Tank.
+
+Base class for an app in Tank. An App needs to derive from the App base class outlined below.
 
 **Example**
 
@@ -241,7 +256,41 @@ Uses the current engines logging to log a exception message.
 
 
 
+### Using QT inside your app
 
+You can use QT classes inside your app code. Tank will handle the import 
+and gracefully manage different platform considerations in the background.
+Typically, PySide is being used for QT integration, but tank may use PyQT
+in certain engines. Normally, the code is pretty portable between the two
+systems and it should be no problem writing code that works with both libraries.
+
+In order to use QT, import it from Tank:
+
+`from tank.platform.qt import QtCore, QtGui`
+
+Tank will make sure Qt is sourced in the correct way. Keep in mind that 
+many applications (for example nuke) may not have a functional Qt that can 
+be imported when they run in batch mode.
+
+When creating a dialog, it is important to parent it properly to the host 
+environment. Again, Tank can take care of this for you:
+
+```python
+from tank.platform.qt import QtCore, QtGui, TankQDialog
+
+# derive from TankQDialog for a standard Tank Dialog
+
+class AppDialog(TankQDialog):
+
+    def __init__(self, parent=None):
+        TankQDialog.__init__(self, parent)
+
+# use Tank's special method to instantiate it.
+# Tank will ensure it is correctly parented to the host app
+dialog = tank.platform.qt.create_dialog(AppDialog)
+# and finally display it
+dialog.show()
+```
 
 
 
@@ -512,6 +561,8 @@ Uses the current engines logging to log a exception message.
 
 <a name="engine"></a>
 ## Engine Base Class
+
+
 Base class for an engine in Tank.
 
 **Example**
@@ -536,8 +587,8 @@ A short description of the engine
 The version of the engine (e.g. v0.2.3)
 
 ### instance_name property
-The instance name for this engine. The instance name is the entry that is defined in the environment 
-file.
+The instance name for this engine. The instance name is the entry that is defined in 
+the environment file.
 
 ### disk_location property
 The folder on disk where this engine is located.
@@ -695,14 +746,68 @@ Executes the named engine level hook.
 < hook return value>
 ```
 
-### add_to_queue()
-Add to batch queue. Implemented by child class as needed.
+### _define_qt_base()
 
-### report_progress()
-Report on progress of batch queue. Implemented by child class as needed.
+This method can be overridden by deriving classes which want to control how 
+QT is being imported. The default implementation simply imports from Pyside.
+This method is called at engine init time and should return two class
+objects, one for QtCore and one for QtGui. For example:
 
-### execute_queue()
-Run a batch queue. Implemented by child class as needed.
+```python
+def _define_qt_base(self):
+    try:
+        from PySide import QtCore, QtGui
+        return (QtCore, QtGui)
+    except:
+        # just return none in case of a failed import
+        return (None, None)
+```
+
+Any app code doing a `from tank.platform.qt import QtCore, QtGui` will receive 
+whatever classes are being returned here.
+
+### _define_qt_tankdialog()
+
+This method can be overridden if you want to control how QDialogs are being hooked
+up with the host application. You need to define a dialog class and a construction method:
+
+```python
+
+class TankQDialog(QtGui.QDialog):
+    """
+    The default implementation used is essentially just a passthrough to QDialog.
+    """
+
+    def __init__(self, parent):
+        """
+        Constructor.
+        """
+        QtGui.QDialog.__init__(self, parent)
+
+
+def create_dialog(dialog_class):
+    """
+    Creates a dialog instance for a given dialog class.
+    """
+    return dialog_class()
+
+```
+
+These items are then returned in `_define_qt_tankdialog()`:
+
+```python
+def _define_qt_tankdialog(self):
+    try:
+        return (TankQDialog, create_dialog)
+    except:
+        # just return none in case of failure
+        return (None, None)
+
+```
+
+Any app code doing a `tank.platform.qt.create_dialog()` will be using the factory
+method defined above. Note that the class needs to be named `TankQDialog` and have a 
+constructor that takes an init argument.
 
 
 
