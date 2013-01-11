@@ -1,0 +1,709 @@
+
+# The Apps and Engines API
+
+## Launching and accessing the platform
+
+### start_engine()
+Creates an engine and makes it the current engine.
+
+`Engine` *tank*.*platform*.**start_engine**( `str` **engine_name**, `Tank` **tk**, `Context` **context** )
+
+* `str` **engine_name** -- Name of engine to start.
+* `Tank` **tk** -- Tank instance.
+* `Context` **context** -- Context object.
+* **Returns:** The newly created engine object.
+
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
+
+### current_engine()
+Returns the currently active engine.
+
+`Engine` *tank*.*platform*.**current_engine**()
+
+* **Returns:** The current engine object.
+
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine = tank.platform.current_engine()
+>>> engine
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
+
+
+<a name="app"></a>
+## Application Base Class
+Base class for an app in Tank.
+
+**Example**
+
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> app = engine.apps['tk-shotgun-folders']
+>>> app
+<Tank App 0x10451e190: tk-shotgun-folders, engine: <Tank Engine 0x10451b690: tk-shotgun, env: shotgun>>
+```
+
+### name property
+The short name of the app (e.g. tk-maya-publish)
+
+### display_name property
+The displayname of the app (e.g. Maya Publish)
+
+### description property
+A short description of the app
+
+### version property
+The version of the app (e.g. v0.2.3)
+
+### documentation_url property
+Return the relevant documentation url for this app.
+
+### disk_location property
+The folder on disk where this app is located.
+
+### frameworks property
+The frameworks currently installed for this item. 
+
+### engine property
+The engine to which this app is connected.
+
+### tank property
+A shortcut to retrieve the Tank API instance from the current engine
+
+### shotgun property
+A shortcut to retrieve the Shotgun API instance from the current engine
+
+### context property
+A shortcut to retrieve the context from the current engine
+
+
+### init_app()
+Implemented by deriving classes in order to initialize the app Called by the engine as it loads the app.
+
+### destroy_app()
+Implemented by deriving classes in order to tear down the app Called by the engine as it is being 
+destroyed.
+
+### import_module()
+Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
+
+module_object *Application*.**import_module**( `str` **module_name** )
+
+**Parameters and Return Value**
+* `str` **module_name** -- The name of the module to return. The module name
+  corresponds to the name of a folder in the python sub-folder.
+* **Returns:** A python module object
+
+Each Tank App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Tank can run multiple versions of the same app, as well as
+being able to reload app code if it changes, it is recommended that this method is used
+whenever you want to access code in the python location.
+
+For example, imagine you had the following structure:
+
+```
+tk-multi-myapp
+   |- app.py
+   |- info.yml
+   \- python
+       |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
+       \- tk_multi_myapp 
+```
+
+The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+following when you want to load the payload module inside of `app.py`:
+
+```python
+module_obj = self.import_module("tk_multi_myapp")
+```
+
+
+### get_setting()
+Get a value from the app's settings.
+
+`setting type` *Application*.**get_setting**( `str` **key**, **default** )
+
+**Parameters and Return Value**
+* `str` **str key** --  settings key
+* **default** --  default value to return
+* **Returns:** Value for the setting.
+
+**Example**
+```python
+>>> app.get_setting('entity_types')
+['Sequence', 'Shot', 'Asset', 'Task']
+```
+
+### get_template()
+Returns a template object for a particular template setting in the app configuration.
+This method will look at the app configuration, determine which template is being referred to 
+in the setting, go into the main platform Template API and fetch that particular template object.
+
+`Template`  *Application*.**get_template**( `str` **key** )
+
+**Parameters and Return Value**
+
+* `str` **key** -- Settings key.
+* **Returns:** A [Template Object](#template)
+
+### get_template_by_name()
+Note: This is for advanced use cases - Most of the time you should probably use **get_template()**.
+Find a particular template, the way it is named in the master config file `templates.yml`.
+This method will access the master templates file directly and pull out a specifically named
+template without using the app config. Note that using this method may result in code which
+is less portable across studios, since it makes assumptions about how templates are named
+and defined in the master config. Generally speaking, it is often better to access
+templates using the app configuration and the **get_template()** method.
+
+
+`Template`  *Application*.**get_template_by_name**( `str` **key** )
+
+**Parameters and Return Value**
+* `str` **key** -- Name of template.
+* **Returns:** A [Template Object](#template)
+
+### execute_hook()
+Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+
+*Application*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** -- The hook as named in settings.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
+
+### execute_hook_by_name()
+Execute the named hook.
+
+*Application*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **hook_name** -- The hook name.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
+### log_debug()
+Uses the current engines logging to log a debug message.
+
+*Application*.**log_debug**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_info()
+Uses the current engines logging to log a info message.
+
+*Application*.**log_info**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_warning()
+Uses the current engines logging to log a warning message.
+
+*Application*.**log_warning**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_error()
+Uses the current engines logging to log a error message.
+
+*Application*.**log_error**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_exception()
+Uses the current engines logging to log a exception message.
+
+*Application*.**log_exception**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+
+
+
+
+
+
+
+
+
+
+
+
+<a name="framework"></a>
+## Framework Base Class
+Base class for a framework in Tank.
+
+Frameworks are automatically imported into the system whenever Tank
+finds a framework defined in the `info.yml` for an app or an engine.
+Once imported, it will be available in the `frameworks` dictionary on the host object.
+For example, an app or engine (or framework) may have the following definition in its 
+`info.yml`:
+
+```yaml
+frameworks:
+    - {"name": "tk-framework-widget", "version": "v0.1.2"}
+    - {"name": "tk-framework-tools", "version": "v0.1.5"}
+```
+
+When Tank loads the app, it will verify that the two frameworks are present in the 
+environment and initialize them. Once initialized, the app that needs them can
+access them via the `self.frameworks` property:
+
+```ymal
+foo_bar_module = self.frameworks["tk-framework-widget"].import_module("foo_bar")
+```
+
+In order to import a framework module into app or engine code, use the convenience method 
+`module_name = tank.platform.import_framework(framework_name, module_name)`. This method
+is typically executed right in the beginning of the file, before you create any methods 
+or classes:
+
+```python
+import os
+import sys
+import tank
+widgets = tank.platform.import_framework("tk-framework-widget", "widgets")
+
+class MyBrowser(widgets.BrowserWidget):
+    ...
+```
+
+Note that this only works inside of code which has been imported via the `import_module`
+command - e.g. the way we recommend that Tank code is being imported into apps. For other
+scenarios, use the frameworks dictionary in conjunction with the `import_module` command,
+as shown above.
+
+Frameworks are imported in an individual fashion, meaning that even though a framework
+is used in two apps, each app will import its own instance of the framework. This is to 
+ensure stability and encapsulation.
+
+A framework works just like an app or an engine - it has an `info.yml` manifest, a
+`framework.py` file which typically contains a class which derives from the Framework 
+base class, etc.
+
+
+### name property
+The short name of the framework (e.g. tk-framework-widget)
+
+### display_name property
+The displayname of the framework (e.g. Widget Framework)
+
+### description property
+A short description of the framework
+
+### version property
+The version of the framework (e.g. v0.2.3)
+
+### documentation_url property
+Return the relevant documentation url for this framework.
+
+### disk_location property
+The folder on disk where this framework is located.
+
+### frameworks property
+The frameworks currently installed for this item. 
+
+### engine property
+The engine to which this framework is connected.
+
+### tank property
+A shortcut to retrieve the Tank API instance from the current engine
+
+### shotgun property
+A shortcut to retrieve the Shotgun API instance from the current engine
+
+### context property
+A shortcut to retrieve the context from the current engine
+
+
+### init_framework()
+Implemented by deriving classes in order to initialize the app.
+Called by the engine as it loads the framework.
+
+### destroy_framework()
+Implemented by deriving classes in order to tear down the framework. 
+Called by the engine as it is being destroyed.
+
+### import_module()
+Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
+
+module_object *Framework*.**import_module**( `str` **module_name** )
+
+**Parameters and Return Value**
+* `str` **module_name** -- The name of the module to return. The module name
+  corresponds to the name of a folder in the python sub-folder.
+* **Returns:** A python module object
+
+Each Tank App, Engine or Framework can have a `python` folder which contains additional code.
+In order to ensure that Tank can run multiple versions of the same framework, as well as
+being able to reload framework code if it changes, it is recommended that this method is used
+whenever you want to access code in the python location.
+
+For example, imagine you had the following structure:
+
+```
+tk-framework-widget
+   |- framework.py
+   |- info.yml
+   \- python
+       |- __init__.py   <--- Needs to contain 'from . import window, button, scroll_bar'
+       |- window
+       |- button
+       \- scroll_bar 
+```
+
+The above structure is common; `framework.py` is a light weight wrapper and the modules `window`, `button` and `scroll_bar`
+contain the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you 
+want to load the payload module inside of `framework.py`:
+
+```python
+module_obj = self.import_module("tk_multi_myapp")
+```
+
+Note however, that typically frameworks are pulled in by *other* apps and engines, so running this 
+command directly is unusual. Instead, an app or engine that wants to import a piece of a 
+framework would typically go:
+
+```python
+# imports
+import tank
+button = tank.platform.import_framework("tk-framework-widget", "button")
+
+# definitions
+class MySpecialButton(button.TankButton):
+    ...etc
+
+```
+
+### get_setting()
+Get a value from the framework's settings.
+
+`setting type` *Framework*.**get_setting**( `str` **key**, **default** )
+
+**Parameters and Return Value**
+* `str` **str key** --  settings key
+* **default** --  default value to return
+* **Returns:** Value for the setting.
+
+**Example**
+```python
+>>> fw.get_setting('entity_types')
+['Sequence', 'Shot', 'Asset', 'Task']
+```
+
+### get_template()
+Returns a template object for a particular template setting in the Framework configuration.
+This method will look at the app configuration, determine which template is being referred to 
+in the setting, go into the main platform Template API and fetch that particular template object.
+
+`Template`  *Framework*.**get_template**( `str` **key** )
+
+**Parameters and Return Value**
+
+* `str` **key** -- Settings key.
+* **Returns:** A [Template Object](#template)
+
+### get_template_by_name()
+Note: This is for advanced use cases - Most of the time you should probably use **get_template()**.
+Find a particular template, the way it is named in the master config file `templates.yml`.
+This method will access the master templates file directly and pull out a specifically named
+template without using the app config. Note that using this method may result in code which
+is less portable across studios, since it makes assumptions about how templates are named
+and defined in the master config. Generally speaking, it is often better to access
+templates using the app configuration and the **get_template()** method.
+
+
+`Template`  *Framework*.**get_template_by_name**( `str` **key** )
+
+**Parameters and Return Value**
+* `str` **key** -- Name of template.
+* **Returns:** A [Template Object](#template)
+
+### execute_hook()
+Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+
+*Framework*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** -- The hook as named in settings.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
+
+### execute_hook_by_name()
+Execute the named hook.
+
+*Framework*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **hook_name** -- The hook name.
+* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
+### log_debug()
+Uses the current engines logging to log a debug message.
+
+*Framework*.**log_debug**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_info()
+Uses the current engines logging to log a info message.
+
+*Framework*.**log_info**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_warning()
+Uses the current engines logging to log a warning message.
+
+*Framework*.**log_warning**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_error()
+Uses the current engines logging to log a error message.
+
+*Framework*.**log_error**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+### log_exception()
+Uses the current engines logging to log a exception message.
+
+*Framework*.**log_exception**( `str` **msg** )
+
+**Parameters and Return Value**
+* `str` **msg** -- The message to log.
+
+
+
+
+
+
+
+
+
+<a name="engine"></a>
+## Engine Base Class
+Base class for an engine in Tank.
+
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+```
+
+### name property
+The short name of the engine (e.g. tk-maya)
+
+### display_name  property
+The displayname of the engine (e.g. Maya Engine)
+
+### description property
+A short description of the engine
+
+### version property
+The version of the engine (e.g. v0.2.3)
+
+### instance_name property
+The instance name for this engine. The instance name is the entry that is defined in the environment 
+file.
+
+### disk_location property
+The folder on disk where this engine is located.
+
+### frameworks property
+The frameworks currently installed for this item. 
+
+### environment property
+Dictionary with information about the current environment. Returns the following keys:
+* name - the name of the environment
+* disk_location - the location of the environment file
+* description - a description of the environment
+
+### context property
+The current context associated with this engine.
+
+### apps property
+Dictionary of apps associated with this engine
+
+### shotgun property
+Delegates to the Tank API instance's shotgun connection, which is lazily created the first time it is 
+requested.
+
+### tank property
+Returns a Tank API instance associated with this engine.
+
+### commands property
+Returns a dictionary representing all the commands that have been registered by apps in this engine. 
+Each dictionary item contains the following keys:
+        
+    *callback* - function pointer to function to execute for this command
+    *properties* - dictionary with free form options - these are typically engine specific and driven 
+                   by convention.
+
+### documentation_url property
+Return the relevant documentation url for this engine.
+
+
+### init_engine()
+Sets up the engine into an operational state. Executed by the system and typically 
+implemented by deriving classes. This method called before any apps are loaded.
+
+### post_app_init()
+Executed by the system and typically implemented by deriving classes. 
+This method called after all apps have been loaded.
+
+### destroy()
+Destroy all apps, then call destroy_engine so subclasses can add their own tear down code.
+This method should not be subclassed.
+
+### destroy_engine()
+Called when the engine should tear down itself and all its apps. Implemented by deriving classes.
+
+
+
+### import_module()
+Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
+
+module_object *Engine*.**import_module**( `str` **module_name** )
+
+**Parameters and Return Value**
+* `str` **module_name** -- The name of the module to return. The module name
+  corresponds to the name of a folder in the python sub-folder.
+* **Returns:** A python module object
+
+Each Tank App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Tank can run multiple versions of the same app, as well as
+being able to reload app code if it changes, it is recommended that this method is used
+whenever you want to access code in the python location.
+
+For example, imagine you had the following structure:
+
+```
+tk-multi-myapp
+   |- app.py
+   |- info.yml
+   \- python
+       |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
+       \- tk_multi_myapp 
+```
+
+The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
+contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+following when you want to load the payload module inside of `app.py`:
+
+```python
+module_obj = self.import_module("tk_multi_myapp")
+```
+
+
+### register_command()
+Register a command with a name and a callback function. Properties can store implementation specific 
+configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
+
+`None` *Engine*.**register_command**( `str` **name**, `fucntion` **callback**, `dict` **properties** )
+
+**Parameters and Return Value**
+* `str` **name**
+* `fucntion` **callback**
+* `dict` **properties** 
+
+**Example**
+```python
+>>> engine.register_command('my new command', foo)
+>>> engine.commands['my new command']
+{'callback': <function __main__.foo>, 'properties': {}}
+```
+
+### get_setting()
+Get a value from the engine's settings
+
+*Engine*.**get_setting**( `str` **key**, **default** )
+
+**Parameters and Return Value**
+* **key** -- config name
+* **default** -- default value to return
+* **Returns:** The setting.
+
+**Example**
+
+```python
+>>> engine.get_setting('debug_logging')
+False
+```
+
+### execute_hook()
+Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+
+*Engine*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** -- The name used for the hook in settings.
+* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* **Returns:** The return value from executing the hook.
+
+**Example**
+```python
+>>> engine.execute_hook('hook_settings_name')
+< hook return value>
+```
+
+### execute_hook_by_name()
+Executes the named engine level hook. 
+
+*Engine*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **hook_name** -- The name of the hook.
+* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* **Returns:** The return value from executing the hook.
+
+**Example**
+```python
+>>> engine.execute_hook('hook_name')
+< hook return value>
+```
+
+### add_to_queue()
+Add to batch queue. Implemented by child class as needed.
+
+### report_progress()
+Report on progress of batch queue. Implemented by child class as needed.
+
+### execute_queue()
+Run a batch queue. Implemented by child class as needed.
+
+
+
+

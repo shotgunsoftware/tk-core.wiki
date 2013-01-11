@@ -25,8 +25,20 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h4><a href='Tank-API-Reference'>Tank API Reference</a></h4>
-<p>A reference of all the various parts of the Tank Platform APIs.</p>
+<h4><a href='Tank-API-Reference'>Tank Core API Reference</a></h4>
+<p>A reference of the core part of the Tank APIs.</p>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href='Tank-API-EngineApps-Reference'>
+<img src='images/api_reference.png' width=150>
+</a>
+</td>
+<td>
+<h4><a href='Tank-API-EngineApps-Reference'>Tank Engines and Apps API Reference</a></h4>
+<p>APIs needed when you develop engines, apps or frameworks.</p>
 </td>
 </tr>
 
