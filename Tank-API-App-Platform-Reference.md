@@ -626,6 +626,11 @@ Each dictionary item contains the following keys:
 ### documentation_url property
 Return the relevant documentation url for this engine.
 
+### has_ui property
+Indicates that the host application that the engine is connected to has a UI enabled.
+This always returns False for some engines (such as the shell engine) and may vary 
+for some engines, depending if the host application for example is in batch mode or
+UI mode.
 
 ### init_engine()
 Sets up the engine into an operational state. Executed by the system and typically 
