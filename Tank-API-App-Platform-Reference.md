@@ -278,18 +278,22 @@ environment. Again, Tank can take care of this for you:
 ```python
 from tank.platform.qt import QtCore, QtGui, TankQDialog
 
-# derive from TankQDialog for a standard Tank Dialog
+# derive from TankQDialog for a standard Tank Dialog. 
 
 class AppDialog(TankQDialog):
 
-    def __init__(self, parent=None):
-        TankQDialog.__init__(self, parent)
+    def __init__(self, app, param1, param2):
+        TankQDialog.__init__(self) # <-- TankQDialog takes no arguments
 
-# use Tank's special method to instantiate it.
-# Tank will ensure it is correctly parented to the host app
-dialog = tank.platform.qt.create_dialog(AppDialog)
-# and finally display it
-dialog.show()
+# the engine is then used to correctly launch this dialog. In your app code
+# you can now do create a window using the engine's factory methods.
+
+# modeless window:
+dialog_obj = self.engine.show_dialog(AppDialog, self, param1, param2)
+
+# modal dialog - blocking call
+return_code = self.engine.show_modal(AppDialog, self, param1, param2)
+
 ```
 
 
@@ -774,7 +778,7 @@ whatever classes are being returned here.
 ### _define_qt_tankdialog()
 
 This method can be overridden if you want to control how QDialogs are being hooked
-up with the host application. You need to define a dialog class and a construction method:
+up with the host application. You need to define your own dialog class:
 
 ```python
 
@@ -783,36 +787,28 @@ class TankQDialog(QtGui.QDialog):
     The default implementation used is essentially just a passthrough to QDialog.
     """
 
-    def __init__(self, parent):
+    def __init__(self): # this constructor must always accept no arguments
         """
         Constructor.
         """
-        QtGui.QDialog.__init__(self, parent)
-
-
-def create_dialog(dialog_class):
-    """
-    Creates a dialog instance for a given dialog class.
-    """
-    return dialog_class()
-
+        QtGui.QDialog.__init__(self, None)
 ```
 
-These items are then returned in `_define_qt_tankdialog()`:
+This class is then returned in `_define_qt_tankdialog()`:
 
 ```python
 def _define_qt_tankdialog(self):
     try:
-        return (TankQDialog, create_dialog)
+        return TankQDialog
     except:
         # just return none in case of failure
-        return (None, None)
+        return None
 
 ```
 
-Any app code doing a `tank.platform.qt.create_dialog()` will be using the factory
-method defined above. Note that the class needs to be named `TankQDialog` and have a 
-constructor that takes an init argument.
+Any app code doing a `engine_obj.show_dialog()` will be using the class
+method defined above. Of course you can subclass `show_dialog()` aswell if you need to 
+change the way the dialog class is instantiated and managed.
 
 
 
