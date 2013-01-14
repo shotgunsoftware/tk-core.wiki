@@ -292,7 +292,7 @@ class AppDialog(TankQDialog):
 dialog_obj = self.engine.show_dialog(AppDialog, self, param1, param2)
 
 # modal dialog - blocking call
-return_code = self.engine.show_modal(AppDialog, self, param1, param2)
+(return_code, dialog_obj) = self.engine.show_modal(AppDialog, self, param1, param2)
 
 ```
 
@@ -754,6 +754,28 @@ Executes the named engine level hook.
 >>> engine.execute_hook('hook_name')
 < hook return value>
 ```
+
+### show_dialog()
+Displays a dialog on screen.
+
+*Engine*.**show_dialog**( `TankQDialog` **dialog_class**, **\*args** **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `TankQDialog` **dialog_class** -- class to instantiate. Must be derived from `TankQDialog`.
+* **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
+* **Returns:** A dialogue object
+
+
+### show_modal()
+Displays a modal dialog on screen and then blocks execution until a user has closed the dialog.
+
+*Engine*.**show_modal**( `TankQDialog` **dialog_class**, **\*args** **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `TankQDialog` **dialog_class** -- class to instantiate. Must be derived from `TankQDialog`.
+* **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
+* **Returns:** (A dialog return status, A dialogue object)
+
 
 ### _define_qt_base()
 
