@@ -387,7 +387,8 @@ permissions_group:
 Value is a string matching an entry in templates.yml. Using the two options
 **optional_fields** and **required_fields** you can tell Tank to check that 
 the template that is being used in a configuration has the fields that the 
-code expects.
+code expects. Using the **allows_empty** option (False by default) you can
+allow empty template values.
 
 ```yaml
 output_render:
@@ -395,6 +396,7 @@ output_render:
     type: template
     required_fields: [name,channel,version]
     optional_fields: [width,height,eye]
+    allows_empty: True
 ```
 
 In addition to the fields specified via the **optional_fields** and **required_fields** parameters,
@@ -532,5 +534,4 @@ movies:
 - {tank_type: Quicktime, template: shot_quicktime_full_res, type: standard}
 - {tank_type: Quicktime, template: shot_quicktime_half_res, type: half_res}
 ```
-
 
