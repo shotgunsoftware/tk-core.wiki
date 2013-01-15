@@ -1,5 +1,45 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.5
+A big patch release containing many fixes and improvements across several areas.
+
+### Features
+
+* Extended Manifest -- We added several new options to the `info.yml` manifest. You can 
+  now define version constraints for your app (e.g. requires core v1.2.3), include a 
+  short description and a name.
+* Auto-install of frameworks -- Apps that depend on frameworks will now have those 
+  frameworks automatically installed together with the app.
+* Added a manual install location descriptor for cases where deployed code is managed by hand 
+  rather than automatically by the Tank store.
+* Added init hooks for both the API and for any engine, app or framework. This lets a client
+  run arbitrary code as part of the tank initialization.
+* Added a `tank.util.create_event_log_entry()` method for easy access to the shotgun event log.
+* Publishes with no thumbnail defined now get a default thumb.
+* Downloads from the app store are now retried if it fails - useful when installing Tank
+  from a location where the internet connection is unreliable.
+* Apps can now be defined to work only for a particular operating system
+* In the environment file, it is possible to declare that certain apps should only be loaded on certain
+  operating system platforms.
+* added a script to the scripts folder which makes it more easy to switch an app between its app 
+  store version and a local development version.
+* Folder creation has been refactored so that the folder creation process runs as a single hook, 
+  making it possible to customize and take control over exactly how folders are written to disk.
+* Single Tasks and Steps can now be created by the folder creation system.
+* Added new folder node types representing tasks and steps.
+* Engines can now implement a method to report if they have access to a UI or not.
+* Added methods to the engine base class to handle QT dialog creation in a generic way.
+  This ensures that windows are parented correctly to the host application platform and also
+  makes it possible to run apps both in PySide and PyQt based engines.
+* The queue methods that were previously part of the engine interface have been deprecated, in favour
+  of a framework-based approach.
+
+### Bugs Fixed
+* Sqlite db
+
+
+
+
 # v0.12.4
 Fixed a bug which would sometimes cause the wrong config to be downloaded at new project creation.
 
