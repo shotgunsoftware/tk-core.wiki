@@ -3,8 +3,6 @@ This page holds the release Notes for the Tank Core API.
 # v0.12.5
 A big patch release containing many fixes and improvements across several areas.
 
-### Features
-
 * Extended Manifest -- We added several new options to the `info.yml` manifest. You can 
   now define version constraints for your app (e.g. requires core v1.2.3), include a 
   short description and a name.
@@ -33,9 +31,8 @@ A big patch release containing many fixes and improvements across several areas.
   makes it possible to run apps both in PySide and PyQt based engines.
 * The queue methods that were previously part of the engine interface have been deprecated, in favour
   of a framework-based approach.
-
-### Bugs Fixed
-* Sqlite db
+* Fixed issues with file permissions and the Path Database
+* Fixed issues with some folders being created with the wrong permissions.
 
 
 
