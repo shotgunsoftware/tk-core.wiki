@@ -382,6 +382,15 @@ permissions_group:
     description: "Permissions group to use when performing the operation" 
 ```
 
+### shotgun_filter
+Value is a filter that will be passed to the shotgun api when performing a query (e.g. ["sg_status_list", "is", "cmpt"]).  As shotgun filters can take multiple forms, no additional validation will be done on values of this type.
+
+```yaml
+publish_filters:
+    type: list
+    values:
+        type: shotgun_filter
+```
 
 ### template
 Value is a string matching an entry in templates.yml. Using the two options
