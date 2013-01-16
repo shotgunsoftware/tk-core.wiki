@@ -12,6 +12,7 @@ A big patch release containing many fixes and improvements across several areas.
   rather than automatically by the Tank store.
 * Added init hooks for both the API and for any engine, app or framework. This lets a client
   run arbitrary code as part of the tank initialization.
+* Added pre-publish hook that makes it possible to add your own data to a publish prior to it being committed.
 * Added a `tank.util.create_event_log_entry()` method for easy access to the shotgun event log.
 * Publishes with no thumbnail defined now get a default thumb.
 * Downloads from the app store are now retried if it fails - useful when installing Tank
