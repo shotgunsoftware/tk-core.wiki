@@ -129,6 +129,7 @@ file:
 
 ```yaml
 location: {"type": "git", "path": "/path/to/repo.git", "version": "v0.2.1"}
+location: {"type": "git", "path": "user@remotehost:/path_to/repo", "version": "v0.1.0"}
 ```
 
 Typically, you point tank to your master repository (the one usually suffixed with .git), but
