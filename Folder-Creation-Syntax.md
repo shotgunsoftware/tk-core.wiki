@@ -266,15 +266,16 @@ prior to starting up an application, meaning that a user folder is created on di
 application starts up.
 
 
-## Work Spaces and Deferred Folder Creation
+## Workspaces and Deferred Folder Creation
 
 Most folder types support a deferred flag, which is false by default.
 
 ```yaml
-# only create this folder for folders maya and nuke
+# only create this folder when maya or nuke launches
 defer_creation: ["tk-maya", "tk-nuke"]
 
-# always create this folder in the deferred pass:
+# create this folder when any application launches, but not when normal folder
+# creation runs
 defer_creation: true
 ```
 
@@ -286,6 +287,21 @@ engine startup. This allows for two primary workflows:
 * **Workspaces** - application specific folder setups - can be created just before an application launches. 
 * **User folders** - a user folder is created just before application launch. The user folder config
   construct (described above) is deferred by default.
+
+If you want a normal, static folder to be created just in time when an application (like maya) launches,
+just create a config yml file named the same as the folder and add the following:
+
+```yaml
+# type of content
+type: "static"
+
+# only create this folder for maya
+defer_creation: "tk-maya"
+
+# always create this folder in the deferred pass:
+defer_creation: true
+```
+
 
 
 ## Ignoring files and folders
