@@ -55,6 +55,28 @@ Returns the currently active engine.
 <Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
+### get_engine_path()
+Similar to start_engine, but instead of starting an engine, this method
+returns the path to a suitable engine. This helper method is sometimes useful when initializing
+Tank engines for applications that do not have a built in python interpreter.
+
+`str` *tank*.*platform*.**get_engine_path**( `str` **engine_name**, `Tank` **tk**, `Context` **context** )
+
+* `str` **engine_name** -- Name of engine to get the path to.
+* `Tank` **tk** -- Tank instance.
+* `Context` **context** -- Context object.
+* **Returns:** A path string
+
+**Example**
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio/project_root")    
+>>> ctx = tk.context_empty()
+>>> tank.platform.get_engine_path('tk-shotgun', tk, ctx)
+/studio/tank/install/engines/app_store/tk-engine/v0.1.0
+```
+
+
 
 <a name="app"></a>
 ## Application Base Class
@@ -276,22 +298,22 @@ When creating a dialog, it is important to parent it properly to the host
 environment. Again, Tank can take care of this for you:
 
 ```python
-from tank.platform.qt import QtCore, QtGui, TankQDialog
+from tank.platform.qt import QtCore, QtGui
 
-# derive from TankQDialog for a standard Tank Dialog. 
+# derive from QtGui.QWidget for your UI components. 
 
-class AppDialog(TankQDialog):
+class AppDialog(QtGui.QWidget):
 
     def __init__(self, app, param1, param2):
-        TankQDialog.__init__(self) # <-- TankQDialog takes no arguments
+        QtGui.QWidget.__init__(self) 
 
 # the engine is then used to correctly launch this dialog. In your app code
 # you can now do create a window using the engine's factory methods.
 
-# modeless window:
+# display widget in a modeless window:
 dialog_obj = self.engine.show_dialog(AppDialog, self, param1, param2)
 
-# modal dialog - blocking call
+# display widget in a modal dialog - blocking call
 (return_code, dialog_obj) = self.engine.show_modal(AppDialog, self, param1, param2)
 
 ```
@@ -797,40 +819,6 @@ def _define_qt_base(self):
 Any app code doing a `from tank.platform.qt import QtCore, QtGui` will receive 
 whatever classes are being returned here.
 
-### _define_qt_tankdialog()
-
-This method can be overridden if you want to control how QDialogs are being hooked
-up with the host application. You need to define your own dialog class:
-
-```python
-
-class TankQDialog(QtGui.QDialog):
-    """
-    The default implementation used is essentially just a passthrough to QDialog.
-    """
-
-    def __init__(self): # this constructor must always accept no arguments
-        """
-        Constructor.
-        """
-        QtGui.QDialog.__init__(self, None)
-```
-
-This class is then returned in `_define_qt_tankdialog()`:
-
-```python
-def _define_qt_tankdialog(self):
-    try:
-        return TankQDialog
-    except:
-        # just return none in case of failure
-        return None
-
-```
-
-Any app code doing a `engine_obj.show_dialog()` will be using the class
-method defined above. Of course you can subclass `show_dialog()` aswell if you need to 
-change the way the dialog class is instantiated and managed.
 
 
 
