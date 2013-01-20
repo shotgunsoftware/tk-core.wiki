@@ -291,11 +291,17 @@ In order to use QT, import it from Tank:
 `from tank.platform.qt import QtCore, QtGui`
 
 Tank will make sure Qt is sourced in the correct way. Keep in mind that 
-many applications (for example nuke) may not have a functional Qt that can 
+many applications (for example Nuke) may not have a functional Qt that can 
 be imported when they run in batch mode.
 
 When creating a dialog, it is important to parent it properly to the host 
-environment. Again, Tank can take care of this for you:
+environment. There is nothing stopping you from managing this by yourself,
+but for maximum compatibility and portabilty, we strongly suggest that you 
+let Tank handle it.
+
+When using Tank to set up your UI, just let your UI class derive from 
+`QtGui.QWidget` and pass it to one of the UI factory methods that the 
+engine has. For example:
 
 ```python
 from tank.platform.qt import QtCore, QtGui
@@ -304,19 +310,47 @@ from tank.platform.qt import QtCore, QtGui
 
 class AppDialog(QtGui.QWidget):
 
-    def __init__(self, app, param1, param2):
+    def __init__(self, param1, param2):
         QtGui.QWidget.__init__(self) 
 
 # the engine is then used to correctly launch this dialog. In your app code
 # you can now do create a window using the engine's factory methods.
 
 # display widget in a modeless window:
-dialog_obj = self.engine.show_dialog(AppDialog, self, param1, param2)
+widget_obj = self.engine.show_dialog("Dialog Title", self, AppDialog, param1, param2)
 
 # display widget in a modal dialog - blocking call
-(return_code, dialog_obj) = self.engine.show_modal(AppDialog, self, param1, param2)
+(return_code, widget_obj) = self.engine.show_modal("Dialog Title", self, AppDialog, param1, param2)
 
 ```
+
+What happens in the above calls is that your app widget is parented inside of a Dialog window
+Tank is creating. Tank will add additional potential window constructs, menus etc. Whenever
+the app widget is closed (for example using the `close()` method), the parent window that is 
+used to wrap the widget will automatically close too.
+
+If you want to run your widget as a modal dialogue, it may be useful to signal success or failure.
+This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
+since the app widget typically derives from `QWidget`, these methods are not available. Instead, 
+Tank will look for a member variable called `exit_status`. Typically, your code for a modal 
+dialog could looks something like this:
+
+```python
+
+    def on_ok_button_clicked(self):
+        # user clicked ok
+        self.exit_code = QtGui.QDialog.Accepted
+        self.close()
+        
+    def on_cancel_button_clicked(self):
+        # user clicked cancel
+        self.exit_code = QtGui.QDialog.Rejected
+        self.close()
+         
+```
+
+The call to `self.engine.show_modal()` will return the appropriate status code depending on which
+button was clicked.
 
 
 
@@ -780,43 +814,45 @@ Executes the named engine level hook.
 ### show_dialog()
 Displays a dialog on screen.
 
-*Engine*.**show_dialog**( `TankQDialog` **dialog_class**, **\*args** **\*\*kwargs** )
+*Engine*.**show_dialog**( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `TankQDialog` **dialog_class** -- class to instantiate. Must be derived from `TankQDialog`.
+* `str` **title** -- The title of the window
+* `Bundle` **bundle** -- The app, engine or framework object associated with the UI
+* `QWidget` **widget_class** -- class to instantiate. Must be derived from `QWidget`.
 * **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
-* **Returns:** A dialogue object
+* **Returns:** A widget object
 
 
 ### show_modal()
 Displays a modal dialog on screen and then blocks execution until a user has closed the dialog.
 
-*Engine*.**show_modal**( `TankQDialog` **dialog_class**, **\*args** **\*\*kwargs** )
+*Engine*.**show_modal**( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `TankQDialog` **dialog_class** -- class to instantiate. Must be derived from `TankQDialog`.
+* `str` **title** -- The title of the window
+* `Bundle` **bundle** -- The app, engine or framework object associated with the UI
+* `QWidget` **widget_class** -- class to instantiate. Must be derived from `QWidget`.
 * **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
-* **Returns:** (A dialog return status, A dialogue object)
+* **Returns:** (A dialog return status, A widget object)
 
 
 ### _define_qt_base()
 
+This will be called at initialisation time and will allow 
+a user to control various aspects of how QT is being used
+by Tank. The method should return a dictionary with a number
+of specific keys, outlined below. 
+        
+* `qt_core` - the QtCore module to use
+* `qt_gui` - the QtGui module to use
+* `dialog_base` - base class for to use for Tank's dialog factory
+
+
 This method can be overridden by deriving classes which want to control how 
 QT is being imported. The default implementation simply imports from Pyside.
-This method is called at engine init time and should return two class
-objects, one for QtCore and one for QtGui. For example:
-
-```python
-def _define_qt_base(self):
-    try:
-        from PySide import QtCore, QtGui
-        return (QtCore, QtGui)
-    except:
-        # just return none in case of a failed import
-        return (None, None)
-```
-
-Any app code doing a `from tank.platform.qt import QtCore, QtGui` will receive 
+This method is called at engine init time. Any app code doing a 
+`from tank.platform.qt import QtCore, QtGui` will receive 
 whatever classes are being returned here.
 
 
