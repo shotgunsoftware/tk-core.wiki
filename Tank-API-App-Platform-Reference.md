@@ -658,9 +658,10 @@ The frameworks currently installed for this item.
 
 ### environment property
 Dictionary with information about the current environment. Returns the following keys:
-* name - the name of the environment
-* disk_location - the location of the environment file
-* description - a description of the environment
+
+* `name` - the name of the environment
+* `disk_location` - the location of the environment file
+* `description` - a description of the environment
 
 ### context property
 The current context associated with this engine.
@@ -678,10 +679,11 @@ Returns a Tank API instance associated with this engine.
 ### commands property
 Returns a dictionary representing all the commands that have been registered by apps in this engine. 
 Each dictionary item contains the following keys:
-        
-    *callback* - function pointer to function to execute for this command
-    *properties* - dictionary with free form options - these are typically engine specific and driven 
-                   by convention.
+
+* `callback` - function pointer to function to execute for this command.
+* `properties` - dictionary with free form options - these are typically engine specific and driven 
+  by convention.
+
 
 ### documentation_url property
 Return the relevant documentation url for this engine.
@@ -748,11 +750,11 @@ module_obj = self.import_module("tk_multi_myapp")
 Register a command with a name and a callback function. Properties can store implementation specific 
 configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
 
-`None` *Engine*.**register_command**( `str` **name**, `fucntion` **callback**, `dict` **properties** )
+`None` *Engine*.**register_command**( `str` **name**, `function` **callback**, `dict` **properties** )
 
 **Parameters and Return Value**
 * `str` **name**
-* `fucntion` **callback**
+* `function` **callback**
 * `dict` **properties** 
 
 **Example**
