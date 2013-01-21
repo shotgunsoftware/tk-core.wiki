@@ -1,5 +1,12 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.6
+Improved QT Support in the Tank Core.
+
+* Changed the QT factory methods introduced in 0.12.5 to be more flexible. The methods
+  take a class derived from QWidget and produces the necessary scaffolding to host it
+  inside of a Dialog or other UI Construct, allowing for greater flexibility and customization.
+
 # v0.12.5
 A big patch release containing many fixes and improvements across several areas.
 
