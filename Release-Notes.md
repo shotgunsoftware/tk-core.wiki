@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.7
+Added a `str()` operator to the Context class.
+
 # v0.12.6
 Improved QT Support in the Tank Core.
 
