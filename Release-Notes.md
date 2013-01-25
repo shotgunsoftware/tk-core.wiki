@@ -1,5 +1,11 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.8
+Added a `tank.platform.get_engine_path()` method.
+
+This method returns a path to an engine based on processing the environment, similar to 
+when the engine is started. 
+
 # v0.12.7
 Added a `str()` operator to the Context class.
 
