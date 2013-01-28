@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.9
+Update the `setup_project` script to handle additional parameters so that it can be run as part of a batch process.
+
 # v0.12.8
 Added a `tank.platform.get_engine_path()` method.
 
