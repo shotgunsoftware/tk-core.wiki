@@ -1,5 +1,10 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.10
+Bug fixes and tweaks to folder creation:
+* It is now possible to create step folders inside of user sandboxes. Previously, the step would not associate correctly with the entity folder outside of the sandbox.
+* Fixed a confusing error message which claimed that a folder configuration was referencing fields that did not exist in Shotgun when instead was trying to access data with Null values.
+
 # v0.12.9
 Update the `setup_project` script to handle additional parameters so that it can be run as part of a batch process.
 
