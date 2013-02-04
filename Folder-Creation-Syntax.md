@@ -327,3 +327,147 @@ patterns to define files not to copy. Each pattern should be on a separate line.
 You can also use wild cards, for example if you need to exclude all files with the 
 `tmp` extension, just add a `*.tmp` line to the file.  
 
+
+
+## Customizing I/O and Permissions
+Shot and Asset folders often need to be created with special permissions and parameters.
+Sometimes this is a simple as setting permission bits during the folder creation, and sometimes
+it may be as complex as sending a remote request to a special folder creation server that will 
+create the folders with the appropriate credentials, groups and permissions.
+
+It is also common that folders on different levels in the file system tree need to have different
+permissions; a work area folder is typically writeable for everybody, whereas a shot folder may 
+have much stricter permissions.
+
+Tank allows for customization of the folder creation via a single hook. As the folder creation 
+API call is traversing the folder configuration and deciding which folders should be created, 
+it builds up a list of items that need to be created. These items can be both files and folders.
+As the final step of the folder creation, this list is past into a hook to handle the actual folder
+processing. Alongside, the actual file names of the items to be created, the hook also passes the 
+configuration yml metadata files from the folder creation config. This is handy if you for example
+want to control permissions of the created files - you can then add your own custom permissions
+settings in the yml files in the folder creation config, and this configuration data will be passed
+into the hook at folder creation time.
+
+A simple folder creation hook could look something like this:
+
+```python
+
+class ProcessFolderCreation(Hook):
+    
+    def execute(self, items, preview_mode, **kwargs):
+        """
+        The default implementation creates folders recursively using open permissions.
+        
+        This hook should return a list of created items.
+        
+        Items is a list of dictionaries. Each dictionary can be of the following type:
+        
+        Standard Folder
+        ---------------
+        This represents a standard folder in the file system which is not associated
+        with anything in Shotgun. It contains the following keys:
+        
+        * "action": "folder"
+        * "metadata": The configuration yaml file for this item
+        * "path": path on disk to the item
+        
+        Entity Folder
+        -------------
+        This represents a folder in the file system which is associated with a 
+        shotgun entity. It contains the following keys:
+        
+        * "action": "entity_folder"
+        * "metadata": The configuration yaml file for this item
+        * "path": path on disk to the item
+        * "entity": Shotgun entity link dict with keys type, id and name.
+        
+        File Copy
+        ---------
+        This represents a file copy operation which should be carried out.
+        It contains the following keys:
+        
+        * "action": "copy"
+        * "metadata": The configuration yaml file associated with the directory level 
+                      on which this object exists.
+        * "source_path": location of the file that should be copied
+        * "target_path": target location to where the file should be copied.
+                
+        
+        File Creation
+        -------------
+        This is similar to the file copy, but instead of a source path, a chunk
+        of data is specified. It contains the following keys:
+        
+        * "action": "create_file"
+        * "metadata": The configuration yaml file associated with the directory level 
+                      on which this object exists.
+        * "content": file content
+        * "target_path": target location to where the file should be copied.
+ 
+        """
+        
+        # set the umask so that we get true permissions
+        old_umask = os.umask(0)
+        folders = []
+        try:
+
+            # loop through our list of items
+            for i in items:
+                
+                action = i.get("action")
+                
+                if action == "entity_folder" or action == "folder":
+                    # folder creation
+                    path = i.get("path")    
+                    if not os.path.exists(path):
+                        if not preview_mode:
+                            # create the folder using open permissions
+                            os.makedirs(path, 0777)
+                        folders.append(path)
+                
+                elif action == "copy":
+                    # a file copy
+                    source_path = i.get("source_path")
+                    target_path = i.get("target_path")
+                    if not os.path.exists(target_path):
+                        if not preview_mode:
+                            # do a standard file copy
+                            shutil.copy(source_path, target_path)
+                            # set permissions to open
+                            os.chmod(target_path, 0666)
+                        folders.append(target_path)
+    
+                elif action == "create_file":
+                    # create a new file based on content
+                    path = i.get("path")
+                    parent_folder = os.path.dirname(path)
+                    content = i.get("content")
+                    if not os.path.exists(parent_folder) and not preview_mode:
+                        os.makedirs(parent_folder, 0777)
+                    if not os.path.exists(path):
+                        if not preview_mode:
+                            # create the file
+                            fp = open(path, "wb")
+                            fp.write(content)
+                            fp.close()
+                            # and set permissions to open
+                            os.chmod(path, 0666)
+                        folders.append(path)
+                    
+                else:
+                    raise Exception("Unknown folder hook action '%s'" % action)
+        
+        finally:
+            # reset umask
+            os.umask(old_umask)
+
+        return folders
+        
+        
+```
+
+
+
+
+
