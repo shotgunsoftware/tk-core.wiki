@@ -459,7 +459,6 @@ uniqueness).
 
 Value is a list, all values in the list must be of the same data type.
 You must supply values dict that describes the data type of the list items. 
-Optionally you can also specify an allows_empty option if an empty list is a valid value.
 
 ```yaml
 entity_types:
@@ -468,6 +467,23 @@ entity_types:
     default_value: [Sequence,Shot,Asset,Task]
     description: "List of Shotgun entity types where this 
                  tank action should be visible on the Actions menu." 
+```
+
+Optionally you can also specify an **allows_empty** option if an empty list is a valid value:
+
+```yaml
+tank_types:
+    type: list
+    allows_empty: True
+    values: {type: tank_type}
+```
+
+You would then be able to specify an empty list in your environment configuration:
+
+```yaml
+apps:
+    tk-multi-loader:
+        tank_types: []
 ```
 
 ### dict
@@ -544,4 +560,3 @@ movies:
 - {tank_type: Quicktime, template: shot_quicktime_full_res, type: standard}
 - {tank_type: Quicktime, template: shot_quicktime_half_res, type: half_res}
 ```
-
