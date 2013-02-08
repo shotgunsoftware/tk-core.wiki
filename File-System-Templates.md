@@ -234,22 +234,6 @@ maya_publish_sg_name: "Maya publish, {name}, v{version}"
 
 With name and version as key names defined in the same file.
 
-If optional attributes are to be set for a string, the more complicated form is required:
-
-```yaml
-string_name:
-  definition: string_definition
-  option: option_value
-```
-
-Currently the only optional attribute accepted for strings is validate_with, which is 
-used to indicate a template path who should be used to validate a string for a 
-particular engine or app. Unless validate_with is specified, no validation will take
-place for string templates. 
-
-```yaml
-validate_with: name_of_path_template
-```
 
 ## Using Optional Keys in Templates
 Optional sections can be defined using square brackets:
