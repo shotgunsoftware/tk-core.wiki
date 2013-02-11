@@ -428,6 +428,35 @@ be an empty list.
 ['/studio.08/demo_project/sequences/AAA/ABC']    
 ```
 
+### filesystem_locations property
+
+A property which holds a list of paths on disk which correspond to this context.
+If no folders have been created for this context yet, the value of this property will
+be an empty list. 
+    
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_entity("Task", 8)
+>>> ctx.filesystem_locations
+['/studio.08/demo_project/sequences/AAA/ABC']    
+```
+
+### shotgun_url property
+
+A property which holds the url that best correspond to this context.
+If the context is completely empty, the base url of the associated 
+shotgun installation will be returned.
+    
+```python
+>>> import tank
+>>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_entity("Task", 8)
+>>> ctx.shotgun_url
+'https://mystudio.shotgunstudio.com/detail/Task/8'    
+```
+
+
 ### as_template_fields()
 
 Returns the context object as a dictionary of template fields. This is useful if you want to 
