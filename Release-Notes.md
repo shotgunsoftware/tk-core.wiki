@@ -1,7 +1,16 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.12.11
-New folder creation functionality.
+New folder creation functionality and bug fixes.
+
+Details:
+* Installer script now validates the input parameters.
+* Fixed a bug where the equals operator on context objects wasn't returning correct results when the context contained a user.
+* Added support for more than one entity associated with a folder in tank. If you now in your folder creation setup for example set the folder name of your shot folders to `{code}_{sg_sequence.Sequence.code}`, that folder will be associated with both the sequence and the shot object.
+* .bat files are now given 777 permissions on install
+* Added a `filesystem_locations` property to the context object.
+* Added a `shotgun_url` property to the context object.
+* In the folder creation setup, it is now possible to define optional fields. Parts of the folder name contained inside of [square brackets] are optional and will be omitted in the case the shotgun fields inside the brackets have empty values in Shotgun.  
 
 # v0.12.10
 Bug fixes and tweaks to folder creation.
