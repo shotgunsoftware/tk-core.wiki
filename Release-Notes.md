@@ -1,5 +1,12 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.12
+Path cache related bug fixes and tweaks.
+
+Details:
+* Improved the error message that is returned when a duplicate entry is rejected by the path cache.
+* The path cache now by default only return paths to primary disk locations in order to preserve backwards interface compatibility. 
+
 # v0.12.11
 New folder creation functionality and bug fixes.
 
