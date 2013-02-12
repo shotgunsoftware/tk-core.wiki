@@ -98,6 +98,20 @@ system. If you want Shots to be created whenever their parent sequence is create
 set `create_with_parent` to true for the shot. The default setting in Tank is false, 
 meaning that if you create folders for a sequence, it wont create shot folders automatically.
 
+### Optional fields
+Normally when you define the folder name (e.g. `{code}_{sg_extra_field}`), Tank requires all fields
+to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be 
+generated. If you have a field that is sometimes populated and sometimes not, you can mark it as
+*optional*. This means that tank will include it if it has a value, and exclude it if the value
+is blank.
+
+You define optional fields using square brackets, like this: `{code}[_{sg_extra_field}]`. 
+This would generate the following folder names:
+
+* If `code` is AAA and `sg_extra_field` is extra, the folder name will be `AAA_extra`
+* If `code` is AAA and `sg_extra_field` is blank, the folder name will be `AAA`  
+
+
 ### Examples
 
 Below are a collection of examples showing how to use the filters syntax:
