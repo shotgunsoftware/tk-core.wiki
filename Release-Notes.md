@@ -3,14 +3,12 @@ This page holds the release Notes for the Tank Core API.
 # v0.12.12
 Path cache related bug fixes and tweaks.
 
-Details:
 * Improved the error message that is returned when a duplicate entry is rejected by the path cache.
 * The path cache now by default only return paths to primary disk locations in order to preserve backwards interface compatibility. 
 
 # v0.12.11
 New folder creation functionality and bug fixes.
 
-Details:
 * Installer script now validates the input parameters.
 * Fixed a bug where the equals operator on context objects wasn't returning correct results when the context contained a user.
 * Added support for more than one entity associated with a folder in tank. If you now in your folder creation setup for example set the folder name of your shot folders to `{code}_{sg_sequence.Sequence.code}`, that folder will be associated with both the sequence and the shot object.
