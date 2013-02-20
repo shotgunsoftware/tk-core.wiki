@@ -601,6 +601,30 @@ The missing keys method return a list of key names of keys required by the templ
 ['version']
 ```
 
+### is_optional()
+Returns true if the given parameter is an optional part of the given template.
+
+`bool` *Template*.**is_optional**( `str` **key_name** )
+
+**Parameters & Return Value** 
+
+* `str` **key_name** -- Template key to check
+* **Returns:** True if the specified key is optional, False if it is required.
+
+**Example**
+
+```python
+>>> template
+<Tank TemplatePath max_asset_work: assets/{sg_asset_type}/{Asset}/{Step}/work/3dsmax/[{name}].v{version}.max>
+
+>>> template.is_optional("name")
+True
+
+>>> template.is_optional("version")
+False
+```
+
+
 ### apply_fields()
 The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in 
 conjunction with the template pattern.
