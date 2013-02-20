@@ -302,21 +302,6 @@ Preview what folders the folder creation method would create on disk.
 
 * **Returns:** a list of folders and files that would be processed if the 
   *create_filesystem_strcture()* method was to be executed.
-    
-
-
-### execute_hook()
-
-Executes a core level hook, passing it any any keword arguments supplied.
-
-`data` *tank_api_obj*.**execute_hook**(`str` **hook_name**, **\*\*kwargs**)
-
-**Parameters & Return Value** 
-
-* `str` **hook_name** -- The file name of the core hook with no extension. 
-* **\*\*kwargs** -- all the parameters expected by the hook.
-* **Returns:** the return value returned by the hook
-
 
 
 
