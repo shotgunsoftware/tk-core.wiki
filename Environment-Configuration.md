@@ -121,7 +121,7 @@ location: {"type": "dev", "path": "/path/to/app", "version": "v0.2.1"}
 For production configurations, we recommend one of the other location specifiers.
 
 
-### Apps in git
+### Apps in git (and github)
 
 If you manage your apps in a local git repository, this location syntax will let you 
 work with multiple versions of an app in Tank easily! Use the following syntax in the environment
@@ -129,12 +129,14 @@ file:
 
 ```yaml
 location: {"type": "git", "path": "/path/to/repo.git", "version": "v0.2.1"}
-location: {"type": "git", "path": "user@remotehost:/path_to/repo", "version": "v0.1.0"}
+location: {"type": "git", "path": "user@remotehost:/path_to/repo.git", "version": "v0.1.0"}
+location: {"type": "git", "path": "git://github.com/manneohrstrom/tk-hiero-publish.git", "version": "v0.1.0"}
+location: {"type": "git", "path": "https://github.com/manneohrstrom/tk-hiero-publish.git", "version": "v0.1.0"}
 ```
 
-Typically, you point tank to your master repository (the one usually suffixed with .git), but
-any git repository will work. The version number corresponds to a tag that is defined in the 
-repository. 
+As shown in the examples above, the git descriptor handles both local and remote repositories.
+It also handles private repositories in github, assuming that you have set up your ssh 
+authentication correctly.
 
 When you install and app with this location, tank will look for a repository in the path 
 specified and download the tag version specified into its local app storage. Note that you only
@@ -142,19 +144,6 @@ need access to the git repository when you perform app maintenance such as updat
 installation. During normal tank operation, tank will load the app from a local app storage.
 When looking for updates, tank will retrieve all tags from the repository and run a version 
 comparison, trying to determine the highest number.
-
-
-### Apps in github
-
-You can also point tank to look at a github repository for apps. Note that this currently
-only works for public repositories. Use the following syntax:
-
-```yaml
-location: {"type": "github", "vendor": "shotgunsoftware", "repo": "tk-nuke", "version": "v0.2.1"}
-```
-
-Similar to the git location, tank will locate the repository, download the specified tag into a 
-local app storage and execute the code from there.
 
 
 ### Apps in the Tank Store
