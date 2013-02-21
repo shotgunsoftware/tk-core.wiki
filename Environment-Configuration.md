@@ -320,7 +320,21 @@ Data types typically have specific optional settings. All data types and their o
 outlines in the following sections.
 
 ### A note about default values
-In the configuration you can define default value for the various app parameters that you define. Please note that these default values are not being read at run-time, but only used to populate the environment configuration when an app is being installed or upgraded. Tank's configuration files are non-sparse, meaning that all parameters need to be populated in the configuration. A default value effectively means a value which will be set at install or upgrade time in case no other value is provided.
+In the configuration you can define default value for the various app parameters that you define. 
+Please note that these default values are not being read at run-time, but only used to populate the 
+environment configuration when an app is being installed or upgraded. Tank's configuration files are 
+non-sparse, meaning that all parameters need to be populated in the configuration. A default value 
+effectively means a value which will be set at install or upgrade time in case no other 
+value is provided.
+
+### Values that are procedurally populated by hooks
+For advanced use cases, it is possible to specify a configuration value as a special hook evaluator
+rather than as a template setting. This means that when you configure your tank environment,
+rahter than specifying an actual value for a setting to use with your app, you can specify a piece of 
+code that returns the value to use. This makes it possible to create very complex 
+settings logic. For more information, see the `example_template_hook.py` located in the 
+core hooks area.
+
 
 
 ### Simple Data Types
@@ -422,13 +436,6 @@ input_templates_to_look_for:
         type: template
         fields: "version, *"
 ```
-
-For advanced use cases, it is possible to specify a template value as a special hook evaluator
-rather than as a template setting. This means that when you configure your tank environment,
-rahter than specifying a template setting to use with your app, you can specify a piece of 
-code that returns the template name to use. This makes it possible to create very complex 
-settings logic. For more information, see the `example_template_hook.py` located in the 
-core hooks area.
 
 ### hook
 
