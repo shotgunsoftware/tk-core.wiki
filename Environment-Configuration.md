@@ -383,8 +383,8 @@ publish_filters:
 ```
 
 ### template
-Value is a string matching an entry in templates.yml. Using the two options
-**optional_fields** and **required_fields** you can tell Tank to check that 
+Value is a string matching an entry in templates.yml. Using the fields option
+you can tell Tank to check that 
 the template that is being used in a configuration has the fields that the 
 code expects. Using the **allows_empty** option (False by default) you can
 allow empty template values.
@@ -393,20 +393,23 @@ allow empty template values.
 output_render:
     description: Render output location
     type: template
-    required_fields: [name,channel,version]
-    optional_fields: [width,height,eye]
+    fields: "context, name, channel, version, [width], [height], [eye]"
     allows_empty: True
 ```
 
-In addition to the fields specified via the **optional_fields** and **required_fields** parameters,
-Tank will also make sure that the template matches the current context - e.g. if you are currently
-working on a Shot and your setting requires a template with a required field "name", tank will also
-verify that the template has a "Shot" field because this is part of the context. This is the 
-desirable behaviour most of the time since you typically operate on fields (either reading or
-writing) that are associated with your current context. However, there are situations when this is 
-not true. One of them is when you are handling input references to a scene - input references may
-come from any part of the pipeline. In this case it is useful to be able to tell tank to skip the 
-context validation that it performs. This is done by setting optional fields to the value `*`:
+When you specify the fields your app requires, it needs to be strict. Tank will make sure
+that the template that the user has chosen to configure the app with exactly matches the 
+values specified in the fields string. Typically, the app will also pull in fields 
+via the context object - you can specify this by using the special context parameter. 
+Optional parameters are represented with [brackets] and the special token * indicates 
+that this parameter accepts an arbitrary number of fields. For example:
+
+* `fields: name` - only templates containing a single field name will be valid
+* `fields: context, name` - templates containing exactly the number of fields that the context
+  is able to resolve, and name, will be valid.
+* `fields: context, name, [width], [height]` - same as previous but the two fields width and height
+  can be present in the template at the user's discression.
+* `fields: name, *` - name is required, the rest of the fields can be arbitrary.
 
 ```yaml
 input_templates_to_look_for:
@@ -417,11 +420,15 @@ input_templates_to_look_for:
     allows_empty: True
     values:
         type: template
-        required_fields: [version]
-        optional_fields: "*"
+        fields: "version, *"
 ```
 
-
+For advanced use cases, it is possible to specify a template value as a special hook evaluator
+rather than as a template setting. This means that when you configure your tank environment,
+rahter than specifying a template setting to use with your app, you can specify a piece of 
+code that returns the template name to use. This makes it possible to create very complex 
+settings logic. For more information, see the `example_template_hook.py` located in the 
+core hooks area.
 
 ### hook
 
