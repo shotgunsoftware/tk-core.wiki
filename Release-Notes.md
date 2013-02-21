@@ -1,5 +1,27 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.14
+Hook settings, new folder creation API methods and bug fixes.
+
+Added features:
+* The Tank Folder creation now creates all static folders it can possibly create during the folder
+  recursion. Previously, it was just creating the static folders that were directly related to 
+  the items that were being created.
+* Added an `is_optional(field)` method to the template object.
+* Added a new utility method: `tank.util.prepend_path_to_env_var()`
+* Added a folder creation method `ensure_folder_exists()` to the app/engine/framework base class.
+* Added a `cache_location` property to the app/engine/framework base class. This is handy if your app needs to store cache data that should persist across sessions (for example cached thumbnails).
+* Added a new, simpler way of validating template schemas.
+* Any tank environment setting can now be replaced with a hook instead of a value. The hook will be evaluated each time the value requested.
+
+Bug Fixes:
+* `context.as_template_fields()` now correctly returns None values if a field in Shotgun is blank.
+* The git descriptor now correctly handles remote repositories.
+
+
+# v0.12.13
+This release was never released to the public.
+
 # v0.12.12
 Path cache related bug fixes and tweaks.
 
