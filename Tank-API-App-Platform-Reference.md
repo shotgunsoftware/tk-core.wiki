@@ -113,6 +113,11 @@ Return the relevant documentation url for this app.
 ### disk_location property
 The folder on disk where this app is located.
 
+### cache_location property
+A folder on disk where the app can store temporary data. The cache location is unique
+to this app and will not be shared with other apps or engines and it is guaranteed to exist
+on disk.
+
 ### frameworks property
 The frameworks currently installed for this item. 
 
@@ -235,6 +240,23 @@ Execute the named hook.
 * `str` **hook_name** -- The hook name.
 * **\*\*kwargs** -- Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
+
+
+### ensure_folder_exists()
+Make sure that the given folder exists on disk.
+
+Convenience method to make it easy for apps and engines to create folders
+in a standardized fashion. While the creation of high level folder structure
+such as Shot and Asset folders is typically handled by the folder creation system
+in Tank, Apps tend to need to create leaf-level folders such as publish folders
+and work areas. These are often created just in time of the operation.
+
+*Application*.**ensure_folder_exists**( `str` **path**)
+
+**Parameters and Return Value**
+* `str` **path** -- The path to ensure exists.
+* **Returns:** Nothing
+
 
 ### log_debug()
 Uses the current engines logging to log a debug message.
@@ -431,6 +453,11 @@ Return the relevant documentation url for this framework.
 ### disk_location property
 The folder on disk where this framework is located.
 
+### cache_location property
+A folder on disk where the framework can store temporary data. The cache location is unique
+to this item and will not be shared with other apps or engines and it is guaranteed to exist
+on disk.
+
 ### frameworks property
 The frameworks currently installed for this item. 
 
@@ -571,6 +598,23 @@ Execute the named hook.
 * **\*\*kwargs** -- Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
+
+### ensure_folder_exists()
+Make sure that the given folder exists on disk.
+
+Convenience method to make it easy for apps and engines to create folders
+in a standardized fashion. While the creation of high level folder structure
+such as Shot and Asset folders is typically handled by the folder creation system
+in Tank, Apps tend to need to create leaf-level folders such as publish folders
+and work areas. These are often created just in time of the operation.
+
+*Framework*.**ensure_folder_exists**( `str` **path**)
+
+**Parameters and Return Value**
+* `str` **path** -- The path to ensure exists.
+* **Returns:** Nothing
+
+
 ### log_debug()
 Uses the current engines logging to log a debug message.
 
@@ -652,6 +696,11 @@ the environment file.
 
 ### disk_location property
 The folder on disk where this engine is located.
+
+### cache_location property
+A folder on disk where the engine can store temporary data. The cache location is unique
+to this item and will not be shared with other apps or engines and it is guaranteed to exist
+on disk.
 
 ### frameworks property
 The frameworks currently installed for this item. 
@@ -812,6 +861,23 @@ Executes the named engine level hook.
 >>> engine.execute_hook('hook_name')
 < hook return value>
 ```
+
+### ensure_folder_exists()
+Make sure that the given folder exists on disk.
+
+Convenience method to make it easy for apps and engines to create folders
+in a standardized fashion. While the creation of high level folder structure
+such as Shot and Asset folders is typically handled by the folder creation system
+in Tank, Apps tend to need to create leaf-level folders such as publish folders
+and work areas. These are often created just in time of the operation.
+
+*Engine*.**ensure_folder_exists**( `str` **path**)
+
+**Parameters and Return Value**
+* `str` **path** -- The path to ensure exists.
+* **Returns:** Nothing
+
+
 
 ### show_dialog()
 Displays a dialog on screen.
