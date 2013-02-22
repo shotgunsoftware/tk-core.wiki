@@ -1,5 +1,14 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.15
+The template validation running at startup now understands optional fields.
+
+Previously, when an app was starting up, it would validate every template settings against the 
+`info.yml` manifest file to ensure that all the required fields were present. This validation 
+would not take optional fields into account, so if you had a path `/{Shot}[/{Step}]/work`, it would
+previously only work with a context which contains both a step and a shot. As of this version of tank,
+a context without Step also is considered valid. 
+
 # v0.12.14
 Hook settings, new folder creation API methods and bug fixes.
 
