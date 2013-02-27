@@ -1,6 +1,6 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.12.15
+# v0.12.16
 Minor bug fix - task precedence now handled correctly in the shotgun publish method.
 
 Previously, if a task was contained in the context object, this would always be used, 
