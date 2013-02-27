@@ -1,6 +1,15 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.12.15
+Minor bug fix - task precedence now handled correctly in the shotgun publish method.
+
+Previously, if a task was contained in the context object, this would always be used, 
+even if the calling code was specifically passing a task to associate the publish with.
+Now the logic is the opposite - when a specific task is passed to the publish method,
+this is always used - if no task is passed, the method attempts to fall back on the 
+task contained in the context.
+
+# v0.12.15
 The template validation running at startup now understands optional fields.
 
 Previously, when an app was starting up, it would validate every template settings against the 
