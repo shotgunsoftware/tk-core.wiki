@@ -1,5 +1,14 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.17
+Minor bug fix - Tank keeps a cache of loaded hook code and this is now cleared at engine restart.
+
+This means that when the engine is restarted (for example by using the about work area app), all
+loaded hook code will be discarded. This is useful if you are doing hook development and want to
+load the latest version of the hook you are developing. Previously you had to restart the entire
+python interpreter (e.g. restart the host app) in order to reload the hook - now you can quickly 
+reload things at runtime.
+
 # v0.12.16
 Minor bug fix - task precedence now handled correctly in the shotgun publish method.
 
