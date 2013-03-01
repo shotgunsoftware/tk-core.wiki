@@ -195,7 +195,7 @@ location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0", "
 Possible values for the *deny_platforms* parameter are `windows`, `linux`, and `mac`.
 
 
-# Tank App Metadata File (info.yml)
+# For App Developers: Manifest file
 
 Apps, engines and frameworks each have a metadata file. It always resides in the root of the app or engine
 and is always named **info.yml**. This metadata file contains important information about the item:
@@ -228,6 +228,10 @@ frameworks:
 # More verbose description of this item 
 display_name: "Nicely formatted name"
 description: "One line description of what the app does."
+
+# optional url links to documentation and support
+documentation_url: "http://intranet/path/to/tank_app_docs.html"
+support_url: "http://intranet/pipeline_team/support.html"
 
 # Required minimum versions for this item to run
 requires_shotgun_version: "v4.2"
@@ -285,6 +289,32 @@ The optional `description` field is a brief one line description of what the app
 If your app or engine requires specific versions of shotgun, the core or other things, 
 you can specify this using the three parameters `requires_shotgun_version`, `requires_core_verson`
 and (for apps only) `requires_engine_version`.
+
+## Documentation
+If you are developing an app for the tank app store, no need to fill this in - the Tank Store
+manages documentation separately! But if you are building an in-house app for your studio,
+it can be useful to link it up to a wiki page or similar, so that it is easy for users to 
+jump straight from the app to the documentation. In this case, just add a `documentation_url`
+setting to your app's `info.yml` manifest file:
+
+```
+documentation_url: "http://intranet/path/to/tank_app_docs.html"
+```
+
+This will be picked up and displayed in various locations in the Tank UIs.
+
+## Support
+Similar to the documentation url above, it can be useful to connect an app to a url
+which lets users know how to get help when they have questions. If you have a separate
+system in your studio, (like an Request Tracker setup), and you want to make it easy for
+users to reach out from the app to this system, just define a `support_url` url:
+
+```
+support_url: "http://intranet/pipeline_team/support.html"
+```
+
+This setting is optional, and if left blank, the support url will automatically
+be the standard Tank support location.
 
 ## Supported Operating Systems
 If your app or engine only supports a particular operating system, you can define this
