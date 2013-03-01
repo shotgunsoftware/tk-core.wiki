@@ -107,7 +107,7 @@ eye:
     default: "%V"
     abstract: true
 
-nuke_shot_render_stereo:            sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
+nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
 ```
 
 ### Example - Image sequences
@@ -121,7 +121,7 @@ SEQ:
     type: sequence
     format_spec: "04"
 
-nuke_shot_render_stereo:            sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
+nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
 ```
 
 
