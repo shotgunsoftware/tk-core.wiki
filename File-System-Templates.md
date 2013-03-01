@@ -78,6 +78,9 @@ name:
     type: str
     default: "comp"
     filter_by: alphanumeric
+
+
+nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{name}.v{version}.nk
 ```
 
 ### Example - Version number
@@ -103,6 +106,8 @@ eye:
     choices: ["L", "R", "%V"]
     default: "%V"
     abstract: true
+
+nuke_shot_render_stereo:            sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
 ```
 
 ### Example - Image sequences
@@ -115,35 +120,61 @@ and 12345.
 SEQ:
     type: sequence
     format_spec: "04"
+
+nuke_shot_render_stereo:            sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{name}_{channel}_{eye}_v{version}.{SEQ}.exr
 ```
 
 
 ### Example - Two fields both named 'version' via an alias
 
 Two definitions of version number that can both be used by code that expects a 
-key which is named "version"
+key which is named "version". This is useful if you have two Tank apps that both need a 
+*version* field but you want these version field to be formatted differently.
 
 ```yaml
-pipeline_version:
+nuke_version:
     type: int
     format_spec: "03"
     alias: version
-client_version:
+maya_version:
     type: int
     format_spec: "04"
     alias: version
+
+# nuke versions are using numbers on the form 003, 004, 005
+# the nuke publish app requires a field called {version}
+# however {nuke_version} is a valid replacement for {version} 
+# because it has an alias defined 
+nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{name}.v{nuke_version}.nk
+
+# maya versions are using numbers on the form 0004, 0005, 0006
+maya_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/maya/{name}.v{maya_version}.ma
+
 ```
 
 ### Example - Shotgun mappings
 
-A definition that will map to a Project field (Project.sg_short_name) not used in a directory name:
+This is useful when you want to add shotgun fields to for example a file name. For example, if you wanted
+to include the user name in a file name, you could use the following definition:
 
 ```yaml
-project_short_name:
+current_user_name:
     type: str
-    shotgun_entity_type: Project
-    shotgun_field_name: sg_short_name
+    shotgun_entity_type: HumanUser
+    shotgun_field_name: login
+
+nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{current_user_name}_{name}.v{version}.nk
 ```
+
+When a Tank app populates all the context fields (via the `context.as_template_fields()` method, it 
+will populate the higher level fields `Shot`, `Sequence` and `Step` automatically. It will also 
+scan through all fields which have `shotgun_entity_type` defined (like our `current_user_name` field
+above). If the Shotgun Entity is defined in the context, it will be able to automatically resolve the 
+value. The current user is always tracked in the context, and in the above example, it would also be 
+possible to pull data from fields on Shot, Sequence and Step since these are defined as part of the 
+higher level path and therefore part of the context. However, trying to refer to an Asset entity in 
+a field wouldn't work in the above example since Tank would have no way of knowing which asset in Shotgun to pull the data from.
+
 
 ### Example - String field with two valid values
 
@@ -262,4 +293,3 @@ depending on the values:
 >>> template.apply_fields({"Shot":"ABC_123"}
 /project/sequences/ABC_123/work/ABC_123.ma
 ```
-
