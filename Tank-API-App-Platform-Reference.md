@@ -110,6 +110,12 @@ The version of the app (e.g. v0.2.3)
 ### documentation_url property
 Return the relevant documentation url for this app.
 
+### support_url property
+Return the relevant support url for this app.
+
+### icon_256 property
+Returns a path to the icon associated with this app. The icon is a 256px square png.
+
 ### disk_location property
 The folder on disk where this app is located.
 
@@ -450,6 +456,12 @@ The version of the framework (e.g. v0.2.3)
 ### documentation_url property
 Return the relevant documentation url for this framework.
 
+### support_url property
+Return the relevant support url for this framework.
+
+### icon_256 property
+Returns a path to the icon associated with this framework. The icon is a 256px square png.
+
 ### disk_location property
 The folder on disk where this framework is located.
 
@@ -733,9 +745,14 @@ Each dictionary item contains the following keys:
 * `properties` - dictionary with free form options - these are typically engine specific and driven 
   by convention.
 
-
 ### documentation_url property
 Return the relevant documentation url for this engine.
+
+### support_url property
+Return the relevant support url for this engine.
+
+### icon_256 property
+Returns a path to the icon associated with this engine. The icon is a 256px square png.
 
 ### has_ui property
 Indicates that the host application that the engine is connected to has a UI enabled.
