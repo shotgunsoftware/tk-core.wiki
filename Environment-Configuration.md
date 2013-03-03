@@ -455,6 +455,7 @@ that this parameter accepts an arbitrary number of fields. For example:
   can be present in the template at the user's discression.
 * `fields: name, *` - name is required, the rest of the fields can be arbitrary.
 
+
 ```yaml
 input_templates_to_look_for:
     type: list
@@ -466,6 +467,7 @@ input_templates_to_look_for:
         type: template
         fields: "version, *"
 ```
+
 
 ### hook
 
@@ -593,3 +595,4 @@ movies:
 - {tank_type: Quicktime, template: shot_quicktime_full_res, type: standard}
 - {tank_type: Quicktime, template: shot_quicktime_half_res, type: half_res}
 ```
+
