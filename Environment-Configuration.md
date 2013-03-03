@@ -455,12 +455,16 @@ that this parameter accepts an arbitrary number of fields. For example:
   can be present in the template at the user's discression.
 * `fields: name, *` - name is required, the rest of the fields can be arbitrary.
 
+A typical example illustrating the use of `*` is when you need to look for things in the 
+scene which do not belong to the current context - for example if you are working on a shot
+and wants to scan for assets that have been imported into the scene. In this case, you cannot
+use the context since this is pointing at the current Shot. 
 
 ```yaml
 input_templates_to_look_for:
     type: list
     description: List of templates to look for when scanning the scene for inputs. 
-                A template listed here needs to have a field called version. This field
+                A template listed here only needs to have a field called version. This field
                 will be used in the comparison to determine what is out of date.
     allows_empty: True
     values:
