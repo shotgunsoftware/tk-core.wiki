@@ -138,6 +138,10 @@ As shown in the examples above, the git descriptor handles both local and remote
 It also handles private repositories in github, assuming that you have set up your ssh 
 authentication correctly.
 
+*Note!* When you are using the git location, you need to have the git executable in the `PATH`
+in order for Tank to be able to do an app update check or app download. (the git exeuctable is,
+however, not needed during daily app execution, only when you are doing upgrades and installs).
+
 When you install and app with this location, tank will look for a repository in the path 
 specified and download the tag version specified into its local app storage. Note that you only
 need access to the git repository when you perform app maintenance such as updates and 
