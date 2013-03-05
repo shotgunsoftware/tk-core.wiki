@@ -110,7 +110,7 @@ in `/mnt/projects/tank/install/core`.
 
 # Setting up a new Project
 
-Once you have [activated Tank](#activating_tank), it is time to create your first Tank Project. 
+Once you have activated Tank, it is time to create your first Tank Project. 
 
 <center>
 ![Storage](images/setup_project.png) 
@@ -287,7 +287,7 @@ expanded for each unit which is configured. Some folders in this mini file syste
 a static folder on disk, that is essentially just copied across into the target area as 
 folders are created. But more importantly, some folders represent a shotgun query, and therefore
 become multiple folders on disk . For a complete file format reference,
-see our [Reference Documentation](Tank-File-Formats).
+see our Reference Documentation.
 
 
 ## Templates
@@ -311,7 +311,7 @@ the location for that shared data. The following figure tries to illustrate it:
 ![configuration](images/templates_yml.png) 
 </center>
 
-For a complete file format reference, see our [Reference Documentation](Tank-File-Formats).
+For a complete file format reference, see our Reference Documentation.
 
 
 ## Environments
@@ -357,7 +357,7 @@ The environment file will contain all the settings that an app or engine needs. 
 an app or an engine, any new settings will automatically be added to the environment. The 
 environment file is easily edited by hand, however we are planning on providing an environment
 editor UI at some point soon. For more specific information about the environment file, please
-see the [Reference Documentation](Tank-File-Formats).
+see the Reference Documentation.
 
 ### Code Locations
 
@@ -366,7 +366,7 @@ configuration parameter which tells tank where to look for the code (and updates
 app or engine. Currently we support a number of locations from which Tank can automatically
 download, install and upgrade apps and engines: The Tank App Store, Github, local Git servers
 or just a folder in the local file system. For more information about the syntax for these
-various alternatives, see the [Reference Documentation](Tank-File-Formats).
+various alternatives, see the Reference Documentation.
 
 ### Environment Documentation
 

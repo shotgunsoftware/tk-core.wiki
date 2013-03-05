@@ -208,7 +208,7 @@ in the setting, go into the main platform Template API and fetch that particular
 **Parameters and Return Value**
 
 * `str` **key** -- Settings key.
-* **Returns:** A [Template Object](#template)
+* **Returns:** A Template Object
 
 ### get_template_by_name()
 Note: This is for advanced use cases - Most of the time you should probably use **get_template()**.
@@ -224,7 +224,7 @@ templates using the app configuration and the **get_template()** method.
 
 **Parameters and Return Value**
 * `str` **key** -- Name of template.
-* **Returns:** A [Template Object](#template)
+* **Returns:** A Template Object
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
@@ -571,7 +571,7 @@ in the setting, go into the main platform Template API and fetch that particular
 **Parameters and Return Value**
 
 * `str` **key** -- Settings key.
-* **Returns:** A [Template Object](#template)
+* **Returns:** A Template Object
 
 ### get_template_by_name()
 Note: This is for advanced use cases - Most of the time you should probably use **get_template()**.
@@ -587,7 +587,7 @@ templates using the app configuration and the **get_template()** method.
 
 **Parameters and Return Value**
 * `str` **key** -- Name of template.
-* **Returns:** A [Template Object](#template)
+* **Returns:** A Template Object
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.

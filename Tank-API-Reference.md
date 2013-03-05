@@ -489,7 +489,7 @@ server.
 Template objects represent patterns that can be used to move between field value pairs and resolved 
 strings (usually project related paths). These patterns come in two flavors, those resolving to paths 
 and those resolving to non-path strings and are defined in the template configuration file 
-[Configuration Documentation](Tank-Setup-and-Configuration).
+Configuration Documentation.
 
 **Example**
 
@@ -508,7 +508,7 @@ and those resolving to non-path strings and are defined in the template configur
 
 ### definition property
 The definition is the pattern on which the template is based. It will match the definition as seen in 
-the [template configuration file](Tank-File-Formats) with any aliased key names replacing their original names.
+the template configuration file with any aliased key names replacing their original names.
 
 **Example**
 
