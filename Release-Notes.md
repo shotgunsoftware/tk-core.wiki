@@ -6,7 +6,8 @@ Bug fix release - better edge case checking with folder creation and added frame
 When folders are created, better checks are now in place to ensure that Tank handles renaming,
 deletion and general changes to items in Shotgun. This release allows frameworks to be loaded
 at any arbitrary point in the code - previously, there were some limitations related to Tank's
-import model. This release also allows arbitrary frameworks to be loaded from hooks.
+import model. This release also allows arbitrary frameworks to be loaded from hooks. The update
+checker also checks to make sure that all declared frameworks exists locally.
 
 # v0.12.17
 Minor bug fix - Tank keeps a cache of loaded hook code and this is now cleared at engine restart.
