@@ -3,11 +3,17 @@ This page holds the release Notes for the Tank Core API.
 # v0.12.18
 Bug fix release - better edge case checking with folder creation and added framework features.
 
-When folders are created, better checks are now in place to ensure that Tank handles renaming,
-deletion and general changes to items in Shotgun. This release allows frameworks to be loaded
-at any arbitrary point in the code - previously, there were some limitations related to Tank's
-import model. This release also allows arbitrary frameworks to be loaded from hooks. The update
-checker also checks to make sure that all declared frameworks exists locally.
+* When folders are created, better checks are now in place to ensure that Tank handles renaming,
+  deletion and general changes to items in Shotgun. 
+* This release allows frameworks to be loaded at any arbitrary point in the code - 
+  previously, there were some limitations related to Tank's import model. 
+* This release also allows arbitrary frameworks to be loaded from hooks. 
+* The update checker now checks to make sure that all declared frameworks exists locally.
+* We have added support for deprecated items in our update process.
+* Added an `icon_256` property to app, engine and framework classes. This returns a 256px square app icon.
+* Added the ability to declare a support url for every app. If undefined, it will default to the 
+  Tank support helpdesk.
+* Tank now features a new, experimental sidebar UI which gives quick access to common functionality.
 
 # v0.12.17
 Minor bug fix - Tank keeps a cache of loaded hook code and this is now cleared at engine restart.
