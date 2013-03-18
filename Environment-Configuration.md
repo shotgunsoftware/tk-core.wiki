@@ -136,7 +136,7 @@ location: {"type": "git", "path": "https://github.com/manneohrstrom/tk-hiero-pub
 
 As shown in the examples above, the git descriptor handles both local and remote repositories.
 It also handles private repositories in github, assuming that you have set up your ssh 
-authentication correctly.
+authentication correctly. On Windows, recommend that you use forward slashes.
 
 *Note!* When you are using the git location, you need to have the git executable in the `PATH`
 in order for Tank to be able to do an app update check or app download. (the git exeuctable is,
