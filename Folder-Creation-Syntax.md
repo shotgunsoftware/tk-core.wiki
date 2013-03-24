@@ -327,7 +327,8 @@ Sometimes it can be useful to exclude certain files and folders from being copie
 part of the folder creation. For example, if you store your folder creation configs
 in git or svn, you will have `.git` and `.svn` folders that you don't want to copy
 to each shot or asset folder. *If there are files which you do not want to have copied, a file named
-`ignore_files` can be placed in the root of the schema.* This file should contain glob style
+`ignore_files` can be placed in `config/core/schema` folder inside the project configuration.* 
+This file should contain glob style
 patterns to define files not to copy. Each pattern should be on a separate line.
 
 ```
