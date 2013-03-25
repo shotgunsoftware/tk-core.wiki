@@ -1,5 +1,17 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.19
+Minor bug fix release - added support for display names for Shotgun entity types.
+
+When custom entities are defined in Shotgun, they have an API Name (`CustomEntity03`) and a 
+Display Name (whatever you set it to in the Shotgun preferences). Previous versions of Tank
+would exclusively only display the API Names, which was fine for built in Shotgun entity types
+(such as shots and assets) since their API Name is the same as their Display Name. However, 
+setups using custom entity types would look confusing. This release adds a method for looking
+up the display name given an API name. It also includes the display name in the `str()` operator
+for the context, so wherever the context is displayed in Tank, custom entities will now be 
+displayed correctly.
+
 # v0.12.18
 Bug fix release - better edge case checking with folder creation and added framework features.
 
