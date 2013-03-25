@@ -829,7 +829,7 @@ False
 <a name="util"></a>
 # Utility Functions
 
-### get_shotgun_user()
+### get_current_user()
 Retrieves a shotgun user dict for the current user. Returns `None` if the 
 user is not found in shotgun. This method connects to shotgun.
 
@@ -843,16 +843,16 @@ Returns the following fields:
 * login
 
 
-`dict` *tank.util*.**get_shotgun_user**(`shotgun api instance` **sg** )
+`dict` *tank.util*.**get_current_user**(`Tank` **tk** )
 
 **Parameters and Return Value**
-* `shotgun api instance` **sg** -- Shotgun connection.
+* `Tank` **tk** -- Tank API Instance.
 * **Returns:**  Dictionary of user data.
 
 **Example**
 
 ```python
->>> tank.util.get_shotgun_user(sg)
+>>> tank.util.get_current_user(tk)
 
 {'name': 'Tank Platform', 
  'image': 'http://some_url/files/0000/0000/0482/232/image.jpg', 
