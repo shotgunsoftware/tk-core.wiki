@@ -1016,3 +1016,20 @@ Creates a Tank Published File in Shotgun.
 The above example shows a basic publish. In addition to the required parameters, it is also
 common to supply at least a description and a Tank Type.
 
+
+### get_entity_type_display_name()
+Returns the display name for an entity type given its type name.
+For example, if a custom entity is named "Workspace" in the 
+Shotgun preferences, but is addressed as `CustomEntity03` in the 
+Shotgun API, this method will resolve 
+CustomEntity03 -> Workspace.
+
+`str` *tank.util*.**get_entity_type_display_name**(`Tank` **tk**, `str` **entity_type_code** )
+
+**Parameters and Return Value**
+* `Tank` **tk** -- Tank API Instance.
+* `str` **entity_type_code** -- Name of entity type
+* **Returns:**  Display name string
+
+
+
