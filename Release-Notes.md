@@ -1,5 +1,12 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.20
+Minor bug fix release - Null values now working correctly in folder creation queries.
+
+This release contains a single bug fix relating to the folder configuration syntax.
+You can now create shotgun queries including null values and data types other than 
+strings - this was not previously possible.
+
 # v0.12.19
 Minor bug fix release - added support for display names for Shotgun entity types.
 
