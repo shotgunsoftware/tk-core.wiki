@@ -500,17 +500,62 @@ be defined by the hook which is being specified in the configuration.
 ```yaml
 hook_publish_file:
     type: hook
+    default: publish_file
     description: Called when a file is published, e.g. copied from a work area to a publish area.
     parameters: [source_path, target_path]
 ```
 
-If you specify a default value for a hook, Tank will try to create a default hook when you 
-install or upgrade an app. if you have specified a default hook value of `maya_copy`, Tank will
-look for a `hooks` folder in the app and a file `hooks/maya_copy.py`. If this is found, it will
-be copied across into the project hooks location (if there is already a hook named `maya_copy` 
-in the install location, Tank will rename the new hook file prior to copying it, thereby ensuring
-uniqueness). 
+If you specify a default value for your hook setting, Tank will set the value in your app configuration
+to default. Whenever, the hooks needs to be loaded, tank will load the default hook implementation 
+that comes bundled with the app. 
 
+If you for eaxmple have the following app configuration in your environment, tank will go to the
+app, check the manufest for a default value (in this case `publish_file`) and then look for that
+in the application's hooks folder (vvvvv):
+
+```yaml
+my-publish-app:
+   location: {...}
+   publish_template: ...
+   work_template: ...
+   publish_hook: default
+```
+
+When you configure an app, if you don't want to use the default hook but a hook that you have
+written yourself, just change the value from `default` to whatever you want to name your hook. 
+If you for example have a hook named `my_publish_hook.py` located in the hooks folder in your
+tank project configuration and want this to be used instead, just set the the app config like this:
+
+```yaml
+my-publish-app:
+   location: {...}
+   publish_template: ...
+   work_template: ...
+   publish_hook: my_publish_hook
+```
+
+Some hooks are complex and cover multiple applications. In order to reduce complexity and to
+make the default hooks more valuable as sample code, it is possible to create default hooks per 
+engine. For example, if you have an app that runs in both maya and nuke and you want to implement
+a hook for both engines, you could create two hooks:
+
+- `APP_LOCATION/hooks/publish_file_tk-maya.py`
+- `APP_LOCATION/hooks/publish_file_tk-nuke.py`
+
+Then in your app manifest, just specify the default hook value like this:
+
+```yaml
+hook_publish_file:
+    type: hook
+    default: "publish_file_{engine_name}"
+    description: Called when a file is published, e.g. copied from a work area to a publish area.
+    parameters: [source_path, target_path]
+```
+ 
+
+ 
+install or upgrade an app. if you have specified a default hook value of `maya_copy`, Tank will
+look for a `hooks` folder in the app and a file `hooks/maya_copy.py`. 
 
 ### list
 
