@@ -505,13 +505,14 @@ hook_publish_file:
     parameters: [source_path, target_path]
 ```
 
-If you specify a default value for your hook setting, Tank will set the value in your app configuration
-to default. Whenever, the hooks needs to be loaded, tank will load the default hook implementation 
-that comes bundled with the app. 
+If you specify a default value for your hook setting, Tank's app installer will set the value in 
+your environment configuration to `default` when the app is installed. Later on, whenever, the hooks 
+needs to be loaded, tank will load the default hook implementation that comes bundled with the app. 
 
-If you for eaxmple have the following app configuration in your environment, tank will go to the
-app, check the manufest for a default value (in this case `publish_file`) and then look for that
-in the application's hooks folder (vvvvv):
+If you for eaxmple have the following app configuration in your environment, tank notice the value 
+being set to `default`, go to the app install location, look in the `info.yml` manifest for a 
+default value (in this case it would fine `publish_file`) and then look for that python file
+in the application's hooks folder (`APP_LOCATION/hooks/publish_file.py`):
 
 ```yaml
 my-publish-app:
@@ -521,7 +522,7 @@ my-publish-app:
    publish_hook: default
 ```
 
-When you configure an app, if you don't want to use the default hook but a hook that you have
+When you configure an app, if you *don't* want to use the default hook but a hook that you have
 written yourself, just change the value from `default` to whatever you want to name your hook. 
 If you for example have a hook named `my_publish_hook.py` located in the hooks folder in your
 tank project configuration and want this to be used instead, just set the the app config like this:
@@ -552,10 +553,6 @@ hook_publish_file:
     parameters: [source_path, target_path]
 ```
  
-
- 
-install or upgrade an app. if you have specified a default hook value of `maya_copy`, Tank will
-look for a `hooks` folder in the app and a file `hooks/maya_copy.py`. 
 
 ### list
 
