@@ -389,6 +389,20 @@ debug_logging:
     description: Controls whether debug messages should be emitted to the logger 
 ```
 
+### config_path
+Use this when your app requires an external file that is part of the tank configuration.
+Typically, this settings type is used when you want to allow for a user to associate
+files with a tank configuration. These files can be icons or other resource files that
+should be part of the configuration. These paths should always be defined without an initial
+slash and using slashes as its path separator. Tank will translate it into a valid windows path.
+
+```yaml
+output_icon:
+    type: config_path
+    description: A config centric path that points to a square icon png file. 
+```
+
+
 ### tank_type
 Use this when you want a setting which expects a **Tank Type** - these are typically used 
 when publishing data to Shotgun. Value is a string matching TankType.code.
