@@ -1,5 +1,21 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.21
+Improved filter management in folder creation setups. Fixed and additions to configuration.
+
+- A new settings type can now be used in the info.yml manifest. It is called a `config_path`
+  and is a path which is relative to the configuration. At runtime, this is resolved into
+  a full path.
+- Added support for a special `{engine_name}` token which can be used inside the info.yml 
+  manifest when declaring default values for hooks. This makes it possible to split up a default
+  hook into several engine specific implementations, and at runtime, tank will choose the default
+  hook based on the engine currently running.
+- The folder creation now correctly takes filters into account for setups where the same entity
+  type is processed more than once as part of a configuration. Imagine that you have two 
+  Asset folders in your setup, one representing assets starting with the letter X and one 
+  representing all other assets. Previously this would not work correctly, this release contains
+  the necessary bug fixes for it to operate as expected.
+
 # v0.12.20
 Minor bug fix release - Null values now working correctly in folder creation queries.
 
