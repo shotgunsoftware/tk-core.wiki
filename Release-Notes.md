@@ -1,5 +1,11 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.22
+Fixed a bug where the tank git update subsystem would not work with Python v2.6.
+
+Previously, we were relying on a system call which was only available in Python2.7 
+and above, causing any update check against git-based locators to fail.
+
 # v0.12.21
 Improved filter management in folder creation setups. Fixed and additions to configuration.
 
