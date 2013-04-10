@@ -92,6 +92,8 @@ to operate on, then pass those in to the *paths_from_template()* method. By pass
 to the skip_keys parameter, the method will return all the versions associated with your 
 original file.
 
+Note: The result is not ordered in any particular way.
+
 `list` *tank_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
 
@@ -143,6 +145,8 @@ trying to avoid doing a thousand file lookups for a thousand frames in a sequenc
 It works exactly like `paths_from_template` with the difference that any field marked as
 abstract in the configuration will use its default value rather than any matched file values.
 Sequence fields are abstract by default.
+
+Note: The result is not ordered in any particular way.
 
 `list` *tank_api_obj*.**abstract_paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
@@ -1030,6 +1034,5 @@ CustomEntity03 -> Workspace.
 * `Tank` **tk** -- Tank API Instance.
 * `str` **entity_type_code** -- Name of entity type
 * **Returns:**  Display name string
-
 
 
