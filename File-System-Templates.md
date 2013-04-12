@@ -50,6 +50,7 @@ exist:
 * `choices: [choice1, choice2, etc]` - An enumeration of possible values for this key.
 * `exclusions: [bad1, bad2, etc]` - An enumeration of forbidden values for this key. If
   key is of type sequence, frame spec values cannot be invalidated with this setting.
+* `length: 12` - This key needs to be of an exact length.
 * `alias: new_name` - Provides a name which will be used by templates using this key rather than
   the key_name. For example if you have two concepts of a version number, one is four zero padded
   because that is how the client wants it, and one is three zero padded because that how it is 
