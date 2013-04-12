@@ -1,7 +1,9 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.12.24
-Minor: Added helper methods for advanced cache usage.
+Added a length property to template keys.
+
+You can now tell tank exactly how long a particular template key should be.
 
 # v0.12.22
 Fixed a bug where the tank git update subsystem would not work with Python v2.6.
