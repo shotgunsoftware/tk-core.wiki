@@ -1,6 +1,6 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.12.23
+# v0.12.24
 Minor: Added helper methods for advanced cache usage.
 
 # v0.12.22
