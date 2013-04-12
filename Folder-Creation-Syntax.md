@@ -312,8 +312,6 @@ type: "static"
 # only create this folder for maya
 defer_creation: "tk-maya"
 
-# always create this folder in the deferred pass:
-defer_creation: true
 ```
 
 
