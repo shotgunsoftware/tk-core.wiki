@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.25
+Minor fix to internal find_settings functionality
+
 # v0.12.24
 Added a length property to template keys.
 
