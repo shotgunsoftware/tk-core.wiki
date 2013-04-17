@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.26
+Fixed a bug which caused the UI sidebar to fail when a template had a null value.
+
 # v0.12.25
 Minor fix to internal find_settings functionality
 
