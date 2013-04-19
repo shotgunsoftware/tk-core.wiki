@@ -1,5 +1,11 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.12.27
+Minor performance tweak.
+
+- Fixed an issue which caused tank to keep asking Shotgun for the current user over
+  and over again in the case the current username wasn't found in Shotgun.
+
 # v0.12.26
 Fixed a bug which caused the UI sidebar to fail when a template had a null value.
 
