@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.0
+Placeholder release notes while we are doing Release QA...
+
 # v0.12.28
 Fixed a bug stopping per-setting hooks from working.  Fixed support for local git repos on Windows.
 
