@@ -38,38 +38,7 @@ script, and the email will contain detailed instructions what to do. Basically y
 the activation bundle and execute the python script that is contained inside. But before doing so,
 there are a couple of things to do.
 
-## Step 3. Create a Tank Storage
-
-Now we need to tell Shotgun and Tank where to look for its configuration files.
-This is all done inside of Shotgun. On your 
-Shotgun server, navigate to the Preferences and create a local file storage named `Tank`:
-
-<center>
-![Storage](images/install_storage.png) 
-</center>
-
-If you are using tank on multiple platforms, specify the install location for all of them.
-Also make sure that the folder exists. **Please Note! It is very important that 
-this storage is named Tank (with a capital T) - otherwise
-the tank installer scripts wont be able to locate it!**
-
-The Tank file storage should point to the folder where projects are normally created on disk.
-The screenshot above reflects the following setup on disk:
-
-```
-/mnt/projects
-         |---- project_x
-         |---- project_y
-         \---- project_z
-```
-
-If your configuration is more complex than this, for example using different or multiple roots,
-we also provide funtionality to support this. In that case, please drop us a line 
-on [tanksupport@shotgunsoftware.com](mailto:tanksupport@shotgunsoftware.com) 
-and we'll help you out.
-
-
-## Step 4. Run the activation script
+## Step 3. Run the activation script
 
 Now execute the activation script that we emailed you. This will set up Tank and download 
 the latest version of the platform API. Note that you need to be connected to the Internet in
@@ -77,7 +46,7 @@ order to do this step. And if you are using a proxy server to connect to the int
 activation script supports that too -- just run it with a --help option to see all the
 various extra options it supports. 
 
-## Step 5. Tweak your Shotgun
+## Step 4. Tweak your Shotgun
 
 Some things cannot be automatically configured as part of the Tank install and need to be 
 manually handled. The areas where it is difficult to automate setup and modifications are typically
@@ -100,24 +69,27 @@ The recommended final result looks like this:
 ![Detail](images/sg_detail.png) 
 </center>
 
-## Step 6. Activation Complete!
+## Step 5. Activation Complete!
 
-Activation is now complete! Congratulations! The next step is to set up a **project** to 
-use with Tank. Keep reading for details on how to do that.
+Activation is now complete! Congratulations! We recommend that you follow the advice given by the 
+activation script, and add the Tank main folder to your `PATH`, so that you can access the *tank*
+command wherever you are. 
 
-If you followed our example above, you will find the Tank Core installation located
-in `/mnt/projects/tank/install/core`.
+The next step is to set up a **project** to  use with Tank. Keep reading for details on how to do that.
+
 
 # Setting up a new Project
 
 Once you have activated Tank, it is time to create your first Tank Project. 
 
-<center>
-![Storage](images/setup_project.png) 
-</center>
+In order to create a new project, you use the *tank* command that was installed as part of the 
+Tank Activation. Just run it with a `setup_parameter`, like this:
 
-In order to create a new project, you use the *setup_project.py* script shown in the image above.
-This script will set up a new Tank project and do all the things you need in order to run 
+```
+> tank setup_project
+```
+
+This command will set up a new Tank project and do all the things you need in order to run 
 Tank for that project. When you set up a new project, you need to tell tank about all the various
 apps, engines and configuration parameters you want for your new project. We call this a 
 **starter config**. There are different ways to supply this starter config: Either you can pull it 
@@ -127,14 +99,10 @@ you can supply one via a zip file. We describe this in detail in the following s
 ## Creating a project using a config from the Tank App Store
 
 The very first time you set up a Tank project, you need a starter configuration to bootstrap
-the configuration process. The Tank App store contains a number of configurations that you can 
-try out - you can browse them over at https://tank.shotgunsoftware.com. The starter config
+the configuration process. The starter config
 we recommend that you try first is called `tk-config-default`. Creating a new project based on
-this configuration is as simple as running the following comman in a shell:
-
-```
-> python setup_project.py tk-config-default
-```
+this configuration is as simple as running the setup project command in a shell (as shown 
+above) and then accept the default config that the setup_project command suggests.
 
 The script will guide you through the setup process, download all the apps and engines required 
 in order to run the configuration and at the end there are typically instructions being displayed
@@ -144,12 +112,8 @@ telling you what the recommended next steps are.
 ## Cloning an existing project
 
 If you already have a project which is using Tank, and you simply want to create a new project 
-with the same settings, it is easy! Simply point the setup_project script at the existing project,
-and it will copy the configuration across to the new project:
-
-```
-> python setup_project.py old_project_name
-```
+with the same settings, it is easy! When the setup_project command asks you, simply type in the path
+to an existing tank config, and the script will clone that config.
 
 ## Check for updates
 
@@ -172,24 +136,14 @@ Upgrading your apps and engines is completely optional. It is normally a quick p
 the upgrade scripts will always prompt you before making any changes. Likewise, it is straight
 forward to roll back, should you have acidentally installed a unsatisfactory version.
 
-A single script handles the upgrade process. It is located in the **core/scripts** folder and is 
-called **check_for_updates.py**. Each project is managed completely separately, and you run an update
-check for a project by issuing the following command:
+A single command handles the upgrade process. Each project is managed completely separately, and you run an update check for a project by issuing the following command:
 
 ```
-> python check_for_updates.py /mnt/projects/my_project
+> /mnt/projects/my_project/tank updates
 ```
 
 This will go through all the environments for the projects and check if there are more recent versions
-for apps and engines. If you only want to process a single environment, you can use the following syntax:
-
-```
-> python check_for_updates.py /mnt/projects/my_project env_name
-```
-
-**Note!** Please note that the updates you make are local - if you upgrade an app for an environment,
-it will only change for that environment - all other environments will still be using the old
-version of the appp.
+for apps and engines. 
 
 In addition to checking the app store, this script checks all other registered locations too, 
 so it may query your local git, a github repository, a file on disk and the app store, depending
@@ -199,28 +153,19 @@ Please note that a new version of an app may introduce changes to the app config
 For example, there may be a new feature which requires a new configuration parameter. In that case,
 the tank upgrade script will prompt you to type in values for these parameters. 
 
-## Checking for updates to the Platform
+## Checking for updates to the Core
 
-Sometimes we release new versions of the Tank Platform. A separate script is used to update the 
-Tank Platform. It is located in the **core/scripts** folder and is 
-called **check_for_platform_updates.py**. 
+Sometimes we release new versions of the Tank Platform. A separate command is used to update the 
+Tank Platform. Simply type in `tank core` if you want to run an update check on your Tank Core.
 
 **Note!** Since the platform is shared between all the projects in a Tank installation, updating 
 the platform affects all projects.
 
-```
-> python check_for_platform_updates.py /mnt/projects/my_project
-```
-
-The above command will check for updates to the Tank Platform associated with the specified
-project. Note that all projects would be affected by and upgrade, not just the specified project.
-
 ## Installing new items
 
-Installing a brand new app or engine is similar to the upgrade process. The two scripts
-**install_app.py** and **install_engine.py** are located in the **core/scripts** folder just 
-like the update script, and they too operate on an environment. For more information about
-how to add an app to your environment, just run the install scripts mentioned above with no 
+Installing a brand new app or engine is similar to the upgrade process. The two commands
+**tank install_app** and **tank install_engine** are there to help with this. For more information about
+how to add an app to your environment, just run the install commands mentioned above with no 
 parameters specified.
 
 
