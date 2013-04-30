@@ -1,7 +1,25 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.13.4
-Placeholder release notes while we are doing Release QA...
+The 0.13 release contains a number of new features and some internal restructuring.
+
+### Features
+
+* **Code Locations and Pipeline Configuration** - Tank nw supports blabala
+
+* **Tank Command** - sadsadas
+
+* **New Shotgun Engine** - sdasd
+
+* **New Shell Engine** - asd
+ 
+* **Development Workflows** - asdasd
+
+* **Includes and Overrides** - sd
+
+
+------------------------------------------
+
 
 # v0.12.28
 Fixed a bug stopping per-setting hooks from working.  Fixed support for local git repos on Windows.
