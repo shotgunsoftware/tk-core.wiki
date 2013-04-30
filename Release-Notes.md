@@ -5,17 +5,15 @@ The 0.13 release contains a number of new features and some internal restructuri
 
 ### Features
 
-* **Code Locations and Pipeline Configuration** - Tank nw supports blabala
+* **Code Locations and Pipeline Configuration** - Tank now supports a more flexible structure for how to organize your projects and your code. Previously you had to locate the tank configuration inside each project in a rigid structure - now you can put the tank configuration in a different location, for example in a software install area, rather than in the project location.
 
-* **Tank Command** - sadsadas
+* **Tank Command** - We have added better shell support for Tank in the form of a tank command which gives access to maintenance functions as well as the abiliy to run apps directly in the shell.
 
-* **New Shotgun Engine** - sdasd
-
-* **New Shell Engine** - asd
+* **New Shotgun and Shell Engines** - We have revamped the shotgun and shell engines to work with QT-based UIs. This means that you can run our normal multi-apps inside Shotgun and the Shell. Right now, you need to have Pyside or PyQt installed on your system in order to do this.
  
-* **Development Workflows** - asdasd
+* **Development Workflows** - A Tank project can now be associated with more than one configuration. This means that you can "clone" a project configuration, essentially take a copy of the configuration that artists and producers are using, and do development in private, without anyone else being affected by changes you make. You can also invite people to your development sandbox so that they can try out your changes in a safe way.
 
-* **Includes and Overrides** - sd
+* **Includes and Overrides** - It is now possible to include config files in other config files, making tank easier and more flexible to configure.
 
 
 ------------------------------------------
