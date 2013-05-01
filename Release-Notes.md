@@ -1,7 +1,7 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.13.7
-The 0.13 release contains a number of new features and some internal restructuring.
+# v0.13.8
+The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.8 release in particular addresses some minor improvements to error messages.
 
 ### Features
 
