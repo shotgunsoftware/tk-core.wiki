@@ -1,5 +1,13 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.9
+The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.9 release in particular addresses some minor improvements to error messages.
+
+- Fixed a bug fix where migrations would not correctly handle the open in associated application app in shotgun.
+- Core localize command now copies apps and engines to local PC.
+- Setup project now strips user input of whitespace.
+- Setup project now runs app update checker at the end of a project install.
+
 # v0.13.8
 The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.8 release in particular addresses some minor improvements to error messages.
 
