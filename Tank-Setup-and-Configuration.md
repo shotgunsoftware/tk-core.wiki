@@ -38,7 +38,22 @@ script, and the email will contain detailed instructions what to do. Basically y
 the activation bundle and execute the python script that is contained inside. But before doing so,
 there are a couple of things to do.
 
-## Step 3. Run the activation script
+## Step 3. Create a Tank storage
+
+Now we need to tell Shotgun and Tank where to look for its configuration files. This is all done inside of Shotgun. On your Shotgun server, navigate to the Preferences and create a local file storage named `primary`:
+
+If you are using Tank on multiple platforms, specify the primary location for all of them. Also make sure that the folder exists. The primary file storage should point to the folder where projects are normally created on disk. The screenshot above reflects the following setup on disk:
+
+```
+/mnt/projects
+         |---- project_x
+         |---- project_y
+         \---- project_z
+```
+
+If your configuration is more complex than this, for example using different or multiple roots, we also provide functionality to support this. In that case, please drop us a line on tanksupport@shotgunsoftware.com and we'll help you out.
+
+## Step 4. Run the activation script
 
 Now execute the activation script that we emailed you. This will set up Tank and download 
 the latest version of the platform API. Note that you need to be connected to the Internet in
@@ -46,7 +61,7 @@ order to do this step. And if you are using a proxy server to connect to the int
 activation script supports that too -- just run it with a --help option to see all the
 various extra options it supports. 
 
-## Step 4. Tweak your Shotgun
+## Step 5. Tweak your Shotgun
 
 Some things cannot be automatically configured as part of the Tank install and need to be 
 manually handled. The areas where it is difficult to automate setup and modifications are typically
@@ -69,7 +84,7 @@ The recommended final result looks like this:
 ![Detail](images/sg_detail.png) 
 </center>
 
-## Step 5. Activation Complete!
+## Step 6. Activation Complete!
 
 Activation is now complete! Congratulations! We recommend that you follow the advice given by the 
 activation script, and add the Tank main folder to your `PATH`, so that you can access the *tank*
@@ -392,4 +407,3 @@ primary:
     linux_path: /project/root/path
     windows_path: c:\project\root\path
 ```
-
