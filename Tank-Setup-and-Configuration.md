@@ -42,6 +42,8 @@ there are a couple of things to do.
 
 Now we need to tell Shotgun and Tank where to look for its configuration files. This is all done inside of Shotgun. On your Shotgun server, navigate to the Preferences and create a local file storage named `primary`:
 
+![Storage](images/install_storage.png) 
+
 If you are using Tank on multiple platforms, specify the primary location for all of them. Also make sure that the folder exists. The primary file storage should point to the folder where projects are normally created on disk. The screenshot above reflects the following setup on disk:
 
 ```
