@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.10
+Fixed a bug causing cloning to fail for certain windows paths.
+
 # v0.13.9
 The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.9 release in particular addresses some minor improvements to error messages.
 
