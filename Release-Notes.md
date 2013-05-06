@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.11
+Bug fixes relating to running Tank on windows with the new browser plugin.
+
 # v0.13.10
 Fixed a bug causing cloning to fail for certain windows paths.
 
