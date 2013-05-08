@@ -1,5 +1,14 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.13
+Bug fixes relating to logging and templates.
+
+This release contains a number of smaller tweaks:
+- It runs a migration to ensure that all tank.bat files are correct
+- Logging from the shotgun engine is now always correctly output to Shotgun
+- Fixed a template formatting issue
+- Tweaks to setup script.
+
 # v0.13.12
 Bug fixes relating to running Tank on windows with the new browser plugin.
 
