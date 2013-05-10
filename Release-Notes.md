@@ -1,6 +1,6 @@
 This page holds the release Notes for the Tank Core API.
 
-# v0.13.14
+# v0.13.15
 Improved tank command resolve logic.
 
 This release changes the resolve logic when a local tank command or API
