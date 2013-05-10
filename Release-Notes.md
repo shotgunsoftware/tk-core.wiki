@@ -1,5 +1,18 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.14
+Improved tank command resolve logic.
+
+This release changes the resolve logic when a local tank command or API
+instance is being used to start Tank.
+- Symbolic links are handled in a better way
+- The standard Tank UI toolbar now contains the project name and Configuration 
+  name is known and non-standard.
+- The Tank command and API will perfer the Primary Configuration unless a specific
+  tank command or API instance is being used to launch Tank.
+- The setup process handles data entry for the code location in a better way.
+
+
 # v0.13.13
 Bug fixes relating to logging and templates.
 
