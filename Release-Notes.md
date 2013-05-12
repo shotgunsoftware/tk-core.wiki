@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.16
+Fixed stability issues with loading Shotgun on Windows using the Shotgun Browser Plugin.
+
 # v0.13.15
 Improved tank command resolve logic.
 
