@@ -552,7 +552,39 @@ hook_publish_file:
     description: Called when a file is published, e.g. copied from a work area to a publish area.
     parameters: [source_path, target_path]
 ```
- 
+
+Inside your hook code, you can access the app or engine object that called the hook by using the 
+`self.parent` handle. (For core hooks, the parent is a tank API instance). For complex hook setups,
+you can also access frameworks from inside your hooks. 
+
+
+```python
+class SomeHook(Hook):
+    def execute(self, **kwargs):
+        
+        # first get a framework handle. This object is similar to an app or engine object
+        fw = self.load_framework("my_framework_library_v123")
+        
+        # now just like with an app or an engine, if you want to access code in the python
+        # folder, you can do import_plugin
+        module = fw.import_module("some_module")
+```
+
+Note how we are accessing the framework instance `my_framework_library_v123` above. This needs
+to be defined in the currently running environment, as part of the frameworks section:
+
+```yaml
+engines:
+  # all engine and app defs here...
+
+
+frameworks:
+ # define the pxm-framework that we are using in the hook
+ my_framework_library_v123:
+    location: {type: dev, path: /some/path}
+
+``` 
+
 
 ### list
 
