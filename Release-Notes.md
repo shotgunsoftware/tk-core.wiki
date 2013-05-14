@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.17
+Fixed a bug causing some old publishes not to be found when calling find_publish.
+
 # v0.13.16
 Fixed stability issues with loading Shotgun Actions on Windows using the Browser Plugin.
 
