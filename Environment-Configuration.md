@@ -577,9 +577,8 @@ to be defined in the currently running environment, as part of the frameworks se
 engines:
   # all engine and app defs here...
 
-
 frameworks:
- # define the pxm-framework that we are using in the hook
+ # define the framework that we are using in the hook
  my_framework_library_v123:
     location: {type: dev, path: /some/path}
 ```
