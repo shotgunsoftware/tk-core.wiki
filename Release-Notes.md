@@ -5,7 +5,7 @@ Improved Tank Command. Bug Fixes and Polish.
 
 This release contains a number of small fixes and some bigger changes:
 
-## Tank Command
+### Tank Command
 
 - The tank command has been restructured to present commands and help in 
   a better and more intuitive fashion.
@@ -19,7 +19,7 @@ This release contains a number of small fixes and some bigger changes:
 - Added a command to move the location of a pipeline configuration.
 - Added a command to move the studio code location.
 
-## Fixes and Improvements
+### Fixes and Improvements
 
 - Fixed a bug which would sometimes cause references to be replaced by actual values.
 - Improved project setup process. Setup project script now presents the user
