@@ -1,5 +1,34 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.18
+Improved Tank Command. Bug Fixes and Polish.
+
+This release contains a number of small fixes and some bigger changes:
+
+## Tank Command
+
+- The tank command has been restructured to present commands and help in 
+  a better and more intuitive fashion.
+- The tank command will limit shotgun lookups to the current project when 
+  executed from a pipeline configuration.
+- Improved ambiguity resolution - when there are more
+  than one match across multiple projects, you can prefix the item you are 
+  looking for by a project in order to narrow down the matches.
+- Added an overview command which shows a breakdown of all configurations
+  for a project.
+- Added a command to move the location of a pipeline configuration.
+- Added a command to move the studio code location.
+
+## Fixes and Improvements
+
+- Fixed a bug which would sometimes cause references to be replaced by actual values.
+- Improved project setup process. Setup project script now presents the user
+  with a list of existing projects.
+- Fixed bugs in relation to setting up projects based on existing configs.
+- The standard Tank UI toolbar has improved formatting and tooltips.
+- Tank is now shipping with 3.0.13 of the Shotgun API
+
+
 # v0.13.17
 Fixed a bug causing some old publishes not to be found when calling find_publish.
 
