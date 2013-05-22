@@ -3,8 +3,6 @@ This page holds the release Notes for the Tank Core API.
 # v0.13.18
 Improved Tank Command. Bug Fixes and Polish.
 
-This release contains a number of small fixes and some bigger changes:
-
 ### Tank Command
 
 - The tank command has been restructured to present commands and help in 
