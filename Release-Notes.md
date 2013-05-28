@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.21
+Fixed issue with using the drive as a data root in Windows
+
 # v0.13.20
 Fixed bug when parsing template paths with includes in a multi-root setup
 
