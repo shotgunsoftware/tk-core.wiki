@@ -8,9 +8,6 @@ Tank to work with the studio file system and how it can be set up to automatical
 and files for disk for a new Shot or Asset.
 
 
-
-
-<a name="activating_tank"></a>
 # Installing Tank for the First time
 
 Every Tank install is connected to a single Shotgun Instance. A tank installation is basically
@@ -365,47 +362,3 @@ app or engine hook, change the hook file in the project hooks directory.
 ## Multiple Content Roots
 It is possible to configure a project to have more than one root path. This is advanced usage of 
 Tank and we highly recommend that you contact our support team prior to setting this up. 
-In order to set up multiple roots for a project with Tank, you will need to 
-
-* Create a **roots.yml** file that lists all the alternative Roots
-* Add an Local File Storage for each root in Shotgun.
-* Add alternative project directories to the folder creation config 
-* Add **root_name attributes** to templates which represent paths not in the primary root. 
-
-### Primary root
-One project root must be chosen as primary. This will be the root containing the tank project 
-level configuration and will be the path used when instantiating the Tank API.
-
-### Folder Creation Config
-At the top level of the folder creation definition, a directory for each project 
-root should be created, each with an accompanying configuration file. 
-
-The configuration file should have the same name as the project directories (with the 
-extension ".yml") and should contain keys for type and root_name. 
-
-```yaml
-type: project
-root_name: primary
-```
-
-### Templates
-Templates for paths which are not in the primary root must have a root_name field with the 
-name of the root as its value.
-
-```yaml
-alt_work_path:
-    definition: work/{definition}/of/somesort
-    root_name: alternate_root_1
-```
-
-### Roots file
-A **roots.yml** file should be added to the project configuration area (where the schema and 
-template.yml file are located). This file contains the key value pairs of root name to 
-root paths for each platform.
-
-```yaml
-primary: 
-    mac_path: /project/root/path
-    linux_path: /project/root/path
-    windows_path: c:\project\root\path
-```
