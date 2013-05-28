@@ -8,18 +8,6 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 
 <tr>
 <td>
-<a href='Tank-Setup-and-Configuration'>
-<img src='images/configuration.png' width=150>
-</a>
-</td>
-<td>
-<h4><a href='Tank-Setup-and-Configuration'>Setup & Configuration</a></h4>
-<p>How to set up and Configure Tank. How to install and upgrade apps in your Tank projects.</p>
-</td>
-</tr>
-
-<tr>
-<td>
 <a href='Tank-API-Reference'>
 <img src='images/api_reference.png' width=150>
 </a>
