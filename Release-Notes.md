@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.20
+Fixed bug when parsing template paths with includes in a multi-root setup
+
 # v0.13.19
 Tank is now shipping with 3.0.13 of the Shotgun API
 
