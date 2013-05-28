@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.19
+Tank is now shipping with 3.0.13 of the Shotgun API
+
 # v0.13.18
 Improved Tank Command. Bug Fixes and Polish.
 
@@ -24,7 +27,6 @@ Improved Tank Command. Bug Fixes and Polish.
   with a list of existing projects.
 - Fixed bugs in relation to setting up projects based on existing configs.
 - The standard Tank UI toolbar has improved formatting and tooltips.
-- Tank is now shipping with 3.0.13 of the Shotgun API
 
 
 # v0.13.17
