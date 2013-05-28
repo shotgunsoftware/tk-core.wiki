@@ -2,16 +2,8 @@ The screencast video below gives a brief introduction to how to develop Tank App
 
 <iframe src="https://player.vimeo.com/video/53080732" width="650" height="407" frameborder="0"></iframe>
 
-Click the below link to download the Hello World app demonstrated in the screencast: 
+You can click the link at the bottom of the page to download the Hello World app demonstrated in the screencast. The code in the sample app was updated to illustrate tank 0.12.6 and above
 
-(The code in the sample app was updated to illustrate tank 0.12.6 and above)
-
- Click to Download Hello World Sample 
- 
-
- 
-
- 
 
 ## Beyond the basics - Shotgun
 The app object has a shotgun handle API handle which lets you issue queries to Shotgun.
