@@ -1,3 +1,5 @@
+
+
 This document describes how you install and configure Tank.
 First, we go through the initial activation steps that you only need to do once for your 
 Tank setup. Then we explain how you handle the setup of a brand new project.
@@ -31,13 +33,19 @@ you have probably already completed this step!
 ## Step 2. Check your inbox
 
 Now, wait for us to send you an **activation bundle**. This is a zip file containing an activation 
-script, and the email will contain detailed instructions what to do. Basically you need to unzip 
+script, and the email will contain detailed instructions what to do. While waiting, it may be a good
+time to watch a quick summary screencast we put together (7 minutes):
+
+<iframe src="https://player.vimeo.com/video/53266111" width="650" height="407" frameborder="0"></iframe>
+
+Once you have recived the activation email, you basically need to unzip 
 the activation bundle and execute the python script that is contained inside. But before doing so,
 there are a couple of things to do.
 
 ## Step 3. Create a Tank storage
 
-Now we need to tell Shotgun and Tank where to look for its configuration files. This is all done inside of Shotgun. On your Shotgun server, navigate to the Preferences and create a local file storage named `primary`:
+Now we need to tell Shotgun and Tank where to look for its configuration files. This is all done 
+inside of Shotgun. On your Shotgun server, navigate to the Preferences and create a local file storage named `primary`:
 
 ![Storage](images/install_storage.png) 
 
