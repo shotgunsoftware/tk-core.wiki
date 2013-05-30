@@ -982,6 +982,8 @@ Creates a Tank Published File in Shotgun.
   to the associated entity (e.g. the associated Shot or Asset).
 * `bool` **update_task_thumbnail** -- if a thumbnail has been provided, try to uploade it
   to the associated task.
+* `dict` **created_by** -- a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
+* `datetime` **created_at** -- a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
 
 **Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
@@ -1034,5 +1036,4 @@ CustomEntity03 -> Workspace.
 * `Tank` **tk** -- Tank API Instance.
 * `str` **entity_type_code** -- Name of entity type
 * **Returns:**  Display name string
-
 
