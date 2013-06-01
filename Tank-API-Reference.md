@@ -7,7 +7,7 @@ identify the key sections in a path and how to access Shotgun.
 
 ### tank.tank_from_path()
 
-Factory method that constructs and returns a Tank API object.
+Factory method that constructs and returns a Tank API object from a path on disk.
 
 `Tank` *tank*.**tank_from_path**( `str` **path** )
 
@@ -17,6 +17,18 @@ Factory method that constructs and returns a Tank API object.
   Typically this is the project path, but it can be also be a path that goes deeper
   into the file system, alternatively points to an entirely different file tree or 
   drive in the case of multiple roots being associated with the project.
+* **Returns:** Tank API Object. 
+
+### tank.tank_from_entity()
+
+Factory method that constructs and returns a Tank API object from a Shotgun object.
+
+`Tank` *tank*.**tank_from_path**( `str` **entity_type**, `int` **entity_id** )
+
+**Parameters & Return Value** 
+
+* `str` **entity_type** - A Shotgun entity type.
+* `int` **entity_id** - A Shotgun entity id.
 * **Returns:** Tank API Object. 
 
 
