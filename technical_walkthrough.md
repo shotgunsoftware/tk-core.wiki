@@ -1,5 +1,4 @@
 
-
 <span style='display:none'>
 Tell tank that we don't want a table of contents by adding this special markup: TANK_NO_TOC 
 Note that we cannot use html tags because shotgun strips them out as part of its security stuff...
@@ -49,8 +48,10 @@ Launching applications
 <center>
 <div id='slides' style='width: 710px; height: 444px; background-color: #d4d4d4; border-radius: 3px; border: 1px solid #d4d4d4'>
 <div class='slides_container' >
+
 ![placeholder](images/getting_started_placeholder.png)
 ![placeholder](images/intro_folder_creation.png)
+
 </div>
 </div>
 </center>
