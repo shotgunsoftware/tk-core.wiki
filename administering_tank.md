@@ -1,10 +1,41 @@
-# Administering and Configuring Tank
+# Setting up a new Project
 
-What are all the different things to configure?
-Install and update apps.
-Configure hooks.
-Pipeline configurations.
-Testing new app versions and core version in sandbox
-@Include syntax.
-Folder schema and templates.
-Storages and roots.
+## Storages and roots.
+
+## Pipeline Configurations
+
+
+
+# Configuring the File System
+
+## Folder Config
+
+## Templates Config
+
+## @Include syntax.
+
+
+
+
+# Configuring Apps and Engines
+
+## Environments
+
+## Hooks
+
+
+
+# Updating your System
+
+## Creating a sandbox
+
+## Updating apps
+
+## Updating the Core
+
+
+
+
+
+
+
