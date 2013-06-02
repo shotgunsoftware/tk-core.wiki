@@ -1,7 +1,9 @@
-<!-- Tell the doc system that we don't want a TOC: TANK_NO_TOC -->
+
 
 <iframe src="https://www.youtube.com/embed/BY4zZrBwCjk" style="box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.7);" width="640" height="360" frameborder="0"></iframe>
 
+
+<!-- Tell the doc system that we don't want a TOC: TANK_NO_TOC -->
 
 # How can I start evaluating Tank?
 Tank is currently in Private Beta. If you want to try it out, drop us a line at `tanksupport@shotgunsoftware.com` to kick things off. 
