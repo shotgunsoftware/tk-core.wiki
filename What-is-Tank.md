@@ -2,8 +2,11 @@
 
 <iframe src="https://www.youtube.com/embed/BY4zZrBwCjk" style="box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.7);" width="640" height="360" frameborder="0"></iframe>
 
+<span style='display:none'>
+Tell tank that we don't want a table of contents by adding this special markup: TANK_NO_TOC 
+Note that we cannot use html tags because shotgun strips them out as part of its security stuff...
+</span>
 
-<!-- Tell the doc system that we don't want a TOC: TANK_NO_TOC -->
 
 # How can I start evaluating Tank?
 Tank is currently in Private Beta. If you want to try it out, drop us a line at `tanksupport@shotgunsoftware.com` to kick things off. 
@@ -75,3 +78,8 @@ Developers typically work in a development environment where they can test our t
 Tank is written in Python and is essentially a series of scripts that are installed on the client machine. Integrations may not be entirely written in Python, this depends on the application that we are integrating into (e.g. we use some small snippets of mel code in our Maya integration but the majority of it is Python). Target platforms are Windows, Linux and Macosx.
 
 Most asset management systems have a database for storage of metadata. Tank does not have a database of its own, instead it uses the Shotgun database for storage and context management.
+
+
+
+
+
