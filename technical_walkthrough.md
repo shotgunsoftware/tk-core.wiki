@@ -46,10 +46,10 @@ Launching applications
 
 
 <center>
-<div id='slides' style='width: 710px; height: 444px; background-color: #d4d4d4; border-radius: 3px; border: 1px solid #d4d4d4'>
-<div class='slides_container' >
-<img src='images/getting_started_placeholder.png' width=710 height=444>
-<img src='images/intro_folder_creation.png' width=710 height=444>
+<div id='slides'>
+<div class='slides_container'>
+<img src='images/getting_started_placeholder.png' width=650 height=400>
+<img src='images/intro_folder_creation.png' width=650 height=400>
 </div>
 </div>
 </center>
