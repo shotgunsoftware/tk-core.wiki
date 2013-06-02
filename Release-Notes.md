@@ -1,5 +1,8 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.22
+Added utility method to query the entity type to use for Published Files
+
 # v0.13.21
 Fixed issue with using the drive as a data root in Windows
 
