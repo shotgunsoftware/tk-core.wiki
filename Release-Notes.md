@@ -1,5 +1,15 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.23
+Folder creation tweaks, misc. functions.
+
+* It is now possible to create a task folder under a step folder in the folder schema.
+* A new core hook has been added that runs at pipeline configuration init.
+* Added logic to support the new publish types when publishing with tank
+* The Tank command now supports custom entities
+* The Tank (bash) command now supports cygwin
+
+
 # v0.13.22
 Added utility method to query the entity type to use for Published Files
 
