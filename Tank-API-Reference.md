@@ -1,11 +1,15 @@
-# Tank Core API 
+# Introduction 
 
 Welcome to the Core API documentation! This part of the documentation covers the part of the 
 API that deals with the core part of tank, for example file system manipulation, how to 
 identify the key sections in a path and how to access Shotgun.
 
 
-### tank.tank_from_path()
+
+
+# Creating an API Instance
+
+## tank.tank_from_path()
 
 Factory method that constructs and returns a Tank API object from a path on disk.
 
@@ -19,7 +23,7 @@ Factory method that constructs and returns a Tank API object from a path on disk
   drive in the case of multiple roots being associated with the project.
 * **Returns:** Tank API Object. 
 
-### tank.tank_from_entity()
+## tank.tank_from_entity()
 
 Factory method that constructs and returns a Tank API object from a Shotgun object.
 
@@ -33,38 +37,39 @@ Factory method that constructs and returns a Tank API object from a Shotgun obje
 
 
 
-<a name="tank"></a>
-## The Tank Object
+
+
+# The Tank API Instance Object
 
 The Tank object is the main object in the Tank API and the starting point for all operations.
 You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
 to create a Tank object.
 
-### roots property
+## roots property
 
 Returns a dictionary of root names to root paths. In the case of a single project root, there
 will only be one entry.
 
-### templates property
+## templates property
 
 Dictionary of all templates in the system, keyed by template name.
 
 
 
-### project_path property
+## project_path property
 
 Path to the primary root directory for a project.
 
-### shotgun property
+## shotgun property
 
 A Shotgun API Handle that is connected to the shotgun server 
 associated with this Tank API instance.
 
-### version property
+## version property
 
 The version of the tank Core API (e.g. 'v0.2.3').
 
-### documentation_url property
+## documentation_url property
 
 Return the relevant documentation url for this app. May return None
 if no documentation exists.
@@ -73,7 +78,7 @@ if no documentation exists.
 
 
 
-### template_from_path()
+## template_from_path()
 
 Attempts to resolve a file system path into a `Template` object. 
 
@@ -94,7 +99,7 @@ Attempts to resolve a file system path into a `Template` object.
 <Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
 ```
 
-### paths_from_template()
+## paths_from_template()
 
 Finds paths that match a template using field values passed. This is useful if you want to get a
 list of files matching a particular template and set of fields. One common pattern is when 
@@ -144,7 +149,7 @@ and versions for a particular sequence and shot, we can do:
 
 
 
-### abstract_paths_from_template()
+## abstract_paths_from_template()
 
 Similar to `paths_from_template()`, but optimized for abstract fields such as image sequences
 and stereo patterns. 
@@ -197,7 +202,7 @@ and versions for a particular sequence and shot, we can do:
 
 
 
-### paths_from_entity()
+## paths_from_entity()
 
 Finds paths associated with a Shotgun entity.
 
@@ -209,7 +214,7 @@ Finds paths associated with a Shotgun entity.
 * `int` **entity_id** -- The Shotgun Entity id to look for.
 * **Returns:** a matching list of paths.
 
-### entity_from_path()
+## entity_from_path()
 
 Returns the Shotgun entity associated with a path.
 
@@ -228,7 +233,7 @@ Returns the Shotgun entity associated with a path.
 {'type': 'Project', 'id': 4, 'name': 'Demo Project'}
 ```
 
-### context_empty()
+## context_empty()
 
 Factory method that constructs an empty Context object.
 
@@ -240,7 +245,7 @@ Factory method that constructs an empty Context object.
 
 
 
-### context_from_path()
+## context_from_path()
 
 Factory method that constructs a context object from a path on disk.
 
@@ -258,7 +263,7 @@ Factory method that constructs a context object from a path on disk.
 
 
 
-### context_from_entity()
+## context_from_entity()
 
 Factory method that constructs a context object from a Shotgun entity. 
 
@@ -273,7 +278,7 @@ Factory method that constructs a context object from a Shotgun entity.
 
 
 
-### create_filesystem_structure()
+## create_filesystem_structure()
 
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
@@ -301,7 +306,7 @@ has been marked as being deferred in the configuration.
 
 
 
-### preview_filesystem_structure()
+## preview_filesystem_structure()
 
 Preview what folders the folder creation method would create on disk.
 
@@ -322,21 +327,21 @@ Preview what folders the folder creation method would create on disk.
 
 
 
-<a name="context"></a>
-## The Context Object
+# The Context Object
 
 
 The context method is used to collect a set of key fields describing the current Context.
-Typically this would be the current shot or asset that someone is working on.
+We sometimes refer to the context as the *current work area*. Typically this would be the 
+current shot or asset that someone is working on.
 
 Context objects are not constructed by hand but are fabricated by the methods
 `tank_obj.context_from_entity()` and `tank_obj.context_from_path()`.
 
-### tank property
+## tank property
 
 Returns the tank API object associated with this Context object.
 
-### project property
+## project property
 
 A property which holds the project associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
@@ -349,7 +354,7 @@ it is possible that the property is `None`.
 {'type': 'Project', 'id': 4, 'name': 'demo_project'}
 ```
 
-### entity property
+## entity property
 
 A property which holds the entity associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
@@ -362,7 +367,7 @@ it is possible that the property is `None`.
 {'type': 'Shot', 'id': 2, 'name': 'shot_010'}
 ```
     
-### step property
+## step property
 
 A property which holds the step associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
@@ -375,7 +380,7 @@ it is possible that the property is `None`.
 {'type': 'Step', 'id': 1, 'name': 'Client'}
 ```
 
-### task property
+## task property
 
 A property which holds the task associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
@@ -388,7 +393,7 @@ it is possible that the property is `None`.
 {'type': 'Task', 'id': 212, 'name': 'first_pass_lgt'}
 ```
 
-### user property
+## user property
 
 A property which holds the user associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
@@ -406,7 +411,7 @@ in Shotgun. If the match fails, the user is set to None.
 {'type': 'HumanUser', 'id': 23, 'name': 'Dirk Gently'}
 ```
 
-### additional_entities property
+## additional_entities property
 
 List of entities that are required to provide a full context in non-standard configurations.
 The "context_additional_entities" core hook gives the context construction code hints about
@@ -415,7 +420,7 @@ how this data should be populated.
 Returns a list of std shotgun link dictionaries. Will be an empty list in most cases.
 
 
-### entity_locations property
+## entity_locations property
 
 A property which holds a list of paths on disk which correspond to the entity which this context
 represents. If no folders have been created for this context yet, the value of this property will
@@ -429,7 +434,7 @@ be an empty list.
 ['/studio.08/demo_project/sequences/AAA/ABC']    
 ```
 
-### filesystem_locations property
+## filesystem_locations property
 
 A property which holds a list of paths on disk which correspond to this context.
 If no folders have been created for this context yet, the value of this property will
@@ -443,7 +448,7 @@ be an empty list.
 ['/studio.08/demo_project/sequences/AAA/ABC']    
 ```
 
-### shotgun_url property
+## shotgun_url property
 
 A property which holds the url that best correspond to this context.
 If the context is completely empty, the base url of the associated 
@@ -458,7 +463,7 @@ shotgun installation will be returned.
 ```
 
 
-### as_template_fields()
+## as_template_fields()
 
 Returns the context object as a dictionary of template fields. This is useful if you want to 
 use a Context object as part of a call to the Tank API. In order for the system to pass suitable
@@ -500,8 +505,7 @@ server.
 
 
 
-<a name="template"></a>
-## The Template Object
+# The Template Object
 Template objects represent patterns that can be used to move between field value pairs and resolved 
 strings (usually project related paths). These patterns come in two flavors, those resolving to paths 
 and those resolving to non-path strings and are defined in the template configuration file 
@@ -522,7 +526,7 @@ Configuration Documentation.
 
 ```
 
-### definition property
+## definition property
 The definition is the pattern on which the template is based. It will match the definition as seen in 
 the template configuration file with any aliased key names replacing their original names.
 
@@ -537,7 +541,7 @@ the template configuration file with any aliased key names replacing their origi
 
 ```
 
-### parent property
+## parent property
 The parent property returns a template representing the parent path of the current template. This
 is equivalent to creating a template on the fly from the parent directory path of the current template.
 This template is unnamed and may represent a pattern not directly defined for the project. Template 
@@ -558,7 +562,7 @@ strings do not represent paths and as such will always return `None` as a parent
 ```
 
 
-### keys property
+## keys property
 The keys property returns the keys used in this templates definition. It is in the form of a mapping of key
 names to [key objects](TemplateKey). 
 
@@ -577,7 +581,7 @@ names to [key objects](TemplateKey).
 {'name': <Tank StringKey name>, 'version': <Tank IntegerKey version>}
 ```
 
-### missing_keys()
+## missing_keys()
 The missing keys method return a list of key names of keys required by the template minus those passed to the method.
 
 `list` *Template*.**missing_keys**( `dict` **fields** )
@@ -602,7 +606,7 @@ The missing keys method return a list of key names of keys required by the templ
 ['version']
 ```
 
-### is_optional()
+## is_optional()
 Returns true if the given parameter is an optional part of the given template.
 
 `bool` *Template*.**is_optional**( `str` **key_name** )
@@ -626,7 +630,7 @@ False
 ```
 
 
-### apply_fields()
+## apply_fields()
 The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in 
 conjunction with the template pattern.
 
@@ -673,7 +677,7 @@ The following conversions are supported for sequence keys:
 ```
 
 
-### validate()
+## validate()
 The validate method take an input string and determines whether it can be mapped to the template pattern. 
 
 `bool` *Template*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
@@ -697,7 +701,7 @@ False
 ```
 
 
-### get_fields()
+## get_fields()
 The get_fields method returns a mapping of fields to values based on an input string. 
 
 `dict` *Template*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
@@ -720,8 +724,11 @@ The get_fields method returns a mapping of fields to values based on an input st
  'version': 3}
 ```
 
-<a name="templatekey"></a>
-## TemplateKey Object
+
+
+
+
+# The Template Key Object
 TemplateKeys are used by Template object to move between key values and resolved strings. The template keys 
 handle the manner in which this conversion should occur. Template keys come in three flavors: string, 
 integer, and sequence.
@@ -746,21 +753,21 @@ integer, and sequence.
 
 ```
 
-### name property
+## name property
 The name that the template will use to refer to the key.
 
-### default property
+## default property
 The value this key will use if no value is provided.
 
-### choices property
+## choices property
 A list of values that this key may use. Any value not in this list will be considered invalid.
 
-### is_abstract property
+## is_abstract property
 A boolean value indicating if this key is abstract. Abstract keys are typically used in conjunction
 with path elements which represent clusters of files, for example when you want to represent a 
 sequence of frames using a %04d syntax or a left and right eye using a %v syntax.
 
-### str_from_value()
+## str_from_value()
 Returns a string version of a value as appropriate for the key's type and settings.
 
 `str` *TemplateKey*.**str_from_value**( `str` **value**, `ignore_type` **bool** )
@@ -784,7 +791,7 @@ Returns a string version of a value as appropriate for the key's type and settin
 '0004'
 ```
 
-### value_from_str()
+## value_from_str()
 Validates and translates a string into an appropriate value for this key.
 
 `key type` *TemplateKey*.**value_from_str**( `str` **str_value** )
@@ -807,7 +814,7 @@ Validates and translates a string into an appropriate value for this key.
 4
 ```
 
-### validate()
+## validate()
 Test if a value is valid for this key.
 
 `bool` *TemplateKey*.**validate**( **value**, `list` **messages** )
@@ -838,14 +845,124 @@ False
 ```
 
 
+# The Hook Base Class
+
+Hooks are snippets of code that can be customized as part of the configuration. You can use
+hooks with the Core API (we call those *core hooks*) and with apps and engines. Hooks are a central
+concept in the configuration of Tank. A hook is like a configuration setting, but instead of 
+specifying a simple value, a piece of code represents the value. We use hooks whenever there is a
+need to expose code and allow it to be customized. Examples of when this is useful is Disk I/O, 
+launching of applications and permissions control. You can read more about how to use hooks here:
+
+LINKBOX_DOC:11:Administering Tank
+
+Hooks are implemented in a python file and they all derive from a `Hook` base class. 
+They all need to implement an `execute()` method which tank will call. The `execute` 
+method needs to match the argument signature required by Tank. The example below
+shows the *before register publish hook*, which is called just before Tank creates
+a publish in shotgun. The idea with this hook is that you can modify the data that gets
+created in Shotgun as part of the publish. For example, if you are using custom publish
+fields, these can be set here. The default implementation is a pass through which just 
+returns the same data dictionary that was passed to the hook: 
+
+```python
+from tank import Hook
+ 
+class BeforeRegisterPublish(Hook):
+    
+    def execute(self, shotgun_data, context, **kwargs):
+        """
+        Gets executed just before a new publish entity is created in Shotgun.
+        
+        :param shotgun_data: All the data which will be passed to the shotgun create call
+        :param context: The context of the publish
+        
+        :returns: return (potentially) modified data dictionary
+        """
+        
+        # default implementation is just a pass-through.
+        return shotgun_data
+```
+
+Note the `**kwargs` parameter - this is important for future compatibility! In the future, 
+additional arguments may be passed to the hook and if you don't want your hook to break, 
+make sure that you have a `**kwargs` parameter to consume such arguments.
+
+ 
+ 
+ 
+## parent property
+The parent object to the exeucting hook. This varies with the type of hook that is being 
+executed. For a hook that runs inside an app or an engine, the parent object will be the 
+app or engine instance. For core hooks, the parent object will be the API object.
+
+Note that if you need to access Shotgun inside your hook, you can do this by calling
+`self.parent.shotgun` since both Apps, Engines and the Core API has a `shotgun` property.
+
+## execute()
+Executes the actual hook logic. 
+
+*Hook*.**execute**( ... )
+
+This method will be called by the API when the hook is evaluated. Parameters passed depend on the
+hook. Return value depends on the hook. 
+
+ 
+ 
+## load_framework()
+Loads and returns a framework given an environment instance name. Note that this only
+works for app and engine hooks and not for core hooks.
+
+`framework_instance` *Hook*.**load_framework**( `str` **framework_instance_name**)
+
+**Parameters & Return Value** 
+* `str` **framework_instance_name** -- name of the framework, as defined in an environment config.
+
+* **Returns:** framework instance
+
+
+If you want to encapsulate functionality in reusable libraries, you can use Frameworks.
+Frameworks are just like Apps and Engines, but typically don't have a UI or any front facing
+functionality. Instead, they expose an interface that can be used by apps and engines.  
+
+Inside a hook you can use the method `Hook.load_framework()`, like this:
+
+```python
+
+class SomeHook(Hook):
+
+    def execute(self, **kwargs):
+
+        # first get a framework handle. This object is similar to an app or engine object
+        fw = self.load_framework("my-framework-v123")
+        # now just like with an app or an engine, if you want to access code in the python
+        # folder, you can do import_plugin
+        module = fw.import_module("some_module")
+```
+
+Note that you need to have the framework defined in your environment. The `my-framework-v123` 
+parameter passed to the `load_framework` method is the instance name of the framework in the 
+environment. For example, it could look like this:
+
+```yaml
+engines:
+  # all engine and app defs here...
+
+frameworks:
+  # define the pxm-framework that we are using in the hook
+  my-framework-v123:
+    location: {type: dev, path: /some/path}
+
+```
 
 
 
 
-<a name="util"></a>
+
+
 # Utility Functions
 
-### get_current_user()
+## get_current_user()
 Retrieves a shotgun user dict for the current user. Returns `None` if the 
 user is not found in shotgun. This method connects to shotgun.
 
@@ -878,7 +995,7 @@ Returns the following fields:
  'id': 39}
 ```
 
-### find_publish()
+## find_publish()
 Finds publishes in Shotgun given paths on disk.
 This method is similar to the find method in the Shotgun API,
 except that instead of an Entity type, a list of files is 
@@ -922,7 +1039,7 @@ is not returned in the dictionary.
 
 
 
-### create_event_log_entry()
+## create_event_log_entry()
 Creates an event log entry in Shotgun.
 
 `dict` *tank*.*util*.**create_event_log_entry**( `Tank` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
@@ -959,7 +1076,7 @@ Creates an event log entry in Shotgun.
 
 
 
-### register_publish()
+## register_publish()
 Creates a Tank Published File in Shotgun.
 
 `dict` *tank*.*util*.**register_publish**( `Tank` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
@@ -1035,7 +1152,7 @@ The above example shows a basic publish. In addition to the required parameters,
 common to supply at least a description and a Tank Type.
 
 
-### get_entity_type_display_name()
+## get_entity_type_display_name()
 Returns the display name for an entity type given its type name.
 For example, if a custom entity is named "Workspace" in the 
 Shotgun preferences, but is addressed as `CustomEntity03` in the 
