@@ -8,6 +8,7 @@ Folder creation tweaks, misc. functions.
 * Added logic to support the new publish types when publishing with tank
 * The Tank command now supports custom entities
 * The Tank (bash) command now supports cygwin
+* Fixed a bug where settings of type `shotgun_query` would not resolve correctly.
 
 
 # v0.13.22
