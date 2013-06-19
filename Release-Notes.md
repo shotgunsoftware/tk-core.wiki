@@ -1,14 +1,17 @@
 This page holds the release Notes for the Tank Core API.
 
 # v0.13.23
-Folder creation tweaks, misc. functions.
+Folder creation tweaks, misc. functions and bug fixes.
 
 * It is now possible to create a task folder under a step folder in the folder schema.
 * A new core hook has been added that runs at pipeline configuration init.
-* Added logic to support the new publish types when publishing with tank
-* The Tank command now supports custom entities
-* The Tank (bash) command now supports cygwin
+* Added logic to support the new publish types when publishing.
+* The Tank command now supports custom entities.
+* The Tank (bash) command now supports cygwin and msys.
 * Fixed a bug where settings of type `shotgun_query` would not resolve correctly.
+* Configuration and API now allows for multiple Shotgun users when connecting to Shotgun.
+* Fixed a bug in the engine base class which would cause errors not to be written on engines
+  which do not implement any error handling at all. 
 
 
 # v0.13.22
