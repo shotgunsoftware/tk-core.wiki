@@ -1,4 +1,4 @@
-Warmly welcome to the Tank API Reference Documentation! We have split the documentation in a handful of sections,
+Warmly welcome to the API Reference Documentation! We have split the documentation in a handful of sections,
 which are all shown below. Each of the sections below is a longer document that you can read, print, 
 browse or search through. As always, if you have any questions, do not hesitate to drop us a line
 on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.com</a>.
@@ -13,7 +13,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h4><a href='Tank-API-Reference'>Tank Core API Reference</a></h4>
+<h4><a href='Tank-API-Reference'>Core API Reference</a></h4>
 <p>A reference of the core part of the Tank APIs.</p>
 </td>
 </tr>
@@ -25,7 +25,7 @@ on <a href="mailto:tanksupport@shotgunsoftware.com">tanksupport@shotgunsoftware.
 </a>
 </td>
 <td>
-<h4><a href='Tank-API-App-Platform-Reference'>Tank App Platform API Reference</a></h4>
+<h4><a href='Tank-API-App-Platform-Reference'>App Platform API Reference</a></h4>
 <p>APIs needed when you develop engines, apps or frameworks.</p>
 </td>
 </tr>
