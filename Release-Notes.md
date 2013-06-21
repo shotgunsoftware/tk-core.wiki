@@ -1,5 +1,15 @@
 This page holds the release Notes for the Tank Core API.
 
+# v0.13.24
+Minor bug fixes.
+
+* It is now possible to run the Core API with a storage pointing at a server
+  mapped as a UNC handle (`\\server`) and each project being represented by a
+  UNC share (`\\server\share`).
+* When new projects are created, empty folders now contain placeholder files. 
+  This is to help SCMs such as Perforce and Git to be able to manage Configurations
+  easily.
+
 # v0.13.23
 Folder creation tweaks, misc. functions and bug fixes.
 

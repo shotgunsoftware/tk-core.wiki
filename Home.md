@@ -1,4 +1,4 @@
-Welcome to the Tank Core API Documentation!
+Welcome to the Core API Documentation!
 
 # Documentation
 For documentation, check out the [[Documentation]] page. 
