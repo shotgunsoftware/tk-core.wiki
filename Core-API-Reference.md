@@ -13,7 +13,7 @@ identify the key sections in a path and how to access Shotgun.
 
 Factory method that constructs and returns a Sgtk API object from a path on disk.
 
-`Sgtk` *sgtk*.**sgtk_from_path**( `str` **path** )
+`Sgtk` sgtk.sgtk_from_path( `str` **path** )
 
 **Parameters & Return Value** 
 
@@ -27,7 +27,7 @@ Factory method that constructs and returns a Sgtk API object from a path on disk
 
 Factory method that constructs and returns a Sgtk API object from a Shotgun object.
 
-`Sgtk` *sgtk*.**sgtk_from_path**( `str` **entity_type**, `int` **entity_id** )
+`Sgtk` sgtk.sgtk_from_path( `str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
@@ -82,7 +82,7 @@ if no documentation exists.
 
 Attempts to resolve a file system path into a `Template` object. 
 
-`Template` *sgtk_api_obj*.**template_from_path**( `string` **input_path** )
+`Template` sgtk_api_obj.template_from_path( `string` **input_path** )
 
 **Parameters & Return Value** 
 
@@ -111,7 +111,7 @@ original file.
 
 Note: The result is not ordered in any particular way.
 
-`list` *sgtk_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+`list` sgtk_api_obj.paths_from_template( `Template` **template**, `dict` **fields**, `list` **skip_keys** = None )
 
 
 **Example**
@@ -165,7 +165,7 @@ Sequence fields are abstract by default.
 
 Note: The result is not ordered in any particular way.
 
-`list` *sgtk_api_obj*.**abstract_paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+`list` sgtk_api_obj.abstract_paths_from_template( `Template` **template**, `dict` **fields**, `list` **skip_keys** = None )
 
 
 **Example**
@@ -206,7 +206,7 @@ and versions for a particular sequence and shot, we can do:
 
 Finds paths associated with a Shotgun entity.
 
-`list` *sgtk_api_obj*.**paths_from_entity**(`str` **entity_type**, `int` **entity_id**)
+`list` sgtk_api_obj.paths_from_entity( `str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
@@ -218,7 +218,7 @@ Finds paths associated with a Shotgun entity.
 
 Returns the Shotgun entity associated with a path.
 
-`list` *sgtk_api_obj*.**entity_from_path**(`str` **path**)
+`list` sgtk_api_obj.entity_from_path( `str` **path** )
 
 **Parameters & Return Value** 
 
@@ -237,7 +237,7 @@ Returns the Shotgun entity associated with a path.
 
 Factory method that constructs an empty Context object.
 
-`Context` *sgtk_api_obj*.**context_empty()**
+`Context` sgtk_api_obj.context_empty()
 
 **Parameters & Return Value** 
 
@@ -249,7 +249,7 @@ Factory method that constructs an empty Context object.
 
 Factory method that constructs a context object from a path on disk.
 
-`Context` *sgtk_api_obj*.**context_empty**(`str` **path**, `Context` **previous_context**=None)
+`Context` sgtk_api_obj.context_from_path( `str` **path**, `Context` **previous_context** = None )
 
 **Parameters & Return Value** 
 
@@ -267,7 +267,7 @@ Factory method that constructs a context object from a path on disk.
 
 Factory method that constructs a context object from a Shotgun entity. 
 
-`Context` *sgtk_api_obj*.**context_empty**(`str` **entity_type**, `int` **entity_id**)
+`Context` sgtk_api_obj.context_empty(`str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
@@ -283,7 +283,7 @@ Factory method that constructs a context object from a Shotgun entity.
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
 
-`int` *sgtk_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
+`int` sgtk_api_obj.create_filesystem_structure( `str` **entity_type**, `int` **entity_id**, `str` **engine** = None )
 
 It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. 
 Typically, the primary pass is used to create the high level folder structure and the deferred 
@@ -310,7 +310,7 @@ has been marked as being deferred in the configuration.
 
 Preview what folders the folder creation method would create on disk.
 
-`int` *sgtk_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
+`int` sgtk_api_obj.preview_filesystem_structure( `str` **entity_type**, `int` **entity_id**, `str` **engine** = None )
 
 **Parameters & Return Value** 
 
@@ -472,7 +472,7 @@ to this method. The values are derived from existing paths on disk, or in the ca
 with `shotgun_entity_type` and `shotgun_entity_field` settings, direct queries to the Shotgun
 server.
 
-`dict` **as_template_fields**( `Template` **template_obj** )
+`dict` context_obj.as_template_fields( `Template` **template_obj** )
 
 **Parameters & Return Value** 
 
@@ -584,7 +584,7 @@ names to TemplateKey objects.
 ## missing_keys()
 The missing keys method return a list of key names of keys required by the template minus those passed to the method.
 
-`list` *Template*.**missing_keys**( `dict` **fields** )
+`list` template_obj.missing_keys( `dict` **fields** )
 
 **Parameters & Return Value** 
 
@@ -609,7 +609,7 @@ The missing keys method return a list of key names of keys required by the templ
 ## is_optional()
 Returns true if the given parameter is an optional part of the given template.
 
-`bool` *Template*.**is_optional**( `str` **key_name** )
+`bool` template_obj.is_optional( `str` **key_name** )
 
 **Parameters & Return Value** 
 
@@ -634,7 +634,7 @@ False
 The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in 
 conjunction with the template pattern.
 
-`str` *Template*.**apply_fields**( `dict` **fields** )
+`str` template_obj.apply_fields( `dict` **fields** )
 
 **Parameters & Return Value** 
 
@@ -680,7 +680,7 @@ The following conversions are supported for sequence keys:
 ## validate()
 The validate method take an input string and determines whether it can be mapped to the template pattern. 
 
-`bool` *Template*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
+`bool` template_obj.validate( `str` **path**, `dict` **fields**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
 * `str` **path** - The string to validate.
@@ -704,7 +704,7 @@ False
 ## get_fields()
 The get_fields method returns a mapping of fields to values based on an input string. 
 
-`dict` *Template*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
+`dict` template_obj.get_fields( `str` **input_path**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
 * `str` **input_path** - The path from which to extract field values.
@@ -770,7 +770,7 @@ sequence of frames using a %04d syntax or a left and right eye using a %v syntax
 ## str_from_value()
 Returns a string version of a value as appropriate for the key's type and settings.
 
-`str` *TemplateKey*.**str_from_value**( `str` **value**, `ignore_type` **bool** )
+`str` template_key_obj.str_from_value( `str` **value**, `ignore_type` **bool** )
 
 **Parameters and Return Value**
 * **value** - The value to turn into a string. If not supplied the key's default value will be used.
@@ -794,7 +794,7 @@ Returns a string version of a value as appropriate for the key's type and settin
 ## value_from_str()
 Validates and translates a string into an appropriate value for this key.
 
-`key type` *TemplateKey*.**value_from_str**( `str` **str_value** )
+`key type` template_key_obj.value_from_str( `str` **str_value** )
 
 **Parameters and Return Value**
 * `str` **str_value** - The string to translate.
@@ -817,7 +817,7 @@ Validates and translates a string into an appropriate value for this key.
 ## validate()
 Test if a value is valid for this key.
 
-`bool` *TemplateKey*.**validate**( **value**, `list` **messages** )
+`bool` template_key_obj.validate( **value**, `list` **messages** )
 
 **Parameters and Return Value**
 * **value** - Value to test.
@@ -902,7 +902,7 @@ Note that if you need to access Shotgun inside your hook, you can do this by cal
 ## execute()
 Executes the actual hook logic. 
 
-*Hook*.**execute**( ... )
+hook_obj.execute( ... )
 
 This method will be called by the API when the hook is evaluated. Parameters passed depend on the
 hook. Return value depends on the hook. 
@@ -913,7 +913,7 @@ hook. Return value depends on the hook.
 Loads and returns a framework given an environment instance name. Note that this only
 works for app and engine hooks and not for core hooks.
 
-`framework_instance` *Hook*.**load_framework**( `str` **framework_instance_name**)
+`framework_instance` hook_obj.load_framework( `str` **framework_instance_name** )
 
 **Parameters & Return Value** 
 * `str` **framework_instance_name** - name of the framework, as defined in an environment config.
@@ -976,7 +976,7 @@ Returns the following fields:
 * login
 
 
-`dict` *sgtk.util*.**get_current_user**(`Sgtk` **tk** )
+`dict` sgtk.util.get_current_user( `Sgtk` **tk** )
 
 **Parameters and Return Value**
 * `Sgtk` **tk** - Sgtk API Instance.
@@ -1020,7 +1020,7 @@ a standard shotgun query result dictionary, for example:
 Fields that are not found, or filtered out by the filters parameter,
 is not returned in the dictionary.
 
-`dict` *sgtk*.*util*.**find_publish**( `Sgtk` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
+`dict` sgtk.util.find_publish( `Sgtk` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
 
 **Parameters and Return Value**
 * `Sgtk` **tk** - Sgtk API Instance
@@ -1042,7 +1042,7 @@ is not returned in the dictionary.
 ## create_event_log_entry()
 Creates an event log entry in Shotgun.
 
-`dict` *sgtk*.*util*.**create_event_log_entry**( `Sgtk` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
+`dict` sgtk.util.create_event_log_entry( `Sgtk` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
 
 **Required Parameters**
 * `Sgtk` **tk** - a Sgtk API instance
@@ -1079,7 +1079,7 @@ Creates an event log entry in Shotgun.
 ## register_publish()
 Creates a Published File in Shotgun.
 
-`dict` *sgtk*.*util*.**register_publish**( `Sgtk` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
+`dict` sgtk.util.register_publish( `Sgtk` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, **\*\*kwargs** )
 
 **Required Parameters**
 * `Sgtk` **tk** - a Sgtk API instance
@@ -1159,7 +1159,7 @@ Shotgun preferences, but is addressed as `CustomEntity03` in the
 Shotgun API, this method will resolve 
 CustomEntity03 -> Workspace.
 
-`str` *sgtk.util*.**get_entity_type_display_name**(`Sgtk` **tk**, `str` **entity_type_code** )
+`str` sgtk.util.get_entity_type_display_name( `Sgtk` **tk**, `str` **entity_type_code** )
 
 **Parameters and Return Value**
 * `Sgtk` **tk** - Sgtk API Instance.
