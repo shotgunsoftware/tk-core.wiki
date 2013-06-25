@@ -4,8 +4,8 @@ browse or search through. As always, if you have any questions, do not hesitate 
 on <a href="mailto:sgtksupport@shotgunsoftware.com">sgtksupport@shotgunsoftware.com</a>.
 
 
-- Core API Reference: [[Tank-API-Reference]]
-- Platform API Reference: [[Tank-API-App-Platform-Reference]]
+- Core API Reference: [[Core-API-Reference]]
+- Platform API Reference: [[Platform-API-Reference]]
 - File System Confgiuration: [[File-System-Configuration]]
 - Environment Configuration: [[Environment-Configuration]]
 
