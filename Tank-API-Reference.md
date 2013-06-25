@@ -1,7 +1,7 @@
 # Introduction 
 
 Welcome to the Core API documentation! This part of the documentation covers the part of the 
-API that deals with the core part of tank, for example file system manipulation, how to 
+API that deals with the core part of Sgtk, for example file system manipulation, how to 
 identify the key sections in a path and how to access Shotgun.
 
 
@@ -9,41 +9,41 @@ identify the key sections in a path and how to access Shotgun.
 
 # Creating an API Instance
 
-## tank.tank_from_path()
+## sgtk.sgtk_from_path()
 
-Factory method that constructs and returns a Tank API object from a path on disk.
+Factory method that constructs and returns a Sgtk API object from a path on disk.
 
-`Tank` *tank*.**tank_from_path**( `str` **path** )
+`Sgtk` *sgtk*.**sgtk_from_path**( `str` **path** )
 
 **Parameters & Return Value** 
 
-* `str` **path** - A path for which we want to retrieve a suitable Tank API object.
+* `str` **path** - A path for which we want to retrieve a suitable Sgtk API object.
   Typically this is the project path, but it can be also be a path that goes deeper
   into the file system, alternatively points to an entirely different file tree or 
   drive in the case of multiple roots being associated with the project.
-* **Returns:** Tank API Object. 
+* **Returns:** Sgtk API Object. 
 
-## tank.tank_from_entity()
+## sgtk.sgtk_from_entity()
 
-Factory method that constructs and returns a Tank API object from a Shotgun object.
+Factory method that constructs and returns a Sgtk API object from a Shotgun object.
 
-`Tank` *tank*.**tank_from_path**( `str` **entity_type**, `int` **entity_id** )
+`Sgtk` *sgtk*.**sgtk_from_path**( `str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
 * `str` **entity_type** - A Shotgun entity type.
 * `int` **entity_id** - A Shotgun entity id.
-* **Returns:** Tank API Object. 
+* **Returns:** Sgtk API Object. 
 
 
 
 
 
-# The Tank API Instance Object
+# The Sgtk API Instance Object
 
-The Tank object is the main object in the Tank API and the starting point for all operations.
-You don't instantiate it via its constructor, but instead use the **tank_from_path()** factory method
-to create a Tank object.
+The Sgtk object is the main object in the Sgtk API and the starting point for all operations.
+You don't instantiate it via its constructor, but instead use the **sgtk_from_path()** factory method
+to create a Sgtk object.
 
 ## roots property
 
@@ -63,11 +63,11 @@ Path to the primary root directory for a project.
 ## shotgun property
 
 A Shotgun API Handle that is connected to the shotgun server 
-associated with this Tank API instance.
+associated with this Sgtk API instance.
 
 ## version property
 
-The version of the tank Core API (e.g. 'v0.2.3').
+The version of the Sgtk Core API (e.g. 'v0.2.3').
 
 ## documentation_url property
 
@@ -82,7 +82,7 @@ if no documentation exists.
 
 Attempts to resolve a file system path into a `Template` object. 
 
-`Template` *tank_api_obj*.**template_from_path**( `string` **input_path** )
+`Template` *sgtk_api_obj*.**template_from_path**( `string` **input_path** )
 
 **Parameters & Return Value** 
 
@@ -93,10 +93,10 @@ Attempts to resolve a file system path into a `Template` object.
 **Example**
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> tk.template_from_path("/studio/my_proj/assets/Car/Anim/work")
-<Tank Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
+<Sgtk Template maya_asset_project: assets/%(Asset)s/%(Step)s/work>
 ```
 
 ## paths_from_template()
@@ -111,7 +111,7 @@ original file.
 
 Note: The result is not ordered in any particular way.
 
-`list` *tank_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+`list` *sgtk_api_obj*.**paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
 
 **Example**
@@ -119,8 +119,8 @@ Note: The result is not ordered in any particular way.
 Imagine you have a template `maya_work: sequences/{Sequence}/{Shot}/work/{name}.v{version}.ma`
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/my_proj")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/my_proj")    
 >>> maya_work = tk.templates["maya_work"]
 ```
 
@@ -128,7 +128,7 @@ All fields that you don't specify will be searched for. So if we want to search 
 and versions for a particular sequence and shot, we can do:
 
 ```python
->>> import tank
+>>> import sgtk
 >>> tk.paths_from_template(maya_work, {"Sequence": "AAA", "Shot": "001"})
 /studio/my_proj/sequences/AAA/001/work/background.v001.ma
 /studio/my_proj/sequences/AAA/001/work/background.v002.ma
@@ -165,7 +165,7 @@ Sequence fields are abstract by default.
 
 Note: The result is not ordered in any particular way.
 
-`list` *tank_api_obj*.**abstract_paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
+`list` *sgtk_api_obj*.**abstract_paths_from_template**(`Template` **template**, `dict` **fields**, `list` **skip_keys**=None)
 
 
 **Example**
@@ -173,8 +173,8 @@ Note: The result is not ordered in any particular way.
 Imagine you have a template `render: sequences/{Sequence}/{Shot}/images/{eye}/{name}.{SEQ}.exr`
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/my_proj")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/my_proj")    
 >>> render = tk.templates["render"]
 ```
 
@@ -182,7 +182,7 @@ All fields that you don't specify will be searched for. So if we want to search 
 and versions for a particular sequence and shot, we can do:
 
 ```python
->>> import tank
+>>> import sgtk
 >>> tk.abstract_paths_from_template(maya_work, {"Sequence": "AAA", "Shot": "001"})
 /studio/my_proj/sequences/AAA/001/images/%V/render_1.%04d.exr
 /studio/my_proj/sequences/AAA/001/images/%V/render_2.%04d.exr
@@ -206,7 +206,7 @@ and versions for a particular sequence and shot, we can do:
 
 Finds paths associated with a Shotgun entity.
 
-`list` *tank_api_obj*.**paths_from_entity**(`str` **entity_type**, `int` **entity_id**)
+`list` *sgtk_api_obj*.**paths_from_entity**(`str` **entity_type**, `int` **entity_id**)
 
 **Parameters & Return Value** 
 
@@ -218,7 +218,7 @@ Finds paths associated with a Shotgun entity.
 
 Returns the Shotgun entity associated with a path.
 
-`list` *tank_api_obj*.**entity_from_path**(`str` **path**)
+`list` *sgtk_api_obj*.**entity_from_path**(`str` **path**)
 
 **Parameters & Return Value** 
 
@@ -229,7 +229,7 @@ Returns the Shotgun entity associated with a path.
 **Example**
 
 ```python
->>> tank_object.entity_from_path("/studio/demo_project")
+>>> tk.entity_from_path("/studio/demo_project")
 {'type': 'Project', 'id': 4, 'name': 'Demo Project'}
 ```
 
@@ -237,11 +237,11 @@ Returns the Shotgun entity associated with a path.
 
 Factory method that constructs an empty Context object.
 
-`Context` *tank_api_obj*.**context_empty()**
+`Context` *sgtk_api_obj*.**context_empty()**
 
 **Parameters & Return Value** 
 
-* **Returns:** a [Context](#context) object.
+* **Returns:** a Context object.
 
 
 
@@ -249,13 +249,13 @@ Factory method that constructs an empty Context object.
 
 Factory method that constructs a context object from a path on disk.
 
-`Context` *tank_api_obj*.**context_empty**(`str` **path**, `Context` **previous_context**=None)
+`Context` *sgtk_api_obj*.**context_empty**(`str` **path**, `Context` **previous_context**=None)
 
 **Parameters & Return Value** 
 
 * `str` **path** -- Path to a file or a folder for which we want to create a Context.
 * `Context` **previous_context** (Optional) -- You can pass in a previous context object to this
-  method, in which case Tank will try to populate the new context both based on the path and on
+  method, in which case Sgtk will try to populate the new context both based on the path and on
   the previous context -- if, for example, the previous context contains a Task and the specified
   path maps to the same entity as the previous context, the task will automatically be carried 
   across from the previous context to the new one.
@@ -267,7 +267,7 @@ Factory method that constructs a context object from a path on disk.
 
 Factory method that constructs a context object from a Shotgun entity. 
 
-`Context` *tank_api_obj*.**context_empty**(`str` **entity_type**, `int` **entity_id**)
+`Context` *sgtk_api_obj*.**context_empty**(`str` **entity_type**, `int` **entity_id**)
 
 **Parameters & Return Value** 
 
@@ -283,7 +283,7 @@ Factory method that constructs a context object from a Shotgun entity.
 Create folders and associated data on disk to reflect branches in the project tree
 related to a specific entity.
 
-`int` *tank_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
+`int` *sgtk_api_obj*.**create_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
 
 It is possible to set up folder creation so that it happens in two passes - a primary pass and a deferred pass. 
 Typically, the primary pass is used to create the high level folder structure and the deferred 
@@ -310,7 +310,7 @@ has been marked as being deferred in the configuration.
 
 Preview what folders the folder creation method would create on disk.
 
-`int` *tank_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
+`int` *sgtk_api_obj*.**preview_filesystem_structure**(`str` **entity_type**, `int` **entity_id**, `str` **engine** = None)
 
 **Parameters & Return Value** 
 
@@ -335,11 +335,11 @@ We sometimes refer to the context as the *current work area*. Typically this wou
 current shot or asset that someone is working on.
 
 Context objects are not constructed by hand but are fabricated by the methods
-`tank_obj.context_from_entity()` and `tank_obj.context_from_path()`.
+`tk.context_from_entity()` and `tk.context_from_path()`.
 
-## tank property
+## sgtk property
 
-Returns the tank API object associated with this Context object.
+Returns the Sgtk API object associated with this Context object.
 
 ## project property
 
@@ -347,8 +347,8 @@ A property which holds the project associated with this context. If the context 
 it is possible that the property is `None`.
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
 >>> ctx.project
 {'type': 'Project', 'id': 4, 'name': 'demo_project'}
@@ -360,8 +360,8 @@ A property which holds the entity associated with this context. If the context i
 it is possible that the property is `None`.
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
 >>> ctx.entity
 {'type': 'Shot', 'id': 2, 'name': 'shot_010'}
@@ -373,8 +373,8 @@ A property which holds the step associated with this context. If the context is 
 it is possible that the property is `None`.
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
 >>> ctx.step
 {'type': 'Step', 'id': 1, 'name': 'Client'}
@@ -386,8 +386,8 @@ A property which holds the task associated with this context. If the context is 
 it is possible that the property is `None`.
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/first_pass_lgt/work")
 >>> ctx.task
 {'type': 'Task', 'id': 212, 'name': 'first_pass_lgt'}
@@ -400,12 +400,12 @@ it is possible that the property is `None`.
 
 The user property is a bit special -- either it represents a user value that was baked into a 
 template path upon folder creation, or it represents the current user. The current user will
-only be correctly resolved if Tank is able to match the user's login against a login record
+only be correctly resolved if Sgtk is able to match the user's login against a login record
 in Shotgun. If the match fails, the user is set to None.
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/dirk.gently/work")
 >>> ctx.user
 {'type': 'HumanUser', 'id': 23, 'name': 'Dirk Gently'}
@@ -427,8 +427,8 @@ represents. If no folders have been created for this context yet, the value of t
 be an empty list. 
     
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_entity("Task", 8)
 >>> ctx.entity_locations
 ['/studio.08/demo_project/sequences/AAA/ABC']    
@@ -441,8 +441,8 @@ If no folders have been created for this context yet, the value of this property
 be an empty list. 
     
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_entity("Task", 8)
 >>> ctx.filesystem_locations
 ['/studio.08/demo_project/sequences/AAA/ABC']    
@@ -455,8 +455,8 @@ If the context is completely empty, the base url of the associated
 shotgun installation will be returned.
     
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_entity("Task", 8)
 >>> ctx.shotgun_url
 'https://mystudio.shotgunstudio.com/detail/Task/8'    
@@ -466,7 +466,7 @@ shotgun installation will be returned.
 ## as_template_fields()
 
 Returns the context object as a dictionary of template fields. This is useful if you want to 
-use a Context object as part of a call to the Tank API. In order for the system to pass suitable
+use a Context object as part of a call to the Sgtk API. In order for the system to pass suitable
 values, you need to pass the template you intend to use the data with as a parameter 
 to this method. The values are derived from existing paths on disk, or in the case of keys
 with `shotgun_entity_type` and `shotgun_entity_field` settings, direct queries to the Shotgun
@@ -483,8 +483,8 @@ server.
 **Example**
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/work")
 >>> 
 >>> templ = tk.templates["maya_publish_file"]
@@ -514,15 +514,15 @@ Configuration Documentation.
 **Example**
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> template_path = tk.templates['maya_shot_publish']
 >>> template_path
-<Tank TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
+<Sgtk TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
 
 >>> template_str = tk.templates['maya_publish_name']
 >>> template_str
-<Tank TemplateString maya_publish_name: Maya Scene {name}, v{version}>
+<Sgtk TemplateString maya_publish_name: Maya Scene {name}, v{version}>
 
 ```
 
@@ -552,10 +552,10 @@ strings do not represent paths and as such will always return `None` as a parent
 
 ```python
 >>> template_path
-<Tank TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
+<Sgtk TemplatePath maya_shot_publish: sequences/{Sequence}/{Shot}/{Step}/publish/{name}.v{version}.ma>
 
 >>> template_path.parent
-<Tank TemplatePath sequences/{Sequence}/{Shot}/{Step}/publish>
+<Sgtk TemplatePath sequences/{Sequence}/{Shot}/{Step}/publish>
 
 >>> template_str.parent
 
@@ -571,14 +571,14 @@ names to [key objects](TemplateKey).
 ```python
 >>> template_path
 >>> template_path.keys
-{'Sequence': <Tank StringKey Sequence>,
- 'Shot': <Tank StringKey Shot>,
- 'Step': <Tank StringKey Step>,
- 'name': <Tank StringKey name>,
- 'version': <Tank IntegerKey version>}
+{'Sequence': <Sgtk StringKey Sequence>,
+ 'Shot': <Sgtk StringKey Shot>,
+ 'Step': <Sgtk StringKey Step>,
+ 'name': <Sgtk StringKey name>,
+ 'version': <Sgtk IntegerKey version>}
 
 >>> template_str.keys
-{'name': <Tank StringKey name>, 'version': <Tank IntegerKey version>}
+{'name': <Sgtk StringKey name>, 'version': <Sgtk IntegerKey version>}
 ```
 
 ## missing_keys()
@@ -595,7 +595,7 @@ The missing keys method return a list of key names of keys required by the templ
 
 ```python
 >>> template_str.keys
-{'name': <Tank StringKey name>, 'version': <Tank IntegerKey version>}
+{'name': <Sgtk StringKey name>, 'version': <Sgtk IntegerKey version>}
 
 >>> fields = {"Shot":"shot 1", "name": "henry"}
 
@@ -620,7 +620,7 @@ Returns true if the given parameter is an optional part of the given template.
 
 ```python
 >>> template
-<Tank TemplatePath max_asset_work: assets/{sg_asset_type}/{Asset}/{Step}/work/3dsmax/[{name}].v{version}.max>
+<Sgtk TemplatePath max_asset_work: assets/{sg_asset_type}/{Asset}/{Step}/work/3dsmax/[{name}].v{version}.max>
 
 >>> template.is_optional("name")
 True
@@ -649,12 +649,12 @@ With image sequences, there are many ways of representing a set of images. Diffe
 use different representations, so it is often necessary to be able to extract image sequences
 on a particular format so that it works with a particular application environment.
 
-In Tank, this can be done using a special FORMAT directive. This format directive only works with 
+In Sgtk, this can be done using a special FORMAT directive. This format directive only works with 
 abstract image sequence fields and supports a number of different formats. For example, an app
 may need to reconstruct a path, but the app doesn't know if the user has configured the input paths
 to use eight zero padded paths or four zero padded paths. However, the app runs in Nuke, so it needs
 path on the form `%04d` (for four zero padded paths). In order to get the correct padding, pass 
-`FORMAT: %d` and Tank will format this with the correct padding. 
+`FORMAT: %d` and Sgtk will format this with the correct padding. 
 
 The following conversions are supported for sequence keys:
  
@@ -670,7 +670,7 @@ The following conversions are supported for sequence keys:
 >>> fields = {"Sequence":"seq_1", "Shot":"shot_2", "Step":"comp", "name":"henry", "version":3}
 
 >>> template_path.apply_fields(fields)
-'/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+'/studio_root/sgtk/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 
 >>> template_str.apply_fields(fields)
 'Maya Scene henry, v003'
@@ -691,11 +691,11 @@ The validate method take an input string and determines whether it can be mapped
 **Example**
 
 ```python
->>> good_path = '/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> good_path = '/studio_root/sgtk/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.validate(good_path)
 True
 
->>> bad_path = '/studio_root/tank/demo_project_1/shot_2/comp/publish/henry.v003.ma'
+>>> bad_path = '/studio_root/sgtk/demo_project_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.validate(bad_path)
 False
 ```
@@ -714,7 +714,7 @@ The get_fields method returns a mapping of fields to values based on an input st
 **Example**
 
 ```python
->>> input_path = '/studio_root/tank/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> input_path = '/studio_root/sgtk/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
 >>> template_path.get_fields(input_path)
 
 {'Sequence': 'seq_1',
@@ -736,20 +736,20 @@ integer, and sequence.
 **Example**
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio.08/demo_project")
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
 >>> template_path = tk.templates['nuke_asset_render']
 >>> str_key = template_path.keys['Asset']
 >>> str_key
-<Tank StringKey Asset>
+<Sgtk StringKey Asset>
 
 >>> int_key = template_path.keys['height']
 >>> int_key
-<Tank IntegerKey height>
+<Sgtk IntegerKey height>
 
 >>> seq_key = template_path.keys['frame']
 >>> seq_key
-<Tank SequenceKey frame>
+<Sgtk SequenceKey frame>
 
 ```
 
@@ -849,24 +849,24 @@ False
 
 Hooks are snippets of code that can be customized as part of the configuration. You can use
 hooks with the Core API (we call those *core hooks*) and with apps and engines. Hooks are a central
-concept in the configuration of Tank. A hook is like a configuration setting, but instead of 
+concept in the configuration of Sgtk. A hook is like a configuration setting, but instead of 
 specifying a simple value, a piece of code represents the value. We use hooks whenever there is a
 need to expose code and allow it to be customized. Examples of when this is useful is Disk I/O, 
 launching of applications and permissions control. You can read more about how to use hooks here:
 
-LINKBOX_DOC:11:Administering Tank
+LINKBOX_DOC:11:Administering the Shotgun Pipeline Toolkit
 
 Hooks are implemented in a python file and they all derive from a `Hook` base class. 
-They all need to implement an `execute()` method which tank will call. The `execute` 
-method needs to match the argument signature required by Tank. The example below
-shows the *before register publish hook*, which is called just before Tank creates
+They all need to implement an `execute()` method which Sgtk will call. The `execute` 
+method needs to match the argument signature required by Sgtk. The example below
+shows the *before register publish hook*, which is called just before Sgtk creates
 a publish in shotgun. The idea with this hook is that you can modify the data that gets
 created in Shotgun as part of the publish. For example, if you are using custom publish
 fields, these can be set here. The default implementation is a pass through which just 
 returns the same data dictionary that was passed to the hook: 
 
 ```python
-from tank import Hook
+from sgtk import Hook
  
 class BeforeRegisterPublish(Hook):
     
@@ -976,21 +976,21 @@ Returns the following fields:
 * login
 
 
-`dict` *tank.util*.**get_current_user**(`Tank` **tk** )
+`dict` *sgtk.util*.**get_current_user**(`Sgtk` **tk** )
 
 **Parameters and Return Value**
-* `Tank` **tk** -- Tank API Instance.
+* `Sgtk` **tk** -- Sgtk API Instance.
 * **Returns:**  Dictionary of user data.
 
 **Example**
 
 ```python
->>> tank.util.get_current_user(tk)
+>>> sgtk.util.get_current_user(tk)
 
-{'name': 'Tank Platform', 
+{'name': 'John Snow', 
  'image': 'http://some_url/files/0000/0000/0482/232/image.jpg', 
- 'email': 'tank.platform@shotgunsoftware.com', 
- 'login': 'tank', 
+ 'email': 'john.snow@shotgunsoftware.com', 
+ 'login': 'jsnow', 
  'type': 'HumanUser', 
  'id': 39}
 ```
@@ -1020,10 +1020,10 @@ a standard shotgun query result dictionary, for example:
 Fields that are not found, or filtered out by the filters parameter,
 is not returned in the dictionary.
 
-`dict` *tank*.*util*.**find_publish**( `Tank` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
+`dict` *sgtk*.*util*.**find_publish**( `Sgtk` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
 
 **Parameters and Return Value**
-* `Tank` **tk** -- Tank API Instance
+* `Sgtk` **tk** -- Sgtk API Instance
 * `list` **list_of_paths** -- List of full paths for which information should be retrieved
 * `list` **filters** -- Optional list of shotgun filters to apply.
 * `list` **fields** --  Optional list of fields from the matched entities to
@@ -1033,7 +1033,7 @@ is not returned in the dictionary.
 **Example**
 ```python
 >>> pub_path = '/studio_root/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'
->>> tank.util.find_publish(tk, [pub_path])
+>>> sgtk.util.find_publish(tk, [pub_path])
 {'/studio_root/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma': {'id': 1, 'type': 'TankPublishedFile'}}
 ```
 
@@ -1042,10 +1042,10 @@ is not returned in the dictionary.
 ## create_event_log_entry()
 Creates an event log entry in Shotgun.
 
-`dict` *tank*.*util*.**create_event_log_entry**( `Tank` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
+`dict` *sgtk*.*util*.**create_event_log_entry**( `Sgtk` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
 
 **Required Parameters**
-* `Tank` **tk** -- a Tank API instance
+* `Sgtk` **tk** -- a Sgtk API instance
 * `Context` **context** -- the context we want to associate with the event log entry
 * `str` **event_type** -- String which defines the event type. The Shotgun standard suggests
   that this should be on the form `Company_Item_Action`. Examples include: `Shotgun_Asset_New`,
@@ -1063,7 +1063,7 @@ Creates an event log entry in Shotgun.
 
 ```python
 
->>> tank.util.create_event_log_entry(tk, ctx, "MyStudio_Maya_Startup, "Maya was launched from Shotgun.")
+>>> sgtk.util.create_event_log_entry(tk, ctx, "MyStudio_Maya_Startup, "Maya was launched from Shotgun.")
 {   'description': 'Maya was launched from Shotgun.', 
     'entity': None,
     'project': {'type': 'Project', 'id': 69, 'name': 'test'}, 
@@ -1077,12 +1077,12 @@ Creates an event log entry in Shotgun.
 
 
 ## register_publish()
-Creates a Tank Published File in Shotgun.
+Creates a Published File in Shotgun.
 
-`dict` *tank*.*util*.**register_publish**( `Tank` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
+`dict` *sgtk*.*util*.**register_publish**( `Sgtk` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
 
 **Required Parameters**
-* `Tank` **tk** -- a Tank API instance
+* `Sgtk` **tk** -- a Sgtk API instance
 * `Context` **context** -- the context we want to associate with the publish
 * `str` **path** -- the path to the file or sequence we want to publish
 * `str` **name** -- a name, without version number, which helps distinguish 
@@ -1124,7 +1124,7 @@ Creates a Tank Published File in Shotgun.
 >>> version_number = 1
 >>> file_path = '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'
 >>> name = 'henry'
->>> tank.util.register_publish(tk, ctx, file_path, name, version_number)
+>>> sgtk.util.register_publish(tk, ctx, file_path, name, version_number)
 {'code': 'henry.v001.ma',
  'created_by': {'id': 40, 'name': 'kennedy behrman', 'type': 'HumanUser'},
  'description': None,
@@ -1137,7 +1137,7 @@ Creates a Tank Published File in Shotgun.
   'local_path_linux': '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
   'local_path_mac': '/studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
   'local_path_windows': 'c:\\studio\\demo_project\\sequences\\Sequence-1\\shot_010\\Anm\\publish\\henry.v001.ma',
-  'local_storage': {'id': 1, 'name': 'Tank', 'type': 'LocalStorage'},
+  'local_storage': {'id': 1, 'name': 'primary', 'type': 'LocalStorage'},
   'name': 'henry.v001.ma',
   'url': 'file:///studio/demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma'},
  'path_cache': 'demo_project/sequences/Sequence-1/shot_010/Anm/publish/henry.v001.ma',
@@ -1149,7 +1149,7 @@ Creates a Tank Published File in Shotgun.
 ```
 
 The above example shows a basic publish. In addition to the required parameters, it is also
-common to supply at least a description and a Tank Type.
+common to supply at least a description and a Sgtk Type.
 
 
 ## get_entity_type_display_name()
@@ -1159,10 +1159,10 @@ Shotgun preferences, but is addressed as `CustomEntity03` in the
 Shotgun API, this method will resolve 
 CustomEntity03 -> Workspace.
 
-`str` *tank.util*.**get_entity_type_display_name**(`Tank` **tk**, `str` **entity_type_code** )
+`str` *sgtk.util*.**get_entity_type_display_name**(`Sgtk` **tk**, `str` **entity_type_code** )
 
 **Parameters and Return Value**
-* `Tank` **tk** -- Tank API Instance.
+* `Sgtk` **tk** -- Sgtk API Instance.
 * `str` **entity_type_code** -- Name of entity type
 * **Returns:**  Display name string
 
