@@ -20,11 +20,11 @@ The method for terminating an engine can be found on the engine class itself.
 ### start_engine()
 Creates an engine and makes it the current engine.
 
-`Engine` *sgtk*.*platform*.**start_engine**( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
+`Engine` sgtk.platform.start_engine( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
 
-* `str` **engine_name** -- Name of engine to start.
-* `Sgtk` **tk** -- Sgtk instance.
-* `Context` **context** -- Context object.
+* `str` **engine_name** - Name of engine to start.
+* `Sgtk` **tk** - Sgtk instance.
+* `Context` **context** - Context object.
 * **Returns:** The newly created engine object.
 
 **Example**
@@ -40,7 +40,7 @@ Creates an engine and makes it the current engine.
 ### current_engine()
 Returns the currently active engine.
 
-`Engine` *sgtk*.*platform*.**current_engine**()
+`Engine` sgtk.platform.current_engine()
 
 * **Returns:** The current engine object.
 
@@ -60,11 +60,11 @@ Similar to start_engine, but instead of starting an engine, this method
 returns the path to a suitable engine. This helper method is sometimes useful when initializing
 Sgtk engines for applications that do not have a built in python interpreter.
 
-`str` *sgtk*.*platform*.**get_engine_path**( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
+`str` sgtk.platform.get_engine_path( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
 
-* `str` **engine_name** -- Name of engine to get the path to.
-* `Sgtk` **tk** -- Sgtk instance.
-* `Context` **context** -- Context object.
+* `str` **engine_name** - Name of engine to get the path to.
+* `Sgtk` **tk** - Sgtk instance.
+* `Context` **context** - Context object.
 * **Returns:** A path string
 
 **Example**
@@ -149,10 +149,10 @@ destroyed.
 ### import_module()
 Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
 
-module_object *Application*.**import_module**( `str` **module_name** )
+`module_object` application_obj.import_module( `str` **module_name** )
 
 **Parameters and Return Value**
-* `str` **module_name** -- The name of the module to return. The module name
+* `str` **module_name** - The name of the module to return. The module name
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
@@ -184,11 +184,11 @@ module_obj = self.import_module("tk_multi_myapp")
 ### get_setting()
 Get a value from the app's settings.
 
-`setting type` *Application*.**get_setting**( `str` **key**, **default** )
+`setting type` application_obj.get_setting( `str` **key**, **default** )
 
 **Parameters and Return Value**
-* `str` **str key** --  settings key
-* **default** --  default value to return
+* `str` **str key** -  settings key
+* **default** -  default value to return
 * **Returns:** Value for the setting.
 
 **Example**
@@ -202,11 +202,11 @@ Returns a template object for a particular template setting in the app configura
 This method will look at the app configuration, determine which template is being referred to 
 in the setting, go into the main platform Template API and fetch that particular template object.
 
-`Template`  *Application*.**get_template**( `str` **key** )
+`Template`  application_obj.get_template( `str` **key** )
 
 **Parameters and Return Value**
 
-* `str` **key** -- Settings key.
+* `str` **key** - Settings key.
 * **Returns:** A Template Object
 
 ### get_template_by_name()
@@ -219,31 +219,31 @@ and defined in the master config. Generally speaking, it is often better to acce
 templates using the app configuration and the **get_template()** method.
 
 
-`Template`  *Application*.**get_template_by_name**( `str` **key** )
+`Template`  application_obj.get_template_by_name( `str` **key** )
 
 **Parameters and Return Value**
-* `str` **key** -- Name of template.
+* `str` **key** - Name of template.
 * **Returns:** A Template Object
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
 
-*Application*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **key** -- The hook as named in settings.
-* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* `str` **key** - The hook as named in settings.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
 ### execute_hook_by_name()
 Execute the named hook.
 
-*Application*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** -- The hook name.
-* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* `str` **hook_name** - The hook name.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
@@ -256,52 +256,52 @@ such as Shot and Asset folders is typically handled by the folder creation syste
 in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
-*Application*.**ensure_folder_exists**( `str` **path**)
+application_obj.ensure_folder_exists( `str` **path** )
 
 **Parameters and Return Value**
-* `str` **path** -- The path to ensure exists.
+* `str` **path** - The path to ensure exists.
 * **Returns:** Nothing
 
 
 ### log_debug()
 Uses the current engines logging to log a debug message.
 
-*Application*.**log_debug**( `str` **msg** )
+application_obj.log_debug( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_info()
 Uses the current engines logging to log a info message.
 
-*Application*.**log_info**( `str` **msg** )
+application_obj.log_info( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_warning()
 Uses the current engines logging to log a warning message.
 
-*Application*.**log_warning**( `str` **msg** )
+application_obj.log_warning( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_error()
 Uses the current engines logging to log a error message.
 
-*Application*.**log_error**( `str` **msg** )
+application_obj.log_error( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_exception()
 Uses the current engines logging to log a exception message.
 
-*Application*.**log_exception**( `str` **msg** )
+application_obj.log_exception( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 
 
@@ -494,10 +494,10 @@ Called by the engine as it is being destroyed.
 ### import_module()
 Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
 
-module_object *Framework*.**import_module**( `str` **module_name** )
+`module_object` framework_obj.import_module( `str` **module_name** )
 
 **Parameters and Return Value**
-* `str` **module_name** -- The name of the module to return. The module name
+* `str` **module_name** - The name of the module to return. The module name
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
@@ -545,11 +545,11 @@ class MySpecialButton(button.SgtkButton):
 ### get_setting()
 Get a value from the framework's settings.
 
-`setting type` *Framework*.**get_setting**( `str` **key**, **default** )
+`setting type` framework_obj.get_setting( `str` **key**, **default** )
 
 **Parameters and Return Value**
-* `str` **str key** --  settings key
-* **default** --  default value to return
+* `str` **str key** -  settings key
+* **default** -  default value to return
 * **Returns:** Value for the setting.
 
 **Example**
@@ -563,11 +563,11 @@ Returns a template object for a particular template setting in the Framework con
 This method will look at the app configuration, determine which template is being referred to 
 in the setting, go into the main platform Template API and fetch that particular template object.
 
-`Template`  *Framework*.**get_template**( `str` **key** )
+`Template`  framework_obj.get_template( `str` **key** )
 
 **Parameters and Return Value**
 
-* `str` **key** -- Settings key.
+* `str` **key** - Settings key.
 * **Returns:** A Template Object
 
 ### get_template_by_name()
@@ -580,31 +580,31 @@ and defined in the master config. Generally speaking, it is often better to acce
 templates using the app configuration and the **get_template()** method.
 
 
-`Template`  *Framework*.**get_template_by_name**( `str` **key** )
+`Template`  framework_obj.get_template_by_name( `str` **key** )
 
 **Parameters and Return Value**
-* `str` **key** -- Name of template.
+* `str` **key** - Name of template.
 * **Returns:** A Template Object
 
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
 
-*Framework*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+framework_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **key** -- The hook as named in settings.
-* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* `str` **key** - The hook as named in settings.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
 ### execute_hook_by_name()
 Execute the named hook.
 
-*Framework*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+framework_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** -- The hook name.
-* **\*\*kwargs** -- Key word arguments which are passed to the hook.
+* `str` **hook_name** - The hook name.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
@@ -617,52 +617,52 @@ such as Shot and Asset folders is typically handled by the folder creation syste
 in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
-*Framework*.**ensure_folder_exists**( `str` **path**)
+framework_obj.ensure_folder_exists( `str` **path**)
 
 **Parameters and Return Value**
-* `str` **path** -- The path to ensure exists.
+* `str` **path** - The path to ensure exists.
 * **Returns:** Nothing
 
 
 ### log_debug()
 Uses the current engines logging to log a debug message.
 
-*Framework*.**log_debug**( `str` **msg** )
+framework_obj.log_debug( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_info()
 Uses the current engines logging to log a info message.
 
-*Framework*.**log_info**( `str` **msg** )
+framework_obj.log_info( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_warning()
 Uses the current engines logging to log a warning message.
 
-*Framework*.**log_warning**( `str` **msg** )
+framework_obj.log_warning( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_error()
 Uses the current engines logging to log a error message.
 
-*Framework*.**log_error**( `str` **msg** )
+framework_obj.log_error( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 ### log_exception()
 Uses the current engines logging to log a exception message.
 
-*Framework*.**log_exception**( `str` **msg** )
+framework_obj.log_exception( `str` **msg** )
 
 **Parameters and Return Value**
-* `str` **msg** -- The message to log.
+* `str` **msg** - The message to log.
 
 
 
@@ -775,10 +775,10 @@ Called when the engine should tear down itself and all its apps. Implemented by 
 ### import_module()
 Imports and returns a module inside the `python` subfolder in a way which is reload-friendly.
 
-module_object *Engine*.**import_module**( `str` **module_name** )
+`module_object` engine_obj.import_module( `str` **module_name** )
 
 **Parameters and Return Value**
-* `str` **module_name** -- The name of the module to return. The module name
+* `str` **module_name** - The name of the module to return. The module name
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
@@ -811,7 +811,7 @@ module_obj = self.import_module("tk_multi_myapp")
 Register a command with a name and a callback function. Properties can store implementation specific 
 configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
 
-`None` *Engine*.**register_command**( `str` **name**, `function` **callback**, `dict` **properties** )
+engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **properties** )
 
 **Parameters and Return Value**
 * `str` **name**
@@ -828,11 +828,11 @@ configuration, like if a tooltip is supported.  Typically called from the init_a
 ### get_setting()
 Get a value from the engine's settings
 
-*Engine*.**get_setting**( `str` **key**, **default** )
+engine_obj.get_setting( `str` **key**, **default** )
 
 **Parameters and Return Value**
-* **key** -- config name
-* **default** -- default value to return
+* **key** - config name
+* **default** - default value to return
 * **Returns:** The setting.
 
 **Example**
@@ -845,11 +845,11 @@ False
 ### execute_hook()
 Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
 
-*Engine*.**execute_hook**( `str` **key**, **\*\*kwargs** )
+engine_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **key** -- The name used for the hook in settings.
-* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* `str` **key** - The name used for the hook in settings.
+* **\*\*kwargs** - Keyword arguments to pass to the hook. 
 * **Returns:** The return value from executing the hook.
 
 **Example**
@@ -861,11 +861,11 @@ Shortcut for grabbing the hook name used in the settings, then calling execute_h
 ### execute_hook_by_name()
 Executes the named engine level hook. 
 
-*Engine*.**execute_hook_by_name**( `str` **hook_name**, **\*\*kwargs** )
+engine_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** -- The name of the hook.
-* **\*\*kwargs** -- Keyword arguments to pass to the hook. 
+* `str` **hook_name** - The name of the hook.
+* **\*\*kwargs** - Keyword arguments to pass to the hook. 
 * **Returns:** The return value from executing the hook.
 
 **Example**
@@ -883,10 +883,10 @@ such as Shot and Asset folders is typically handled by the folder creation syste
 in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
-*Engine*.**ensure_folder_exists**( `str` **path**)
+engine_obj.ensure_folder_exists( `str` **path**)
 
 **Parameters and Return Value**
-* `str` **path** -- The path to ensure exists.
+* `str` **path** - The path to ensure exists.
 * **Returns:** Nothing
 
 
@@ -894,26 +894,26 @@ and work areas. These are often created just in time of the operation.
 ### show_dialog()
 Displays a dialog on screen.
 
-*Engine*.**show_dialog**( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
+engine_obj.show_dialog( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **title** -- The title of the window
-* `Bundle` **bundle** -- The app, engine or framework object associated with the UI
-* `QWidget` **widget_class** -- class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
+* `str` **title** - The title of the window
+* `Bundle` **bundle** - The app, engine or framework object associated with the UI
+* `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
 * **Returns:** A widget object
 
 
 ### show_modal()
 Displays a modal dialog on screen and then blocks execution until a user has closed the dialog.
 
-*Engine*.**show_modal**( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
+engine_obj.show_modal( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **title** -- The title of the window
-* `Bundle` **bundle** -- The app, engine or framework object associated with the UI
-* `QWidget` **widget_class** -- class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** -- These are passed to the class constructor 
+* `str` **title** - The title of the window
+* `Bundle` **bundle** - The app, engine or framework object associated with the UI
+* `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
 * **Returns:** (A dialog return status, A widget object)
 
 

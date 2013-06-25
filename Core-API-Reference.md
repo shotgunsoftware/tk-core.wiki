@@ -86,7 +86,7 @@ Attempts to resolve a file system path into a `Template` object.
 
 **Parameters & Return Value** 
 
-* `string` **input_path** -- The file path to try to find a template for.
+* `string` **input_path** - The file path to try to find a template for.
 * **Returns:** a Template Object.
 * **Returns:** `None` if no object could be found.
 
@@ -141,9 +141,9 @@ and versions for a particular sequence and shot, we can do:
 
 **Parameters & Return Value** 
 
-* `Template` **template** -- The template object to look for.
-* `dict` **fields** -- Fields to constrain the search by.
-* `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
+* `Template` **template** - The template object to look for.
+* `dict` **fields** - Fields to constrain the search by.
+* `list` **skip_keys** - keys inside the *fields* dictionary that you want to ignore.
 * **Returns:** a matching list of file paths.
 
 
@@ -192,10 +192,10 @@ and versions for a particular sequence and shot, we can do:
 
 **Parameters & Return Value** 
 
-* `Template` **template** -- The template object to look for.
-* `dict` **fields** -- Fields to constrain the search by. You can only specify real values here,
+* `Template` **template** - The template object to look for.
+* `dict` **fields** - Fields to constrain the search by. You can only specify real values here,
                        not abstract fields such as `%04d` or `%v`.
-* `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
+* `list` **skip_keys** - keys inside the *fields* dictionary that you want to ignore.
 * **Returns:** a matching list of *abstract* file paths.
 
 
@@ -210,8 +210,8 @@ Finds paths associated with a Shotgun entity.
 
 **Parameters & Return Value** 
 
-* `str` **entity_type** -- The Shotgun Entity type to look for. 
-* `int` **entity_id** -- The Shotgun Entity id to look for.
+* `str` **entity_type** - The Shotgun Entity type to look for. 
+* `int` **entity_id** - The Shotgun Entity id to look for.
 * **Returns:** a matching list of paths.
 
 ## entity_from_path()
@@ -222,7 +222,7 @@ Returns the Shotgun entity associated with a path.
 
 **Parameters & Return Value** 
 
-* `str` **path** -- A path on disk
+* `str` **path** - A path on disk
 * **Returns:** A Shotgun dictionary containing the keys type, name and id. None if no Shotgun 
   Entity was associated.
 
@@ -253,10 +253,10 @@ Factory method that constructs a context object from a path on disk.
 
 **Parameters & Return Value** 
 
-* `str` **path** -- Path to a file or a folder for which we want to create a Context.
-* `Context` **previous_context** (Optional) -- You can pass in a previous context object to this
+* `str` **path** - Path to a file or a folder for which we want to create a Context.
+* `Context` **previous_context** (Optional) - You can pass in a previous context object to this
   method, in which case Sgtk will try to populate the new context both based on the path and on
-  the previous context -- if, for example, the previous context contains a Task and the specified
+  the previous context - if, for example, the previous context contains a Task and the specified
   path maps to the same entity as the previous context, the task will automatically be carried 
   across from the previous context to the new one.
 * **Returns:** a Context object.
@@ -271,8 +271,8 @@ Factory method that constructs a context object from a Shotgun entity.
 
 **Parameters & Return Value** 
 
-* `str` **entity_type** -- The Shotgun Entity type to look for. 
-* `int` **entity_id** -- The Shotgun Entity id to look for.
+* `str` **entity_type** - The Shotgun Entity type to look for. 
+* `int` **entity_id** - The Shotgun Entity id to look for.
 * **Returns:** a Context object.
 
 
@@ -295,10 +295,10 @@ has been marked as being deferred in the configuration.
 
 **Parameters & Return Value** 
 
-* `str` **entity_type** -- The Shotgun Entity type to create folders for. 
-* `int` **entity_id** -- The Shotgun Entity id to create folders for, alternatively a list of ids
+* `str` **entity_type** - The Shotgun Entity type to create folders for. 
+* `int` **entity_id** - The Shotgun Entity id to create folders for, alternatively a list of ids
   if you want to create folders for multiple items.
-* `str` **engine** -- Indicates that a second folder creation pass should be executed for 
+* `str` **engine** - Indicates that a second folder creation pass should be executed for 
                       a particular engine.
 
 * **Returns:** a the number of folders processed.
@@ -314,10 +314,10 @@ Preview what folders the folder creation method would create on disk.
 
 **Parameters & Return Value** 
 
-* `str` **entity_type** -- The Shotgun Entity type to create folders for. 
-* `int` **entity_id** -- The Shotgun Entity id to create folders for, alternatively a list of ids
+* `str` **entity_type** - The Shotgun Entity type to create folders for. 
+* `int` **entity_id** - The Shotgun Entity id to create folders for, alternatively a list of ids
   if you want to create folders for multiple items.
-* `str` **engine** -- Indicates that a second folder creation pass should be executed for 
+* `str` **engine** - Indicates that a second folder creation pass should be executed for 
                       a particular engine. For more information about this, see the 
                       `create_filesystem_structure()` documentation.
 
@@ -398,7 +398,7 @@ it is possible that the property is `None`.
 A property which holds the user associated with this context. If the context is incomplete,
 it is possible that the property is `None`.
 
-The user property is a bit special -- either it represents a user value that was baked into a 
+The user property is a bit special - either it represents a user value that was baked into a 
 template path upon folder creation, or it represents the current user. The current user will
 only be correctly resolved if Sgtk is able to match the user's login against a login record
 in Shotgun. If the match fails, the user is set to None.
@@ -588,7 +588,7 @@ The missing keys method return a list of key names of keys required by the templ
 
 **Parameters & Return Value** 
 
-* `dict` **fields** -- A dictionary of key names to key values.
+* `dict` **fields** - A dictionary of key names to key values.
 * **Returns:** A list of key names which are required by the template but missing as keys in the fields parameter.
 
 **Example**
@@ -613,7 +613,7 @@ Returns true if the given parameter is an optional part of the given template.
 
 **Parameters & Return Value** 
 
-* `str` **key_name** -- Template key to check
+* `str` **key_name** - Template key to check
 * **Returns:** True if the specified key is optional, False if it is required.
 
 **Example**
@@ -638,7 +638,7 @@ conjunction with the template pattern.
 
 **Parameters & Return Value** 
 
-* `dict` **fields** -- A dictionary of key names to key values.
+* `dict` **fields** - A dictionary of key names to key values.
 * **Returns:** a string representation of the template pattern using the field values.
 
 **Special formatting for sequence fields**
@@ -683,9 +683,9 @@ The validate method take an input string and determines whether it can be mapped
 `bool` *Template*.**validate**( `str` **path**, `dict` **fields**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
-* `str` **path** -- The string to validate.
-* `dict` **fields** -- An optional dictionary of key names to key values. If supplied these values will need to be present in the input path.
-* `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation.
+* `str` **path** - The string to validate.
+* `dict` **fields** - An optional dictionary of key names to key values. If supplied these values will need to be present in the input path.
+* `list` **skip_keys** - An optional list of key names whose values do not need to be constrained for the validation.
 * **Returns:** bool
 
 **Example**
@@ -707,8 +707,8 @@ The get_fields method returns a mapping of fields to values based on an input st
 `dict` *Template*.**get_fields**( `str` **input_path**, `list` **skip_keys** )
 
 **Parameters & Return Value** 
-* `str` **input_path** -- The path from which to extract field values.
-* `list` **skip_keys** -- An optional list of key names whose values do not need to be constrained for the validation (they will be treated as strings).
+* `str` **input_path** - The path from which to extract field values.
+* `list` **skip_keys** - An optional list of key names whose values do not need to be constrained for the validation (they will be treated as strings).
 * **Returns:** dictionary of key names to values.
 
 **Example**
@@ -773,8 +773,8 @@ Returns a string version of a value as appropriate for the key's type and settin
 `str` *TemplateKey*.**str_from_value**( `str` **value**, `ignore_type` **bool** )
 
 **Parameters and Return Value**
-* **value** -- The value to turn into a string. If not supplied the key's default value will be used.
-* `bool` **ignore_type** -- If true, will just cast the value to a string.
+* **value** - The value to turn into a string. If not supplied the key's default value will be used.
+* `bool` **ignore_type** - If true, will just cast the value to a string.
 * **Returns:** A string version of the value formatted as specified by the key.
 
 
@@ -797,7 +797,7 @@ Validates and translates a string into an appropriate value for this key.
 `key type` *TemplateKey*.**value_from_str**( `str` **str_value** )
 
 **Parameters and Return Value**
-* `str` **str_value** -- The string to translate.
+* `str` **str_value** - The string to translate.
 
 * **Returns:** The translated value.
 
@@ -820,8 +820,8 @@ Test if a value is valid for this key.
 `bool` *TemplateKey*.**validate**( **value**, `list` **messages** )
 
 **Parameters and Return Value**
-* **value** -- Value to test.
-* `list` **messages** -- (Optional) A list to which error messages will be appended.
+* **value** - Value to test.
+* `list` **messages** - (Optional) A list to which error messages will be appended.
 
 * **Returns:** `Bool`
 
@@ -916,7 +916,7 @@ works for app and engine hooks and not for core hooks.
 `framework_instance` *Hook*.**load_framework**( `str` **framework_instance_name**)
 
 **Parameters & Return Value** 
-* `str` **framework_instance_name** -- name of the framework, as defined in an environment config.
+* `str` **framework_instance_name** - name of the framework, as defined in an environment config.
 
 * **Returns:** framework instance
 
@@ -979,7 +979,7 @@ Returns the following fields:
 `dict` *sgtk.util*.**get_current_user**(`Sgtk` **tk** )
 
 **Parameters and Return Value**
-* `Sgtk` **tk** -- Sgtk API Instance.
+* `Sgtk` **tk** - Sgtk API Instance.
 * **Returns:**  Dictionary of user data.
 
 **Example**
@@ -1023,10 +1023,10 @@ is not returned in the dictionary.
 `dict` *sgtk*.*util*.**find_publish**( `Sgtk` **tk**, `list` **list_of_paths**, `list` **filters**, `list` **fields** )
 
 **Parameters and Return Value**
-* `Sgtk` **tk** -- Sgtk API Instance
-* `list` **list_of_paths** -- List of full paths for which information should be retrieved
-* `list` **filters** -- Optional list of shotgun filters to apply.
-* `list` **fields** --  Optional list of fields from the matched entities to
+* `Sgtk` **tk** - Sgtk API Instance
+* `list` **list_of_paths** - List of full paths for which information should be retrieved
+* `list` **filters** - Optional list of shotgun filters to apply.
+* `list` **fields** -  Optional list of fields from the matched entities to
                         return. Defaults to id.
 * **Returns:** dictionary keyed by path
 
@@ -1045,15 +1045,15 @@ Creates an event log entry in Shotgun.
 `dict` *sgtk*.*util*.**create_event_log_entry**( `Sgtk` **tk**, `Context` **context**, `str` **event_type**, `str` **description**, `dict` **metadata**)
 
 **Required Parameters**
-* `Sgtk` **tk** -- a Sgtk API instance
-* `Context` **context** -- the context we want to associate with the event log entry
-* `str` **event_type** -- String which defines the event type. The Shotgun standard suggests
+* `Sgtk` **tk** - a Sgtk API instance
+* `Context` **context** - the context we want to associate with the event log entry
+* `str` **event_type** - String which defines the event type. The Shotgun standard suggests
   that this should be on the form `Company_Item_Action`. Examples include: `Shotgun_Asset_New`,
   `Shotgun_Asset_Change` and `Shotgun_User_Login`.
-* `str` **description** -- Verbose description of the event log entry.
+* `str` **description** - Verbose description of the event log entry.
 
 **Optional Parameters**
-* `dict` **metadata** -- A dictionary containing arbitrary metadata. You can only use simple types
+* `dict` **metadata** - A dictionary containing arbitrary metadata. You can only use simple types
   such as strings and its in this dictionary.
 
 **Return Value**
@@ -1082,10 +1082,10 @@ Creates a Published File in Shotgun.
 `dict` *sgtk*.*util*.**register_publish**( `Sgtk` **tk**, `Context` **context**, `str` **path**, `str` **name**, `int` **version_number**, kwargs )
 
 **Required Parameters**
-* `Sgtk` **tk** -- a Sgtk API instance
-* `Context` **context** -- the context we want to associate with the publish
-* `str` **path** -- the path to the file or sequence we want to publish
-* `str` **name** -- a name, without version number, which helps distinguish 
+* `Sgtk` **tk** - a Sgtk API instance
+* `Context` **context** - the context we want to associate with the publish
+* `str` **path** - the path to the file or sequence we want to publish
+* `str` **name** - a name, without version number, which helps distinguish 
                     this publish from other publishes. This is typically
                     used for grouping inside of Shotgun so that all the
                     versions of the same "file" can be grouped into a cluster.
@@ -1094,25 +1094,25 @@ Creates a Published File in Shotgun.
                     name. For something like a render, it could be the scene
                     name, the name of the AOV and the name of the render layer.
 
-* `int` **version_number** -- the verison numnber of the item we are publishing.
+* `int` **version_number** - the verison numnber of the item we are publishing.
 
 **Optional Parameters**
-* `dict` **task** -- a shotgun entity dictionary with id and type (which should always be Task).
+* `dict` **task** - a shotgun entity dictionary with id and type (which should always be Task).
   if no value is specified, the task will be grabbed from the context object.
-* `str` **comment** -- a string containing a description of the comment
-* `str` **thumbnail_path** -- a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
+* `str` **comment** - a string containing a description of the comment
+* `str` **thumbnail_path** - a path to a thumbnail (png or jpeg) which will be uploaded to shotgun 
   and associated with the publish.
-* `list` **dependency_paths** -- a list of file system paths that should be attempted to be registered
+* `list` **dependency_paths** - a list of file system paths that should be attempted to be registered
   as dependencies. Files in this listing that do not appear as publishes
   in shotgun will be ignored.
-* `str` **tank_type** -- a tank type in the form of a string which should match a tank type
+* `str` **tank_type** - a tank type in the form of a string which should match a tank type
   that is registered in Shotgun.
-* `bool` **update_entity_thumbnail** -- if a thumbnail has been provided, try to upload it 
+* `bool` **update_entity_thumbnail** - if a thumbnail has been provided, try to upload it 
   to the associated entity (e.g. the associated Shot or Asset).
-* `bool` **update_task_thumbnail** -- if a thumbnail has been provided, try to uploade it
+* `bool` **update_task_thumbnail** - if a thumbnail has been provided, try to uploade it
   to the associated task.
-* `dict` **created_by** -- a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
-* `datetime` **created_at** -- a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
+* `dict` **created_by** - a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
+* `datetime` **created_at** - a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
 
 **Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
@@ -1162,7 +1162,7 @@ CustomEntity03 -> Workspace.
 `str` *sgtk.util*.**get_entity_type_display_name**(`Sgtk` **tk**, `str` **entity_type_code** )
 
 **Parameters and Return Value**
-* `Sgtk` **tk** -- Sgtk API Instance.
-* `str` **entity_type_code** -- Name of entity type
+* `Sgtk` **tk** - Sgtk API Instance.
+* `str` **entity_type_code** - Name of entity type
 * **Returns:**  Display name string
 
