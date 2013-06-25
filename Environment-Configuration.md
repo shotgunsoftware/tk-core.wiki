@@ -1,13 +1,13 @@
-This document contains specifications for the various file formats that Tank uses for its 
+This document contains specifications for the various file formats that Sgtk uses for its 
 configuration and settings. 
 
 
-# Tank Environments
+# Sgtk Environments
 
-Three major components exists in Tank:
+Three major components exists in Sgtk:
 
 * *An engine* provides a translation layer or an adapter between a host application (such as Maya
-  or Nuke) and Tank Apps. Tank Apps typically use python and PySide, and it is the responsibility
+  or Nuke) and Sgtk Apps. Apps typically use python and PySide, and it is the responsibility
   of the engine to present the host application in a standardized fashion and for example
   add pyside on top of the host application if this doesn't exist already.
   
@@ -19,8 +19,8 @@ Three major components exists in Tank:
   makes it possible to more easily manage code or behaviour which is shared between multiple
   apps. 
 
-A *tank environment file* contains the configuration settings for a collection of engines, apps and frameworks.
-Such a collection is called an Environment. Tank launches different environments for different files
+An *environment file* contains the configuration settings for a collection of engines, apps and frameworks.
+Such a collection is called an Environment. Sgtk launches different environments for different files
 or different people. You can for example have an environment for Shot production and environment 
 for Rigging. Each environment is a single yaml file.
 
@@ -71,7 +71,7 @@ parameter.
 
 ## Code Locations
 
-Tank currently supports app installation and management using the following sources:
+Sgtk currently supports app installation and management using the following sources:
 
 <center>
 ![configuration](images/folder_location.png)
@@ -84,14 +84,14 @@ Each of the above has a slightly different Location definition in the environmen
 
 ### Apps in the local file system
 
-Pointing tank to an app that resides in the local file system is typically something you do 
+Pointing Sgtk to an app that resides in the local file system is typically something you do 
 when you do development. Use the following syntax:
 
 ```yaml
 location: {"type": "dev", "path": "/path/to/app"}
 ```
 
-The above syntax means that tank will look for the app in the location specified by path.
+The above syntax means that Sgtk will look for the app in the location specified by `path`.
 This normally works fine, however, if you need to do development on multiple platforms
 at the same time, you need to specify the path in a platform specific fashion. In that case,
 use the following syntax:
@@ -106,13 +106,13 @@ location: {"type": "dev",
 You can also include environment variables in the syntax -- this is handy if you want to set up a generic dev area for a small team. Typically, it would look something like this:
 
 ```yaml
-location: {"type": "dev", "path": "${HOME}/dev/tank/tk-nuke-myapp"}
+location: {"type": "dev", "path": "${HOME}/dev/sgtk/tk-nuke-myapp"}
 ```
 
-Since Tank does not know what version of the app is being run, it will return `Undefined` for 
+Since Sgtk does not know what version of the app is being run, it will return `Undefined` for 
 an app referenced using the dev type. Sometimes, especially when doing framework development,
 it can be useful to be able to specify a version number. In that case, you can specify 
-a specific version number and Tank will associate this version number with the app:
+a specific version number and Sgtk will associate this version number with the app:
 
 ```yaml
 location: {"type": "dev", "path": "/path/to/app", "version": "v0.2.1"}
@@ -124,7 +124,7 @@ For production configurations, we recommend one of the other location specifiers
 ### Apps in git (and github)
 
 If you manage your apps in a local git repository, this location syntax will let you 
-work with multiple versions of an app in Tank easily! Use the following syntax in the environment
+work with multiple versions of an app in Sgtk easily! Use the following syntax in the environment
 file:
 
 ```yaml
@@ -139,34 +139,34 @@ It also handles private repositories in github, assuming that you have set up yo
 authentication correctly. On Windows, recommend that you use forward slashes.
 
 *Note!* When you are using the git location, you need to have the git executable in the `PATH`
-in order for Tank to be able to do an app update check or app download. (the git exeuctable is,
+in order for Sgtk to be able to do an app update check or app download. (the git exeuctable is,
 however, not needed during daily app execution, only when you are doing upgrades and installs).
 
-When you install and app with this location, tank will look for a repository in the path 
+When you install and app with this location, Sgtk will look for a repository in the path 
 specified and download the tag version specified into its local app storage. Note that you only
 need access to the git repository when you perform app maintenance such as updates and 
-installation. During normal tank operation, tank will load the app from a local app storage.
-When looking for updates, tank will retrieve all tags from the repository and run a version 
+installation. During normal operation, Sgtk will load the app from a local app storage.
+When looking for updates, Sgtk will retrieve all tags from the repository and run a version 
 comparison, trying to determine the highest number.
 
 
-### Apps in the Tank Store
+### Apps in the Sgtk Store
 
-We also provide a special app store for Tank Apps and Engines. If you want to use an app
+We also provide a special app store for Sgtk Apps and Engines. If you want to use an app
 from the app store, use the following syntax:
 
 ```yaml
 location: {"type": "app_store", "name": "tk-nukepublish", "version": "v0.5.0"}
 ```
 
-Similar to the git location, tank will locate the repository, download the specified tag into a 
+Similar to the git location, Sgtk will locate the repository, download the specified tag into a 
 local app storage and execute the code from there.
 
 
 ### Manual management of Apps and Engines
 
 We also provide a `manual` mode to make it easy to manage production installations of apps
-and engines without any automation. This is similar to the Tank Store approach described above,
+and engines without any automation. This is similar to the Sgtk Store approach described above,
 except it contains no automation whatsoever; it is up to you to install the code in the right 
 place and no automated update checks can take place. The manual mode uses the following syntax:
 
@@ -174,11 +174,11 @@ place and no automated update checks can take place. The manual mode uses the fo
 location: {"type": "manual", "name": "tk-nuke-publish", "version": "v0.5.0"}
 ```
 
-It will look for the code in a `manual` folder, so with the example above, Tank will look 
+It will look for the code in a `manual` folder, so with the example above, Sgtk will look 
 for the code in the `install/apps/manual/tk-nuke-publish/v0.5.0` folder.
 
 
-## Disabling Tank Apps and Engines
+## Disabling Apps and Engines
 
 Sometimes it can be useful to temporarily disable an app or an engine. The recommended way of doing
 this is to to add a `disabled: true` parameter to the location dictionary that
@@ -234,7 +234,7 @@ display_name: "Nicely formatted name"
 description: "One line description of what the app does."
 
 # optional url links to documentation and support
-documentation_url: "http://intranet/path/to/tank_app_docs.html"
+documentation_url: "http://intranet/path/to/sgtk_app_docs.html"
 support_url: "http://intranet/pipeline_team/support.html"
 
 # Required minimum versions for this item to run
@@ -264,7 +264,7 @@ entity_type:
     - { "system_name": "sg_zzz", "type": "sg_type" }
 ```
 
-Tank's deploy system will ensure that these fields all exist once the app or engine has been 
+Sgtk's deploy system will ensure that these fields all exist once the app or engine has been 
 installed. A real example could look like this:
 
 ```yaml
@@ -276,13 +276,13 @@ requires_shotgun_fields:
 
 ## Supported Engines
 Normally, for apps that are designed to run in a single engine, this parameter can be omitted. 
-However, if your app supports multiple engines, you can specify them as a list and Tank will 
+However, if your app supports multiple engines, you can specify them as a list and Sgtk will 
 validate that the engine which is loading the app is supported. 
 
 ## Frameworks
-If a framework is being used by the app, declare it in the info.yml and tank will keep track
+If a framework is being used by the app, declare it in the info.yml and Sgtk will keep track
 and make sure that it is installed and available. Once inside the app, use the call
-`module_name = tank.platform.import_framework("tk-framework-name", "module_name")` instead
+`module_name = sgtk.platform.import_framework("tk-framework-name", "module_name")` instead
 of a local import (e.g. `from . import module_name`).
 
 ## Display name and Description
@@ -295,17 +295,17 @@ you can specify this using the three parameters `requires_shotgun_version`, `req
 and (for apps only) `requires_engine_version`.
 
 ## Documentation
-If you are developing an app for the tank app store, no need to fill this in - the Tank Store
+If you are developing an app for the Sgtk app store, no need to fill this in - the Sgtk Store
 manages documentation separately! But if you are building an in-house app for your studio,
 it can be useful to link it up to a wiki page or similar, so that it is easy for users to 
 jump straight from the app to the documentation. In this case, just add a `documentation_url`
 setting to your app's `info.yml` manifest file:
 
 ```
-documentation_url: "http://intranet/path/to/tank_app_docs.html"
+documentation_url: "http://intranet/path/to/sgtk_app_docs.html"
 ```
 
-This will be picked up and displayed in various locations in the Tank UIs.
+This will be picked up and displayed in various locations in the Sgtk UIs.
 
 ## Support
 Similar to the documentation url above, it can be useful to connect an app to a url
@@ -318,7 +318,7 @@ support_url: "http://intranet/pipeline_team/support.html"
 ```
 
 This setting is optional, and if left blank, the support url will automatically
-be the standard Tank support location.
+be the standard Sgtk support location.
 
 ## Supported Operating Systems
 If your app or engine only supports a particular operating system, you can define this
@@ -327,7 +327,7 @@ This is an optional setting - omitting it or leaving it blank means that the app
 or engine will work on all platforms.
 
 ## Required Context Fields
-Tank has a *Context* which it uses to determine what the current Shot, Project or Asset is.
+Sgtk has a *Context* which it uses to determine what the current Shot, Project or Asset is.
 Apps may require a particular feature to be present in the context - for example, a 
 Loader App may require an entity to be present in order to show a list of items for the 
 current Asset or Shot. The `required_context` settings help defining what fields are needed.
@@ -335,7 +335,7 @@ Possible values are project, entity, step, task and user.
 
 ## The Configuration Section
 If an app requires a setting in its code, it should be defined in the info.yml. 
-The Tank Platform will keep tabs on all requested settings and make sure that they 
+The Sgtk Core will keep tabs on all requested settings and make sure that they 
 have all been defined and are valid before apps are launched. It will also use this
 metadata when performing upgrades and installations.
 
@@ -356,14 +356,14 @@ outlines in the following sections.
 ### A note about default values
 In the configuration you can define default value for the various app parameters that you define. 
 Please note that these default values are not being read at run-time, but only used to populate the 
-environment configuration when an app is being installed or upgraded. Tank's configuration files are 
+environment configuration when an app is being installed or upgraded. Sgtk's configuration files are 
 non-sparse, meaning that all parameters need to be populated in the configuration. A default value 
 effectively means a value which will be set at install or upgrade time in case no other 
 value is provided.
 
 ### Values that are procedurally populated by hooks
 For advanced use cases, it is possible to specify a configuration value as a special hook evaluator
-rather than as a template setting. This means that when you configure your tank environment,
+rather than as a template setting. This means that when you configure your environment,
 rahter than specifying an actual value for a setting to use with your app, you can specify a piece of 
 code that returns the value to use. This makes it possible to create very complex 
 settings logic. For more information, see the `example_template_hook.py` located in the 
@@ -390,11 +390,11 @@ debug_logging:
 ```
 
 ### config_path
-Use this when your app requires an external file that is part of the tank configuration.
+Use this when your app requires an external file that is part of the configuration.
 Typically, this settings type is used when you want to allow for a user to associate
-files with a tank configuration. These files can be icons or other resource files that
+files with a configuration. These files can be icons or other resource files that
 should be part of the configuration. These paths should always be defined without an initial
-slash and using slashes as its path separator. Tank will translate it into a valid windows path.
+slash and using slashes as its path separator. Sgtk will translate it into a valid windows path.
 
 ```yaml
 output_icon:
@@ -446,7 +446,7 @@ publish_filters:
 
 ### template
 Value is a string matching an entry in templates.yml. Using the fields option
-you can tell Tank to check that 
+you can tell Sgtk to check that 
 the template that is being used in a configuration has the fields that the 
 code expects. Using the **allows_empty** option (False by default) you can
 allow empty template values.
@@ -459,7 +459,7 @@ output_render:
     allows_empty: True
 ```
 
-When you specify the fields your app requires, it needs to be strict. Tank will make sure
+When you specify the fields your app requires, it needs to be strict. Sgtk will make sure
 that the template that the user has chosen to configure the app with exactly matches the 
 values specified in the fields string. Typically, the app will also pull in fields 
 via the context object - you can specify this by using the special context parameter. 
@@ -493,7 +493,7 @@ input_templates_to_look_for:
 
 ### hook
 
-Value is a string. Tank will automatically append the py extension to it and then look for the 
+Value is a string. Sgtk will automatically append the py extension to it and then look for the 
 file in the hooks directory. Hook settings need to specify a list of parameters that need to
 be defined by the hook which is being specified in the configuration.
 
@@ -505,11 +505,11 @@ hook_publish_file:
     parameters: [source_path, target_path]
 ```
 
-If you specify a default value for your hook setting, Tank's app installer will set the value in 
+If you specify a default value for your hook setting, Sgtk's app installer will set the value in 
 your environment configuration to `default` when the app is installed. Later on, whenever, the hooks 
-needs to be loaded, tank will load the default hook implementation that comes bundled with the app. 
+needs to be loaded, Sgtk will load the default hook implementation that comes bundled with the app. 
 
-If you for eaxmple have the following app configuration in your environment, tank notice the value 
+If you for eaxmple have the following app configuration in your environment, Sgtk will notice the value 
 being set to `default`, go to the app install location, look in the `info.yml` manifest for a 
 default value (in this case it would fine `publish_file`) and then look for that python file
 in the application's hooks folder (`APP_LOCATION/hooks/publish_file.py`):
@@ -525,7 +525,7 @@ my-publish-app:
 When you configure an app, if you *don't* want to use the default hook but a hook that you have
 written yourself, just change the value from `default` to whatever you want to name your hook. 
 If you for example have a hook named `my_publish_hook.py` located in the hooks folder in your
-tank project configuration and want this to be used instead, just set the the app config like this:
+Sgtk project configuration and want this to be used instead, just set the the app config like this:
 
 ```yaml
 my-publish-app:
@@ -554,7 +554,7 @@ hook_publish_file:
 ```
 
 Inside your hook code, you can access the app or engine object that called the hook by using the 
-`self.parent` handle. (For core hooks, the parent is a tank API instance). For complex hook setups,
+`self.parent` handle. (For core hooks, the parent is a Sgtk API instance). For complex hook setups,
 you can also access frameworks from inside your hooks. 
 
 
@@ -596,7 +596,7 @@ entity_types:
     values: {type: shotgun_entity_type}
     default_value: [Sequence,Shot,Asset,Task]
     description: "List of Shotgun entity types where this 
-                 tank action should be visible on the Actions menu." 
+                 Sgtk action should be visible on the Actions menu." 
 ```
 
 Optionally you can also specify an **allows_empty** option if an empty list is a valid value:
@@ -626,7 +626,7 @@ default values, and type info for the values which will be used for validation.
 ```yaml
 write_nodes:
     type: list
-    description: "A list of dictionaries in which you define the Tank write nodes that 
+    description: "A list of dictionaries in which you define the Sgtk write nodes that 
                  are supported in this configuration. Each dictionary entry needs to have
                  the following keys: name - a descriptive name for this node. file_type -
                  the file type to use for the renders (exr, cin, dpx etc). This will be 
@@ -639,7 +639,7 @@ write_nodes:
                  name, channel and version, and can optionally include the fields width and
                  height which reflect the image resolution of the render. If you are doing
                  stereo rendering and want to use Nuke's %V flag, include an eye field. 
-                 This will be replaced by %V in the paths when the tank write node 
+                 This will be replaced by %V in the paths when the Sgtk write node 
                  computes them."
     allows_empty: True
     values:
