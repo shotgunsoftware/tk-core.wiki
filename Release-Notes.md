@@ -1,4 +1,4 @@
-This page holds the release Notes for the Tank Core API.
+This page holds the release Notes for the Sgtk Core API.
 
 # v0.13.24
 Minor bug fixes.
