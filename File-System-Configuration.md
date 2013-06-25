@@ -1,11 +1,11 @@
-This document contains specifications for the various file formats that Tank uses for its 
+This document contains specifications for the various file formats that Sgtk uses for its 
 configuration and settings. 
 
 
 
 
 
-# Tank Folder Creation Syntax
+# Folder Creation Syntax
 
 
 The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
@@ -24,7 +24,7 @@ This always represents the connected project in Shotgun. Below this level we hav
 folders which the folder creator will automatically create, for example the **sequences** folder.
 
 However, inside the sequences folder, there is an **sequence** folder and a **sequence.yml** file. 
-Whenever Tank detects a yml file with the same name as a folder, it will read the contents of the yml file
+Whenever Sgtk detects a yml file with the same name as a folder, it will read the contents of the yml file
 and add the desired dynamic behaviour. In this case, the **sequence.yml** file contains the following
 
 
@@ -92,18 +92,18 @@ should try recurse down into it:
 create_with_parent: true
 ```
 
-This setting is optional and set to *false* by default. If you set it to *true*, Tank will try to 
+This setting is optional and set to *false* by default. If you set it to *true*, Sgtk will try to 
 create folders for any child entities it finds. This setting is useful whenever there is nesting 
 inside shotgun data structures. For example, Sequences are typically parents to Shots in the file 
 system. If you want Shots to be created whenever their parent sequence is created, 
-set `create_with_parent` to true for the shot. The default setting in Tank is false, 
+set `create_with_parent` to true for the shot. The default setting is `false`, 
 meaning that if you create folders for a sequence, it wont create shot folders automatically.
 
 ### Optional fields
-Normally when you define the folder name (e.g. `{code}_{sg_extra_field}`), Tank requires all fields
+Normally when you define the folder name (e.g. `{code}_{sg_extra_field}`), Sgtk requires all fields
 to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be 
 generated. If you have a field that is sometimes populated and sometimes not, you can mark it as
-*optional*. This means that tank will include it if it has a value, and exclude it if the value
+*optional*. This means that Sgtk will include it if it has a value, and exclude it if the value
 is blank.
 
 You define optional fields using square brackets, like this: `{code}[_{sg_extra_field}]`. 
@@ -121,7 +121,7 @@ To find all *shots* which belong to the current project and are in progress, use
 Note that the Shotgun Shot Entity has a link field named *project* which connects a shot to a 
 project. We want to make sure that we only create folders for the shots that are associated with 
 the current project. Because there is a project level higher up in the configuration file 
-system, we can refer to this via the $syntax - tank will automatically create this to a 
+system, we can refer to this via the $syntax - Sgtk will automatically create this to a 
 shotgun entity link reference.
 
 ```yaml
@@ -276,7 +276,7 @@ name: "login"
 
 The current user folder is created as a deferred folder by default, meaning that it will only be executed
 when a second folder creation pass is requested via the optional `engine` parameter in the create folders
-method in the Tank API. Typically, this method is executed by Tank's various application launchers, just
+method in the Sgtk API. Typically, this method is executed by Sgtk's various application launchers, just
 prior to starting up an application, meaning that a user folder is created on disk just before the 
 application starts up.
 
@@ -353,7 +353,7 @@ It is also common that folders on different levels in the file system tree need 
 permissions; a work area folder is typically writeable for everybody, whereas a shot folder may 
 have much stricter permissions.
 
-Tank allows for customization of the folder creation via a single hook. As the folder creation 
+Sgtk allows for customization of the folder creation via a single hook. As the folder creation 
 API call is traversing the folder configuration and deciding which folders should be created, 
 it builds up a list of items that need to be created. These items can be both files and folders.
 As the final step of the folder creation, this list is past into a hook to handle the actual folder
@@ -488,10 +488,11 @@ class ProcessFolderCreation(Hook):
 
 
 
-# Tank Templates File
+# Templates File
 
-The Tank templates file is one of the hubs of the Tank configuration. There is always one
-of these files per project and it resides inside the **tank/config/core** folder.
+The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
+of these files per project and it resides inside the **config/core** folder inside your pipeline
+configuration.
 
 <center>
 ![configuration](images/templates_file.png) 
@@ -530,7 +531,7 @@ In addition to specifying the type, you can also specify additional options. The
 exist:
 
 * `default: default_value` - Value used if no value was supplied. This can happen if you are 
-  using the Tank API and trying to resolve a set of field values into a path for example.
+  using the Sgtk API and trying to resolve a set of field values into a path for example.
 * `choices: [choice1, choice2, etc]` - An enumeration of possible values for this key.
 * `exclusions: [bad1, bad2, etc]` - An enumeration of forbidden values for this key. If
   key is of type sequence, frame spec values cannot be invalidated with this setting.
@@ -613,7 +614,7 @@ nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{
 ### Example - Two fields both named 'version' via an alias
 
 Two definitions of version number that can both be used by code that expects a 
-key which is named "version". This is useful if you have two Tank apps that both need a 
+key which is named "version". This is useful if you have two Sgtk apps that both need a 
 *version* field but you want these version field to be formatted differently.
 
 ```yaml
@@ -651,14 +652,15 @@ current_user_name:
 nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{current_user_name}_{name}.v{version}.nk
 ```
 
-When a Tank app populates all the context fields (via the `context.as_template_fields()` method, it 
+When a Sgtk app populates all the context fields (via the `context.as_template_fields()` method, it 
 will populate the higher level fields `Shot`, `Sequence` and `Step` automatically. It will also 
 scan through all fields which have `shotgun_entity_type` defined (like our `current_user_name` field
 above). If the Shotgun Entity is defined in the context, it will be able to automatically resolve the 
 value. The current user is always tracked in the context, and in the above example, it would also be 
 possible to pull data from fields on Shot, Sequence and Step since these are defined as part of the 
 higher level path and therefore part of the context. However, trying to refer to an Asset entity in 
-a field wouldn't work in the above example since Tank would have no way of knowing which asset in Shotgun to pull the data from.
+a field wouldn't work in the above example since Sgtk would have no way of knowing which asset in 
+Shotgun to pull the data from.
 
 
 ### Example - String field with two valid values
@@ -685,7 +687,7 @@ project
   \--- assets 
 ```
 
-In order for tank to correctly understand that the assets folder 
+In order for Sgtk to correctly understand that the assets folder 
 is not just another sequence, we can define that "assets" is not a valid value for 
 the sequence template. 
 
@@ -768,7 +770,7 @@ shot_work: sequences/{Shot}/work/{Shot}.v{version}.ma
 shot_work: sequences/{Shot}/work/{Shot}.ma
 ```
 
-As you pass in a dictionary of fields, Tank will choose the right version of the template 
+As you pass in a dictionary of fields, Sgtk will choose the right version of the template 
 depending on the values:
 
 ```python
