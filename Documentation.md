@@ -3,65 +3,9 @@ which are all shown below. Each of the sections below is a longer document that 
 browse or search through. As always, if you have any questions, do not hesitate to drop us a line
 on <a href="mailto:sgtksupport@shotgunsoftware.com">sgtksupport@shotgunsoftware.com</a>.
 
-<table>
 
-
-<tr>
-<td>
-<a href='Tank-API-Reference'>
-<img src='images/api_reference.png' width=150>
-</a>
-</td>
-<td>
-<h4><a href='Tank-API-Reference'>Core API Reference</a></h4>
-<p>A reference of the core part of the Tank APIs.</p>
-</td>
-</tr>
-
-<tr>
-<td>
-<a href='Tank-API-App-Platform-Reference'>
-<img src='images/api_reference.png' width=150>
-</a>
-</td>
-<td>
-<h4><a href='Tank-API-App-Platform-Reference'>App Platform API Reference</a></h4>
-<p>APIs needed when you develop engines, apps or frameworks.</p>
-</td>
-</tr>
-
-<tr>
-<td>
-<a href='File-System-Configuration'>
-<img src='images/format_spec.png' width=150>
-</a>
-</td>
-<td>
-<h4><a href='File-System-Configuration'>File System Configuration Reference</a></h4>
-<p>Configuring how Tank interacts with the file system.</p>
-</td>
-</tr>
-
-<tr>
-<td>
-<a href='Environment-Configuration'>
-<img src='images/format_spec.png' width=150>
-</a>
-</td>
-<td>
-<h4><a href='Environment-Configuration'>Engine & Apps Configuration Reference</a></h4>
-<p>Configuring Tank's environments, apps and engines.</p>
-</td>
-</tr>
-
-
-</table>
-
- 
-
-
-
-
-
-
+- Core API Reference: [[Tank-API-Reference]]
+- Platform API Reference: [[Tank-API-App-Platform-Reference]]
+- File System Confgiuration: [[File-System-Configuration]]
+- Environment Configuration: [[Environment-Configuration]]
 

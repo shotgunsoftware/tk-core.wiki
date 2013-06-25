@@ -78,7 +78,6 @@ Sgtk engines for applications that do not have a built in python interpreter.
 
 
 
-<a name="app"></a>
 ## Application Base Class
 
 Base class for an app in Sgtk. An App needs to derive from the App base class outlined below.
@@ -387,8 +386,6 @@ button was clicked.
 
 
 
-
-<a name="framework"></a>
 ## Framework Base Class
 Base class for a framework in Sgtk.
 
@@ -674,8 +671,6 @@ Uses the current engines logging to log a exception message.
 
 
 
-
-<a name="engine"></a>
 ## Engine Base Class
 
 
