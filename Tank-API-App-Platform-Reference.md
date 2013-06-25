@@ -6,11 +6,11 @@ all the classes and methods used when dealing with Engines, Apps and Frameworks.
 
 If you are interested in developing your own apps, engines or frameworks, the base classes
 needed to be derived from are outlined below. The documentation also covers how to 
-initialize and shut down the Tank engine platform.
+initialize and shut down the Sgtk engine platform.
 
 ## Launching and accessing the platform
 
-The methods in this sections are used when you want to start up a Tank engine.
+The methods in this sections are used when you want to start up a Sgtk engine.
 This typically happens first thing once a host application (e.g. Maya or Nuke) has been launched.
 
 A running engine typically needs to be terminated before a new engine can be started. 
@@ -20,60 +20,60 @@ The method for terminating an engine can be found on the engine class itself.
 ### start_engine()
 Creates an engine and makes it the current engine.
 
-`Engine` *tank*.*platform*.**start_engine**( `str` **engine_name**, `Tank` **tk**, `Context` **context** )
+`Engine` *sgtk*.*platform*.**start_engine**( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
 
 * `str` **engine_name** -- Name of engine to start.
-* `Tank` **tk** -- Tank instance.
+* `Sgtk` **tk** -- Sgtk instance.
 * `Context` **context** -- Context object.
 * **Returns:** The newly created engine object.
 
 **Example**
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> ctx = tk.context_empty()
->>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 >>> engine
-<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+<Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
 ### current_engine()
 Returns the currently active engine.
 
-`Engine` *tank*.*platform*.**current_engine**()
+`Engine` *sgtk*.*platform*.**current_engine**()
 
 * **Returns:** The current engine object.
 
 **Example**
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> ctx = tk.context_empty()
->>> tank.platform.start_engine('tk-shotgun', tk, ctx)
->>> engine = tank.platform.current_engine()
+>>> sgtk.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine = sgtk.platform.current_engine()
 >>> engine
-<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+<Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
 ### get_engine_path()
 Similar to start_engine, but instead of starting an engine, this method
 returns the path to a suitable engine. This helper method is sometimes useful when initializing
-Tank engines for applications that do not have a built in python interpreter.
+Sgtk engines for applications that do not have a built in python interpreter.
 
-`str` *tank*.*platform*.**get_engine_path**( `str` **engine_name**, `Tank` **tk**, `Context` **context** )
+`str` *sgtk*.*platform*.**get_engine_path**( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
 
 * `str` **engine_name** -- Name of engine to get the path to.
-* `Tank` **tk** -- Tank instance.
+* `Sgtk` **tk** -- Sgtk instance.
 * `Context` **context** -- Context object.
 * **Returns:** A path string
 
 **Example**
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> ctx = tk.context_empty()
->>> tank.platform.get_engine_path('tk-shotgun', tk, ctx)
-/studio/tank/install/engines/app_store/tk-engine/v0.1.0
+>>> sgtk.platform.get_engine_path('tk-shotgun', tk, ctx)
+/studio/sgtk/install/engines/app_store/tk-engine/v0.1.0
 ```
 
 
@@ -81,18 +81,18 @@ Tank engines for applications that do not have a built in python interpreter.
 <a name="app"></a>
 ## Application Base Class
 
-Base class for an app in Tank. An App needs to derive from the App base class outlined below.
+Base class for an app in Sgtk. An App needs to derive from the App base class outlined below.
 
 **Example**
 
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> ctx = tk.context_empty()
->>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
+>>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 >>> app = engine.apps['tk-shotgun-folders']
 >>> app
-<Tank App 0x10451e190: tk-shotgun-folders, engine: <Tank Engine 0x10451b690: tk-shotgun, env: shotgun>>
+<Sgtk App 0x10451e190: tk-shotgun-folders, engine: <Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>>
 ```
 
 ### name property
@@ -130,8 +130,8 @@ The frameworks currently installed for this item.
 ### engine property
 The engine to which this app is connected.
 
-### tank property
-A shortcut to retrieve the Tank API instance from the current engine
+### sgtk property
+A shortcut to retrieve the Sgtk API instance from the current engine
 
 ### shotgun property
 A shortcut to retrieve the Shotgun API instance from the current engine
@@ -157,8 +157,8 @@ module_object *Application*.**import_module**( `str` **module_name** )
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
-Each Tank App or Engine can have a `python` folder which contains additional code.
-In order to ensure that Tank can run multiple versions of the same app, as well as
+Each Sgtk App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Sgtk can run multiple versions of the same app, as well as
 being able to reload app code if it changes, it is recommended that this method is used
 whenever you want to access code in the python location.
 
@@ -174,7 +174,7 @@ tk-multi-myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the 
 following when you want to load the payload module inside of `app.py`:
 
 ```python
@@ -254,7 +254,7 @@ Make sure that the given folder exists on disk.
 Convenience method to make it easy for apps and engines to create folders
 in a standardized fashion. While the creation of high level folder structure
 such as Shot and Asset folders is typically handled by the folder creation system
-in Tank, Apps tend to need to create leaf-level folders such as publish folders
+in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
 *Application*.**ensure_folder_exists**( `str` **path**)
@@ -308,31 +308,31 @@ Uses the current engines logging to log a exception message.
 
 ### Using QT inside your app
 
-You can use QT classes inside your app code. Tank will handle the import 
+You can use QT classes inside your app code. Sgtk will handle the import 
 and gracefully manage different platform considerations in the background.
-Typically, PySide is being used for QT integration, but tank may use PyQT
+Typically, PySide is being used for QT integration, but Sgtk may use PyQT
 in certain engines. Normally, the code is pretty portable between the two
 systems and it should be no problem writing code that works with both libraries.
 
-In order to use QT, import it from Tank:
+In order to use QT, import it from Sgtk:
 
-`from tank.platform.qt import QtCore, QtGui`
+`from sgtk.platform.qt import QtCore, QtGui`
 
-Tank will make sure Qt is sourced in the correct way. Keep in mind that 
+Sgtk will make sure Qt is sourced in the correct way. Keep in mind that 
 many applications (for example Nuke) may not have a functional Qt that can 
 be imported when they run in batch mode.
 
 When creating a dialog, it is important to parent it properly to the host 
 environment. There is nothing stopping you from managing this by yourself,
 but for maximum compatibility and portabilty, we strongly suggest that you 
-let Tank handle it.
+let Sgtk handle it.
 
-When using Tank to set up your UI, just let your UI class derive from 
+When using Sgtk to set up your UI, just let your UI class derive from 
 `QtGui.QWidget` and pass it to one of the UI factory methods that the 
 engine has. For example:
 
 ```python
-from tank.platform.qt import QtCore, QtGui
+from sgtk.platform.qt import QtCore, QtGui
 
 # derive from QtGui.QWidget for your UI components. 
 
@@ -353,14 +353,14 @@ widget_obj = self.engine.show_dialog("Dialog Title", self, AppDialog, param1, pa
 ```
 
 What happens in the above calls is that your app widget is parented inside of a Dialog window
-Tank is creating. Tank will add additional potential window constructs, menus etc. Whenever
+Sgtk is creating. Sgtk will add additional potential window constructs, menus etc. Whenever
 the app widget is closed (for example using the `close()` method), the parent window that is 
 used to wrap the widget will automatically close too.
 
 If you want to run your widget as a modal dialogue, it may be useful to signal success or failure.
 This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
 since the app widget typically derives from `QWidget`, these methods are not available. Instead, 
-Tank will look for a member variable called `exit_status`. Typically, your code for a modal 
+Sgtk will look for a member variable called `exit_status`. Typically, your code for a modal 
 dialog could looks something like this:
 
 ```python
@@ -390,9 +390,9 @@ button was clicked.
 
 <a name="framework"></a>
 ## Framework Base Class
-Base class for a framework in Tank.
+Base class for a framework in Sgtk.
 
-Frameworks are automatically imported into the system whenever Tank
+Frameworks are automatically imported into the system whenever Sgtk
 finds a framework defined in the `info.yml` for an app or an engine.
 Once imported, it will be available in the `frameworks` dictionary on the host object.
 For example, an app or engine (or framework) may have the following definition in its 
@@ -404,7 +404,7 @@ frameworks:
     - {"name": "tk-framework-tools", "version": "v0.1.5"}
 ```
 
-When Tank loads the app, it will verify that the two frameworks are present in the 
+When Sgtk loads the app, it will verify that the two frameworks are present in the 
 environment and initialize them. Once initialized, the app that needs them can
 access them via the `self.frameworks` property:
 
@@ -413,22 +413,22 @@ foo_bar_module = self.frameworks["tk-framework-widget"].import_module("foo_bar")
 ```
 
 In order to import a framework module into app or engine code, use the convenience method 
-`module_name = tank.platform.import_framework(framework_name, module_name)`. This method
+`module_name = sgtk.platform.import_framework(framework_name, module_name)`. This method
 is typically executed right in the beginning of the file, before you create any methods 
 or classes:
 
 ```python
 import os
 import sys
-import tank
-widgets = tank.platform.import_framework("tk-framework-widget", "widgets")
+import sgtk
+widgets = sgtk.platform.import_framework("tk-framework-widget", "widgets")
 
 class MyBrowser(widgets.BrowserWidget):
     ...
 ```
 
 Note that this only works inside of code which has been imported via the `import_module`
-command - e.g. the way we recommend that Tank code is being imported into apps. For other
+command - e.g. the way we recommend that Sgtk code is being imported into apps. For other
 scenarios, use the frameworks dictionary in conjunction with the `import_module` command,
 as shown above.
 
@@ -476,8 +476,8 @@ The frameworks currently installed for this item.
 ### engine property
 The engine to which this framework is connected.
 
-### tank property
-A shortcut to retrieve the Tank API instance from the current engine
+### sgtk property
+A shortcut to retrieve the Sgtk API instance from the current engine
 
 ### shotgun property
 A shortcut to retrieve the Shotgun API instance from the current engine
@@ -504,8 +504,8 @@ module_object *Framework*.**import_module**( `str` **module_name** )
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
-Each Tank App, Engine or Framework can have a `python` folder which contains additional code.
-In order to ensure that Tank can run multiple versions of the same framework, as well as
+Each Sgtk App, Engine or Framework can have a `python` folder which contains additional code.
+In order to ensure that Sgtk can run multiple versions of the same framework, as well as
 being able to reload framework code if it changes, it is recommended that this method is used
 whenever you want to access code in the python location.
 
@@ -523,7 +523,7 @@ tk-framework-widget
 ```
 
 The above structure is common; `framework.py` is a light weight wrapper and the modules `window`, `button` and `scroll_bar`
-contain the actual code payload. In order to import this in a Tank friendly way, you need to run the following when you 
+contain the actual code payload. In order to import this in a Sgtk friendly way, you need to run the following when you 
 want to load the payload module inside of `framework.py`:
 
 ```python
@@ -536,11 +536,11 @@ framework would typically go:
 
 ```python
 # imports
-import tank
-button = tank.platform.import_framework("tk-framework-widget", "button")
+import sgtk
+button = sgtk.platform.import_framework("tk-framework-widget", "button")
 
 # definitions
-class MySpecialButton(button.TankButton):
+class MySpecialButton(button.SgtkButton):
     ...etc
 
 ```
@@ -617,7 +617,7 @@ Make sure that the given folder exists on disk.
 Convenience method to make it easy for apps and engines to create folders
 in a standardized fashion. While the creation of high level folder structure
 such as Shot and Asset folders is typically handled by the folder creation system
-in Tank, Apps tend to need to create leaf-level folders such as publish folders
+in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
 *Framework*.**ensure_folder_exists**( `str` **path**)
@@ -679,15 +679,15 @@ Uses the current engines logging to log a exception message.
 ## Engine Base Class
 
 
-Base class for an engine in Tank.
+Base class for an engine in Sgtk.
 
 **Example**
 ```python
->>> import tank
->>> tk = tank.tank_from_path("/studio/project_root")    
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
 >>> ctx = tk.context_empty()
->>> engine = tank.platform.start_engine('tk-shotgun', tk, ctx)
-<Tank Engine 0x10451b690: tk-shotgun, env: shotgun>
+>>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
+<Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
 ### name property
@@ -731,11 +731,11 @@ The current context associated with this engine.
 Dictionary of apps associated with this engine
 
 ### shotgun property
-Delegates to the Tank API instance's shotgun connection, which is lazily created the first time it is 
+Delegates to the Sgtk API instance's shotgun connection, which is lazily created the first time it is 
 requested.
 
-### tank property
-Returns a Tank API instance associated with this engine.
+### sgtk property
+Returns a Sgtk API instance associated with this engine.
 
 ### commands property
 Returns a dictionary representing all the commands that have been registered by apps in this engine. 
@@ -787,8 +787,8 @@ module_object *Engine*.**import_module**( `str` **module_name** )
   corresponds to the name of a folder in the python sub-folder.
 * **Returns:** A python module object
 
-Each Tank App or Engine can have a `python` folder which contains additional code.
-In order to ensure that Tank can run multiple versions of the same app, as well as
+Each Sgtk App or Engine can have a `python` folder which contains additional code.
+In order to ensure that Sgtk can run multiple versions of the same app, as well as
 being able to reload app code if it changes, it is recommended that this method is used
 whenever you want to access code in the python location.
 
@@ -804,7 +804,7 @@ tk-multi-myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Tank friendly way, you need to run the 
+contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the 
 following when you want to load the payload module inside of `app.py`:
 
 ```python
@@ -885,7 +885,7 @@ Make sure that the given folder exists on disk.
 Convenience method to make it easy for apps and engines to create folders
 in a standardized fashion. While the creation of high level folder structure
 such as Shot and Asset folders is typically handled by the folder creation system
-in Tank, Apps tend to need to create leaf-level folders such as publish folders
+in Sgtk, Apps tend to need to create leaf-level folders such as publish folders
 and work areas. These are often created just in time of the operation.
 
 *Engine*.**ensure_folder_exists**( `str` **path**)
@@ -926,18 +926,18 @@ Displays a modal dialog on screen and then blocks execution until a user has clo
 
 This will be called at initialisation time and will allow 
 a user to control various aspects of how QT is being used
-by Tank. The method should return a dictionary with a number
+by Sgtk. The method should return a dictionary with a number
 of specific keys, outlined below. 
         
 * `qt_core` - the QtCore module to use
 * `qt_gui` - the QtGui module to use
-* `dialog_base` - base class for to use for Tank's dialog factory
+* `dialog_base` - base class for to use for Sgtk's dialog factory
 
 
 This method can be overridden by deriving classes which want to control how 
 QT is being imported. The default implementation simply imports from Pyside.
 This method is called at engine init time. Any app code doing a 
-`from tank.platform.qt import QtCore, QtGui` will receive 
+`from sgtk.platform.qt import QtCore, QtGui` will receive 
 whatever classes are being returned here.
 
 
