@@ -87,7 +87,7 @@ Attempts to resolve a file system path into a `Template` object.
 **Parameters & Return Value** 
 
 * `string` **input_path** -- The file path to try to find a template for.
-* **Returns:** a [Template Object](#template).
+* **Returns:** a Template Object.
 * **Returns:** `None` if no object could be found.
 
 **Example**
@@ -141,7 +141,7 @@ and versions for a particular sequence and shot, we can do:
 
 **Parameters & Return Value** 
 
-* `Template` **template** -- The [template object](#template) to look for.
+* `Template` **template** -- The template object to look for.
 * `dict` **fields** -- Fields to constrain the search by.
 * `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
 * **Returns:** a matching list of file paths.
@@ -192,7 +192,7 @@ and versions for a particular sequence and shot, we can do:
 
 **Parameters & Return Value** 
 
-* `Template` **template** -- The [template object](#template) to look for.
+* `Template` **template** -- The template object to look for.
 * `dict` **fields** -- Fields to constrain the search by. You can only specify real values here,
                        not abstract fields such as `%04d` or `%v`.
 * `list` **skip_keys** -- keys inside the *fields* dictionary that you want to ignore.
@@ -259,7 +259,7 @@ Factory method that constructs a context object from a path on disk.
   the previous context -- if, for example, the previous context contains a Task and the specified
   path maps to the same entity as the previous context, the task will automatically be carried 
   across from the previous context to the new one.
-* **Returns:** a [Context](#context) object
+* **Returns:** a Context object.
 
 
 
@@ -273,7 +273,7 @@ Factory method that constructs a context object from a Shotgun entity.
 
 * `str` **entity_type** -- The Shotgun Entity type to look for. 
 * `int` **entity_id** -- The Shotgun Entity id to look for.
-* **Returns:** a [Context](#context) object
+* **Returns:** a Context object.
 
 
 
@@ -564,7 +564,7 @@ strings do not represent paths and as such will always return `None` as a parent
 
 ## keys property
 The keys property returns the keys used in this templates definition. It is in the form of a mapping of key
-names to [key objects](TemplateKey). 
+names to TemplateKey objects. 
 
 **Example**
 
