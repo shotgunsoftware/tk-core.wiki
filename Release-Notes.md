@@ -1,5 +1,18 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.13.25
+Renames and support for the new name Sgtk.
+
+* Added sgtk module so that you can do `import sgtk`
+* Added aliases to key objects in the API:
+  * Factory Methods - `sgtk.sgtk_from_path()` and `sgtk.sgtk_from_entity()`
+  * The main API object class `Sgtk()`
+  * Bundle and context accessors: `app_obj.sgtk`
+* Renames from Tank to Sgtk and Shotgun Pipeline Toolkit in a number of places.
+* Updated reference documentation
+
+Note that this change is fully backwards compatible.
+
 # v0.13.24
 Minor bug fixes.
 
