@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.13.26
+Added migration for engine menu favourites that include Tank in the name.
+
 # v0.13.25
 Renames and support for the new name Sgtk.
 
