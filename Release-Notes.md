@@ -1,7 +1,7 @@
 This page holds the release Notes for the Sgtk Core API.
 
 # v0.14.1
-`tank` command now runs in a local environment on Windows
+Updated the `tank` command so that it now runs in a local environment on Windows
 
 # v0.14.0
 Added ability to migrate TankPublishedFile entities to the new PublishedFile entity type:
