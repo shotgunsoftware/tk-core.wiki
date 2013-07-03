@@ -1,5 +1,14 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.0
+
+Addition of command to migrate TankPublishedFile entities to the new PublishedFile entity type:
+
+* Added new command: `tank migrate_published_file_entities`.
+* New projects will use the new `PublishedFile` entities if they are enabled on the Shotgun site.
+
+LINKBOX_DOC:15:The full documentation for this command can be found here.
+
 # v0.13.27
 Added the ability to create a copy of a context object with a different user
 
