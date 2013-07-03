@@ -625,3 +625,9 @@ Details:
    
 # v0.8.0
 The very first release of the Tank Core API.
+
+
+<span style='display:none'>
+Tell tank that we don't want a table of contents by adding this special markup: TANK_NO_TOC 
+Note that we cannot use html tags because shotgun strips them out as part of its security stuff...
+</span>
