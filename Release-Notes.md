@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.13.27
+Added the ability to create a copy of a context object with a different user
+
 # v0.13.26
 Added migration for engine menu favourites that include Tank in the name.
 
