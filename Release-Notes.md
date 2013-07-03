@@ -1,7 +1,6 @@
 This page holds the release Notes for the Sgtk Core API.
 
 # v0.14.0
-
 Added ability to migrate TankPublishedFile entities to the new PublishedFile entity type:
 
 * Addition of a new command: `tank migrate_published_file_entities`.
