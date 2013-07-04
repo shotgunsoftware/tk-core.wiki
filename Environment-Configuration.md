@@ -103,10 +103,21 @@ location: {"type": "dev",
            "mac_path": "/path/to/app"}
 ```
 
-You can also include environment variables in the syntax -- this is handy if you want to set up a generic dev area for a small team. Typically, it would look something like this:
+You can also include environment variables in the syntax -- this is handy if you want to set up 
+a generic dev area for a small team. Typically, it would look something like this:
 
 ```yaml
 location: {"type": "dev", "path": "${HOME}/dev/sgtk/tk-nuke-myapp"}
+```
+
+Sometimes it can be handy to organize your development sandbox relative to a pipeline configuration.
+If all developers in the studio share a convention where they for example have a `dev` folder inside
+their pipeline configuration dev sandboxes, it becomes easy to exchange environment configs.
+You can achieve this by using the special token `{PIPELINE_CONFIG}` which will resolve into the
+local path to the pipeline configuration, like this:
+
+```yaml
+location: {"type": "dev", "path": "{PIPELINE_CONFIG}/dev/tk-nuke-myapp"}
 ```
 
 Since Sgtk does not know what version of the app is being run, it will return `Undefined` for 
