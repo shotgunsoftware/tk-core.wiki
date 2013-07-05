@@ -496,12 +496,28 @@ server.
 
 
 
+## create_copy_for_user()
 
+Provides the ability to create a copy of an existing Context for a specific user.  This is useful if you need to determine a user specific version of a path, e.g. when copying files between different user sandboxes.
 
+`Context` context_obj.create_copy_for_user(`dict` **user**)
 
+**Parameters & Return Value**
+* `dict` **user** - The user entity that should be set on the copied context
+* **Returns:** A new `Context` object representing the same project, entity, task etc. as the original but with the user that was passed in
 
-
-
+**Example**
+```python
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/dirk.gently/work")
+>>> ctx.user
+{'type': 'HumanUser', 'id': 23, 'name': 'Dirk Gently'}
+>>>
+>>> copied_ctx = tk.create_copy_for_user({'type': 'HumanUser', 'id': 7, 'name': 'John Snow'})
+>>> copied_ctx.user
+{'type': 'HumanUser', 'id': 23, 'name': 'John Snow'}
+```
 
 
 
@@ -1165,4 +1181,3 @@ CustomEntity03 -> Workspace.
 * `Sgtk` **tk** - Sgtk API Instance.
 * `str` **entity_type_code** - Name of entity type
 * **Returns:**  Display name string
-
