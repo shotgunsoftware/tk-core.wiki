@@ -1,10 +1,11 @@
 This page holds the release Notes for the Sgtk Core API.
 
 # v0.14.2
-Publishes done in a Project Context now linked to the Project.
+Minor bug fixes and feature additions.
 
 * Added a special {TANK_ROOT} keyword which allows dev descriptors to 
   organize code local to a Pipeline Configuration.
+* Publishes done in a Project Context now linked to the Project.
 
 # v0.14.1
 Updated the `tank` command so that it now runs in a local environment on Windows
