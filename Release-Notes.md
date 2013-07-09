@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.3
+Fixed issue with migrate_published_file_entities command.
+
 # v0.14.2
 Minor bug fixes and feature additions.
 
