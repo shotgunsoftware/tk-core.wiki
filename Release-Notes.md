@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.5
+Added a missing sgtk_api_handle.roots property to the API.
+
 # v0.14.4
 Improved schema validation in migrate_published_file_entities command.
 
