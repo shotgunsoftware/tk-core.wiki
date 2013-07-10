@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.6
+Fixed problem with migrate_published_file_entities command when entities were linked with notes
+
 # v0.14.5
 Added a missing sgtk_api_handle.roots property to the API.
 
