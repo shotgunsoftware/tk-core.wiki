@@ -48,7 +48,25 @@ to create a Sgtk object.
 ## roots property
 
 Returns a dictionary of root names to root paths. In the case of a single project root, there
-will only be one entry.
+will only be one entry. These items reflect the *Local Storages* that you have set up in Shotgun.
+Each project in the Pipeline Toolkit is connected to a number of these storages - these storages
+define the *root points* for all the different data locations for your project. So for example, 
+if you have a mount point for textures, one for renders and one for production data such as
+scene files, you can set up a *multi root* configuration which uses three Local Storages in 
+Shotgun. This method returns the *project storage locations* for the current project. The key is 
+the name of the local storage, the way it is defined in Shotgun. The value is the path which
+is defined in the Shotgun Local storage definition for the current operating system, concatenated
+with the project folder name.
+
+**Example**
+
+```python
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk.roots
+{"primary": "/mnt/projects/my_project", "textures": "/textures/my_project", "renders": "/renders/my_project" }
+```
+
 
 ## templates property
 
