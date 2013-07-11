@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.7
+Fixed an issue which prevented multi selection of Shotgun actions on Windows.
+
 # v0.14.6
 Fixed problem with migrate_published_file_entities command when entities were linked with notes
 
