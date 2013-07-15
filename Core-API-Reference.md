@@ -1004,12 +1004,12 @@ Retrieves a shotgun user dict for the current user. By default the current user 
 **Parameters and Return Value**
 * `Sgtk` **tk** - Sgtk API Instance.
 * **Returns:**  Returns `None` if the user is not found in shotgun, otherwise it returns a dictionary of user data comprising the following fields:
-  * type
-  * id
-  * name
-  * image (thumbnail url)
-  * email
-  * login
+    * type
+    * id
+    * name
+    * image (thumbnail url)
+    * email
+    * login
 
 **Example**
 
