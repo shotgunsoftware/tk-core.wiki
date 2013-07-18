@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.8
+Added a --force option to setup_project, allowing advanced users to set up a project more than once.
+
 # v0.14.7
 Fixed an issue which prevented multi selection of Shotgun actions on Windows.
 
