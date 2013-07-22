@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.9
+Include syntax now supports including whole app block in environment configuration if required.
+
 # v0.14.8
 Added a --force option to setup_project, allowing advanced users to set up a project more than once.
 
