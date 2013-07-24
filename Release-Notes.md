@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.10
+sgtk.sgtk_from_path() no longer complains about missing non-primary pipeline configurations when run with a project path.
+
 # v0.14.9
 Include syntax now supports including whole app block in environment configuration if required.
 
