@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.11
+Fixed an issue that stopped the fields attribute working for the template data type in app manifests.
+
 # v0.14.10
 sgtk.sgtk_from_path() no longer complains about missing non-primary pipeline configurations when run with a project path.
 
