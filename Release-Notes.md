@@ -1,5 +1,10 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.12
+Improved the sgtk.paths_from_template() method to better handle optional keys.
+- Where an optional template key is specified as a skip key, sgtk.paths_from_template() will now find all paths that don't contain a value for the key together with any paths that do contain a valid value for the key.
+- Added skip_missing_optional_keys argument to sgtk.paths_from_template() to allow all optional keys not specified in the fields dictionary to be skipped.
+
 # v0.14.11
 Fixed an issue that stopped the fields attribute working for the template data type in app manifests.
 
