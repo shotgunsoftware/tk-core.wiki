@@ -127,9 +127,13 @@ to operate on, then pass those in to the *paths_from_template()* method. By pass
 to the skip_keys parameter, the method will return all the versions associated with your 
 original file.
 
+Any keys that are required by the template but aren't included in the **fields** dictionary are always skipped.  Any optional keys that aren't included are only skipped if the **skip_missing_optional_keys** parameter is set to `True`.  
+
+If an optional key is to be skipped, all matching paths that contain a value for that key as well as those that don't will be included in the result.
+
 Note: The result is not ordered in any particular way.
 
-`list` sgtk_api_obj.paths_from_template( `Template` **template**, `dict` **fields**, `list` **skip_keys** = None )
+`list` sgtk_api_obj.paths_from_template( `Template` **template**, `dict` **fields**, `list` **skip_keys** = None, `bool` **skip_missing_optional_keys** = False )
 
 
 **Example**
@@ -162,6 +166,7 @@ and versions for a particular sequence and shot, we can do:
 * `Template` **template** - The template object to look for.
 * `dict` **fields** - Fields to constrain the search by.
 * `list` **skip_keys** - keys inside the *fields* dictionary that you want to ignore.
+* `bool` **skip_missing_optional_keys** - determine if optional keys not included in the *fields* dictionary should be ignored.
 * **Returns:** a matching list of file paths.
 
 
