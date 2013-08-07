@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.13
+template.get_fields() no longer stops when value conversion fails and there are still template variations to try
+
 # v0.14.12
 Improved the sgtk.paths_from_template() method to better handle optional keys.
 - Where an optional template key is specified as a skip key, sgtk.paths_from_template() will now find all paths that don't contain a value for the key together with any paths that do contain a valid value for the key.
