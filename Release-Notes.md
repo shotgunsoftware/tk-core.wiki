@@ -5,8 +5,8 @@ template.get_fields() no longer stops when value conversion fails and there are 
 
 # v0.14.12
 Improved the sgtk.paths_from_template() method to better handle optional keys.
-- Where an optional template key is specified as a skip key, sgtk.paths_from_template() will now find all paths that don't contain a value for the key together with any paths that do contain a valid value for the key.
-- Added skip_missing_optional_keys argument to sgtk.paths_from_template() to allow all optional keys not specified in the fields dictionary to be skipped.
+* Where an optional template key is specified as a skip key, sgtk.paths_from_template() will now find all paths that don't contain a value for the key together with any paths that do contain a valid value for the key.
+* Added skip_missing_optional_keys argument to sgtk.paths_from_template() to allow all optional keys not specified in the fields dictionary to be skipped.
 
 # v0.14.11
 Fixed an issue that stopped the fields attribute working for the template data type in app manifests.
@@ -113,25 +113,25 @@ Improved Tank Command. Bug Fixes and Polish.
 
 ### Tank Command
 
-- The tank command has been restructured to present commands and help in 
+* The tank command has been restructured to present commands and help in 
   a better and more intuitive fashion.
-- The tank command will limit shotgun lookups to the current project when 
+* The tank command will limit shotgun lookups to the current project when 
   executed from a pipeline configuration.
-- Improved ambiguity resolution - when there are more
+* Improved ambiguity resolution - when there are more
   than one match across multiple projects, you can prefix the item you are 
   looking for by a project in order to narrow down the matches.
-- Added an overview command which shows a breakdown of all configurations
+* Added an overview command which shows a breakdown of all configurations
   for a project.
-- Added a command to move the location of a pipeline configuration.
-- Added a command to move the studio code location.
+* Added a command to move the location of a pipeline configuration.
+* Added a command to move the studio code location.
 
 ### Fixes and Improvements
 
-- Fixed a bug which would sometimes cause references to be replaced by actual values.
-- Improved project setup process. Setup project script now presents the user
+* Fixed a bug which would sometimes cause references to be replaced by actual values.
+* Improved project setup process. Setup project script now presents the user
   with a list of existing projects.
-- Fixed bugs in relation to setting up projects based on existing configs.
-- The standard Tank UI toolbar has improved formatting and tooltips.
+* Fixed bugs in relation to setting up projects based on existing configs.
+* The standard Tank UI toolbar has improved formatting and tooltips.
 
 
 # v0.13.17
@@ -145,22 +145,22 @@ Improved tank command resolve logic.
 
 This release changes the resolve logic when a local tank command or API
 instance is being used to start Tank.
-- Symbolic links are handled in a better way
-- The standard Tank UI toolbar now contains the project name and Configuration 
+* Symbolic links are handled in a better way
+* The standard Tank UI toolbar now contains the project name and Configuration 
   name is known and non-standard.
-- The Tank command and API will perfer the Primary Configuration unless a specific
+* The Tank command and API will perfer the Primary Configuration unless a specific
   tank command or API instance is being used to launch Tank.
-- The setup process handles data entry for the code location in a better way.
+* The setup process handles data entry for the code location in a better way.
 
 
 # v0.13.13
 Bug fixes relating to logging and templates.
 
 This release contains a number of smaller tweaks:
-- It runs a migration to ensure that all tank.bat files are correct
-- Logging from the shotgun engine is now always correctly output to Shotgun
-- Fixed a template formatting issue
-- Tweaks to setup script.
+* It runs a migration to ensure that all tank.bat files are correct
+* Logging from the shotgun engine is now always correctly output to Shotgun
+* Fixed a template formatting issue
+* Tweaks to setup script.
 
 # v0.13.12
 Bug fixes relating to running Tank on windows with the new browser plugin.
@@ -171,10 +171,10 @@ Fixed a bug causing cloning to fail for certain windows paths.
 # v0.13.9
 The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.9 release in particular addresses some minor improvements to error messages.
 
-- Fixed a bug fix where migrations would not correctly handle the open in associated application app in shotgun.
-- Core localize command now copies apps and engines to local PC.
-- Setup project now strips user input of whitespace.
-- Setup project now runs app update checker at the end of a project install.
+* Fixed a bug fix where migrations would not correctly handle the open in associated application app in shotgun.
+* Core localize command now copies apps and engines to local PC.
+* Setup project now strips user input of whitespace.
+* Setup project now runs app update checker at the end of a project install.
 
 # v0.13.8
 The 0.13.x release contains a number of new features and some internal restructuring. The v0.13.8 release in particular addresses some minor improvements to error messages.
@@ -201,7 +201,7 @@ Fixed a bug stopping per-setting hooks from working.  Fixed support for local gi
 # v0.12.27
 Minor performance tweak.
 
-- Fixed an issue which caused tank to keep asking Shotgun for the current user over
+* Fixed an issue which caused tank to keep asking Shotgun for the current user over
   and over again in the case the current username wasn't found in Shotgun.
 
 # v0.12.26
@@ -224,14 +224,14 @@ and above, causing any update check against git-based locators to fail.
 # v0.12.21
 Improved filter management in folder creation setups. Fixed and additions to configuration.
 
-- A new settings type can now be used in the info.yml manifest. It is called a `config_path`
+* A new settings type can now be used in the info.yml manifest. It is called a `config_path`
   and is a path which is relative to the configuration. At runtime, this is resolved into
   a full path.
-- Added support for a special `{engine_name}` token which can be used inside the info.yml 
+* Added support for a special `{engine_name}` token which can be used inside the info.yml 
   manifest when declaring default values for hooks. This makes it possible to split up a default
   hook into several engine specific implementations, and at runtime, tank will choose the default
   hook based on the engine currently running.
-- The folder creation now correctly takes filters into account for setups where the same entity
+* The folder creation now correctly takes filters into account for setups where the same entity
   type is processed more than once as part of a configuration. Imagine that you have two 
   Asset folders in your setup, one representing assets starting with the letter X and one 
   representing all other assets. Previously this would not work correctly, this release contains
