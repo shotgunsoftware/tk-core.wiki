@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.14
+Fixed a bug when using the new 'fields' syntax for a template and the validation fails
+
 # v0.14.13
 template.get_fields() no longer stops when value conversion fails and there are still template variations to try
 
