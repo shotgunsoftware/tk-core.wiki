@@ -487,8 +487,11 @@ entity_type: "Shot"
 # (this is std shotgun API syntax)
 # any values starting with $ are resolved into path objects
 filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] } ]
+
+
 ``` 
 
+Note that the dynamic token `$sequence` has been resolved into an actual object at runtime.
 
 ### Passing your own folder creation directives to the hook
    
@@ -558,6 +561,8 @@ The configuration data passed to the hook will then contain the following:
  'path': '/mnt/projects/chasing_the_light/assets'},
 ```
 
+Again, arbitrarily complex data can be passed this way from the yaml configuration file into 
+the hook.
 
 ### Simple customization of how folders are created
 
