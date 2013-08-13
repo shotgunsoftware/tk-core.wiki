@@ -344,6 +344,7 @@ You can also use wild cards, for example if you need to exclude all files with t
 
 
 ## Customizing I/O and Permissions
+
 Shot and Asset folders often need to be created with special permissions and parameters.
 Sometimes this is a simple as setting permission bits during the folder creation, and sometimes
 it may be as complex as sending a remote request to a special folder creation server that will 
@@ -353,15 +354,212 @@ It is also common that folders on different levels in the file system tree need 
 permissions; a work area folder is typically writeable for everybody, whereas a shot folder may 
 have much stricter permissions.
 
-Sgtk allows for customization of the folder creation via a single hook. As the folder creation 
+Sgtk allows for customization of the folder creation via a single hook. This is a core hook
+and it is named `process_folder_creation.py`.
+As the folder creation 
 API call is traversing the folder configuration and deciding which folders should be created, 
 it builds up a list of items that need to be created. These items can be both files and folders.
 As the final step of the folder creation, this list is past into a hook to handle the actual folder
-processing. Alongside, the actual file names of the items to be created, the hook also passes the 
-configuration yml metadata files from the folder creation config. This is handy if you for example
-want to control permissions of the created files - you can then add your own custom permissions
-settings in the yml files in the folder creation config, and this configuration data will be passed
-into the hook at folder creation time.
+processing. 
+
+### Data passed to the hook
+
+The folder creation hook is executed just once for each folder creation request. All the 
+folder creation data is passed in a list to the hook and the hook typically
+loops over this and creates the folders according to the parameters passed from the Core API.
+
+The data in the list is always a depth first recursion, starting with the top level folders 
+and files first and the traversing deeper and deeper. Here is an example of what the data 
+passed to the hook may look like: 
+
+```python
+[
+
+ {'action': 'entity_folder',
+  'entity': {'id': 88, 'name': 'Chasing the Light', 'type': 'Project'},
+  'metadata': {'root_name': 'primary', 'type': 'project'},
+  'path': '/mnt/projects/chasing_the_light'},
+ 
+ {'action': 'folder',
+  'metadata': {'type': 'static'},
+  'path': '/mnt/projects/chasing_the_light/sequences'},
+  
+ {'action': 'entity_folder',
+  'entity': {'id': 32, 'name': 'aa2', 'type': 'Sequence'},
+  'metadata': {'entity_type': 'Sequence',
+               'filters': [{'path': 'project',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04c90>]}],
+               'name': 'code',
+               'type': 'shotgun_entity'},
+  'path': '/mnt/projects/chasing_the_light/sequences/aa2'},
+ 
+ {'action': 'entity_folder',
+  'entity': {'id': 1184, 'name': 'moo87', 'type': 'Shot'},
+  'metadata': {'entity_type': 'Shot',
+               'filters': [{'path': 'sg_sequence',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04b10>]}],
+               'name': 'code',
+               'type': 'shotgun_entity'},
+  'path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87'},
+
+ {'action': 'copy',
+  'metadata': {'entity_type': 'Shot',
+               'filters': [{'path': 'sg_sequence',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04b10>]}],
+               'name': 'code',
+               'type': 'shotgun_entity'},
+  'source_path': '/mnt/software/tank/chasing_the_light/config/core/schema/project/sequences/sequence/shot/sgtk_overrides.yml',
+  'target_path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87/sgtk_overrides.yml'},
+
+ {'action': 'create_file',
+  'metadata': {'entity_type': 'Shot',
+               'filters': [{'path': 'sg_sequence',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04b10>]}],
+               'name': 'code',
+               'type': 'shotgun_entity'},
+  'content': 'foo bar',
+  'target_path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87/automatic_content.txt'},
+
+]
+```
+
+The data is a list of dictionaries. Each dictionary has a key called `action`. This key denotes
+the type of I/O item that is requested. If you are implementing the folder creation hook, you need
+to add support for the following different actions:
+
+- `entity_folder` - A folder on disk which is associated with a Shotgun entity. 
+- `folder` - A folder on disk.  
+- `copy` - A file that needs to be copied from a source location to a target location.
+- `create_file` - A file that needs to be created on disk.
+
+Each of the actions have different set of dictionary keys. For example, the `entity_folder` action
+has an `entity` key which contains the details of the entity that it is connected to and the
+`create_file` has a `source_path` and a `target_path` key which inform the hook which file to copy
+and where.
+
+All `actions` also have a key called `metadata`. This key represents the yaml configuration data 
+that comes from the associated configuration file in the schema setup. You can see in the example
+above how the `metadata` key for a shotgun folder contains all the filter and naming information
+that is set up in the schema configuration. For example, the metadata for the shot folder in 
+the example above:
+
+```python
+{'action': 'entity_folder',
+  'entity': {'id': 1184, 'name': 'moo87', 'type': 'Shot'},
+  'metadata': {'entity_type': 'Shot',
+               'filters': [{'path': 'sg_sequence',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04b10>]}],
+               'name': 'code',
+               'type': 'shotgun_entity'},
+  'path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87'}
+```
+
+Corresponds to the `shot.yml` schema configuration file:
+
+```yaml
+# Copyright (c) 2013 Shotgun Software Inc.
+# 
+# CONFIDENTIAL AND PROPRIETARY
+# 
+# This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit 
+# Source Code License included in this distribution package. See LICENSE.
+# By accessing, using, copying or modifying this work you indicate your 
+# agreement to the Shotgun Pipeline Toolkit Source Code License. All rights 
+# not expressly granted therein are reserved by Shotgun Software Inc.
+
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Shot"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] } ]
+``` 
+
+
+### Passing your own folder creation directives to the hook
+   
+In addition to the various configuration directives required by toolkit, you could also
+define your own configuration items as part of the schema configuration. These would be passed
+into the hook via the `metadata` key described above and could be used to drive folder creation.
+
+For example, if you had the following structure in your schema setup:
+
+```yaml
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Shot"
+
+# shotgun filters to apply when getting the list of items
+filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] } ]
+
+# user settings
+studio_permissions_level: "admin"
+``` 
+
+The data passed via the folder creation hook would be:
+
+```python
+{'action': 'entity_folder',
+  'entity': {'id': 1184, 'name': 'moo87', 'type': 'Shot'},
+  'metadata': {'entity_type': 'Shot',
+               'filters': [{'path': 'sg_sequence',
+                            'relation': 'is',
+                            'values': [<tank.folder.folder_types.FilterExpressionToken object at 0x10ca04b10>]}],
+               'name': 'code',
+               'type': 'shotgun_entity',
+               'studio_permissions_level': 'admin'},
+  'path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87'}
+```
+
+Now the special parameter `studio_permissions_level` is passed into the hook and you can use
+that to control for example file permissons. You can pass arbitrarily complex data structures
+using this method. The typical use case here is to be able to control permissions at a very 
+detailed level.
+
+### Adding custom configuration to static folders
+
+Normally, when you create a folder inside the folder schema configuration, and it does not have 
+a corresponding yaml file, toolkit will assume that it is a static folder and will simply create it.
+
+If you want to associate custom configuration metadata with a static folder, you have to create a
+a yaml configuration file with type `static`. For example, if you have a static `assets` folder just
+under the project root, to group together assets, and want to add custom configuration metadata to
+this, create the following `assets.yml` file:
+
+```yaml
+type: static
+studio_permissions_level: "admin"
+```
+
+The configuration data passed to the hook will then contain the following:
+
+```python
+{'action': 'folder',
+ 'metadata': {'studio_permissions_level': 'admin', 'type': 'static'},
+ 'path': '/mnt/projects/chasing_the_light/assets'},
+```
+
+
+### Simple customization of how folders are created
 
 A simple folder creation hook could look something like this:
 
@@ -383,7 +581,7 @@ class ProcessFolderCreation(Hook):
         with anything in Shotgun. It contains the following keys:
         
         * "action": "folder"
-        * "metadata": The configuration yaml file for this item
+        * "metadata": The configuration yaml data for this item
         * "path": path on disk to the item
         
         Entity Folder
@@ -392,7 +590,7 @@ class ProcessFolderCreation(Hook):
         shotgun entity. It contains the following keys:
         
         * "action": "entity_folder"
-        * "metadata": The configuration yaml file for this item
+        * "metadata": The configuration yaml data for this item
         * "path": path on disk to the item
         * "entity": Shotgun entity link dict with keys type, id and name.
         
@@ -402,7 +600,7 @@ class ProcessFolderCreation(Hook):
         It contains the following keys:
         
         * "action": "copy"
-        * "metadata": The configuration yaml file associated with the directory level 
+        * "metadata": The configuration yaml data associated with the directory level 
                       on which this object exists.
         * "source_path": location of the file that should be copied
         * "target_path": target location to where the file should be copied.
@@ -414,7 +612,7 @@ class ProcessFolderCreation(Hook):
         of data is specified. It contains the following keys:
         
         * "action": "create_file"
-        * "metadata": The configuration yaml file associated with the directory level 
+        * "metadata": The configuration yaml data associated with the directory level 
                       on which this object exists.
         * "content": file content
         * "target_path": target location to where the file should be copied.
@@ -477,9 +675,8 @@ class ProcessFolderCreation(Hook):
             os.umask(old_umask)
 
         return folders
-        
-        
 ```
+
 
 
 
