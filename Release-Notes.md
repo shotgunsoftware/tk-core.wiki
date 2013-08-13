@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.15
+The filter syntax is now fully supported for task and step folder configuration nodes.
+
 # v0.14.14
 Fixed a bug when using the new 'fields' syntax for a template and the validation fails
 
