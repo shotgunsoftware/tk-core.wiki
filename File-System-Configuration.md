@@ -489,7 +489,7 @@ entity_type: "Shot"
 filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] } ]
 
 
-``` 
+```
 
 Note that the dynamic token `$sequence` has been resolved into an actual object at runtime.
 
@@ -516,7 +516,7 @@ filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] 
 
 # user settings
 studio_permissions_level: "admin"
-``` 
+```
 
 The data passed via the folder creation hook would be:
 
