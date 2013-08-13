@@ -218,9 +218,27 @@ a shot folder is created. Instead, only when you run the folder creation for a t
 folders will be created. This can be useful if you want to configure user sandboxes 
 and other structure which is created just before work starts.
 
+### Different file system layouts for different pipeline steps
 
+If you want to have different file system layouts for different pipeline steps, you can achieve
+this by adding a `filter` clause to your config. This filter will allow you to scope which pipeline
+steps will be covered by a particular step configuration. Imagine you want to have one folder
+structure for Lighting and Comp and one for everything else. To achieve this, you could create two 
+configuration files, `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following
+filter:
 
+```yaml
+filters: [ { "path": "short_name", "relation": "in", "values": [ "Light", "Comp"  ] } ]  
+```
 
+The above syntax will only be used when step folders of type `Light` or `Comp` are being created.
+For the other file, we want to create a rule for everything else:
+
+```yaml
+filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "Comp"  ] } ]
+```
+
+Now in each of these folders, you can now define separate sub structures.
 
 ## Shotgun Task Folder
 
@@ -252,7 +270,8 @@ by using the following syntax:
 create_with_parent: true
 ```
 
-
+Similar to step, you can also optionally supply a `filter` parameter if you want to filter which 
+tasks your folder configuration should operate on.
 
 ## Current User Folder
 
