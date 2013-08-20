@@ -1,6 +1,19 @@
 This page holds the release Notes for the Sgtk Core API.
 
 # v0.14.15
+Bug fixes to the context object. Please note that some of these fixes may have side effects in older versions of the Work Files App. Before installing this version of the Core, we strongly recommend updating to the latest version of the work files App!
+
+- Fixed a bug where the inequality operator for the context object was not correctly implemented and was using the default implementation whereas the equality operator was doing an 'intelligent' lookup (as opposed to comparing memory addresses of the instances). This bug was compensated for in earlier versions of the work files app. If you are running tk-multi-workfiles version 0.3.3 (released beginning of July) we you may see side effects if you do not upgrade the work files app.
+
+- Fixed a bug where the `as_template_fields` sometimes would return the wrong fields information if you queried a context which did not have any corresponding files on disk - for example created by using the `tk.context_from_entity()` factory method for a Task. Now, an exception is raised instead. This may affect older versions (v0.3.15 and older) of the `tk-multi-workfiles` app and we recommend that you update to latest if you are running this. Note that you will only see artefacts if you operate on shots or assets for which folders have not yet been created on disk.
+
+- Added a `tank shell` command that launches an interactive python session via the tank command.
+
+- Product Rename: Changed a number of tank urls to point to toolkit.
+
+- Improve the Core API upgrade script to notify people that they need to restart any running Applications in order for these applications to pick up the API change. Running reload engines and apps is not enough.
+
+# v0.14.15
 The filter syntax is now fully supported for task and step folder configuration nodes.
 
 # v0.14.14
