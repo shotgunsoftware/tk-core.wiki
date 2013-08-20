@@ -9,7 +9,7 @@ Bug fixes to the context object. Please note that some of these fixes may have e
 
 - Added a `tank shell` command that launches an interactive python session via the tank command.
 
-- Product Rename: Changed a number of tank urls to point to toolkit.
+- Product Rename: Changed a number of tank.shotgunsoftware.com urls to point to toolkit.shotgunsoftware.com
 
 - Improve the Core API upgrade script to notify people that they need to restart any running Applications in order for these applications to pick up the API change. Running reload engines and apps is not enough.
 
