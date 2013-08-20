@@ -11,7 +11,7 @@ Bug fixes to the context object. Please note that some of these fixes may have e
 
 - Product Rename: Changed a number of tank.shotgunsoftware.com urls to point to toolkit.shotgunsoftware.com
 
-- Improve the Core API upgrade script to notify people that they need to restart any running Applications in order for these applications to pick up the API change. Running reload engines and apps is not enough.
+- Improved the Core API upgrade script to notify people that they need to restart any running Applications in order for these applications to pick up the API change. Running reload engines and apps is not enough.
 
 # v0.14.15
 The filter syntax is now fully supported for task and step folder configuration nodes.
