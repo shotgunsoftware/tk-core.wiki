@@ -1,5 +1,12 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.17
+Bug fixes to project setup.
+
+- Fixed an issue which would cause pre-v0.13 setups to behave incorrectly if a project was inherited from another project.
+- Fixed a bug which would affect forced project setups when the location of the setup changes between attempts
+- Changed the logic in the tank command so that when an absolute match is found, it is assumed to be the item to be used.
+
 # v0.14.16
 Bug fixes to the context object. Please note that some of these fixes may have edge case side effects in older versions of the Work Files App. Before installing this version of the Core, we recommend updating to the latest version of the work files App! See the full release for more details.
 
