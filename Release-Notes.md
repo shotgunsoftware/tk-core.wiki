@@ -1,5 +1,11 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.18
+Improvements to @ref syntax for templates.
+
+* Multi-level @ references are now resolved correctly.
+* @ references can now be used for string templates as well as path templates.
+
 # v0.14.17
 Bug fixes to project setup.
 
