@@ -1,5 +1,8 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.19
+@ref syntax can now be used anywhere within a template definition and is no longer limited to being used at the start
+
 # v0.14.18
 Improvements to @ref syntax for templates.
 
