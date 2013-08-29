@@ -542,7 +542,36 @@ Provides the ability to create a copy of an existing Context for a specific user
 {'type': 'HumanUser', 'id': 23, 'name': 'John Snow'}
 ```
 
+## Serialization to/from string
 
+The Context object can be serialized to/deserialized from a string.  This can be useful if you need to pass a Context between different processes.  As an example, the `tk-multi-launchapp` uses this mechanism to pass the Context from the app to the Application (e.g. Maya) being launched.
+
+The following two methods are made available for this:
+
+### sgtk.context.serialize()
+
+`str` sgtk.context.serialize(`Context` **context**)
+
+**Parameters & Return Value**
+* `Context` **context** - The Context object to be serialized
+* **Returns:** A `str` representing the Context object
+
+### sgtk.context.deserialize()
+
+`Context` sgtk.context.serialize(`str` **context_str**)
+
+**Parameters & Return Value**
+* `str` **context_str** - The `str` representation of the context to be deserialized
+* **Returns:** A new `Context` object
+
+**Example**
+```python
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
+>>> ctx = tk.context_from_path("/studio.08/demo_project/sequences/AAA/ABC/Lighting/dirk.gently/work")
+>>> context_str = sgtk.context.serialize(ctx)
+>>> new_ctx = sgtk.context.deserialize(context_str)
+```
 
 # The Template Object
 Template objects represent patterns that can be used to move between field value pairs and resolved 
