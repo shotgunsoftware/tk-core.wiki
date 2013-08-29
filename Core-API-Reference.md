@@ -27,7 +27,7 @@ Factory method that constructs and returns a Sgtk API object from a path on disk
 
 Factory method that constructs and returns a Sgtk API object from a Shotgun object.
 
-`Sgtk` sgtk.sgtk_from_path( `str` **entity_type**, `int` **entity_id** )
+`Sgtk` sgtk.sgtk_from_entity( `str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
@@ -290,7 +290,7 @@ Factory method that constructs a context object from a path on disk.
 
 Factory method that constructs a context object from a Shotgun entity. 
 
-`Context` sgtk_api_obj.context_empty(`str` **entity_type**, `int` **entity_id** )
+`Context` sgtk_api_obj.context_from_entity(`str` **entity_type**, `int` **entity_id** )
 
 **Parameters & Return Value** 
 
