@@ -1,5 +1,11 @@
 This page holds the release Notes for the Sgtk Core API.
 
+# v0.14.21
+Improved support for non-ascii characters in Entity/folder names.
+
+* Improved process_folder_name hook to handle non-ascii characters in entity names.  
+* Fixed string template key validation to correctly validate non-ascii characters.
+
 # v0.14.20
 Fixed a bug when using @ref syntax to reference a template defined in a multi-root configuration
 
