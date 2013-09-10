@@ -1,11 +1,40 @@
-This document contains specifications for the various file formats that Sgtk uses for its 
-configuration and settings. 
+
+# Introduction
+
+This document explains how to configure Toolkit's file system centric configuration. Since
+toolkit handles a lot of files and directories, a way of expressing how paths are put together
+and what they mean is essential to the Toolkit System. The file system is typically accessed
+at a couple of key points in the life cycle of a work flow:
+
+- After an object has been created in Shotgun, folders on disk need to be created before work
+  can commence. This can be as simple as having a folder on disk representing the Shot, but can
+  also be more complex, for example setting up a user specific work sandbox so that each
+  user that works on the shot will work in a separate area on disk.
+- When work happens, files need to be loaded and saved into standardized locations on disk,
+  according to some sort of rules. These file locations typically align with the folder structure
+  created prior to the work starting.
+
+Toolkit splits its file system configuration in two distinct and completely separate parts - 
+following the separation outlined above:
+
+- Toolkit automates folder creation so that when you launch an application (for example you 
+  launch Maya for shot ABC), toolkit ensures that folders exist prior to launching Maya. If 
+  folders do not exist, these are created on the fly. Folders can also be created using API
+  methods, using the `tank` command in the shell and via Shotgun. A special set of configuration 
+  files drives this folder creation process and this is outlined in Part 1 of the document below.
+
+- Once a folder structure has been established, we can use that structure to identify key locations
+  on disk. These locations are called *templates*. You can for example define a template called 
+  `maya_shot_publish` to refer to published maya files for Shots. Toolkit apps will then use this
+  template: a publish app may use it to control where it should be writing its files, an loader
+  app may use the template to understand where to load files from. Inside toolkit's *environment
+  configuration*, you can control which templates each app should be using. All the key file 
+  locations used by toolkit are therefore defined in a single templates file and are easy to 
+  overview. 
 
 
 
-
-
-# Folder Creation Syntax
+# Part 1 -- Folder Creation Syntax
 
 
 The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
@@ -709,7 +738,7 @@ class ProcessFolderCreation(Hook):
 
 
 
-# Templates File
+# Part 2 -- Configuring File System Templates
 
 The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
