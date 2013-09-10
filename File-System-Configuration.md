@@ -39,10 +39,11 @@ following the separation outlined above:
 
 The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
 using a single configuration file, the configuration is in the form of a "mini file system" which is 
-expanded for each unit which is configured. Some folders in this mini file system represents
-a static folder on disk, that is essentially just copied across into the target area as 
-folders are created. But more importantly, some folders represent a shotgun query, and therefore
-become multiple folders on disk.
+expanded for each unit which is configured. Folders and files will be copied across from this
+mini file system into their target location when the toolkit folder creation executes. It is possible
+to create dynamic behavior, so that for example a folder can represent a Shot in Shotgun, and you
+can control the naming of that folder, for example pull the name from several Shotgun fields and
+then perform character conversions before the folder is created.  
 
 <center>
 ![configuration](images/core_config.png) 
@@ -74,6 +75,8 @@ modes:
   folder for every value in the Shotgun List field Asset Type found on the Asset Entity.
 * Deferred folders which are only executed during a second folder creation pass.
 * A special folder, typically created in a second folder creation pass, which represents the current user.
+
+
 
 ## Shotgun Query Folders
 
@@ -213,6 +216,8 @@ to define a layer in the file system that reflects those asset type listings.
 Please note that once folders have been created on disk, we strongly advise not to change the value
 (e.g. the asset type) on the associated data. 
 
+
+
 ## Pipeline Step Folder
 
 The pipeline step folder represents a pipeline step in Shotgun. 
@@ -269,6 +274,10 @@ filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "C
 
 Now in each of these folders, you can now define separate sub structures.
 
+
+
+
+
 ## Shotgun Task Folder
 
  
@@ -301,6 +310,8 @@ create_with_parent: true
 
 Similar to step, you can also optionally supply a `filter` parameter if you want to filter which 
 tasks your folder configuration should operate on.
+
+
 
 ## Current User Folder
 
@@ -362,6 +373,45 @@ type: "static"
 defer_creation: "tk-maya"
 
 ```
+
+
+
+## Static folders
+
+Static folders (and files) are the simplest. Simply drop them into the configuration structure,
+and they will get automatically copied across when the folder creation process runs. 
+
+Most of the 
+time you don't need to go beyond this for static folder, however Toolkit does support some more
+advanced functionality for static folders. It is possible to define dynamic conditions to 
+determine if a folder should be created or not. For example, you may want to have a special static 
+folder that only gets created for pipeline steps of type Editorial. In this case, you need to add
+an yml configuration file next to the static folder and give it the same name, and the extension
+yml. You can then use the following syntax:
+
+```yaml
+
+# the type of dynamic content
+type: "static"
+
+# pick one of the shotgun folders that are above this folder
+# in the folder hierarchy. In this case it is a parent folder
+# named step that we want to look at when deciding if this
+# static folder should be created or not.
+constrain_by_entity: "$step"
+
+# we can now define constraints for this step. Constraints are simple
+# Shotgun queries, following the same syntax as the other shotgun filters
+# shown in previous sections.
+#
+# In our example, if the parent step matches the constraints given
+# in the filter below, the static folder will be created. If not,
+# it (and its children) will be ignored by the folder creation process. 
+constraints:
+    - { "path": "short_name", "relation": "is", "values": [ "edit" ] }
+
+```
+
 
 
 
