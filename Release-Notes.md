@@ -1,4 +1,13 @@
-This page holds the release Notes for the Sgtk Core API.
+This page holds the release Notes for the Toolkit Core API.
+
+# v0.14.22
+Added the ability to exclude static folders based on boolean conditions.
+
+The folder creation schema configuration and API now supports a more flexible
+way to create static folders. It is possible to include a shotgun filter which is evaluated
+at runtime and which will determine if a folder is to be created or not. This makes
+it possible to for example create a "cut" folder for all pipeline steps which are of
+type edit, but not for any other pipeline steps.
 
 # v0.14.21
 Improved support for non-ascii characters in Entity/folder names.
