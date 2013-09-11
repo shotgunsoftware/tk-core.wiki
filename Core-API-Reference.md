@@ -1228,3 +1228,26 @@ CustomEntity03 -> Workspace.
 * `Sgtk` **tk** - Sgtk API Instance.
 * `str` **entity_type_code** - Name of entity type
 * **Returns:**  Display name string
+
+
+
+## get_published_file_entity_type()
+
+Note: This method is only really relevant for clients who have been using version 0.13 or 
+earlier of the Core API.
+
+In Toolkit Core v0.14, the default Shotgun publish entity that the system is using was switched from
+`TankPublishedFile` to `PublishedFile`. If you are running a Toolkit setup which was originally
+set up based on v0.13 or earlier, you may still be creating `TankPublishedFile` entities when 
+publishing to Shotgun, or `PublishedFile` entities, or even both! 
+
+This method returns which Shotgun entity is being used in conjunction with publishing 
+for the current configuration.
+
+`str` sgtk.util.get_published_file_entity_type( `Sgtk` **tk** )
+
+**Parameters and Return Value**
+* `Sgtk` **tk** - Sgtk API Instance.
+* **Returns:**  A string. Either `PublishedFile` or `TankPublishedFile`
+
+
