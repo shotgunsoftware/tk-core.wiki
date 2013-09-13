@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.23
+Various improvements and bug fixes including a major improvement to the Toolkit dialog & widget management.
+
+* Improved error messages when duplicate templates are found or when a template is found without a definition
+* Fixed an issue with tank updates causing it to stop when something was updated in a file included by multiple environments
+* Dialogs created with engine.show_dialog() & engine.show_modal() are now cleaned up correctly when closed.  Additionally, the hosted QWidget is now closed correctly and the closeEvent signal will be emitted allowing client code to perform any clean-up required. (Note: Some engine's may require updating to benefit from this change)
+* Stability improvements for all apps that use the tk-framework-widget BrowserWidget.
+
 # v0.14.22
 Added the ability to exclude static folders based on boolean conditions.
 
