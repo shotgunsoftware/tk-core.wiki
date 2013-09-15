@@ -1168,6 +1168,8 @@ Creates a Published File in Shotgun.
 * `list` **dependency_paths** - a list of file system paths that should be attempted to be registered
   as dependencies. Files in this listing that do not appear as publishes
   in shotgun will be ignored.
+* `list` **dependency_ids** - a list of Shotgun publish ids (as ints) that should be registered
+  as dependencies. 
 * `str` **tank_type** - a tank type in the form of a string which should match a tank type
   that is registered in Shotgun.
 * `bool` **update_entity_thumbnail** - if a thumbnail has been provided, try to upload it 
