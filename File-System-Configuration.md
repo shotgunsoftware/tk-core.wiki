@@ -275,7 +275,23 @@ filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "C
 Now in each of these folders, you can now define separate sub structures.
 
 
+### Custom Pipeline Step
 
+In some advanced cases, it is useful to have an *alternative* pipeline step; Shotgun's built-in
+pipeline step is used for scheduling purposes, but another custom entity is used in order to
+structure the file system and group individual tasks together. You can accomplish this simply
+by creating a custom link field from Task to a custom entity and this is then used by the system
+to group tasks together, via the step node. 
+
+In the folder configuration, then add two special options to tell it to use your custom
+step setup rather than Shotgun's built in Pipeline Step:
+
+```yaml
+entity_type: "CustomNonProjectEntity05"
+task_link_field: "sg_task_type"
+``` 
+
+For more information about this advanced use case, you can always contact our support team.
 
 
 ## Shotgun Task Folder
