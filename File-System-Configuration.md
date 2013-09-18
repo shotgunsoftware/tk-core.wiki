@@ -289,7 +289,7 @@ step setup rather than Shotgun's built in Pipeline Step:
 ```yaml
 entity_type: "CustomNonProjectEntity05"
 task_link_field: "sg_task_type"
-``` 
+```
 
 For more information about this advanced use case, you can always contact our support team.
 
