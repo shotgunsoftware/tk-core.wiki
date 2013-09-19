@@ -1,5 +1,16 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.24
+Several tweaks, features and bug fixes, mostly relating to folder creation.
+
+* It is now possible to create projects where the project level folder structure spans over
+  multiple file system levels.
+* It is possible to use an custom entity when setting up a Step node in the folder creation configuration.
+* Added a new parameter to the publish method so that you can pass dependencies as a list of publish ids.
+* Added metrics and statistics collection to Shotgun API http user agent headers.
+* Fixed a bug where a context object sometimes would return a Project referenced in both the 
+  project and the entity property.
+
 # v0.14.23
 Improvements to the Toolkit dialog & widget management as well as other improvements and fixes.
 
