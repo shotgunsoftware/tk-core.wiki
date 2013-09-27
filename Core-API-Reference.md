@@ -1170,8 +1170,8 @@ Creates a Published File in Shotgun.
   in shotgun will be ignored.
 * `list` **dependency_ids** - a list of Shotgun publish ids (as ints) that should be registered
   as dependencies. 
-* `str` **tank_type** - a tank type in the form of a string which should match a tank type
-  that is registered in Shotgun.
+* `str` **published_file_type** - a published file type in the form of a string. If the type specified
+  does not already exist in Shotgun, it will be automatically created.
 * `bool` **update_entity_thumbnail** - if a thumbnail has been provided, try to upload it 
   to the associated entity (e.g. the associated Shot or Asset).
 * `bool` **update_task_thumbnail** - if a thumbnail has been provided, try to uploade it
