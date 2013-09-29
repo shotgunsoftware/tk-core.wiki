@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.25
+Fixed a minor context bug.
+
+Fixed a bug where it was previously possible to contruct a context object representing 
+a Project, but the name was not properly populated. This caused problems in certain engines
+and would also sometimes show up as "None" in the Shotgun menu.
+
 # v0.14.24
 Several tweaks, features and bug fixes, mostly relating to folder creation.
 
