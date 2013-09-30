@@ -3,6 +3,12 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.14.26
 Fixed a bug which caused windows setups that were using a driver letter and no sub folders for their primary storage to fail.
 
+- Added tab based auto completion to the tank shell. Unix and macosx only at the moment.
+- Contexts constructed from publishedfiles (via context_from_entity) are now constructed
+  based on the associated task or entity.
+- When running the tank command with the --debug flag, tankerrors class exceptions are output
+  with a full stack trace and not just as an error message.
+
 # v0.14.25
 Fixed a minor context bug.
 
