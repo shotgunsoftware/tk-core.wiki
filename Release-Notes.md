@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.25
+# v0.14.26
 Fixed a bug which caused windows setups that were using a driver letter and no sub folders for their primary storage to fail.
 
 # v0.14.25
