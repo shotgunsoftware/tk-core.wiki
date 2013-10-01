@@ -424,6 +424,14 @@ class MyBrowser(widgets.BrowserWidget):
     ...
 ```
 
+If you would like to load the framework instance itself rather than a module which
+was imported as part of the framework initalization, you can use the followihg method:
+
+```python
+import sgtk
+fw = sgtk.platform.get_framework("tk-framework-widget")
+```
+
 Note that this only works inside of code which has been imported via the `import_module`
 command - e.g. the way we recommend that Sgtk code is being imported into apps. For other
 scenarios, use the frameworks dictionary in conjunction with the `import_module` command,
