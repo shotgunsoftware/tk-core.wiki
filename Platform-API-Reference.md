@@ -927,7 +927,7 @@ engine_obj.show_modal( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_
 
 ### _define_qt_base()
 
-This will be called at initialisation time and will allow 
+This method will be called at initialisation time and will allow 
 a user to control various aspects of how QT is being used
 by Sgtk. The method should return a dictionary with a number
 of specific keys, outlined below. 
@@ -942,6 +942,24 @@ QT is being imported. The default implementation simply imports from Pyside.
 This method is called at engine init time. Any app code doing a 
 `from sgtk.platform.qt import QtCore, QtGui` will receive 
 whatever classes are being returned here.
+
+### _get_standard_qt_stylesheet()
+
+For environments which do not have a well defined QT style sheet,
+Toolkit maintains a default style which is similar to the look and
+feel that Maya and Nuke has. 
+        
+This is intended to be used in conjunction with QTs cleanlooks mode.
+The init code inside an engine would typically look something like this:
+        
+```python
+QtGui.QApplication.setStyle("cleanlooks")
+qt_application = QtGui.QApplication([])
+qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )         
+```
+
+**Parameters and Return Value**
+* **Returns:** The style sheet data, as a string.
 
 
 
