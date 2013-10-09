@@ -428,6 +428,15 @@ constraints:
 
 ```
 
+Furthermore, by default, static folders will be automatically created together with 
+their parent folder. There may be cases where this is not desirable, and in those 
+cases you can add a special flag to indicate that the static folder should not be 
+created together with its parent:
+
+```yaml
+# do not recurse down automatically
+create_with_parent: false
+```
 
 
 
