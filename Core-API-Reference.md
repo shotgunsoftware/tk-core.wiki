@@ -72,6 +72,13 @@ with the project folder name.
 
 Dictionary of all templates in the system, keyed by template name.
 
+## reload_templates() method
+
+Reloads the template definitions from disk. If the reload fails a `TankError` will be raised 
+and the previous template definitions will be preserved. This method can be helpful if you 
+are tweaking templates inside of for example maya and want to reload them. You can then access
+this method from the python console via the current engine handle: 
+`sgtk.platform.current_engine().sgtk.reload_templates()`
 
 
 ## project_path property
