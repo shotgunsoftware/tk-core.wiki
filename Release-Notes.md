@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.27
+# v0.14.28
 Miscellaneous bug fixes and minor improvements.
 
 - Added a `create_with_parent` option to static folder nodes.
@@ -17,6 +17,10 @@ Miscellaneous bug fixes and minor improvements.
   toolkit world.
 - Fixed a bug which would cause the `tank` command to malfunction on windows if the interpreter
   path contained a space.
+- Fixed a bug which would cause setups where the local storage path in Shotgun has been set up 
+  with malformed paths to fail.
+- Added support for a post install hook which makes it possible to execute a script when an 
+  app, framework or engine is installed.
 
 # v0.14.26
 Fixed a bug which caused windows setups that were using a driver letter and no sub folders for their primary storage to fail.
