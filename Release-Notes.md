@@ -6,7 +6,7 @@ Miscellaneous bug fixes and minor improvements.
 - Added a `create_with_parent` option to static folder nodes.
 - The `setup_project` command now runs without an Internet connection, assuming that 
   you base your new project on an configuration that exists locally.
-- Added a sgtk.reload_templates() method that reloads the template definitions.
+- Added a `sgtk.reload_templates()` method that reloads the template definitions.
 - Added a protected `Engine._get_standard_qt_stylesheet()` method to the engine base class
   to make it easy for engines that don't have a QT with a stylesheet natively set up to present
   a consistent looking visual appearance.
