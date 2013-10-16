@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.29
+Toolkit dialogs no-longer allow un-handled key press events to be passed to the host application.
+
+- Previously, un-handled key-press events were passed to the host application which could result in unexpected behaviour if the application handled them (e.g. Maya hot-keys).
+
 # v0.14.28
 Miscellaneous bug fixes and minor improvements.
 
