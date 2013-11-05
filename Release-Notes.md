@@ -1,5 +1,17 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.30
+Changes to how Toolkit ensures the correct core API is being executed for a configuration.
+
+Previously, only loose checks were carried out to ensure that the currently running code
+was compatible with the currently running configuration. This could lead scenarios where 
+a pipeline configuration contained apps and engines which required a certain version of 
+the core API, but could still be initialized with an older version of the core API, causing
+failures at runtime as a consequence. 
+
+Also, pipeline configurations now also have a proxy `sgtk` API wrapper created when constructed.
+Previously, only a `tank` wrapper was created. 
+
 # v0.14.29
 Toolkit dialogs no-longer allow un-handled key press events to be passed to the host application.
 
