@@ -22,7 +22,9 @@ Three major components exists in Sgtk:
 An *environment file* contains the configuration settings for a collection of engines, apps and frameworks.
 Such a collection is called an Environment. Sgtk launches different environments for different files
 or different people. You can for example have an environment for Shot production and environment 
-for Rigging. Each environment is a single yaml file.
+for Rigging. Each environment is a single yaml.
+
+Environment files are located at `/<sgtk_root>/software/shotgun/<project_name>/config/env`
 
 The yaml file has the following basic format:
 
@@ -701,4 +703,3 @@ movies:
 - {tank_type: Quicktime, template: shot_quicktime_full_res, type: standard}
 - {tank_type: Quicktime, template: shot_quicktime_half_res, type: half_res}
 ```
-
