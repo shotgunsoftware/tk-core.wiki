@@ -1,4 +1,3 @@
-
 # The Apps and Engines API
 
 Welcome to the Apps and Engines documentation! This part of the API documentation covers
@@ -359,8 +358,8 @@ used to wrap the widget will automatically close too.
 If you want to run your widget as a modal dialogue, it may be useful to signal success or failure.
 This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
 since the app widget typically derives from `QWidget`, these methods are not available. Instead, 
-Sgtk will look for a member variable called `exit_status`. Typically, your code for a modal 
-dialog could looks something like this:
+Sgtk will look for a member property called `exit_code`. Typically, your code for a modal 
+dialog would look something like this:
 
 ```python
 
