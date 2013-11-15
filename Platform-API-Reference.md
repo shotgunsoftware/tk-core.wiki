@@ -378,7 +378,18 @@ dialog would look something like this:
 The call to `self.engine.show_modal()` will return the appropriate status code depending on which
 button was clicked.
 
+By default, the standard Sgtk dialog includes a title bar at the top.  However, sometimes this is not desirable, especially when the contained widget is quite small.  To hide the title bar, just add a property called `hide_tk_title_bar` to your widget class and set it to a value of `True`, for example:
 
+```python
+class MyWidget(QtGui.QWidget):
+    
+    @property
+    def hide_tk_title_bar(self):
+        return True
+
+    def __init__(self):
+        ...
+```
 
 
 
@@ -959,7 +970,6 @@ qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )
 
 **Parameters and Return Value**
 * **Returns:** The style sheet data, as a string.
-
 
 
 
