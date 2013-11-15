@@ -355,7 +355,7 @@ Sgtk is creating. Sgtk will add additional potential window constructs, menus et
 the app widget is closed (for example using the `close()` method), the parent window that is 
 used to wrap the widget will automatically close too.
 
-**Modal dialog's and exit codes**
+**Modal dialogs and exit codes**
 
 If you want to run your widget as a modal dialog, it may be useful to signal success or failure.
 This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
