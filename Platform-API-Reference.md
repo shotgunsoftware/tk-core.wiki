@@ -921,15 +921,15 @@ Making use of these methods in the correct way allows the base `Engine` class to
 
 The methods available are listed here in the hierarchy in which they are called.
 
-* show_dialog()/show_modal()
-** _create_dialog_with_widget()
-*** _get_dialog_parent()
-*** _create_widget()
-*** _create_dialog()
+- show_dialog()/show_modal()
+-- _create_dialog_with_widget()
+--- _get_dialog_parent()
+--- _create_widget()
+--- _create_dialog()
 
-For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override `_get_dialog_parent` (e.g. the **tk-maya** engine)
+For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override **_get_dialog_parent()** (e.g. the **tk-maya** engine)
 
-However, if you need to implement a two-stage creation then you may need to re-implement `show_dialog` and `show_modal` to call `_create_widget` and `_create_dialog` directly rather than using the helper method `_create_dialog_with_widget` (e.g. the **tk-3dsmax** engine).
+However, if you need to implement a two-stage creation then you may need to re-implement **show_dialog()** and **show_modal()** to call **_create_widget()** and **_create_dialog()** directly rather than using the helper method **_create_dialog_with_widget()** (e.g. the **tk-3dsmax** engine).
 
 Finally, if the application you are writing an engine for is Qt based then you may not need to override any of these methods (e.g. the **tk-nuke** engine).
 
@@ -972,13 +972,13 @@ engine_obj._create_dialog_with_widget( `str` **title**, `Bundle` **bundle**, `QW
 * **\*args** and **\*\*kwargs** - These are passed to the class constructor 
 * **Returns:** (A dialog object, A widget object)
 
-When overriding in a derived engine, be sure to call the base implementations of `_create_widget` and `_create_dialog` to ensure that all dialogs and widgets are tracked efficiently and safely.
+When overriding in a derived engine, be sure to call the base implementations of **_create_widget()** and **_create_dialog()** to ensure that all dialogs and widgets are tracked efficiently and safely.
 
 
 ### _get_dialog_parent()
 Returns the parent to be used for all created dialogs.
 
-engine_obj._get_dialog_parent( )
+engine_obj._get_dialog_parent()
 
 **Parameters and Return Value**
 * **Returns:** The `QWidget` object to be used as the parent for Sgtk dialogs
