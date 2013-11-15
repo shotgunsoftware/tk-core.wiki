@@ -913,6 +913,27 @@ engine_obj.ensure_folder_exists( `str` **path**)
 
 
 
+### Customising Dialog Creation In Derived Engines
+
+Qt dialog & widget management can be quite tricky in different engines/applications.  Because of this, Sgtk provides a few overridable methods with the idea being that when developing a new engine, you only need to override the minimum amount necessary.
+
+Making use of these methods in the correct way allows the base `Engine` class to manage the lifetime of the dialogs and widgets efficiently and safely without you having to worry about it!
+
+The methods available are listed here in the hierarchy in which they are called.
+
+* show_dialog()/show_modal()
+** _create_dialog_with_widget()
+*** _get_dialog_parent()
+*** _create_widget()
+*** _create_dialog()
+
+For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override `_get_dialog_parent` (e.g. the **tk-maya** engine)
+
+However, if you need to implement a two-stage creation then you may need to re-implement `show_dialog` and `show_modal` to call `_create_widget` and `_create_dialog` directly rather than using the helper method `_create_dialog_with_widget` (e.g. the **tk-3dsmax** engine).
+
+Finally, if the application you are writing an engine for is Qt based then you may not need to override any of these methods (e.g. the **tk-nuke** engine).
+
+
 ### show_dialog()
 Displays a dialog on screen.
 
@@ -937,6 +958,58 @@ engine_obj.show_modal( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
 * **\*args** and **\*\*kwargs** - These are passed to the class constructor 
 * **Returns:** (A dialog return status, A widget object)
+
+
+### _create_dialog_with_widget()
+Creates a managed Sgtk dialog containing an instance of the specified widget.
+
+engine_obj._create_dialog_with_widget( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **title** - The title of the window
+* `Bundle` **bundle** - The app, engine or framework object associated with the UI
+* `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **Returns:** (A dialog object, A widget object)
+
+When overriding in a derived engine, be sure to call the base implementations of `_create_widget` and `_create_dialog` to ensure that all dialogs and widgets are tracked efficiently and safely.
+
+
+### _get_dialog_parent()
+Returns the parent to be used for all created dialogs.
+
+engine_obj._get_dialog_parent( )
+
+**Parameters and Return Value**
+* **Returns:** The `QWidget` object to be used as the parent for Sgtk dialogs
+
+
+### _create_widget()
+Creates a widget to be used inside of an Sgtk dialog.  The widget will be tracked and safely released when it is no longer required.
+
+engine_obj._create_widget( `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **Returns:** A widget object
+
+It shouldn't be necessary to override this method.
+
+
+### _create_dialog()
+Creates a managed Sgtk dialog containing the specified widget.  The dialog will be tracked and safely released when it is no longer required.
+
+engine_obj._create_dialog( `str` **title**, `Bundle` **bundle**, `QWidget` **widget**, `QWidget` **parent** )
+
+**Parameters and Return Value**
+* `str` **title** - The title of the window
+* `Bundle` **bundle** - The app, engine or framework object associated with the UI
+* `QWidget` **widget** - A widget object derived from `QWidget`.
+* `QWidget` **parent** - The parent `QWidget` object to use for the new dialog
+* **Returns:** A dialog object
+
+It shouldn't be necessary to override this method.
 
 
 ### _define_qt_base()
@@ -974,7 +1047,6 @@ qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )
 
 **Parameters and Return Value**
 * **Returns:** The style sheet data, as a string.
-
 
 
 
