@@ -1,4 +1,3 @@
-
 # Introduction
 
 This document explains how to configure Toolkit's file system centric configuration. Since
@@ -1042,7 +1041,7 @@ shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
 
 With Sequence, Shot, Step and version being keys defined in the same template file.
 
-An alternate form for paths is:
+An extended configuration format for paths is:
 
 ```yaml
 path_name:
@@ -1051,12 +1050,24 @@ path_name:
 ```
 
 This form is required if any optional attributes are to be defined. 
-Currently the only optional attribute root_name, which can be used to specify a project 
+Currently the only optional attribute `root_name`, which can be used to specify a project 
 root for a path in a project that has multiple roots.
 
 ```yaml
 root_name: name_of_project_root
 ```
+
+For example, it may look like this:
+
+```yaml
+shot_work: 
+  definition: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
+  root_name: primary
+```
+
+You need to use the above format if you want to use another storage root than the primary one. 
+Using the simple format described first in this paragraph implies that you are
+using the `primary` root for all entries.
 
 ## The Strings Section
 
