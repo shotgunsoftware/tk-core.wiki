@@ -355,7 +355,9 @@ Sgtk is creating. Sgtk will add additional potential window constructs, menus et
 the app widget is closed (for example using the `close()` method), the parent window that is 
 used to wrap the widget will automatically close too.
 
-If you want to run your widget as a modal dialogue, it may be useful to signal success or failure.
+**Modal dialog's and exit codes**
+
+If you want to run your widget as a modal dialog, it may be useful to signal success or failure.
 This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
 since the app widget typically derives from `QWidget`, these methods are not available. Instead, 
 Sgtk will look for a member property called `exit_code`. Typically, your code for a modal 
@@ -377,6 +379,8 @@ dialog would look something like this:
 
 The call to `self.engine.show_modal()` will return the appropriate status code depending on which
 button was clicked.
+
+**Hiding the Sgtk Title Bar**
 
 By default, the standard Sgtk dialog includes a title bar at the top.  However, sometimes this is not desirable, especially when the contained widget is quite small.  To hide the title bar, just add a property called `hide_tk_title_bar` to your widget class and set it to a value of `True`, for example:
 
