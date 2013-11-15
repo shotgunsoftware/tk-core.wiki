@@ -921,11 +921,13 @@ Making use of these methods in the correct way allows the base `Engine` class to
 
 The methods available are listed here in the hierarchy in which they are called.
 
-- show_dialog()/show_modal()
--- _create_dialog_with_widget()
---- _get_dialog_parent()
---- _create_widget()
---- _create_dialog()
+```
+show_dialog()/show_modal()
+    _create_dialog_with_widget()
+        _get_dialog_parent()
+        _create_widget()
+        _create_dialog()
+```
 
 For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override **_get_dialog_parent()** (e.g. the **tk-maya** engine)
 
