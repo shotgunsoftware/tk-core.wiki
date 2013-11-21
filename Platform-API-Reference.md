@@ -916,8 +916,8 @@ engine_obj.ensure_folder_exists( `str` **path**)
 
 ### execute_in_main_thread()
 
-Helper method to execute the specified function in the main thread if called from another thread.  This can be useful 
-if a worker thread needs to display any UI, something which must happen in the main thread.
+Helper method to execute a function in the main thread if called from another thread.  This can be useful 
+if a worker thread needs to perform an operation that must be done in the main thread such as displaying UI.
 
 Note: If Qt is not available, the function will always be called from the calling thread!
 
