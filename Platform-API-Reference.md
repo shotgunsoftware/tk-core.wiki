@@ -63,7 +63,7 @@ Any open windows will remain open and will use the old code base and settings. I
 access any changes that have happened as part of a reload, you need to start up new app
 windows (typically done via the Shotgun menu) and these will use the fresh code and configs.
 
-sgtk.platform.restart()
+`None` sgtk.platform.restart()
 
 **Example**
 ```python
