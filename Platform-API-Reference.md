@@ -16,7 +16,7 @@ A running engine typically needs to be terminated before a new engine can be sta
 The method for terminating an engine can be found on the engine class itself.
 
 
-### start_engine()
+### sgtk.platform.start_engine()
 Creates an engine and makes it the current engine.
 
 `Engine` sgtk.platform.start_engine( `str` **engine_name**, `Sgtk` **tk**, `Context` **context** )
@@ -36,7 +36,7 @@ Creates an engine and makes it the current engine.
 <Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
-### current_engine()
+### sgtk.platform.current_engine()
 Returns the currently active engine.
 
 `Engine` sgtk.platform.current_engine()
@@ -54,7 +54,24 @@ Returns the currently active engine.
 <Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
 ```
 
-### get_engine_path()
+### sgtk.platform.restart()
+Restarts the currently running Toolkit platform. This includes reloading all configuration files
+as well as reloading the code for all apps and engines. (The Core API, however, is not reloaded).
+The call does not take any parameters and does not return any value.
+
+Any open windows will remain open and will use the old code base and settings. In order to
+access any changes that have happened as part of a reload, you need to start up new app
+windows (typically done via the Shotgun menu) and these will use the fresh code and configs.
+
+sgtk.platform.restart()
+
+**Example**
+```python
+>>> import sgtk
+>>> sgtk.platform.restart()
+```
+
+### sgtk.platform.get_engine_path()
 Similar to start_engine, but instead of starting an engine, this method
 returns the path to a suitable engine. This helper method is sometimes useful when initializing
 Sgtk engines for applications that do not have a built in python interpreter.
