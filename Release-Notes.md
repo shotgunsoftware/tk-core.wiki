@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.31
+Miscellaneous improvements and fixes
+
+- Added the ability to hide the title bar for dialogs created with show_modal and show_dialog.
+- Added execute_in_main_thread() method to help with UI interaction from non-main threads.
+- Reloading apps and engines now reloads templates.
+- Added sgtk.platform.restart() to simplify restarting the current engine
+
 # v0.14.30
 Changes to how Toolkit ensures the correct core API is being executed for a configuration.
 
