@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.32
+Fixed issue stopping the shell & shotgun engines from launching when PySide is not installed for Python.
+
 # v0.14.31
 Miscellaneous improvements and fixes
 
