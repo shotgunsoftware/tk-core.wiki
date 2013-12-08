@@ -158,6 +158,13 @@ A shortcut to retrieve the context from the current engine
 ### init_app()
 Implemented by deriving classes in order to initialize the app Called by the engine as it loads the app.
 
+### post_engine_init()
+Implemented by deriving classes in order to run code after the engine
+has completely finished initializing itself and all its apps.
+At this point, the engine has a fully populaed apps dictionary and
+all loaded apps have been fully initialized and validated.
+
+
 ### destroy_app()
 Implemented by deriving classes in order to tear down the app Called by the engine as it is being 
 destroyed.
