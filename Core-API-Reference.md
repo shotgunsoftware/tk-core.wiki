@@ -1181,10 +1181,11 @@ Creates a Published File in Shotgun.
   does not already exist in Shotgun, it will be automatically created.
 * `bool` **update_entity_thumbnail** - if a thumbnail has been provided, try to upload it 
   to the associated entity (e.g. the associated Shot or Asset).
-* `bool` **update_task_thumbnail** - if a thumbnail has been provided, try to uploade it
+* `bool` **update_task_thumbnail** - if a thumbnail has been provided, try to upload it
   to the associated task.
 * `dict` **created_by** - a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
 * `datetime` **created_at** - a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
+* `dict` **version_entity** - a shotgun entity dictionary with id and type representing a version entity that this published file should be linked to
 
 **Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
