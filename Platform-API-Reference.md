@@ -225,6 +225,8 @@ Returns a template object for a particular template setting in the app configura
 This method will look at the app configuration, determine which template is being referred to 
 in the setting, go into the main platform Template API and fetch that particular template object.
 
+This is a convenience method. Shorthand for `self.sgtk.templates[ self.get_setting(key) ]`.
+
 `Template`  application_obj.get_template( `str` **key** )
 
 **Parameters and Return Value**
@@ -241,6 +243,7 @@ is less portable across studios, since it makes assumptions about how templates 
 and defined in the master config. Generally speaking, it is often better to access
 templates using the app configuration and the **get_template()** method.
 
+This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`.
 
 `Template`  application_obj.get_template_by_name( `str` **key** )
 
@@ -611,6 +614,8 @@ Returns a template object for a particular template setting in the Framework con
 This method will look at the app configuration, determine which template is being referred to 
 in the setting, go into the main platform Template API and fetch that particular template object.
 
+This is a convenience method. Shorthand for `self.sgtk.templates[ self.get_setting(key) ]`.
+
 `Template`  framework_obj.get_template( `str` **key** )
 
 **Parameters and Return Value**
@@ -627,6 +632,7 @@ is less portable across studios, since it makes assumptions about how templates 
 and defined in the master config. Generally speaking, it is often better to access
 templates using the app configuration and the **get_template()** method.
 
+This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`.
 
 `Template`  framework_obj.get_template_by_name( `str` **key** )
 
