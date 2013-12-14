@@ -1,5 +1,22 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.33
+Misc fixes and small features. Added a number of new tank command relating to configuration management.
+
+- Added a `post_engine_init()` command to the application base class that apps can implement
+  if they need to execute any logic after all apps and the engine has initialized.
+- Improved the inline documentation for a number of tank commands.
+- The `updates` command now allows for selective updates in various ways.
+- The `install_app` command allows you to install an app from a git repository.
+- Added a `switch_app` command that lets you switch the location for an app between app store, git and dev.
+- Added a `push_configuration` command that pushes the configuration data safely from one pipeline 
+  config to another.
+- Added a `app_info` command that shows a breakdown of the apps in an environment.
+- Added a `cache_apps` command that ensures that all the app code that toolkit needs exists on disk for 
+  a configuration.
+- Register_publish can now take the optional named parameter `version_entity`. This specifies the 
+  version entity the published file should be linked to.
+
 # v0.14.32
 Fixed issue stopping the shell & shotgun engines from launching when PySide is not installed for Python.
 
