@@ -5,6 +5,7 @@ Misc fixes and small features. Added a number of new tank command relating to co
 
 - Added a `post_engine_init()` command to the application base class that apps can implement
   if they need to execute any logic after all apps and the engine has initialized.
+- If an environment contains any items using dev locations, a *restart and reload* will automatically be added to the Shotgun menu for easy development and iteration.
 - Improved the inline documentation for a number of tank commands.
 - The `updates` command now allows for selective updates in various ways.
 - The `install_app` command allows you to install an app from a git repository.
