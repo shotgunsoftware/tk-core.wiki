@@ -196,6 +196,11 @@ entity_type: "Asset"
 # this is optional and will be set to false if not specified.
 skip_unused: false
 
+# by default, list fields are only created if they are needed by a child entity node
+# by setting the create_with_parent parameter to true you ensure that list field
+# nodes are always created
+create_with_parent: false
+
 # the shotgun field to use for the folder name
 field_name: "{sg_asset_type}_type"
 ```
@@ -205,8 +210,12 @@ field_name: "{sg_asset_type}_type"
 * The **field_name** field should be set to the shotgun field from which we should pull the data.
   This shotgun field must be of type list. You can use expressions if you want to add 
   static text alongside the dynamic content.
-* The optional **skip_unused** will prevent the creation of directories for list field values 
+* The optional **skip_unused** parameter will prevent the creation of directories for list field values 
   which are not used. Note that setting this to True may negatively affect folder creation performance.
+  Also note that the culling algorithm is currently crude and does not work in scenarios where
+  complex filters have applied onto the associated entity. 
+* The optional **create_with_parent** parameter forces the creation of the list_field node, even
+  if there isn't an child entity level node that is currently being processed. 
 
 This folder type can be useful if you for example want to create one folder for every asset type
 in Shotgun. Asset types are just a list field in Shotgun, and this folder config type makes it possible
