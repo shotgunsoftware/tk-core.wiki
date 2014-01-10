@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.34
+Fixed a couple of issues with schema validation for template settings:
+
+- null is now a valid default value if a allows_empty is True.
+- Fixed an issue with validation of required/optional fields when using the new fields syntax.
+
 # v0.14.33
 Misc fixes and small features. Added a number of new tank command relating to configuration management.
 
