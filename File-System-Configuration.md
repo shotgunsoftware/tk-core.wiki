@@ -206,7 +206,7 @@ field_name: "{sg_asset_type}_type"
   This shotgun field must be of type list. You can use expressions if you want to add 
   static text alongside the dynamic content.
 * The optional **skip_unused** will prevent the creation of directories for list field values 
-  which are not used.
+  which are not used. Note that setting this to True may negatively affect folder creation performance.
 
 This folder type can be useful if you for example want to create one folder for every asset type
 in Shotgun. Asset types are just a list field in Shotgun, and this folder config type makes it possible
