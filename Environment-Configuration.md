@@ -1,3 +1,5 @@
+# Introduction 
+
 This document contains specifications for the various file formats that Sgtk uses for its 
 configuration and settings. Please note that this is a reference document which outlines all
 the various options and parameters available. For best practices on how to manage your 
