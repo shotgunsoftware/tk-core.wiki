@@ -96,7 +96,8 @@ Sgtk engines for applications that do not have a built in python interpreter.
 
 ## Application Base Class
 
-Base class for an app in Sgtk. An App needs to derive from the App base class outlined below.
+`sgtk.platform.Application` - Base class for an app in Sgtk. All Toolkit Apps needs to derive 
+from the App base class outlined below. For an example, see https://github.com/shotgunsoftware/tk-multi-starterapp.
 
 **Example**
 
