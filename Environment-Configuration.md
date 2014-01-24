@@ -1,10 +1,14 @@
 This document contains specifications for the various file formats that Sgtk uses for its 
-configuration and settings. 
+configuration and settings. Please note that this is a reference document which outlines all
+the various options and parameters available. For best practices on how to manage your 
+configuration, please see the following document:
+
+LINKBOX_DOC:53:Configuration Management best practices.
 
 
-# Sgtk Environments
+# Shotgun Pipeline Toolkit Environments
 
-Three major components exists in Sgtk:
+Three major components exists in Toolkit:
 
 * *An engine* provides a translation layer or an adapter between a host application (such as Maya
   or Nuke) and Sgtk Apps. Apps typically use python and PySide, and it is the responsibility
