@@ -1261,3 +1261,19 @@ for the current configuration.
 * **Returns:**  A string. Either `PublishedFile` or `TankPublishedFile`
 
 
+## download_url()
+
+
+Convenience method that downloads a file from a given url. This method will take into 
+account any proxy settings which have been defined in the Shotgun connection parameters.
+
+sgtk.util.download_url( `Shotgun` **sg**, `str` **url**, `str` **location** )
+
+**Parameters and Return Value**
+* `Shotgun` **sg** - Shotgun API instance
+* `str` **url** - http or https url from which content should be downloaded.
+* `str` **location** - path on disk where the content should be written. If this file already exists,
+  it will be overwritten.
+* **Returns:**  Noting
+
+
