@@ -39,6 +39,179 @@ Factory method that constructs and returns a Sgtk API object from a Shotgun obje
 
 
 
+
+
+
+# Executing tank commands via the API
+
+The `tank command` offers a variety of system utility commands to handle for example upgrades,
+administration and maintenance. These commands are also available to use via the API in order to
+make it easy to integrate toolkit maintenance workflows with other scriped workflows you may
+have in your studio. The following commands can be used to manage and execute these functions:
+
+
+## sgtk.list_commands()
+
+Lists the global level system commands registered with the system.
+These global commands can be executed
+at any point and do not require a project or a configuration to 
+be present. Examples of such commands are the `core` upgrade
+check and the `setup_project` commands.
+
+Commands returned by this method can be used in the 
+`sgtk.get_command()` method.
+
+`list` sgtk.list_commands()
+
+**Parameters & Return Value** 
+
+* **Returns:** List of all the global command names.
+
+**Example**
+
+```python
+>>> import sgtk
+>>> sgtk.list_commands()
+['setup_project', 'core']
+```
+
+## sgtk_api_obj.list_commands()
+
+Lists the project level and global level system commands registered with the system.
+Project level commands are commands which require a project to be active. Since
+this method is a member of a toolkit API instance, your command will operate
+on that API instance when they execute. Project level commands include commands
+for maintenance and admin, app installation, updates, development etc.
+The global commands (also retrievable via `sgtk.list_commands()` will also be 
+returned by this command. Commands returned by this method can be used in 
+the `sgtk_api_obj.get_command()` method.
+
+`list` sgtk_api_obj.list_commands()
+
+**Parameters & Return Value** 
+
+* **Returns:** List of all global and project level command names.
+
+**Example**
+
+```python
+>>> import sgtk
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
+>>> tk.list_commands()
+['setup_project', 'core', 'localize', 'validate', 'cache_apps', 'clear_cache', 
+ 'app_info', 'install_app', 'install_engine', 'updates', 'configurations', 'clone_configuration']
+```
+
+## sgtk.get_command() / sgtk_api_obj.get_command()
+
+Returns an instance of a command object that can be used to execute a command.
+
+Once you have retrieved the command instance, you can perform introspection to 
+check for example the required parameters for the command, name, description etc.
+Lastly, you can execute the command by running the `execute()` method. 
+
+Commands retrieved via `sgtk.list_commands()` can be accessed using the 
+`sgtk.get_command()` and commands retrieved via the tk API level `sgtk_api_obj.list_commands()`
+method can be accessed using the tk API level `sgtk_api_obj.get_command()` method.
+
+
+`SgtkSystemCommand` sgtk.get_command( `str` **command_name** )
+
+`SgtkSystemCommand` sgtk_api_obj.get_command( `str` **command_name** )
+
+**Parameters & Return Value** 
+
+* `str` **command_name** - Name of command to execute. Get a list of all available commands using the `sgtk.list_commands()` method.
+* **Returns:** `SgtkSystemCommand` object instance.
+
+**Example**
+
+```python
+>>> import sgtk
+
+>>> sgtk.list_commands()
+['setup_project', 'core']
+
+>>> sgtk.get_command("core")
+<tank.deploy.tank_command.SgtkSystemCommand object at 0x106d9f090>
+```
+
+```python
+>>> import sgtk
+
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
+
+>>> tk.list_commands()
+['setup_project', 'core', 'localize', 'validate', 'cache_apps', 'clear_cache', 
+ 'app_info', 'install_app', 'install_engine', 'updates', 'configurations', 'clone_configuration']
+
+>>> tk.get_command("validate")
+<tank.deploy.tank_command.SgtkSystemCommand object at 0x106d9f090>
+```
+
+
+## The `SgtkSystemCommand` class
+Commands are managed via the `SgtkSystemCommand` class which provides methods
+and accessors for both execution and introspection. The following properties
+and methods exist:
+
+### parameters property
+Returns the different parameters that needs to be specified and if a 
+parameter has any default values. For example:
+
+```
+{ "parameter_name": { "description": "Parameter info",
+                    "default": None,
+                    "type": "str" }, 
+                    
+ ...
+
+ "return_value": { "description": "Return value (optional)",
+                   "type": "str" }
+}
+```
+
+### description property
+Returns a brief description of this command.
+         
+### name property
+Returns the name of this command.
+    
+### category property
+Returns the category for this command. This is typically a short string like "Admin".
+
+### set_logger()
+Specify a standard python log instance to send logging output to.
+If this is not specify, the standard output mechanism will be used.
+        
+command_obj.set_logger( `logging.Logger` **log** )
+
+**Parameters & Return Value** 
+
+* `logging.Logger` **log** - Python std logger to use when reporting output.
+        
+### execute()
+Execute this command.
+        
+command_obj.execute( `dict` **params** )
+
+**Parameters & Return Value** 
+
+* `dict` **params** - Dictionary of parameter values to pass to the command.
+                      The dictionary key is the name of the parameter and the value
+                      is the value you want to pass. You can query which parameters
+                      can be passed in via the parameters property.
+
+* **Returns:** Various data depending on the command.
+        
+
+
+
+
+
+
+
+
 # The Sgtk API Instance Object
 
 The Sgtk object is the main object in the Sgtk API and the starting point for all operations.
