@@ -876,7 +876,11 @@ exist:
   possible since key names need to be unique. In this case you can create an alias. See one of the 
   examples below for more information.
 * `filter_by: alphanumeric` - Only works for keys of type string. If this option is specified,
-  only strings containing alphanumeric values (a-z, A-Z and 0-9) will be considered valid values.
+  only strings containing alphanumeric values (typically a-z, A-Z and 0-9 for ascii strings
+  but may include other characters if your input data is unicode) will be considered valid values.
+* `filter_by: alpha` - Only works for keys of type string. If this option is specified,
+  only strings containing alpha values (typically a-z, A-Z for ascii strings
+  but may include other characters if your input data is unicode) will be considered valid values.
 * `format_spec: "04"` - Only works for keys of type int or sequence. This setting means that
   the int or sequence number will be zero padded. Specifying "04" like in the example will result
   in four zeroes padding. Specifying "03" would result in three zeroes padding, etc.
