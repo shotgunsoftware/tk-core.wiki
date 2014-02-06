@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.14.35
-Misc fixes and small features. 
+Misc fixes and small features. Added API access to all tank commands. 
 
 - Project setup now supports git repositories as its input for starter templates. This makes it easier to run a studio workflow where there is a shared configuration managed in git.
 - The push_configuration command now supports a --symlink command (*nix only) which creates a symlink when it copies the configuration across rather than replacing files in a folder.
