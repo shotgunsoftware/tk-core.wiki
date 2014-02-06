@@ -1,5 +1,25 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.35
+Misc fixes and small features. 
+
+- Project setup now supports git repositories as its input for starter templates. This makes it easier to run a studio workflow where there is a shared configuration managed in git.
+- The push_configuration command now supports a --symlink command (*nix only) which creates a symlink when it copies the configuration across rather than replacing files in a folder.
+- Fixed a bug in the push_configuration command where errors could be reported if configuration was being pushed from a localized API.
+- Added support for nested query syntax for list fields in the folder creation configuration.
+- Added support for project folder names containing period characters.
+- Fixed a bug where the configuration was not correctly initialized when running the toolkit API via a non-localized pipeline configuration API proxy.
+- Added a new method called `sgtk.util.download_url()` which makes it easy 
+to download for example images. This method takes into account the proxy
+settings used by the shotgun API when it connects.
+- Added a studio level hook which lets you override the connection
+settings retrieved from the shotgun and app_store configs. This is
+useful if you for example have a dynamic proxy which changes depending
+on some external set of circumstances (e.g. your physical location).
+- Added API based access to all Tank commands
+- Added filter_by: alpha for template keys alongside existing filter_by: alphanumeric constraint.
+- 
+
 # v0.14.34
 Fixed a couple of issues with schema validation for template settings:
 
