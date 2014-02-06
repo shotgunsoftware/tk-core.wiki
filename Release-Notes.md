@@ -18,7 +18,7 @@ useful if you for example have a dynamic proxy which changes depending
 on some external set of circumstances (e.g. your physical location).
 - Added API based access to all Tank commands
 - Added filter_by: alpha for template keys alongside existing filter_by: alphanumeric constraint.
-- 
+ 
 
 # v0.14.34
 Fixed a couple of issues with schema validation for template settings:
