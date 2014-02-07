@@ -1447,6 +1447,6 @@ sgtk.util.download_url( `Shotgun` **sg**, `str` **url**, `str` **location** )
 * `str` **url** - http or https url from which content should be downloaded.
 * `str` **location** - path on disk where the content should be written. If this file already exists,
   it will be overwritten.
-* **Returns:**  Noting
+* **Returns:**  Nothing
 
 
