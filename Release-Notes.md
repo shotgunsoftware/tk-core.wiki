@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 
-# v0.14.36
+# v0.14.37
 Misc fixes and small features. Added API access to all tank commands. 
 
 - Added support for recursive updates of default values within bundle manifests.
