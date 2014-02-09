@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.38
+Added support for symbolic links in the folder creation.
+
+The folder creation system now supports the generation of symbolic links. For more
+information, see the file system configuration reference documentation.
 
 # v0.14.37
 Misc fixes and small features. Added API access to all tank commands. 
