@@ -452,7 +452,7 @@ create_with_parent: false
 You can create symbolic links as part of the dynamic folder creation. If you want 
 to create a symbolic link with the name `artwork`, create a file in your schema
 configuration named `artwork.symlink.yml`. This will be identified by the system as a 
-symbolic link request and not copied across but instead processed.
+symbolic link request and will not copied across but instead processed.
 
 The `artwork.symlink.yml` file must at the very least contain a `target` key:
 
@@ -462,7 +462,7 @@ The `artwork.symlink.yml` file must at the very least contain a `target` key:
 # A target parameter is required. 
 target: "../Stuff/$Project/$Shot"
 
-# Additional parmeters will be passed to the hook as metadata
+# Additional parameters will be passed to the hook as metadata
 # so you can for example include permission hints or other stuff
 # that you may need for advanced customization
 additional_param1: abc
