@@ -57,13 +57,15 @@ Whenever Sgtk detects a yml file with the same name as a folder, it will read th
 and add the desired dynamic behaviour. In this case, the **sequence.yml** file contains the following
 
 
-The structure underneath the project folder can consist of two types of items:
+The structure underneath the project folder can consist of three types of items:
 
 * Normal Folders and files - these are simply copied across to the target location.
 * A folder with a yml file (having the same name as the folder) - This represents 
   dynamic content - for example, it may be **shot** and **shot.yml** and when folders
   are created, this **shot** folder is expanded into a number of folders, one folder
   per shot. 
+* A file named `name.symlink.yml` which will generate a symbolic link as folders are being 
+  processed.
 
 The dynamic configuration setup expressed in the yml files currently supports the following
 modes:
@@ -446,6 +448,44 @@ created together with its parent:
 create_with_parent: false
 ```
 
+## Symbolic Links
+You can create symbolic links as part of the dynamic folder creation. If you want 
+to create a symbolic link with the name `artwork`, create a file in your schema
+configuration named `artwork.symlink.yml`. This will be identified by the system as a 
+symbolic link request and not copied across but instead processed.
+
+The `artwork.symlink.yml` file must at the very least contain a `target` key:
+
+```
+# Example of a .symlink.yml file 
+
+# A target parameter is required. 
+target: "../Stuff/$Project/$Shot"
+
+# Additional parmeters will be passed to the hook as metadata
+# so you can for example include permission hints or other stuff
+# that you may need for advanced customization
+additional_param1: abc
+additional_param2: def
+```
+
+If the target parameter contains `$EntityType` tokens such as `$Asset`, `$Shot` or `$Project`, these will
+be attempted to be resolved with the name of the folder representing that entity. Toolkit will look
+up the filesystem tree for these values and if they are not defined higher up the tree, an error will be 
+reported.
+
+Symlink creation happens (like all I/O) inside the folder processing hook. A special `symlink` action
+is passed from the system into the hook and along with this request you get the name of the symlink,
+the fully resolved target and all the yml metadata contained within the definition file. For our example
+above, it may look like this:
+
+```python
+ {'action': 'symlink',
+  'path': '/mnt/projects/chasing_the_light/Sequences/AA/AA001/artwork'
+  'target': '../Stuff/chasing_the_light/AA001',
+  'metadata': {'target': '../Stuff/$Project/$Shot', 'additional_param1': 'abc', 'additional_param2': 'def'}
+  }
+``` 
 
 
 ## Ignoring files and folders
@@ -554,6 +594,13 @@ passed to the hook may look like:
                'type': 'shotgun_entity'},
   'content': 'foo bar',
   'target_path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87/automatic_content.txt'},
+  
+ {'action': 'symlink',
+  'path': '/mnt/projects/chasing_the_light/Sequences/AA/AA001/artwork'
+  'target': '../Stuff/chasing_the_light/AA001',
+  'metadata': {'target': '../Stuff/$Project/$Shot', 'additional_param1': 'abc', 'additional_param2': 'def'}
+  },
+  
 
 ]
 ```
@@ -566,6 +613,7 @@ to add support for the following different actions:
 - `folder` - A folder on disk.  
 - `copy` - A file that needs to be copied from a source location to a target location.
 - `create_file` - A file that needs to be created on disk.
+- `symlink` - A symbolic link should be created
 
 Each of the actions have different set of dictionary keys. For example, the `entity_folder` action
 has an `entity` key which contains the details of the entity that it is connected to and the
