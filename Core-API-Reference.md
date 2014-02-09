@@ -114,10 +114,9 @@ Commands retrieved via `sgtk.list_commands()` can be accessed using the
 `sgtk.get_command()` and commands retrieved via the tk API level `sgtk_api_obj.list_commands()`
 method can be accessed using the tk API level `sgtk_api_obj.get_command()` method.
 
+Global variant: `SgtkSystemCommand` sgtk.get_command( `str` **command_name** )
 
-`SgtkSystemCommand` sgtk.get_command( `str` **command_name** )
-
-`SgtkSystemCommand` sgtk_api_obj.get_command( `str` **command_name** )
+Project specific variant: `SgtkSystemCommand` sgtk_api_obj.get_command( `str` **command_name** )
 
 **Parameters & Return Value** 
 
@@ -127,6 +126,10 @@ method can be accessed using the tk API level `sgtk_api_obj.get_command()` metho
 **Example**
 
 ```python
+
+#############################################
+# global commands
+
 >>> import sgtk
 
 >>> sgtk.list_commands()
@@ -134,9 +137,11 @@ method can be accessed using the tk API level `sgtk_api_obj.get_command()` metho
 
 >>> sgtk.get_command("core")
 <tank.deploy.tank_command.SgtkSystemCommand object at 0x106d9f090>
-```
 
-```python
+
+#############################################
+# project specific commands
+
 >>> import sgtk
 
 >>> tk = sgtk.sgtk_from_path("/studio/project_root")
@@ -191,7 +196,16 @@ command_obj.set_logger( `logging.Logger` **log** )
 * `logging.Logger` **log** - Python std logger to use when reporting output.
         
 ### execute()
+
 Execute this command.
+
+If no changes have been made via the `set_logger()` method, a standard python
+logger to stderr will be used for any logging output the command emits. Any parameters
+required by the command needs to be passed in via the `params` argument. To see which 
+parameters a particular commands supports, use the `parameters` property documented above.
+
+If the `parameters` property dictionary contains a `return_value` key, this is the type
+of return value to expect from the execute methods.  
         
 command_obj.execute( `dict` **params** )
 
