@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.39
+Fixed bug fixes and regressions.
+
+Fixed an issue which was causing new site activation to fail, caused by a bug introduced in v0.14.37.
+
 # v0.14.38
 Added support for symbolic links in the folder creation.
 
