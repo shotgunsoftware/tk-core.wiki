@@ -449,6 +449,7 @@ create_with_parent: false
 ```
 
 ## Symbolic Links
+
 You can create symbolic links as part of the dynamic folder creation. If you want 
 to create a symbolic link with the name `artwork`, create a file in your schema
 configuration named `artwork.symlink.yml`. This will be identified by the system as a 
@@ -485,7 +486,7 @@ above, it may look like this:
   'target': '../Stuff/chasing_the_light/AA001',
   'metadata': {'target': '../Stuff/$Project/$Shot', 'additional_param1': 'abc', 'additional_param2': 'def'}
   }
-``` 
+```
 
 
 ## Ignoring files and folders
