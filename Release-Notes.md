@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.40
+Fixed a bug causing the app install location to be incorrect on localized Cores.
+
 # v0.14.39
 Fixed bug fixes and regressions.
 
