@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.43
+Added support for handling a full url instead of a local path in register_publish
+
 # v0.14.42
 Updated to the latest version of the Shotgun API (v3.0.14)
 
