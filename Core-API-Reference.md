@@ -1196,13 +1196,13 @@ class SomeHook(Hook):
     def execute(self, **kwargs):
 
         # first get a framework handle. This object is similar to an app or engine object
-        fw = self.load_framework("my-framework-v123")
+        fw = self.load_framework("my-framework_v1.x.x")
         # now just like with an app or an engine, if you want to access code in the python
         # folder, you can do import_plugin
         module = fw.import_module("some_module")
 ```
 
-Note that you need to have the framework defined in your environment. The `my-framework-v123` 
+Note that you need to have the framework defined in your environment. The `my-framework_v1.x.x` 
 parameter passed to the `load_framework` method is the instance name of the framework in the 
 environment. For example, it could look like this:
 
@@ -1212,7 +1212,7 @@ engines:
 
 frameworks:
   # define the pxm-framework that we are using in the hook
-  my-framework-v123:
+  my-framework_v1.x.x:
     location: {type: dev, path: /some/path}
 
 ```

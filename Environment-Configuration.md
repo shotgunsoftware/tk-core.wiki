@@ -228,7 +228,9 @@ and is always named **info.yml**. This metadata file contains important informat
 * All custom Shotgun fields that are required by the app or engine code.
 * An optional field defining a display name for the app.
 * An optional field to specify which engines this app works with.
-* An optional set of frameworks that are required in order for this app to run.
+* An optional set of frameworks that are required in order for this app to run. You can specify
+  an exact framework version to use (e.g. `v1.2.3`) or you can track against a subset of 
+  versions (e.g. `v1.x.x` or `v1.2.x`).
 
 Below is an example of what such a file may look like:
 
@@ -246,7 +248,7 @@ supported_engines: ["tk-nuke", "tk-maya"]
 # List of frameworks which are needed to run the app (optional)
 frameworks:
     - {"name": "tk-framework-widget", "version": "v0.1.2"}
-    - {"name": "tk-framework-tools", "version": "v0.1.5"}
+    - {"name": "tk-framework-tools", "version": "v0.x.x"}
 
 # More verbose description of this item 
 display_name: "Nicely formatted name"
@@ -582,14 +584,14 @@ class SomeHook(Hook):
     def execute(self, **kwargs):
         
         # first get a framework handle. This object is similar to an app or engine object
-        fw = self.load_framework("my_framework_library_v123")
+        fw = self.load_framework("my-framework-library_v123.x.x")
         
         # now just like with an app or an engine, if you want to access code in the python
         # folder, you can do import_plugin
         module = fw.import_module("some_module")
 ```
 
-Note how we are accessing the framework instance `my_framework_library_v123` above. This needs
+Note how we are accessing the framework instance `my-framework-library_v123.x.x` above. This needs
 to be defined in the currently running environment, as part of the frameworks section:
 
 ```yaml
@@ -598,7 +600,7 @@ engines:
 
 frameworks:
  # define the framework that we are using in the hook
- my_framework_library_v123:
+ my-framework-library_v123.x.x:
     location: {type: dev, path: /some/path}
 ```
 

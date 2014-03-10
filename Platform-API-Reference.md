@@ -442,7 +442,7 @@ For example, an app or engine (or framework) may have the following definition i
 ```yaml
 frameworks:
     - {"name": "tk-framework-widget", "version": "v0.1.2"}
-    - {"name": "tk-framework-tools", "version": "v0.1.5"}
+    - {"name": "tk-framework-tools", "version": "v0.x.x"}
 ```
 
 When Sgtk loads the app, it will verify that the two frameworks are present in the 
