@@ -930,6 +930,9 @@ exist:
 * `filter_by: alpha` - Only works for keys of type string. If this option is specified,
   only strings containing alpha values (typically a-z, A-Z for ascii strings
   but may include other characters if your input data is unicode) will be considered valid values.
+* `filter_by: '^[0-9]{4}_[a-z]{3}$'` - Only works for keys of type string. You can define a regular
+  expression as a validation mask. The above example would for example require the key to have four
+  digits, then an underscore and finally three lower case letters. 
 * `format_spec: "04"` - Only works for keys of type int or sequence. This setting means that
   the int or sequence number will be zero padded. Specifying "04" like in the example will result
   in four zeroes padding. Specifying "03" would result in three zeroes padding, etc.
