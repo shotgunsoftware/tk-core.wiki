@@ -1,7 +1,20 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.44
+Support for regular expression filters and updating frameworks.
+
+- It is now possible to define a regular expression for the `filter_by:` field that
+  is used to define what strings are valid for a particular template key. This 
+  setting exists for string fields and makes it possible to construct more
+  complex naming convention validation rules.
+- When you define a framework dependency in an app, it is now possible to define
+  it to track a version rather than match an exact version. For example, if you 
+  set a framework dependency to be version `v1.x.x`, it will track any framework
+  updates which are major version 1 and automatically pull in framework updates as part 
+  of the standard updates command.
+
 # v0.14.43
-Added support for handling a full url instead of a local path in register_publish
+Added support for handling a full url instead of a local path in register_publish.
 
 # v0.14.42
 Updated to the latest version of the Shotgun API (v3.0.14)
