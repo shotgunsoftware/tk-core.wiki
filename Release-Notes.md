@@ -13,6 +13,11 @@ Support for regular expression filters and updating frameworks.
   updates which are major version 1 and automatically pull in framework updates as part 
   of the standard updates command.
 
+*Compatibility notes:* If you have *manually* been installing or configuring frameworks, this 
+release may generate errors as it now requires a framework instance name to be on the form
+`frameworkname_versionnumber`. Any framework instances named differently may report errors
+as they are loaded into the system.
+
 # v0.14.43
 Added support for handling a full url instead of a local path in register_publish.
 
