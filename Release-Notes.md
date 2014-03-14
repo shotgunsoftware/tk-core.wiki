@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.14.44
-Support for regular expression filters and updating frameworks.
+Support for regular expression filters, a new hook syntax and incrementally updating frameworks.
 
 - It is now possible to define a regular expression for the `filter_by:` field that
   is used to define what strings are valid for a particular template key. This 
@@ -17,6 +17,17 @@ Support for regular expression filters and updating frameworks.
   - `hook_setting: {self}/path/to/foo.py` - The path is resolved local to the app or engine's `hooks` folder.
   - `hook_setting: {config}/path/to/foo.py` - The path is resolved local to the config's `hooks` folder.
   - `hook_setting: {tk-framework-perforce_v1.x.x}/path/to/foo.py` - The path is resolved local to the specified bundle instance's `hooks` folder.
+- Added support for engine specific default parameters, making it possible to direct different
+  defaults towards different engines in an app manifest. For example:
+
+```
+param_name:
+   type: str
+   default_value_tk-maya: "This value will be used when the app is installed in Maya."
+   default_value_tk-nuke: "This value will be used when the app is installed in Nuke."
+   default_value: "This value will be used in all other engines."
+   description: "Example of engine specific defaults."
+``
 
 *Compatibility notes:* If you have *manually* been installing or configuring frameworks, this 
 release may generate errors as it now requires a framework instance name to be on the form
