@@ -3,6 +3,7 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.14.44
 Support for regular expression filters, a new hook syntax and incrementally updating frameworks.
 
+- Git locator urls ending with a slash are now handled correctly.
 - It is now possible to define a regular expression for the `filter_by:` field that
   is used to define what strings are valid for a particular template key. This 
   setting exists for string fields and makes it possible to construct more
