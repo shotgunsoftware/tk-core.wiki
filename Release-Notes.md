@@ -12,6 +12,11 @@ Support for regular expression filters and updating frameworks.
   set a framework dependency to be version `v1.x.x`, it will track any framework
   updates which are major version 1 and automatically pull in framework updates as part 
   of the standard updates command.
+- Added new formats for referencing hook files in the environment configs:
+  - `hook_setting: {$HOOK_PATH}/path/to/foo.py` - The path is resolved from an environment variable.
+  - `hook_setting: {self}/path/to/foo.py` - The path is resolved local to the app or engine's `hooks` folder.
+  - `hook_setting: {config}/path/to/foo.py` - The path is resolved local to the config's `hooks` folder.
+  - `hook_setting: {tk-framework-perforce_v1.x.x}/path/to/foo.py` - The path is resolved local to the specified bundle instance's `hooks` folder.
 
 *Compatibility notes:* If you have *manually* been installing or configuring frameworks, this 
 release may generate errors as it now requires a framework instance name to be on the form
