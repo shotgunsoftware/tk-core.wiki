@@ -20,14 +20,14 @@ Support for regular expression filters, a new hook syntax and incrementally upda
 - Added support for engine specific default parameters, making it possible to direct different
   defaults towards different engines in an app manifest. For example:
 
-```
-param_name:
-   type: str
-   default_value_tk-maya: "This value will be used when the app is installed in Maya."
-   default_value_tk-nuke: "This value will be used when the app is installed in Nuke."
-   default_value: "This value will be used in all other engines."
-   description: "Example of engine specific defaults."
-```
+  ```
+  param_name:
+     type: str
+     default_value_tk-maya: "This value will be used when the app is installed in Maya."
+     default_value_tk-nuke: "This value will be used when the app is installed in Nuke."
+     default_value: "This value will be used in all other engines."
+     description: "Example of engine specific defaults."
+  ```
 
 *Compatibility notes:* If you have *manually* been installing or configuring frameworks, this 
 release may generate errors as it now requires a framework instance name to be on the form
