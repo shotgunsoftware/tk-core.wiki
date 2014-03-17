@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.45
+Support for arbitrary method execution in hooks.
+
+Previously, each hook would only support the execution of an `execute()` method via the `execute_hook()`
+method generally available through the API. This release adds an `execute_hook_method()` method which 
+makes it possible for apps to reach any method inside a hook. This makes it possible to structure hooks
+in classes, so that a collection of associated hooks gracefully can reside inside a single class.
+
 # v0.14.44
 Support for regular expression filters, a new hook syntax and incrementally updating frameworks.
 
