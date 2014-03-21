@@ -366,7 +366,9 @@ A configuration entry typically looks like this:
 setting_name:
     type: some_type
     description: "description of the setting"
-    default_value: some_value
+    default_value: general_default
+    default_value_tk-nuke: nuke_default
+    default_value_tk-maya: maya_default
     option: option_value
     option: option_value
 ```
@@ -381,6 +383,25 @@ environment configuration when an app is being installed or upgraded. Sgtk's con
 non-sparse, meaning that all parameters need to be populated in the configuration. A default value 
 effectively means a value which will be set at install or upgrade time in case no other 
 value is provided.
+
+### Default values per engine
+It is possible to define defaults per engine using the following syntax:
+
+```yaml
+setting_name:
+    type: some_type
+    description: "description of the setting"
+    default_value: general_default
+    default_value_tk-nuke: nuke_default
+    default_value_tk-maya: maya_default
+    option: option_value
+    option: option_value
+```
+
+When the app is being installed or updated, toolkit will first look for a default value 
+for the engine which the app is being installed into. If that is not found, it will look
+for a general `default_value` setting. If that is not found, the user will be prompted to 
+manually supply a default value.
 
 ### Values that are procedurally populated by hooks
 For advanced use cases, it is possible to specify a configuration value as a special hook evaluator
