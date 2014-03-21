@@ -514,74 +514,148 @@ input_templates_to_look_for:
 
 ### hook
 
-Value is a string. Sgtk will automatically append the py extension to it and then look for the 
-file in the hooks directory. Hook settings need to specify a list of parameters that need to
-be defined by the hook which is being specified in the configuration.
+Hooks makes it possible to create flexible and powerful configurations for toolkit apps.
+A hook is a python file which contains a single class (deriving from a Hook base class or
+from other hook classes) and a number of pre-defined methods.
+
+Hooks takes configuration beyond the retrival of a simple string or int value and allows
+apps to break out parts of the code that are likely to vary across facilities into 
+code that can be customized, either by completely overriding it or by deriving from 
+another hook class.
+
+In your `info.yml` configuration manifest, a hook could look something like this:
 
 ```yaml
 hook_publish_file:
     type: hook
-    default: publish_file
+    default: "{self}/{engine_name}_publish.py"
     description: Called when a file is published, e.g. copied from a work area to a publish area.
-    parameters: [source_path, target_path]
 ```
 
-If you specify a default value for your hook setting, Sgtk's app installer will set the value in 
-your environment configuration to `default` when the app is installed. Later on, whenever, the hooks 
-needs to be loaded, Sgtk will load the default hook implementation that comes bundled with the app. 
-
-If you for eaxmple have the following app configuration in your environment, Sgtk will notice the value 
-being set to `default`, go to the app install location, look in the `info.yml` manifest for a 
-default value (in this case it would fine `publish_file`) and then look for that python file
-in the application's hooks folder (`APP_LOCATION/hooks/publish_file.py`):
+The default value contains a special `{engine_name}` keyword and as the app is installed
+into an environment, it will resolve this into the current engine name. For example, after
+you have installed the above app into your Shot environment and nuke engine (by executing
+`tank install_app shot tk-nuke tk-multi-myapp`), the configuration would look something like this:
 
 ```yaml
-my-publish-app:
-   location: {...}
-   publish_template: ...
-   work_template: ...
-   publish_hook: default
+tk-nuke:
+   
+   tk-multi-myapp:
+      setting_a: foo
+      setting_b: bar
+      hook_publish_file: "{self}/tk-nuke_publish.py"
 ```
 
-When you configure an app, if you *don't* want to use the default hook but a hook that you have
-written yourself, just change the value from `default` to whatever you want to name your hook. 
-If you for example have a hook named `my_publish_hook.py` located in the hooks folder in your
-Sgtk project configuration and want this to be used instead, just set the the app config like this:
+In this case, the value `{self}/tk-nuke_publish.py` means that toolkit will go to the 
+`hooks` folder for the current app and look for a file named `tk-nuke_publish.py`. 
 
-```yaml
-my-publish-app:
-   location: {...}
-   publish_template: ...
-   work_template: ...
-   publish_hook: my_publish_hook
-```
+At runtime, the app code can use the command `self.execute_hook_method("hook_publish_file", "publish")` 
+to execute hook code. This would locate the python file defined above, load it in and execute the `publish()`
+method. This makes it possible to create generic app code that let's toolkit handle where to load the actual
+hook file from - all that the app knows is which setting it is using.
 
-Some hooks are complex and cover multiple applications. In order to reduce complexity and to
-make the default hooks more valuable as sample code, it is possible to create default hooks per 
-engine. For example, if you have an app that runs in both maya and nuke and you want to implement
-a hook for both engines, you could create two hooks:
+The following different syntaxes can be used (inside an environment confiuration, as shown above), when 
+you configure where toolkit should go look for the hook:
 
-- `APP_LOCATION/hooks/publish_file_tk-maya.py`
-- `APP_LOCATION/hooks/publish_file_tk-nuke.py`
 
-Then in your app manifest, just specify the default hook value like this:
+- `hook_setting: {self}/path/to/foo.py` -- This will look for the hook file in the current app's
+  local `hooks` folder.
+- `hook_setting: {config}/path/to/foo.py` -- This will look for the hook file in the current 
+  pipeline configuration's `hooks` folder.
+- `hook_setting: {tk-framework-perforce_v1.x.x}/path/to/foo.py` -- This syntax will attempt to locate
+  the *framework instance* inside the current environment and then look for the hook file inside 
+  that framework's `hooks` folder. 
+- `hook_setting: {$HOOK_PATH}/path/to/foo.py` -- This syntax will look for an environment variable 
+  named `$HOOK_PATH` and use this to resolve the path.
+  
+In addition to the above forms, Toolkit also supports a couple of legacy syntaxes:
 
-```yaml
-hook_publish_file:
-    type: hook
-    default: "publish_file_{engine_name}"
-    description: Called when a file is published, e.g. copied from a work area to a publish area.
-    parameters: [source_path, target_path]
-```
+- `hook_setting: foo` -- Looks for the hook inside the current configuration - equivalent to 
+  `{config}/foo.py`.  
+- `hook_setting: default` -- Looks at he `default_value` specified in the info.yml manifest
+  and uses this to resolve the path. 
+  
+A default hook shipped with an app may look like this:
 
-Inside your hook code, you can access the app or engine object that called the hook by using the 
-`self.parent` handle. (For core hooks, the parent is a Sgtk API instance). For complex hook setups,
-you can also access frameworks from inside your hooks. 
+```python
+# example of default hook - resides in APP_ROOT/hooks/validation.py
+
+import sgtk
+
+HookBaseClass = sgtk.get_hook_baseclass()
+
+class Validator(HookBaseClass):
+    
+    def validate_string(self, value):
+        # default logic here...
+
+    def validate_int(self, value):
+        # default logic here...
+
+``` 
+
+Note the use of the special `sgtk.get_hook_baseclass()` call above in order to retrieve 
+the base class. This notation makes it easy to partially override hooks using *inheritance*. Basically,
+the default hook that comes bundles with the app will get `sgtk.Hook` returned by  `sgtk.get_hook_baseclass()`.
+This is what all hooks derive from and this base class contains some handy methods for doing stuff - most 
+noteworthy is `self.paren` which will return the `app` object in the case of an app hook.
+
+Now if you want to change the behaviour of how strings are validated in your pipeline you need to 
+do the following: 
+1. Copy the `validation.py` from the app location into your configuration folder.
+2. Change the app config in the environment from its default value `validation_hook: {self}/validation.py` to
+   `validation_hook: {config}/validation.py`
+3. Modify the hook code to do the following:
 
 
 ```python
-class SomeHook(Hook):
-    def execute(self, **kwargs):
+# customized validation hook
+
+import sgtk
+
+HookBaseClass = sgtk.get_hook_baseclass()
+
+class Validator(HookBaseClass):
+    
+    def validate_string(self, value):
+        # call base class first
+        HookBaseClass.validate_string(self, value)
+        # now add our extra bit of validation
+        if "LOLCAT" in value:
+            raise Exception("No lol-cat stuff allowed!") 
+
+``` 
+
+Now, as the app code calls `self.execute_hook_method("validation_hook", "validate_str", value=val_to_check)`,
+Toolkit will do the following:
+
+1. Load the default hook class defined in the manifest (`{self}/validation.py`)
+2. Load the hook defined in the custom setting `{config}/validation.py`. When it loads
+   this hook, `sgtk.get_hook_baseclass()` will return the class object found inside
+   the default hook, meaning that you are subclassing the default hook. This makes it 
+   possible to write the code above - which effectively extends the existing hook:
+   Our custom extension does not alter the behaviour of the int validation, so whenever
+   the app code needs to carry out an int validation, the default hook code will be 
+   used because of inheritance. Whenever the string validation is happening, our
+   custom implementation calls out to the default hook to do its validation first, 
+   before carrying out an extra check we added.
+   
+This makes it possible to customize parts of hooks, while leaving a lot of the hook code 
+in tact. This keeps customizations light weight, avoids code duplication and allows an app
+developer to push out bug fixes much more easily.
+
+For even more complex scenarios, it is possible to declare an inheritance chain in the 
+envionment config: `validation_hook: {$STUDIO_ROOT}/studio_validation.py:{config}/project_validation.py`.
+This example will have three levels of inheritance: first the built in hook, after that a studio
+level implementation and lastly a project level implementation. 
+
+For even more complex hook setups, you can also access frameworks from inside your hooks. 
+
+
+```python
+class SomeHook(HookBaseClass):
+    
+    def some_method(self):
         
         # first get a framework handle. This object is similar to an app or engine object
         fw = self.load_framework("my-framework-library_v123.x.x")
