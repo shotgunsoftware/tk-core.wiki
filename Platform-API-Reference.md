@@ -252,8 +252,41 @@ This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`
 * `str` **key** - Name of template.
 * **Returns:** A Template Object
 
+
+### execute_hook_method()
+Method for executing external code inside of hooks.
+
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
+like a setting in that it needs to be configured as part of the app's configuration, but 
+instead of being a simple value, it is a code snippet contained inside a class.
+
+Apps typically provide *default hooks* to make installation and overriding easy. Each
+hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
+however instead of retrieving a fixed value, you execute code which generates a value.
+
+This method will execute a specific method for a given hook setting. Toolkit will 
+find the actual python hook file and handle initialization and execution for you, by
+looking at the configuration settings and resolve a path based on this.
+
+Arguments should always be passed in by name. This is to make it easy to add new parameters
+without breaking backwards compatibility, for example 
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+
+application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** - The hook as named in settings.
+* `str` **method_name** - The name of the hook method to be executed.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
 ### execute_hook()
-Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
+
+This method provides backwards compatibility for older hooks where each hook class would 
+only contain a single execute method there were no way to call specific methods.
+
+For more details, see the documentation for `execute_hook_method()`.
 
 application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
@@ -264,7 +297,17 @@ application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 
 ### execute_hook_by_name()
-Execute the named hook.
+Method for advanced hook access.
+
+This method makes it possible to access a specificaly named hook inside the 
+project configuration folder, effectively bypassing any configuration settings.
+
+For example, executing `execute_hook_by_name("validator")`, will look for a 
+file named `hooks/validator.py` in the current pipeline configuration. Once 
+located, it will execute the `execute()` method defined for that hook.
+
+This method is part of the legacy hook API and provided for backwards
+compatibility. We recommend that it is avoided if possible.
 
 application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
@@ -641,10 +684,42 @@ This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`
 * `str` **key** - Name of template.
 * **Returns:** A Template Object
 
-### execute_hook()
-Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+### execute_hook_method()
+Method for executing external code inside of hooks.
 
-framework_obj.execute_hook( `str` **key**, **\*\*kwargs** )
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
+like a setting in that it needs to be configured as part of the app's configuration, but 
+instead of being a simple value, it is a code snippet contained inside a class.
+
+Apps typically provide *default hooks* to make installation and overriding easy. Each
+hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
+however instead of retrieving a fixed value, you execute code which generates a value.
+
+This method will execute a specific method for a given hook setting. Toolkit will 
+find the actual python hook file and handle initialization and execution for you, by
+looking at the configuration settings and resolve a path based on this.
+
+Arguments should always be passed in by name. This is to make it easy to add new parameters
+without breaking backwards compatibility, for example 
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+
+application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** - The hook as named in settings.
+* `str` **method_name** - The name of the hook method to be executed.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
+### execute_hook()
+Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
+
+This method provides backwards compatibility for older hooks where each hook class would 
+only contain a single execute method there were no way to call specific methods.
+
+For more details, see the documentation for `execute_hook_method()`.
+
+application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
@@ -653,9 +728,19 @@ framework_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 
 ### execute_hook_by_name()
-Execute the named hook.
+Method for advanced hook access.
 
-framework_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
+This method makes it possible to access a specificaly named hook inside the 
+project configuration folder, effectively bypassing any configuration settings.
+
+For example, executing `execute_hook_by_name("validator")`, will look for a 
+file named `hooks/validator.py` in the current pipeline configuration. Once 
+located, it will execute the `execute()` method defined for that hook.
+
+This method is part of the legacy hook API and provided for backwards
+compatibility. We recommend that it is avoided if possible.
+
+application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **hook_name** - The hook name.
@@ -897,37 +982,68 @@ engine_obj.get_setting( `str` **key**, **default** )
 False
 ```
 
-### execute_hook()
-Shortcut for grabbing the hook name used in the settings, then calling execute_hook_by_name() on it.
+### execute_hook_method()
+Method for executing external code inside of hooks.
 
-engine_obj.execute_hook( `str` **key**, **\*\*kwargs** )
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
+like a setting in that it needs to be configured as part of the app's configuration, but 
+instead of being a simple value, it is a code snippet contained inside a class.
+
+Apps typically provide *default hooks* to make installation and overriding easy. Each
+hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
+however instead of retrieving a fixed value, you execute code which generates a value.
+
+This method will execute a specific method for a given hook setting. Toolkit will 
+find the actual python hook file and handle initialization and execution for you, by
+looking at the configuration settings and resolve a path based on this.
+
+Arguments should always be passed in by name. This is to make it easy to add new parameters
+without breaking backwards compatibility, for example 
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+
+application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **key** - The name used for the hook in settings.
-* **\*\*kwargs** - Keyword arguments to pass to the hook. 
-* **Returns:** The return value from executing the hook.
+* `str` **key** - The hook as named in settings.
+* `str` **method_name** - The name of the hook method to be executed.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
 
-**Example**
-```python
->>> engine.execute_hook('hook_settings_name')
-< hook return value>
-```
+### execute_hook()
+Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
+
+This method provides backwards compatibility for older hooks where each hook class would 
+only contain a single execute method there were no way to call specific methods.
+
+For more details, see the documentation for `execute_hook_method()`.
+
+application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
+
+**Parameters and Return Value**
+* `str` **key** - The hook as named in settings.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
+
 
 ### execute_hook_by_name()
-Executes the named engine level hook. 
+Method for advanced hook access.
 
-engine_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
+This method makes it possible to access a specificaly named hook inside the 
+project configuration folder, effectively bypassing any configuration settings.
+
+For example, executing `execute_hook_by_name("validator")`, will look for a 
+file named `hooks/validator.py` in the current pipeline configuration. Once 
+located, it will execute the `execute()` method defined for that hook.
+
+This method is part of the legacy hook API and provided for backwards
+compatibility. We recommend that it is avoided if possible.
+
+application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** - The name of the hook.
-* **\*\*kwargs** - Keyword arguments to pass to the hook. 
-* **Returns:** The return value from executing the hook.
-
-**Example**
-```python
->>> engine.execute_hook('hook_name')
-< hook return value>
-```
+* `str` **hook_name** - The hook name.
+* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **Returns:** The return value of executing the hook.
 
 ### ensure_folder_exists()
 Make sure that the given folder exists on disk.
