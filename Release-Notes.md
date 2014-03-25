@@ -25,10 +25,9 @@ Minor features and bug fixes. Support for inheritance in hooks.
   in order to tell the system not to associate the step with the department object but instead 
   (correctly) with the Shot object.
 
-### Hook Inheritance
-This release adds an optional, backwards compatible support for inheritance in hooks.
-
-When new style hooks are used, it is now possible to construct the following custom hook:
+### Details on Hook Inheritance
+This release adds an optional, backwards compatible support for inheritance in hooks. When new style 
+hooks are used, it is now possible to construct the following custom hook:
 
 ```python
 import sgtk
@@ -44,20 +43,13 @@ class DerivedHook(HookBaseClass):
 ```
 
 The `sgtk.get_hook_baseclass()` will return the immediate parent class, allowing for flexible customization.
-
-*Basic Use*
-
 For new-style hooks in the info.yml in the manifest (e.g. default values starting with `{self}`), inheritance will be gracefully handled. What this means is that if you have the following definition for your custom hook:
 
 ```
 some_hook: '{config}/my_override.py'
 ```
 
-The `sgtk.get_hook_baseclass()` call inside that `my_override.py` file will return the class that is defined in the default hook that comes bundled with the app.
-
-*Advanced Use*
-
-It is also possible to create multiple levels of inheritance, using a ":" syntax. A complex example:
+The `sgtk.get_hook_baseclass()` call inside that `my_override.py` file will return the class that is defined in the default hook that comes bundled with the app. It is also possible to create multiple levels of inheritance, using a ":" syntax. A complex example:
 
 ```
 some_hook: '{tk-framework-perforce_v1.x.x}/path/to/foo.py:{config}/my_override.py'
