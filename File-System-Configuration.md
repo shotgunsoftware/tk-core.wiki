@@ -285,7 +285,25 @@ filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "C
 Now in each of these folders, you can now define separate sub structures.
 
 
-### Custom Pipeline Step
+### Advanced: Specifying a parent
+
+As part of the folder creation, toolkit needs to associate a pipeline step with an entity. Toolkit
+does this by default by looking up the folder tree and picking the first shotgun entity folder
+it finds. For example, if you have a structure with `Sequence > Shot > Step`, the step folder will
+automatically be associated with the Shot, which is typically what you want.
+
+However, if you have a structure with entities *below* your primary entity, for example 
+`Sequence > Shot > Department > Step`, toolkit would by default associate the step with the 
+department level, which is incorrect. In this case, we need to explicitly tell it where to 
+go look. We can do this by adding the following to the step configuration:
+
+```
+associated_entity_type: Shot  
+```
+
+For more information about this advanced use case, you can always contact our support team.
+
+### Advanced: A Custom Pipeline Step
 
 In some advanced cases, it is useful to have an *alternative* pipeline step; Shotgun's built-in
 pipeline step is used for scheduling purposes, but another custom entity is used in order to
@@ -337,6 +355,23 @@ create_with_parent: true
 Similar to step, you can also optionally supply a `filter` parameter if you want to filter which 
 tasks your folder configuration should operate on.
 
+### Advanced: Specifying a parent
+
+As part of the folder creation, toolkit needs to associate a task with an entity. Toolkit
+does this by default by looking up the folder tree and picking the first shotgun entity folder
+it finds. For example, if you have a structure with `Sequence > Shot > Task`, the task folder will
+automatically be associated with the Shot, which is typically what you want.
+
+However, if you have a structure with entities *below* your primary entity, for example 
+`Sequence > Shot > Department > Task`, toolkit would by default associate the task with the 
+department level, which is incorrect. In this case, we need to explicitly tell it where to 
+go look. We can do this by adding the following to the task configuration:
+
+```
+associated_entity_type: Shot  
+```
+
+For more information about this advanced use case, you can always contact our support team.
 
 
 ## Current User Folder
