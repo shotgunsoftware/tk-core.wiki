@@ -613,7 +613,7 @@ class Validator(HookBaseClass):
     def validate_int(self, value):
         # default logic here...
 
-``` 
+```
 
 Note the use of the special `sgtk.get_hook_baseclass()` call above in order to retrieve 
 the base class. This notation makes it easy to partially override hooks using *inheritance*. Basically,
