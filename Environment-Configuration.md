@@ -413,7 +413,7 @@ core hooks area.
 
 
 
-### Simple Data Types
+## Simple Data Types
 
 A number of simple data types are supported. These do not have any special options.
 
@@ -431,7 +431,7 @@ debug_logging:
     description: Controls whether debug messages should be emitted to the logger 
 ```
 
-### config_path
+## The config_path data type
 Use this when your app requires an external file that is part of the configuration.
 Typically, this settings type is used when you want to allow for a user to associate
 files with a configuration. These files can be icons or other resource files that
@@ -445,7 +445,7 @@ output_icon:
 ```
 
 
-### tank_type
+## The tank_type data type
 Use this when you want a setting which expects a **Tank Type** - these are typically used 
 when publishing data to Shotgun. Value is a string matching TankType.code.
 
@@ -455,7 +455,7 @@ published_script_tank_type:
     description: The string value of the TankType used for published Nuke scripts.
 ```
 
-### shotgun_entity_type
+## The shotgun_entity_type data type 
 Value is a string that represents a Shotgun entity type like Task, Sequence, Shot. 
 
 ```yaml
@@ -465,7 +465,7 @@ entity_type:
     description: "The entity type to attach to" 
 ```
 
-### shotgun_permission_group
+## The shotgun_permission_group data type
 Value is a string that represents the display name of a Shotgun permission group like Admin, 
 Artist. 
 
@@ -476,7 +476,7 @@ permissions_group:
     description: "Permissions group to use when performing the operation" 
 ```
 
-### shotgun_filter
+## The shotgun_filter data type
 Value is a filter that will be passed to the shotgun api when performing a query (e.g. ["sg_status_list", "is", "cmpt"]).  As shotgun filters can take multiple forms, no additional validation will be done on values of this type.
 
 ```yaml
@@ -486,7 +486,7 @@ publish_filters:
         type: shotgun_filter
 ```
 
-### template
+## The template data type
 Value is a string matching an entry in templates.yml. Using the fields option
 you can tell Sgtk to check that 
 the template that is being used in a configuration has the fields that the 
@@ -533,7 +533,7 @@ input_templates_to_look_for:
 ```
 
 
-### hook
+## The hook data type
 
 Hooks makes it possible to create flexible and powerful configurations for toolkit apps.
 A hook is a python file which contains a single class (deriving from a Hook base class or
@@ -570,6 +570,8 @@ tk-nuke:
 In this case, the value `{self}/tk-nuke_publish.py` means that toolkit will go to the 
 `hooks` folder for the current app and look for a file named `tk-nuke_publish.py`. 
 
+### Resolving the path to a hook file
+
 At runtime, the app code can use the command `self.execute_hook_method("hook_publish_file", "publish")` 
 to execute hook code. This would locate the python file defined above, load it in and execute the `publish()`
 method. This makes it possible to create generic app code that let's toolkit handle where to load the actual
@@ -596,6 +598,8 @@ In addition to the above forms, Toolkit also supports a couple of legacy syntaxe
 - `hook_setting: default` -- Looks at he `default_value` specified in the info.yml manifest
   and uses this to resolve the path. 
   
+### Basic structure of a hook
+
 A default hook shipped with an app may look like this:
 
 ```python
@@ -619,7 +623,9 @@ Note the use of the special `sgtk.get_hook_baseclass()` call above in order to r
 the base class. This notation makes it easy to partially override hooks using *inheritance*. Basically,
 the default hook that comes bundles with the app will get `sgtk.Hook` returned by  `sgtk.get_hook_baseclass()`.
 This is what all hooks derive from and this base class contains some handy methods for doing stuff - most 
-noteworthy is `self.paren` which will return the `app` object in the case of an app hook.
+noteworthy is `self.parent` which will return the `app` object in the case of an app hook.
+
+### Customizing a hook
 
 Now if you want to change the behaviour of how strings are validated in your pipeline you need to 
 do the following: 
@@ -667,10 +673,14 @@ This makes it possible to customize parts of hooks, while leaving a lot of the h
 in tact. This keeps customizations light weight, avoids code duplication and allows an app
 developer to push out bug fixes much more easily.
 
+### Multiple levels of inheritance in hooks
+
 For even more complex scenarios, it is possible to declare an inheritance chain in the 
 envionment config: `validation_hook: {$STUDIO_ROOT}/studio_validation.py:{config}/project_validation.py`.
 This example will have three levels of inheritance: first the built in hook, after that a studio
 level implementation and lastly a project level implementation. 
+
+### Accessing a framework inside a hook
 
 For even more complex hook setups, you can also access frameworks from inside your hooks. 
 
@@ -702,7 +712,7 @@ frameworks:
 
 
 
-### list
+## The list data type
 
 Value is a list, all values in the list must be of the same data type.
 You must supply values dict that describes the data type of the list items. 
@@ -733,7 +743,7 @@ apps:
         tank_types: []
 ```
 
-### dict
+## The dict data type
 
 Value is a dictionary, keys are always strings, values can be of mixed types.
 
