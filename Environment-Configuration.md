@@ -626,8 +626,10 @@ do the following:
 1. Copy the `validation.py` from the app location into your configuration folder.
 2. Change the app config in the environment from its default value `validation_hook: {self}/validation.py` to
    `validation_hook: {config}/validation.py`
-3. Modify the hook code to do the following:
 
+Now we have a bunch of duplicated code in our config folder which isn't great! Because we are inheriting
+from the default hook, our custom hook only really needs to contain the *modifications* that we are making
+and not the entire logic. So go in and strip back our custom hook in the config folder:
 
 ```python
 # customized validation hook
@@ -645,7 +647,7 @@ class Validator(HookBaseClass):
         if "LOLCAT" in value:
             raise Exception("No lol-cat stuff allowed!") 
 
-``` 
+```
 
 Now, as the app code calls `self.execute_hook_method("validation_hook", "validate_str", value=val_to_check)`,
 Toolkit will do the following:
@@ -671,7 +673,6 @@ This example will have three levels of inheritance: first the built in hook, aft
 level implementation and lastly a project level implementation. 
 
 For even more complex hook setups, you can also access frameworks from inside your hooks. 
-
 
 ```python
 class SomeHook(HookBaseClass):
