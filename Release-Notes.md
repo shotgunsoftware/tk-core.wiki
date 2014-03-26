@@ -1,5 +1,65 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.46
+Minor features and bug fixes. Support for inheritance in hooks.
+
+- Added a check in the default folder creation hook to prevent folder creation
+  race conditions that can appear on slow file storages.
+- Added support for inheritance for hooks (see below).
+- Tweaks to environment serialization error reporting.
+- core_{os} files now supports line endings at the end of the file.
+- Improved an error message to work with unicode data.
+- Fixed a bug where the tank command would not correctly handle
+  multiple matches. If there were multiple items named the same thing, the tank command
+  would simply pick the first item in the case of a direct match. Now it
+  instead looks for a single exact match to the search query and in that
+  case it uses that match.
+- Added associated_entity_type parameter to task and step. When creating a step or task folder, toolkit 
+  needs to figure out which parent folder to associate the step or task with. This is currently done 
+  by looking up the folder tree and picking the first shotgun folder that is found. However, For 
+  complex folder setups, where for example you want to have a structure 
+  with `Sequence > Shot > Department > Step`, this approach won't work, because it will find 
+  Department rather than the desired Shot level. This change adds an optional `associated_entity_type`
+  parameter to the folder configs which allows a user to explicitly specify the type of the parent 
+  folder to bind the task or step to. In the example above, we would set `associated_entity_type: Shot` 
+  in order to tell the system not to associate the step with the department object but instead 
+  (correctly) with the Shot object.
+
+### Details on Hook Inheritance
+This release adds an optional, backwards compatible support for inheritance in hooks. When new style 
+hooks are used, it is now possible to construct the following custom hook:
+
+```python
+import sgtk
+
+HookBaseClass = sgtk.get_hook_baseclass()
+
+class DerivedHook(HookBaseClass):
+    
+    def some_method(self, param):
+        data = HookBaseClass.some_method(self, param)
+        data.append("derived class stuff")
+        return data        
+```
+
+The `sgtk.get_hook_baseclass()` will return the immediate parent class, allowing for flexible customization.
+For new-style hooks in the info.yml in the manifest (e.g. default values starting with `{self}`), inheritance will be gracefully handled. What this means is that if you have the following definition for your custom hook:
+
+```
+some_hook: '{config}/my_override.py'
+```
+
+The `sgtk.get_hook_baseclass()` call inside that `my_override.py` file will return the class that is defined in the default hook that comes bundled with the app. It is also possible to create multiple levels of inheritance, using a ":" syntax. A complex example:
+
+```
+some_hook: '{tk-framework-perforce_v1.x.x}/path/to/foo.py:{config}/my_override.py'
+```
+
+This will generate three levels of inheritance; the perforce hook `foo.py` will inherit from the built-in hook, and then `my_override.py` will derive from the perforce hook.
+ 
+
+
+
 # v0.14.45
 Support for arbitrary method execution in hooks.
 
