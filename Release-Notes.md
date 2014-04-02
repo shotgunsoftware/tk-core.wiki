@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.47
+Fixes to the new format hook resolution when using old-style defaults.
+
+- Fixed hook resolution when using an old-style default_value in the app manifest with a new-style hook format (e.g. '{framework}/my_hook.py') in the config.
+- Fixed the case where the app manifest specifies a new style hook but the config setting is set to 'default'
+
 # v0.14.46
 Minor features and bug fixes. Support for inheritance in hooks.
 
