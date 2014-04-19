@@ -1,5 +1,14 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.48
+Tweaks to icons and logos.
+
+- Toolkit now uses the Shotgun Logo for its standard toolbar.
+- The `engine.register_command()` method now adds an icon property by default, pointing to the default bundle icon (e.g. `icon_256.png`).
+- Added support for the QSplashScreen widget in the default QT stylesheet.
+- Added a file containing information about third party software licenses.
+- Added a helper method to the hook base class which resolves a local path given shotgun publish data.
+
 # v0.14.47
 Fixes to resolution of new style hooks when using old-style defaults.
 
