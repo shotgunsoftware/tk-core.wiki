@@ -1169,8 +1169,37 @@ hook_obj.execute( ... )
 This method will be called by the API when the hook is evaluated. Parameters passed depend on the
 hook. Return value depends on the hook. 
 
- 
- 
+## get_publish_path()
+Returns the path on disk for a publish entity in Shotgun.
+
+Use this method if you have shotgun publish entity and want to get a local
+path on disk. This method will ensure that however the publish path is 
+encoding the data describing with the file is located, a local path is returned.
+
+Note: If you have a collection of items, use the `get_publish_paths()` method instead.
+
+`str` hook_obj.get_publish_path( `dict` **sg_publish_data** )
+
+**Parameters & Return Value** 
+* `dict` **sg_publish_data** - Shotgun dictionary containing information about a publish. Needs to at least 
+                               contain a type, id and a path key.
+
+* **Returns:** String representing a local path on disk.
+
+
+## get_publish_paths()
+Returns several local paths on disk given a list of shotgun data 
+dictionaries representing publishes. See `get_publish_path()` for details.
+
+
+`list` hook_obj.get_publish_paths( `list` **sg_publish_data_list** )
+
+**Parameters & Return Value** 
+* `list` **sg_publish_data_list** - List of Shotgun dictionaries containing information publishes. 
+                                    Needs to at least contain a type, id and a path key.
+
+* **Returns:** List of strings representing local paths on disk.
+
 ## load_framework()
 Loads and returns a framework given an environment instance name. Note that this only
 works for app and engine hooks and not for core hooks.
