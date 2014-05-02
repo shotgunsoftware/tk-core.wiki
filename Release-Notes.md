@@ -1,5 +1,30 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.49
+Fixed a bug in the second generation hooks inheritance stack management.
+
+Previously, whenever a 2nd gen style hook was executed, it would (regardless
+of whether the `sgtk.get_hook_baseclass()` call was used or not) build up an
+inheritance list and load each of the class objects from those files. 
+If a file didn't exist, an exception was
+raised. This is normally not an issue since hooks specified in configs
+certainly must exist and default hooks that come with apps also need to
+exist. However, if the `{engine_name}` token is used in the manifest,
+there is a case where an app does not provide a default hook for an
+engine - beause it doesn't officially support it yet - and therefore an
+exception was raised beucase that file was missing, effectively blocking
+a user from implementing their own support for that engine. 
+
+The logic is now tweaked so that the code checks if the default app hook
+exists and only then will it wedge it into the inheritance list. This
+means that the `sgtk.get_hook_baseclass()` call will return the main Hook class as
+long as the app does not provide default support for that engine and
+when a version of the app which does support the new engine is released,
+the `sgtk.get_hook_baseclass()` call will start returning that app hook instead.
+This transition should be transparent for already existing custom
+implementations since they need to completely implement the required
+hook interfaces anyway, and therefore will shadow any future app level hooks.
+
 # v0.14.48
 Tweaks to icons and logos.
 
