@@ -1077,7 +1077,7 @@ engine_obj.execute_in_main_thread(`function` **func**, **\*args** **\*\*kwargs**
 **Example**
 ```python
 >>> from sgtk.platform.qt import QtGui
->>> engine.execute_in_main_thread(QtGui.QMessageBox.information(None, "Hello", "Hello from the main thread!")
+>>> engine.execute_in_main_thread(QtGui.QMessageBox.information, None, "Hello", "Hello from the main thread!")
 ```
 
         
