@@ -589,7 +589,8 @@ you configure where toolkit should go look for the hook:
   the *framework instance* inside the current environment and then look for the hook file inside 
   that framework's `hooks` folder. 
 - `hook_setting: {$HOOK_PATH}/path/to/foo.py` -- This syntax will look for an environment variable 
-  named `$HOOK_PATH` and use this to resolve the path.
+  named `$HOOK_PATH` and use this to resolve the path. Note that the `{$ENV_VAR}` syntax is tied to toolkit
+  and not to the currently running operating system. This syntax will work on both windows, mac and linux.
   
 In addition to the above forms, Toolkit also supports a couple of legacy syntaxes:
 
