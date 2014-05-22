@@ -276,17 +276,10 @@ required_context: ["project", "entity", "user"]
 
 
 ## Shotgun fields
-Shotgun fields that are required for any app are defined in the following way:
+If your app requires a particular custom field in Shotgun to operate correctly, you can add this to the 
+`info.yml` manifest. Whenever the app is installed into a setup, toolkit will ensure that this custom field exists in shotgun.
 
-```yaml
-entity_type:
-    - { "system_name": "sg_xxx", "type": "sg_type" }
-    - { "system_name": "sg_yyy", "type": "sg_type" }
-    - { "system_name": "sg_zzz", "type": "sg_type" }
-```
-
-Sgtk's deploy system will ensure that these fields all exist once the app or engine has been 
-installed. A real example could look like this:
+Just create a `requires_shotgun_fields` in your manifest and add entries on the following form:
 
 ```yaml
 requires_shotgun_fields:
@@ -294,6 +287,26 @@ requires_shotgun_fields:
     Version:
         - { "system_name": "sg_movie_type", "type": "text" }
 ```
+
+Note how the fields are grouped by Shotgun entity type (in the example above `Version`). The following 
+field types are supported:
+
+- checkbox 
+- currency 
+- date 
+- date_time 
+- duration 
+- float 
+- list 
+- number 
+- percent 
+- status_list 
+- text 
+- timecode 
+- url
+
+For more complex field types (such as entity and multi entity links), you need to set up creation via the **post-install hook** instead. (The post install hook is a special hook which runs at installation time and allows you to execute arbitrary code as part of the app installation process.)
+
 
 ## Supported Engines
 Normally, for apps that are designed to run in a single engine, this parameter can be omitted. 
