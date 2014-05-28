@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.50
+Preview version (limited release) testing a potential performance improvement.
+
+- Moves the core code into a zipped module to try and improve performance, particularly on slow Windows file shares.
+
 # v0.14.49
 Fixed a bug in the second generation hooks inheritance stack management.
 
