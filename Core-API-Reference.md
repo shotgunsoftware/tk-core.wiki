@@ -938,9 +938,36 @@ The following conversions are supported for sequence keys:
 'Maya Scene henry, v003'
 ```
 
+## validate_and_get_fields()
+The validate_and_get_fields method takes an input string and determines whether it can be mapped to the template pattern. If it can then the list of matching fields is returned.
+
+`dict` template_obj.validate_and_get_fields( `str` **path**, `dict` **required_fields**, `list` **skip_keys** )
+
+**Parameters & Return Value** 
+* `str` **path** - The path to validate.
+* `dict` **required_fields** - An optional dictionary of key names to key values. If supplied these values will need to be present in the input path and found by the template.
+* `list` **skip_keys** - An optional list of key names whose values do not need to be constrained for the validation.
+* **Returns:** Dictionary of key names to key values if the path validates, otherwise None.
+
+**Example**
+
+```python
+>>> good_path = '/studio_root/sgtk/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+>>> template_path.validate_and_get_fields(good_path)
+{'Sequence': 'seq_1',
+ 'Shot': 'shot_2',
+ 'Step': 'comp',
+ 'name': 'henry',
+ 'version': 3}
+
+>>> bad_path = '/studio_root/sgtk/demo_project_1/shot_2/comp/publish/henry.v003.ma'
+>>> template_path.validate_and_get_fields(bad_path)
+None
+```
+
 
 ## validate()
-The validate method take an input string and determines whether it can be mapped to the template pattern. 
+The validate method takes an input string and determines whether it can be mapped to the template pattern. 
 
 `bool` template_obj.validate( `str` **path**, `dict` **fields**, `list` **skip_keys** )
 
