@@ -4,10 +4,10 @@ This page holds the release Notes for the Toolkit Core API.
 Various fixes and improvements.
 
 - User sandbox resolution is now handled just-in-time during folder creation.  This means a valid user is no longer required if all folders being created are above the user sandbox level.
-- Fixed an issue in `register_publish()` when the local storage is a drive letter with no sub-directory on Windows (e.g. Y:\).  This would cause the first character to be stripped from the `path_cache` field which in turn stops `find_publish()` from working correctly!
+- Fixed an issue in `register_publish()` when the local storage is a drive letter with no sub-directory on Windows (e.g. `Y:\`).  This would cause the first character to be stripped from the `path_cache` field which in turn stops `find_publish()` from working correctly!
 - All git clone calls used by tank commands (e.g. updates) now correctly handle Windows UNC paths.
 - The `github` location descriptor for apps/engines/frameworks has now been removed (it was previously deprecated) - the `git` descriptor should be used instead.
-- Fixed a template issue where `Step` would not be resolved correctly if it was at the top of the folder structure and the template exactly matched the path (e.g. {Step}/{Sequence}/{Shot}.
+- Fixed a template issue where `Step` would not be resolved correctly if it was at the top of the folder structure and the template exactly matched the path (e.g. `{Step}/{Sequence}/{Shot}`).
 - Fixed an issue with nested frameworks that could raise an exception during app install.
 - Including the entire frameworks block is now supported for updates (advanced use).  If using this feature be aware that new frameworks will have to be installed by hand-editing the included .yml file prior to installing an app that uses it.
 - The cache_apps command now checks frameworks in addition to apps and engines.
