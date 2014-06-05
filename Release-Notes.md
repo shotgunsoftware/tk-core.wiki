@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.52
+Preview version (limited release) testing a potential performance improvement.
+
 # v0.14.51
 Various fixes and improvements.
 
