@@ -4,7 +4,7 @@ Welcome to the Apps and Engines documentation! This part of the API documentatio
 all the classes and methods used when dealing with Engines, Apps and Frameworks.
 
 If you are interested in developing your own apps, engines or frameworks, the base classes
-needed to be derived from are outlined below. The documentation also covers how to 
+needed to be derived from are outlined below. The documentation also covers how to
 initialize and shut down the Sgtk engine platform.
 
 ## Launching and accessing the platform
@@ -12,7 +12,7 @@ initialize and shut down the Sgtk engine platform.
 The methods in this sections are used when you want to start up a Sgtk engine.
 This typically happens first thing once a host application (e.g. Maya or Nuke) has been launched.
 
-A running engine typically needs to be terminated before a new engine can be started. 
+A running engine typically needs to be terminated before a new engine can be started.
 The method for terminating an engine can be found on the engine class itself.
 
 
@@ -29,7 +29,7 @@ Creates an engine and makes it the current engine.
 **Example**
 ```python
 >>> import sgtk
->>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
 >>> ctx = tk.context_empty()
 >>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 >>> engine
@@ -46,7 +46,7 @@ Returns the currently active engine.
 **Example**
 ```python
 >>> import sgtk
->>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
 >>> ctx = tk.context_empty()
 >>> sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 >>> engine = sgtk.platform.current_engine()
@@ -86,7 +86,7 @@ Sgtk engines for applications that do not have a built in python interpreter.
 **Example**
 ```python
 >>> import sgtk
->>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
 >>> ctx = tk.context_empty()
 >>> sgtk.platform.get_engine_path('tk-shotgun', tk, ctx)
 /studio/sgtk/install/engines/app_store/tk-engine/v0.1.0
@@ -96,14 +96,14 @@ Sgtk engines for applications that do not have a built in python interpreter.
 
 ## Application Base Class
 
-`sgtk.platform.Application` - Base class for an app in Sgtk. All Toolkit Apps needs to derive 
+`sgtk.platform.Application` - Base class for an app in Sgtk. All Toolkit Apps needs to derive
 from the App base class outlined below. For an example, see https://github.com/shotgunsoftware/tk-multi-starterapp.
 
 **Example**
 
 ```python
 >>> import sgtk
->>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
 >>> ctx = tk.context_empty()
 >>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 >>> app = engine.apps['tk-shotgun-folders']
@@ -141,7 +141,7 @@ to this app and will not be shared with other apps or engines and it is guarante
 on disk.
 
 ### frameworks property
-The frameworks currently installed for this item. 
+The frameworks currently installed for this item.
 
 ### engine property
 The engine to which this app is connected.
@@ -167,7 +167,7 @@ all loaded apps have been fully initialized and validated.
 
 
 ### destroy_app()
-Implemented by deriving classes in order to tear down the app Called by the engine as it is being 
+Implemented by deriving classes in order to tear down the app Called by the engine as it is being
 destroyed.
 
 ### import_module()
@@ -193,11 +193,11 @@ tk-multi-myapp
    |- info.yml
    \- python
        |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
-       \- tk_multi_myapp 
+       \- tk_multi_myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the 
+contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the
 following when you want to load the payload module inside of `app.py`:
 
 ```python
@@ -223,7 +223,7 @@ Get a value from the app's settings.
 
 ### get_template()
 Returns a template object for a particular template setting in the app configuration.
-This method will look at the app configuration, determine which template is being referred to 
+This method will look at the app configuration, determine which template is being referred to
 in the setting, go into the main platform Template API and fetch that particular template object.
 
 This is a convenience method. Shorthand for `self.sgtk.templates[ self.get_setting(key) ]`.
@@ -256,34 +256,34 @@ This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`
 ### execute_hook_method()
 Method for executing external code inside of hooks.
 
-Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
-like a setting in that it needs to be configured as part of the app's configuration, but 
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts
+like a setting in that it needs to be configured as part of the app's configuration, but
 instead of being a simple value, it is a code snippet contained inside a class.
 
 Apps typically provide *default hooks* to make installation and overriding easy. Each
 hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
 however instead of retrieving a fixed value, you execute code which generates a value.
 
-This method will execute a specific method for a given hook setting. Toolkit will 
+This method will execute a specific method for a given hook setting. Toolkit will
 find the actual python hook file and handle initialization and execution for you, by
 looking at the configuration settings and resolve a path based on this.
 
 Arguments should always be passed in by name. This is to make it easy to add new parameters
-without breaking backwards compatibility, for example 
-`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+without breaking backwards compatibility, for example
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`.
 
 application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
 * `str` **method_name** - The name of the hook method to be executed.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 ### execute_hook()
 Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
 
-This method provides backwards compatibility for older hooks where each hook class would 
+This method provides backwards compatibility for older hooks where each hook class would
 only contain a single execute method there were no way to call specific methods.
 
 For more details, see the documentation for `execute_hook_method()`.
@@ -292,28 +292,44 @@ application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
-### execute_hook_by_name()
-Method for advanced hook access.
+### execute_hook_expression()
+Execute an arbitrary hook via an expression. While the methods `execute_hook()`
+and `execute_hook_method()` allows you to execute a particular hook setting as
+specified in the app configuration manifest, this method allows you to
+execute a hook directly by passing a hook expression, for example
+`{config}/path/to/my_hook.py`.
 
-This method makes it possible to access a specificaly named hook inside the 
-project configuration folder, effectively bypassing any configuration settings.
+This is useful if you are doing rapid app development and don't necessarily
+want to expose a hook as a configuration setting just yet. It is also useful
+if you have app settings that are nested deep inside of lists or dictionaries.
+In that case, you cannot use `execute_hook()`, but instead will have to retrieve
+the value specifically and then run it.
 
-For example, executing `execute_hook_by_name("validator")`, will look for a 
-file named `hooks/validator.py` in the current pipeline configuration. Once 
-located, it will execute the `execute()` method defined for that hook.
+Supported formats:
 
-This method is part of the legacy hook API and provided for backwards
-compatibility. We recommend that it is avoided if possible.
+- `{$HOOK_PATH}/path/to/foo.py`  -- expression based around an environment variable.
+- `{self}/path/to/foo.py` -- looks in the hooks folder in the local app, engine of framework.
+- `{config}/path/to/foo.py` -- Looks in the hooks folder in the project config.
+- `{tk-framework-perforce_v1.x.x}/path/to/foo.py` -- looks in the hooks folder of a
+  framework instance that exists in the current environment. Basically, each entry inside the
+  frameworks section in the current environment can be specified here - all these entries are
+  on the form `frameworkname_versionpattern`, for example `tk-framework-widget_v0.1.2` or
+  `tk-framework-shotgunutils_v1.3.x`.
 
-application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
+Supported legacy formats:
+
+- `foo` -- Will look for a `foo.py` file in the project configuration folder.
+
+application_obj.execute_hook_expression( `str` **hook_expression**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** - The hook name.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* `str` **hook_expression** - The hook expression (see above for supported formats).
+* `str` **method_name** - Method inside the hook to execute.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
@@ -377,7 +393,7 @@ application_obj.log_exception( `str` **msg** )
 
 ### Using QT inside your app
 
-You can use QT classes inside your app code. Sgtk will handle the import 
+You can use QT classes inside your app code. Sgtk will handle the import
 and gracefully manage different platform considerations in the background.
 Typically, PySide is being used for QT integration, but Sgtk may use PyQT
 in certain engines. Normally, the code is pretty portable between the two
@@ -387,28 +403,28 @@ In order to use QT, import it from Sgtk:
 
 `from sgtk.platform.qt import QtCore, QtGui`
 
-Sgtk will make sure Qt is sourced in the correct way. Keep in mind that 
-many applications (for example Nuke) may not have a functional Qt that can 
+Sgtk will make sure Qt is sourced in the correct way. Keep in mind that
+many applications (for example Nuke) may not have a functional Qt that can
 be imported when they run in batch mode.
 
-When creating a dialog, it is important to parent it properly to the host 
+When creating a dialog, it is important to parent it properly to the host
 environment. There is nothing stopping you from managing this by yourself,
-but for maximum compatibility and portabilty, we strongly suggest that you 
+but for maximum compatibility and portabilty, we strongly suggest that you
 let Sgtk handle it.
 
-When using Sgtk to set up your UI, just let your UI class derive from 
-`QtGui.QWidget` and pass it to one of the UI factory methods that the 
+When using Sgtk to set up your UI, just let your UI class derive from
+`QtGui.QWidget` and pass it to one of the UI factory methods that the
 engine has. For example:
 
 ```python
 from sgtk.platform.qt import QtCore, QtGui
 
-# derive from QtGui.QWidget for your UI components. 
+# derive from QtGui.QWidget for your UI components.
 
 class AppDialog(QtGui.QWidget):
 
     def __init__(self, param1, param2):
-        QtGui.QWidget.__init__(self) 
+        QtGui.QWidget.__init__(self)
 
 # the engine is then used to correctly launch this dialog. In your app code
 # you can now do create a window using the engine's factory methods.
@@ -423,15 +439,15 @@ widget_obj = self.engine.show_dialog("Dialog Title", self, AppDialog, param1, pa
 
 What happens in the above calls is that your app widget is parented inside of a Dialog window
 Sgtk is creating. Sgtk will add additional potential window constructs, menus etc. Whenever
-the app widget is closed (for example using the `close()` method), the parent window that is 
+the app widget is closed (for example using the `close()` method), the parent window that is
 used to wrap the widget will automatically close too.
 
 **Modal dialogs and exit codes**
 
 If you want to run your widget as a modal dialog, it may be useful to signal success or failure.
 This is normally done in QT using the methods `QDialog.accepted()` and `QDialog.rejected()`, however
-since the app widget typically derives from `QWidget`, these methods are not available. Instead, 
-Sgtk will look for a member property called `exit_code`. Typically, your code for a modal 
+since the app widget typically derives from `QWidget`, these methods are not available. Instead,
+Sgtk will look for a member property called `exit_code`. Typically, your code for a modal
 dialog would look something like this:
 
 ```python
@@ -440,12 +456,12 @@ dialog would look something like this:
         # user clicked ok
         self.exit_code = QtGui.QDialog.Accepted
         self.close()
-        
+
     def on_cancel_button_clicked(self):
         # user clicked cancel
         self.exit_code = QtGui.QDialog.Rejected
         self.close()
-         
+
 ```
 
 The call to `self.engine.show_modal()` will return the appropriate status code depending on which
@@ -453,13 +469,13 @@ button was clicked.
 
 **Hiding the Sgtk Title Bar**
 
-By default, the standard Sgtk dialog includes a title bar at the top.  However, sometimes this is not desirable, 
-especially when the contained widget is quite small.  To hide the title bar, just add a property called 
+By default, the standard Sgtk dialog includes a title bar at the top.  However, sometimes this is not desirable,
+especially when the contained widget is quite small.  To hide the title bar, just add a property called
 `hide_tk_title_bar` to your widget class and set it to a value of `True`, for example:
 
 ```python
 class MyWidget(QtGui.QWidget):
-    
+
     @property
     def hide_tk_title_bar(self):
         return True
@@ -479,7 +495,7 @@ Base class for a framework in Sgtk.
 Frameworks are automatically imported into the system whenever Sgtk
 finds a framework defined in the `info.yml` for an app or an engine.
 Once imported, it will be available in the `frameworks` dictionary on the host object.
-For example, an app or engine (or framework) may have the following definition in its 
+For example, an app or engine (or framework) may have the following definition in its
 `info.yml`:
 
 ```yaml
@@ -488,7 +504,7 @@ frameworks:
     - {"name": "tk-framework-tools", "version": "v0.x.x"}
 ```
 
-When Sgtk loads the app, it will verify that the two frameworks are present in the 
+When Sgtk loads the app, it will verify that the two frameworks are present in the
 environment and initialize them. Once initialized, the app that needs them can
 access them via the `self.frameworks` property:
 
@@ -496,9 +512,9 @@ access them via the `self.frameworks` property:
 foo_bar_module = self.frameworks["tk-framework-widget"].import_module("foo_bar")
 ```
 
-In order to import a framework module into app or engine code, use the convenience method 
+In order to import a framework module into app or engine code, use the convenience method
 `module_name = sgtk.platform.import_framework(framework_name, module_name)`. This method
-is typically executed right in the beginning of the file, before you create any methods 
+is typically executed right in the beginning of the file, before you create any methods
 or classes:
 
 ```python
@@ -525,11 +541,11 @@ scenarios, use the frameworks dictionary in conjunction with the `import_module`
 as shown above.
 
 Frameworks are imported in an individual fashion, meaning that even though a framework
-is used in two apps, each app will import its own instance of the framework. This is to 
+is used in two apps, each app will import its own instance of the framework. This is to
 ensure stability and encapsulation.
 
 A framework works just like an app or an engine - it has an `info.yml` manifest, a
-`framework.py` file which typically contains a class which derives from the Framework 
+`framework.py` file which typically contains a class which derives from the Framework
 base class, etc.
 
 
@@ -563,7 +579,7 @@ to this item and will not be shared with other apps or engines and it is guarant
 on disk.
 
 ### frameworks property
-The frameworks currently installed for this item. 
+The frameworks currently installed for this item.
 
 ### engine property
 The engine to which this framework is connected.
@@ -583,7 +599,7 @@ Implemented by deriving classes in order to initialize the app.
 Called by the engine as it loads the framework.
 
 ### destroy_framework()
-Implemented by deriving classes in order to tear down the framework. 
+Implemented by deriving classes in order to tear down the framework.
 Called by the engine as it is being destroyed.
 
 ### import_module()
@@ -611,19 +627,19 @@ tk-framework-widget
        |- __init__.py   <--- Needs to contain 'from . import window, button, scroll_bar'
        |- window
        |- button
-       \- scroll_bar 
+       \- scroll_bar
 ```
 
 The above structure is common; `framework.py` is a light weight wrapper and the modules `window`, `button` and `scroll_bar`
-contain the actual code payload. In order to import this in a Sgtk friendly way, you need to run the following when you 
+contain the actual code payload. In order to import this in a Sgtk friendly way, you need to run the following when you
 want to load the payload module inside of `framework.py`:
 
 ```python
 module_obj = self.import_module("tk_multi_myapp")
 ```
 
-Note however, that typically frameworks are pulled in by *other* apps and engines, so running this 
-command directly is unusual. Instead, an app or engine that wants to import a piece of a 
+Note however, that typically frameworks are pulled in by *other* apps and engines, so running this
+command directly is unusual. Instead, an app or engine that wants to import a piece of a
 framework would typically go:
 
 ```python
@@ -655,7 +671,7 @@ Get a value from the framework's settings.
 
 ### get_template()
 Returns a template object for a particular template setting in the Framework configuration.
-This method will look at the app configuration, determine which template is being referred to 
+This method will look at the app configuration, determine which template is being referred to
 in the setting, go into the main platform Template API and fetch that particular template object.
 
 This is a convenience method. Shorthand for `self.sgtk.templates[ self.get_setting(key) ]`.
@@ -687,34 +703,34 @@ This is a convenience method. Shorthand for `self.sgtk.templates[template_name]`
 ### execute_hook_method()
 Method for executing external code inside of hooks.
 
-Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
-like a setting in that it needs to be configured as part of the app's configuration, but 
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts
+like a setting in that it needs to be configured as part of the app's configuration, but
 instead of being a simple value, it is a code snippet contained inside a class.
 
 Apps typically provide *default hooks* to make installation and overriding easy. Each
 hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
 however instead of retrieving a fixed value, you execute code which generates a value.
 
-This method will execute a specific method for a given hook setting. Toolkit will 
+This method will execute a specific method for a given hook setting. Toolkit will
 find the actual python hook file and handle initialization and execution for you, by
 looking at the configuration settings and resolve a path based on this.
 
 Arguments should always be passed in by name. This is to make it easy to add new parameters
-without breaking backwards compatibility, for example 
-`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+without breaking backwards compatibility, for example
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`.
 
 application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
 * `str` **method_name** - The name of the hook method to be executed.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 ### execute_hook()
 Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
 
-This method provides backwards compatibility for older hooks where each hook class would 
+This method provides backwards compatibility for older hooks where each hook class would
 only contain a single execute method there were no way to call specific methods.
 
 For more details, see the documentation for `execute_hook_method()`.
@@ -723,29 +739,47 @@ application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
-### execute_hook_by_name()
-Method for advanced hook access.
+### execute_hook_expression()
+Execute an arbitrary hook via an expression. While the methods `execute_hook()`
+and `execute_hook_method()` allows you to execute a particular hook setting as
+specified in the app configuration manifest, this method allows you to
+execute a hook directly by passing a hook expression, for example
+`{config}/path/to/my_hook.py`.
 
-This method makes it possible to access a specificaly named hook inside the 
-project configuration folder, effectively bypassing any configuration settings.
+This is useful if you are doing rapid app development and don't necessarily
+want to expose a hook as a configuration setting just yet. It is also useful
+if you have app settings that are nested deep inside of lists or dictionaries.
+In that case, you cannot use `execute_hook()`, but instead will have to retrieve
+the value specifically and then run it.
 
-For example, executing `execute_hook_by_name("validator")`, will look for a 
-file named `hooks/validator.py` in the current pipeline configuration. Once 
-located, it will execute the `execute()` method defined for that hook.
+Supported formats:
 
-This method is part of the legacy hook API and provided for backwards
-compatibility. We recommend that it is avoided if possible.
+- `{$HOOK_PATH}/path/to/foo.py`  -- expression based around an environment variable.
+- `{self}/path/to/foo.py` -- looks in the hooks folder in the local app, engine of framework.
+- `{config}/path/to/foo.py` -- Looks in the hooks folder in the project config.
+- `{tk-framework-perforce_v1.x.x}/path/to/foo.py` -- looks in the hooks folder of a
+  framework instance that exists in the current environment. Basically, each entry inside the
+  frameworks section in the current environment can be specified here - all these entries are
+  on the form `frameworkname_versionpattern`, for example `tk-framework-widget_v0.1.2` or
+  `tk-framework-shotgunutils_v1.3.x`.
 
-application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
+Supported legacy formats:
+
+- `foo` -- Will look for a `foo.py` file in the project configuration folder.
+
+application_obj.execute_hook_expression( `str` **hook_expression**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** - The hook name.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* `str` **hook_expression** - The hook expression (see above for supported formats).
+* `str` **method_name** - Method inside the hook to execute.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
+
+
 
 
 ### ensure_folder_exists()
@@ -819,7 +853,7 @@ Base class for an engine in Sgtk.
 **Example**
 ```python
 >>> import sgtk
->>> tk = sgtk.sgtk_from_path("/studio/project_root")    
+>>> tk = sgtk.sgtk_from_path("/studio/project_root")
 >>> ctx = tk.context_empty()
 >>> engine = sgtk.platform.start_engine('tk-shotgun', tk, ctx)
 <Sgtk Engine 0x10451b690: tk-shotgun, env: shotgun>
@@ -838,7 +872,7 @@ A short description of the engine
 The version of the engine (e.g. v0.2.3)
 
 ### instance_name property
-The instance name for this engine. The instance name is the entry that is defined in 
+The instance name for this engine. The instance name is the entry that is defined in
 the environment file.
 
 ### disk_location property
@@ -850,7 +884,7 @@ to this item and will not be shared with other apps or engines and it is guarant
 on disk.
 
 ### frameworks property
-The frameworks currently installed for this item. 
+The frameworks currently installed for this item.
 
 ### environment property
 Dictionary with information about the current environment. Returns the following keys:
@@ -866,18 +900,18 @@ The current context associated with this engine.
 Dictionary of apps associated with this engine
 
 ### shotgun property
-Delegates to the Sgtk API instance's shotgun connection, which is lazily created the first time it is 
+Delegates to the Sgtk API instance's shotgun connection, which is lazily created the first time it is
 requested.
 
 ### sgtk property
 Returns a Sgtk API instance associated with this engine.
 
 ### commands property
-Returns a dictionary representing all the commands that have been registered by apps in this engine. 
+Returns a dictionary representing all the commands that have been registered by apps in this engine.
 Each dictionary item contains the following keys:
 
 * `callback` - function pointer to function to execute for this command.
-* `properties` - dictionary with free form options - these are typically engine specific and driven 
+* `properties` - dictionary with free form options - these are typically engine specific and driven
   by convention.
 
 ### documentation_url property
@@ -891,16 +925,16 @@ Returns a path to the icon associated with this engine. The icon is a 256px squa
 
 ### has_ui property
 Indicates that the host application that the engine is connected to has a UI enabled.
-This always returns False for some engines (such as the shell engine) and may vary 
+This always returns False for some engines (such as the shell engine) and may vary
 for some engines, depending if the host application for example is in batch mode or
 UI mode.
 
 ### init_engine()
-Sets up the engine into an operational state. Executed by the system and typically 
+Sets up the engine into an operational state. Executed by the system and typically
 implemented by deriving classes. This method called before any apps are loaded.
 
 ### post_app_init()
-Executed by the system and typically implemented by deriving classes. 
+Executed by the system and typically implemented by deriving classes.
 This method called after all apps have been loaded.
 
 ### destroy()
@@ -935,11 +969,11 @@ tk-multi-myapp
    |- info.yml
    \- python
        |- __init__.py   <--- Needs to contain 'from . import tk_multi_myapp'
-       \- tk_multi_myapp 
+       \- tk_multi_myapp
 ```
 
 The above structure is common; `app.py` is a light weight wrapper and the module `tk_multi_myapp` module
-contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the 
+contains the actual code payload. In order to import this in a Sgtk friendly way, you need to run the
 following when you want to load the payload module inside of `app.py`:
 
 ```python
@@ -948,7 +982,7 @@ module_obj = self.import_module("tk_multi_myapp")
 
 
 ### register_command()
-Register a command with a name and a callback function. Properties can store implementation specific 
+Register a command with a name and a callback function. Properties can store implementation specific
 configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
 
 engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **properties** )
@@ -956,7 +990,7 @@ engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **propert
 **Parameters and Return Value**
 * `str` **name**
 * `function` **callback**
-* `dict` **properties** 
+* `dict` **properties**
 
 **Example**
 ```python
@@ -985,34 +1019,34 @@ False
 ### execute_hook_method()
 Method for executing external code inside of hooks.
 
-Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts 
-like a setting in that it needs to be configured as part of the app's configuration, but 
+Hooks forms a flexbile way to extend and make toolkit apps or engines configurable. It acts
+like a setting in that it needs to be configured as part of the app's configuration, but
 instead of being a simple value, it is a code snippet contained inside a class.
 
 Apps typically provide *default hooks* to make installation and overriding easy. Each
 hook is represented by a setting, similar to the ones you access via the `get_setting()` method,
 however instead of retrieving a fixed value, you execute code which generates a value.
 
-This method will execute a specific method for a given hook setting. Toolkit will 
+This method will execute a specific method for a given hook setting. Toolkit will
 find the actual python hook file and handle initialization and execution for you, by
 looking at the configuration settings and resolve a path based on this.
 
 Arguments should always be passed in by name. This is to make it easy to add new parameters
-without breaking backwards compatibility, for example 
-`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`. 
+without breaking backwards compatibility, for example
+`execute_hook_method("validator", "pre_check", name=curr_scene, version=curr_ver)`.
 
 application_obj.execute_hook_method( `str` **key**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
 * `str` **method_name** - The name of the hook method to be executed.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 ### execute_hook()
 Convenience method that calls `execute_hook_method()` with the method_name set to `execute`.
 
-This method provides backwards compatibility for older hooks where each hook class would 
+This method provides backwards compatibility for older hooks where each hook class would
 only contain a single execute method there were no way to call specific methods.
 
 For more details, see the documentation for `execute_hook_method()`.
@@ -1021,29 +1055,49 @@ application_obj.execute_hook( `str` **key**, **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `str` **key** - The hook as named in settings.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
 
 
-### execute_hook_by_name()
-Method for advanced hook access.
 
-This method makes it possible to access a specificaly named hook inside the 
-project configuration folder, effectively bypassing any configuration settings.
+### execute_hook_expression()
+Execute an arbitrary hook via an expression. While the methods `execute_hook()`
+and `execute_hook_method()` allows you to execute a particular hook setting as
+specified in the app configuration manifest, this method allows you to
+execute a hook directly by passing a hook expression, for example
+`{config}/path/to/my_hook.py`.
 
-For example, executing `execute_hook_by_name("validator")`, will look for a 
-file named `hooks/validator.py` in the current pipeline configuration. Once 
-located, it will execute the `execute()` method defined for that hook.
+This is useful if you are doing rapid app development and don't necessarily
+want to expose a hook as a configuration setting just yet. It is also useful
+if you have app settings that are nested deep inside of lists or dictionaries.
+In that case, you cannot use `execute_hook()`, but instead will have to retrieve
+the value specifically and then run it.
 
-This method is part of the legacy hook API and provided for backwards
-compatibility. We recommend that it is avoided if possible.
+Supported formats:
 
-application_obj.execute_hook_by_name( `str` **hook_name**, **\*\*kwargs** )
+- `{$HOOK_PATH}/path/to/foo.py`  -- expression based around an environment variable.
+- `{self}/path/to/foo.py` -- looks in the hooks folder in the local app, engine of framework.
+- `{config}/path/to/foo.py` -- Looks in the hooks folder in the project config.
+- `{tk-framework-perforce_v1.x.x}/path/to/foo.py` -- looks in the hooks folder of a
+  framework instance that exists in the current environment. Basically, each entry inside the
+  frameworks section in the current environment can be specified here - all these entries are
+  on the form `frameworkname_versionpattern`, for example `tk-framework-widget_v0.1.2` or
+  `tk-framework-shotgunutils_v1.3.x`.
+
+Supported legacy formats:
+
+- `foo` -- Will look for a `foo.py` file in the project configuration folder.
+
+application_obj.execute_hook_expression( `str` **hook_expression**, `str` **method_name**, **\*\*kwargs** )
 
 **Parameters and Return Value**
-* `str` **hook_name** - The hook name.
-* **\*\*kwargs** - Key word arguments which are passed to the hook.
+* `str` **hook_expression** - The hook expression (see above for supported formats).
+* `str` **method_name** - Method inside the hook to execute.
+* **\*\*kwargs** - Keyword arguments which are passed to the hook.
 * **Returns:** The return value of executing the hook.
+
+
+
 
 ### ensure_folder_exists()
 Make sure that the given folder exists on disk.
@@ -1063,7 +1117,7 @@ engine_obj.ensure_folder_exists( `str` **path**)
 
 ### execute_in_main_thread()
 
-Helper method to execute a function in the main thread if called from another thread.  This can be useful 
+Helper method to execute a function in the main thread if called from another thread.  This can be useful
 if a worker thread needs to perform an operation that must be done in the main thread such as displaying UI.
 
 Note: If Qt is not available, the function will always be called from the calling thread!
@@ -1073,22 +1127,22 @@ engine_obj.execute_in_main_thread(`function` **func**, **\*args** **\*\*kwargs**
 **Parameters and Return Value**
 * `function` **func** - The function to execute
 * **\*args** and **\*\*kwargs** - These are passed to the function being executed
- 
+
 **Example**
 ```python
 >>> from sgtk.platform.qt import QtGui
 >>> engine.execute_in_main_thread(QtGui.QMessageBox.information, None, "Hello", "Hello from the main thread!")
 ```
 
-        
+
 
 ### Customising Dialog Creation In Derived Engines
 
-Qt dialog & widget management can be quite tricky in different engines/applications.  Because of this, Sgtk provides a 
-few overridable methods with the idea being that when developing a new engine, you only need to override the minimum 
+Qt dialog & widget management can be quite tricky in different engines/applications.  Because of this, Sgtk provides a
+few overridable methods with the idea being that when developing a new engine, you only need to override the minimum
 amount necessary.
 
-Making use of these methods in the correct way allows the base `Engine` class to manage the lifetime of the dialogs and 
+Making use of these methods in the correct way allows the base `Engine` class to manage the lifetime of the dialogs and
 widgets efficiently and safely without you having to worry about it!
 
 The methods available are listed here in the hierarchy in which they are called.
@@ -1101,14 +1155,14 @@ show_dialog()/show_modal()
         _create_dialog()
 ```
 
-For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override 
+For example, if you just need to make sure that all dialogs use a specific parent widget then you only need to override
 **_get_dialog_parent()** (e.g. the **tk-maya** engine)
 
-However, if you need to implement a two-stage creation then you may need to re-implement **show_dialog()** and 
-**show_modal()** to call **_create_widget()** and **_create_dialog()** directly rather than using the helper method 
+However, if you need to implement a two-stage creation then you may need to re-implement **show_dialog()** and
+**show_modal()** to call **_create_widget()** and **_create_dialog()** directly rather than using the helper method
 **_create_dialog_with_widget()** (e.g. the **tk-3dsmax** engine).
 
-Finally, if the application you are writing an engine for is Qt based then you may not need to override any of these 
+Finally, if the application you are writing an engine for is Qt based then you may not need to override any of these
 methods (e.g. the **tk-nuke** engine).
 
 
@@ -1121,7 +1175,7 @@ engine_obj.show_dialog( `str` **title**, `Bundle` **bundle**, `QWidget` **widget
 * `str` **title** - The title of the window
 * `Bundle` **bundle** - The app, engine or framework object associated with the UI
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor
 * **Returns:** A widget object
 
 
@@ -1134,7 +1188,7 @@ engine_obj.show_modal( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_
 * `str` **title** - The title of the window
 * `Bundle` **bundle** - The app, engine or framework object associated with the UI
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor
 * **Returns:** (A dialog return status, A widget object)
 
 
@@ -1147,10 +1201,10 @@ engine_obj._create_dialog_with_widget( `str` **title**, `Bundle` **bundle**, `QW
 * `str` **title** - The title of the window
 * `Bundle` **bundle** - The app, engine or framework object associated with the UI
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor
 * **Returns:** (A dialog object, A widget object)
 
-When overriding in a derived engine, be sure to call the base implementations of **_create_widget()** and 
+When overriding in a derived engine, be sure to call the base implementations of **_create_widget()** and
 **_create_dialog()** to ensure that all dialogs and widgets are tracked efficiently and safely.
 
 
@@ -1164,21 +1218,21 @@ engine_obj._get_dialog_parent()
 
 
 ### _create_widget()
-Creates a widget to be used inside of an Sgtk dialog.  The widget will be tracked and safely released when it is no 
+Creates a widget to be used inside of an Sgtk dialog.  The widget will be tracked and safely released when it is no
 longer required.
 
 engine_obj._create_widget( `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
 
 **Parameters and Return Value**
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
-* **\*args** and **\*\*kwargs** - These are passed to the class constructor 
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor
 * **Returns:** A widget object
 
 It shouldn't be necessary to override this method.
 
 
 ### _create_dialog()
-Creates a managed Sgtk dialog containing the specified widget.  The dialog will be tracked and safely released when it 
+Creates a managed Sgtk dialog containing the specified widget.  The dialog will be tracked and safely released when it
 is no longer required.
 
 engine_obj._create_dialog( `str` **title**, `Bundle` **bundle**, `QWidget` **widget**, `QWidget` **parent** )
@@ -1195,39 +1249,36 @@ It shouldn't be necessary to override this method.
 
 ### _define_qt_base()
 
-This method will be called at initialisation time and will allow 
+This method will be called at initialisation time and will allow
 a user to control various aspects of how QT is being used
 by Sgtk. The method should return a dictionary with a number
-of specific keys, outlined below. 
-        
+of specific keys, outlined below.
+
 * `qt_core` - the QtCore module to use
 * `qt_gui` - the QtGui module to use
 * `dialog_base` - base class for to use for Sgtk's dialog factory
 
 
-This method can be overridden by deriving classes which want to control how 
+This method can be overridden by deriving classes which want to control how
 QT is being imported. The default implementation simply imports from Pyside.
-This method is called at engine init time. Any app code doing a 
-`from sgtk.platform.qt import QtCore, QtGui` will receive 
+This method is called at engine init time. Any app code doing a
+`from sgtk.platform.qt import QtCore, QtGui` will receive
 whatever classes are being returned here.
 
 ### _get_standard_qt_stylesheet()
 
 For environments which do not have a well defined QT style sheet,
 Toolkit maintains a default style which is similar to the look and
-feel that Maya and Nuke has. 
-        
+feel that Maya and Nuke has.
+
 This is intended to be used in conjunction with QTs cleanlooks mode.
 The init code inside an engine would typically look something like this:
-        
+
 ```python
 QtGui.QApplication.setStyle("cleanlooks")
 qt_application = QtGui.QApplication([])
-qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )         
+qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )
 ```
 
 **Parameters and Return Value**
 * **Returns:** The style sheet data, as a string.
-
-
-
