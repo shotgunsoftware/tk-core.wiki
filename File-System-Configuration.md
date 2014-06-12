@@ -390,7 +390,7 @@ name: "login"
 * The **name** field is the name that should be given to a user folder. It must consist of a combination
   of fields fetched from the Shotgun `HumanUser` entity. 
     * You can use a single field, like in the example above (e.g. `name: login`). 
-    * You can use multiple fields in brackets (e.g. `name: "{firstname}_{surname}"`). 
+    * You can use multiple fields in brackets (e.g. `name: "{firstname}_{lastname}"`). 
     * If you want to include fields from other linked entities,
       you can use the standard Shotgun dot syntax (e.g `name: "{sg_group.Group.code}_{login}"`).
 
