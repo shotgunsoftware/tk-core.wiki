@@ -1,5 +1,27 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.55
+Preview version (limited release) testing a potential performance improvement.
+- Added additional debug output
+
+# v0.14.54
+Preview version (limited release) testing a potential performance improvement.
+
+# v0.14.53
+Various fixes and improvements.
+
+- Added a new method `bundle.execute_hook_expression()`.
+  This method lets you execute a hook expression directly. 
+- Deprecated the method `bundle.execute_hook_by_name()`. Please use
+  `bundle.execute_hook_expression()` instead. The method is still 
+  available but has been removed from the official reference documentation.
+- The `install_app` and `install_engine` commands now support installation of apps
+  straight from disk. These apps will be added with a dev location. The howto documentation
+  outlining how to get started doing app development has been updated to reflect this.
+- If an app is in dev mode, its UIs will show up with a little blue DEV marker in the toolbar.
+- Expert mode: The `core_{os}.cfg` configuration files now support using an environment variable
+  rather than a path.
+
 # v0.14.52
 Preview version (limited release) testing a potential performance improvement.
 
