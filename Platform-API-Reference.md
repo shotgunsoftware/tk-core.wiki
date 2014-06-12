@@ -1265,20 +1265,23 @@ This method is called at engine init time. Any app code doing a
 `from sgtk.platform.qt import QtCore, QtGui` will receive
 whatever classes are being returned here.
 
-### _get_standard_qt_stylesheet()
+### _initialize_dark_look_and_feel()
 
-For environments which do not have a well defined QT style sheet,
-Toolkit maintains a default style which is similar to the look and
-feel that Maya and Nuke has.
+Initializes a standard toolkit look and feel using a combination of
+QPalette and stylesheets.
 
-This is intended to be used in conjunction with QTs cleanlooks mode.
-The init code inside an engine would typically look something like this:
+If your engine is running inside an environment which already has
+a dark style defined, do not call this method. The Toolkit apps are
+designed to work well with most dark themes.
 
-```python
-QtGui.QApplication.setStyle("cleanlooks")
-qt_application = QtGui.QApplication([])
-qt_application.setStyleSheet( self._get_standard_qt_stylesheet() )
-```
+However, if you are for example creating your own QApplication instance
+you can execute this method to but the session into Toolkit's
+standard dark mode.
 
-**Parameters and Return Value**
-* **Returns:** The style sheet data, as a string.
+This will initialize the plastique style and set it up with a standard
+dark palette and supporting stylesheet.
+
+Apps and UIs can then extend this further by using further css.
+
+Due to restrictions in QT, this needs to run after a QApplication object
+has been instantiated.
