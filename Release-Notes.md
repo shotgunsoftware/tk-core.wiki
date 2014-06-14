@@ -3,6 +3,8 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.14.56
 Improved dark UI theme support. Support for include statements containing environment variables.
 
+Added improved debug output around shotgun queries executed by the tank command.
+
 Include statements now supports environment variable expansion.
 This allows paths declared via the `include` or `includes` statements in 
 the `templates.yml` or environment files to contain environment variables.
