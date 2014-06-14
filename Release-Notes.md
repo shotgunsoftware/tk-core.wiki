@@ -1,5 +1,36 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.56
+Improved dark UI theme support. Support for include statements containing environment variables.
+
+Include statements now supports environment variable expansion.
+This allows paths declared via the `include` or `includes` statements in 
+the `templates.yml` or environment files to contain environment variables.
+
+Improved dark UI theme support adds a new method to the engine base class:
+`_initialize_dark_look_and_feel()` which replaces the
+`_get_standard_qt_stylesheet()` method (which will still be around however
+deprecated).
+
+This method sets up a visual environment very similar to the one in
+maya. It is using a slightly different approach than just using a
+stylesheet - instead, it is a combination of style, palette and some css
+on top. The hope is that this should provide a broad, solid and
+consistent style base for all apps and widgets and ensure that they are
+looking similar to the way they would look in Maya (or Nuke for that
+matter).
+
+Engine initialisation will typically look something like this with the
+new method:
+
+```
+# start up our QApp now
+qt_application = QtGui.QApplication([])
+qt_application.setWindowIcon(QtGui.QIcon(self.icon_256))
+self._initialize_dark_look_and_feel()
+```
+
+
 # v0.14.55
 Preview version (limited release) testing a potential performance improvement.
 - Added additional debug output
