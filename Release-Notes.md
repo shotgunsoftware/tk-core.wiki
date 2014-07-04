@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.58
+Various improvements and fixes including a fix to the `tank updates` command when updating frameworks referenced from a separate import file.
+
+- Added support for shared framework instances.  This allows a single framework instance to be shared across multiple apps/engines that use it by specifying `shared: true` in the framework's manifest.  This can help in cases of heavy memory usage or performance overhead.
+- An exception will now be raised if a null value is specified for a local storage and something attempts to use it.  Previously it would silently ignore it resulting in undefined behaviour later on.
+- Fixed `tank updates` to correctly handle updating a framework that is referenced in from a separate include file.
+
 # v0.14.57
 Various improvements including support for spaces in paths on Windows and an overhaul of the template parsing algorithm.
 
