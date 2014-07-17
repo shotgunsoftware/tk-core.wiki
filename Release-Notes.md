@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.59
+Preview version (limited release) testing a potential performance improvement.
+- Added even more additional debug output!
+
 # v0.14.58
 Various improvements and fixes including a fix to the `tank updates` command when updating frameworks referenced from a separate import file.
 
