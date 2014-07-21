@@ -929,7 +929,11 @@ This always returns False for some engines (such as the shell engine) and may va
 for some engines, depending if the host application for example is in batch mode or
 UI mode.
 
-### init_engine()
+### init_engine() \*
+\* *Deprecated: This method has now been deprecated and `pre_app_init()` should be used 
+instead to do any engine initialisation needed before the apps are loaded.*
+
+### pre_app_init()
 Sets up the engine into an operational state. Executed by the system and typically
 implemented by deriving classes. This method called before any apps are loaded.
 
