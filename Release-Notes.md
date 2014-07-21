@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.60
+Preview version (limited release) testing a potential performance improvement.
+- Fixed Python 2.6 compatibility issue!
+
 # v0.14.59
 Preview version (limited release) testing a potential performance improvement.
 - Added even more additional debug output!
