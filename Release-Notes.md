@@ -4,6 +4,7 @@ This page holds the release Notes for the Toolkit Core API.
 Tweaks to engine initialisation and Toolkit dialog size constraints to get things to play more nicely in the 3ds Max engine.
 - Added a `pre_app_init()` method to the Engine base class. This allows any initialisation to be done after Qt, etc. have been set up but before the apps are loaded - this is particularly useful if any additional setup is needed before any 'launch-on-init' apps are loaded.  Because of this, `init_engine()` has now been deprecated and `pre_app_init()` should be used instead.
 - Tweaked the Toolkit dialog layout so that it doesn't enforce an overly large minimum height which could result in oddly sized dialogs.
+- Improved backwards compatibility for frameworks that would no longer work following the recent change to support upgradeable frameworks.
 
 # v0.14.60
 Preview version (limited release) testing a potential performance improvement.
