@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.63
+Fix for PyQt 4.6.2 compatibility issue
+- PyQt 4.6.2 doesn't contain the Q*Animation classes introduced in Qt 4.6 and used by parts of Toolkit
+- This release adds conditional logic to work around this issue
+
 # v0.14.62
 Preview version (limited release) testing a potential performance improvement.
 
