@@ -3,10 +3,19 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.14.64
 Preparations for the Shotgun Desktop launch, updated Shotgun API, minor improvements.
 
-- 
+- Toolkit now supports template configurations which don't have any storage defined
+- Introduced a new 'auto_path' mode for projects which creates a project which does not have a strict pipeline configuration binding but is instead managed by directly accessing its location
+- Refactored and restructured the setup project code
+- Added a setup wizard factory tank command (API only) which creates project setup wizards. This is in preparation for the shotgun desktop release.
+- Updated to use the most recent Shotgun API (v3.0.17). This adds support for authenticating as a HumanUser as well as being able to sudo as a user. Both are instrumental in future development of Toolkit as we allow expand how users are authenticated via Toolkit. Includes a fix for a bug in the mimetypes library in Python 2.7. There are certain installers on Windows that will (incorrectly) add non-Latin characters to the registry. This usually only happens if you are located in an area where unicode characters are more widely required. The mimetypes library in Python 2.7 ​chokes on these non-Latin characters causing a UnicodeDecodeError. To work around this error, we have bundled a patched version of the mimetypes library and fall back on that if we encounter this issue during runtime. Full release notes are on the Python API project page https://github.com/shotgunsoftware/python-api/tree/v3.0.17
+- Fixed PyQt compatibility issue - some old versions of PyQt don't have the QAnimation classes that were introduced in Qt 4.6. This fix ensures that toolkit works around this gracefully.
+- Added null-check in environment to better support empty engines. This fixes an issue where it was previously not possible to install apps into some empty engine config setups.
+- Improved some of the error messages in the folder creation.
+- Added tank commands 'share_core' and 'attach_to_core' which makes it possible to effectively 'unlocalize' your core API.
 
 # v0.14.63
 Fix for PyQt 4.6.2 compatibility issue
+
 - PyQt 4.6.2 doesn't contain the Q*Animation classes introduced in Qt 4.6 and used by parts of Toolkit
 - This release adds conditional logic to work around this issue
 
@@ -47,7 +56,6 @@ Various improvements including support for spaces in paths on Windows and an ove
 - Spaces are now supported for Windows project/data & configuration paths when using the tank command.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact toolkitsupport@shotgunsoftware.com for further details.
 - Toolkit now accepts spaces in the Python install path on Windows.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact toolkitsupport@shotgunsoftware.com for further details.
 - Improved template parsing to be more robust and handle a number of templates where it would previously fail.  It is possible that this change may cause problems with some existing templates...  If this happens, please contact toolkitsupport@shotgunsoftware.com for advice.
-
 
 
 # v0.14.56
