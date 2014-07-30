@@ -1,7 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.14.64
-Preparations for the Shotgun Desktop launch, updated Shotgun API, minor improvements.
+Internal refactors preparing for the Shotgun Desktop launch, updated Shotgun API, minor improvements.
+
+Note! This release contains some larger internal code reshuffles. Users with external code which accesses internal API methods relating to project setup and pipeline configurations are advised to test prior to upgrade.
 
 - Toolkit now supports template configurations which don't have any storage defined
 - Introduced a new 'auto_path' mode for projects which creates a project which does not have a strict pipeline configuration binding but is instead managed by directly accessing its location
