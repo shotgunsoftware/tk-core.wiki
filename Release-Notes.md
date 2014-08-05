@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.64
+# v0.14.65
 Internal refactors preparing for the Shotgun Desktop launch, updated Shotgun API, minor improvements.
 
 Note! This release contains some larger internal code reshuffles. Users with external code which accesses internal API methods relating to project setup and pipeline configurations are advised to test prior to upgrade.
@@ -14,6 +14,7 @@ Note! This release contains some larger internal code reshuffles. Users with ext
 - Added null-check in environment to better support empty engines. This fixes an issue where it was previously not possible to install apps into some empty engine config setups.
 - Improved some of the error messages in the folder creation.
 - Added tank commands 'share_core' and 'attach_to_core' which makes it possible to effectively 'unlocalize' your core API.
+- Improved the 'move_configuration' tank command to handle the process of adding a new platform.
 
 # v0.14.63
 Fix for PyQt 4.6.2 compatibility issue
