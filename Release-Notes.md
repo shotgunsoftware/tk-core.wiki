@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.66
+Added UDIM support to Sequence keys for Mari UV (UDIM) textures
+- '<UDIM>' and '$UDIM' are now valid format strings for Sequence keys
+
 # v0.14.65
 Internal refactors preparing for the Shotgun Desktop launch, updated Shotgun API, minor improvements.
 
