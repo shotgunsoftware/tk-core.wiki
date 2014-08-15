@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.67
+Tweaks to template logic and localise behaviour
+
+- Fix to allow a template that specifies the storage root.  For example, the template `project_root: /` will now correctly validate against the project storage root that the template is defined for and will return the storage root from `template.apply_fields()`.  Previously this would have failed!
+- The localise command now only copies across apps, engines and frameworks that are actually used in the configuration being localised instead of the entire directory (including all old versions).  This significantly reduces the amount of time the command takes to run as well as the amount of disk space needed for the localised configuration.
+
 # v0.14.66
 Added UDIM support to Sequence keys for Mari UV (UDIM) textures
 - \<UDIM\> and $UDIM are now valid format strings for Sequence keys
