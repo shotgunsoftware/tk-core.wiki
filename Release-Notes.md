@@ -1,5 +1,59 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.68
+Improved Shotgun threading, tank command and backwards project setup compatibility.
+
+- Changes the `tk.shotgun` property accessor such that it is stored in a threadlocal storage
+  rather than as a normal member variable. This means that each thread will get a
+  separate instance of the Shotgun API when calling `tk.shotgun`, even if
+  the tk instance is shared across threads. This provides a natural layer of protection 
+  around the Shotgun API which isn't thread safe. The result is that while you couldn't 
+  previously have multiple threads picking up `tk.shotgun` and running concurrent queries,
+  this is now possible. Note that this also affects some API methods (for
+  example the publish method) which also uses this accessor. The overall
+  result is improved thread safety for any Shotgun call made via toolkit.
+
+- Improved the error message you get if you run tank Project foo from a project specific tank command.
+
+- Added support for a tank command digits only syntax, so that the tank command will
+  correctly find a shot *named* 123 when the command tank Shot 123 is
+  executed. If no shot named 123 is found, the tank command will fall back
+  to its previous behaviour and assume 123 is a shogun id and use that for
+  the lookup instead.
+
+- For an explicit id lookup (which is also faster), you can now use a new `Shot @123` 
+  syntax to look for a Shot with id 123.
+
+- If you are running a project tank command, the project prefix syntax
+  (`tank Shot bunny:foo`) is not valid since the project is implied by the
+  fact that you are running the tank command for a particular project.
+  Previously this logic was less clear.
+
+- If you are running the tank command out of a project config `CWD`
+  without params, (e.g. `./tank`) it now gives you the project context.
+  Previously it would only give you the empty context.
+
+
+- Minor changes to the `tank setup_project` localize logic.
+  The logic for the `tank setup_project` command has been changed so that if the
+  currently running core API belongs to a localized pipeline
+  configuration, the created pipeline configuration will be localized too.
+  This brings it more in line with the way the desktop wizard project
+  setup process works and will be relevant going forward, as more and more
+  projects will be created as localized by default, as UI wizard adoption
+  will start becoming more commonplace.
+
+Please note that this means that the behaviour of the tank command
+changes slightly:
+
+If you are currently launching entities via their ids (tank Shot 123)
+and also have your shot named numeric codes, this change means that the
+name suddenly takes precedence, meaning that there may be a change in
+behaviour as a consequence. We recommend that in this case you tweak
+your code to include the @ symbol (e.g. tank Shot @123) to explicitly
+use ids. This should also be slightly faster.
+
+
 # v0.14.67
 Tweaks to template logic and localise behaviour
 
