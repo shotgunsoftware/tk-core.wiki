@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.68
+# v0.14.69
 Improved Shotgun threading, tank command and backwards project setup compatibility.
 
 - Changes the `tk.shotgun` property accessor such that it is stored in a threadlocal storage
