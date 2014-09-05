@@ -1,7 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.14.70
-
 Configuration paths on OSX can now contain spaces
 
 - Previously, if the configuration was installed to a location that contained spaces in the path on OSX then the tank command would fail to run.  This has now been fixed.
