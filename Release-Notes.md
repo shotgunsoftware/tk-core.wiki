@@ -3,6 +3,8 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.14.71
 Limited release to help debug performance issues
 
+- Added tracking id to allow tracking of Shotgun queries through the server
+
 # v0.14.70
 Configuration paths on OSX can now contain spaces
 
