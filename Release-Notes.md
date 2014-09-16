@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.72
+Updates to core upgrade script & Pipeline Configuration name validation during project setup.
+
+- The tank.bat & tank scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72.
+- Validation for the Pipeline Configuration name specified during project setup now uses the same logic as the project name.
+
 # v0.14.71
 Limited release to help debug performance issues
 
