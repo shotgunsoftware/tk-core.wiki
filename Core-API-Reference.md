@@ -549,6 +549,22 @@ For details, see the `create_filesystem_structure()` method.
   *create_filesystem_strcture()* method was to be executed.
 
 
+## synchronize_filesystem_structure()
+
+Ensures that the filesystem structure on a local machine is in sync with Shotgun.
+
+`list` sgtk_api_obj.synchronize_filesystem_structure( `bool` **full_sync** = False )
+
+Ensures that the filesystem structure on a local machine is in sync
+with Shotgun. This synchronization is implicitly carried out as part of the
+normal folder creation process, however sometimes it is useful to
+be able to call it on its own. Note that this method is equivalent to the
+synchronize_folders tank command.
+
+**Parameters & Return Value**
+
+* `bool` **full_sync** - If set to true, a complete sync will be carried out. By default, the sync is incremental.
+* **Returns:** List of folders that were synchronized.
 
 
 # The Context Object
