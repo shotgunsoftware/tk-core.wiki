@@ -1,10 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.72
-Updates to core upgrade script & Pipeline Configuration name validation during project setup.
+# v0.14.73
+Various fixes and improvements.
 
 - The tank.bat & tank scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72.
 - Validation for the Pipeline Configuration name specified during project setup now uses the same logic as the project name.
+- The Toolkit dialog now defers handling of the close event to the contained widget allowing app developers to control what happens when the dialog or widget is closed.
+- Command callbacks are now wrapped in an exception handler.  This fixes a problem in some engines (e.g. tk-maya) where exceptions were silently being ignored when a command was executed from the menu.
 
 # v0.14.71
 Limited release to help debug performance issues
