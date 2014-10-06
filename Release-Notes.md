@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.74
+Limited release to help debug performance issues
+
+- Added finer-grained control around Shotgun calls.
+
 # v0.14.73
 Various fixes and improvements.
 
