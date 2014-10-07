@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.75
+Updated bundle install process to correctly set execution bits.
+
+- This fixes a problem where the execution bits weren't being set correctly when a bundle was unzipped during install for executable content contained within the bundle.
+
 # v0.14.74
 Limited release to help debug performance issues
 
