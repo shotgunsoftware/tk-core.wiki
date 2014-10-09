@@ -6,7 +6,7 @@ Minor bug fixes and improvements
 - Added support for Flame style sequences, e.g. `/path/plates/render.[1001-1100].dpx` alongside our existing formats `%04d`, `$4F`, etc.
 - Toolkit menu callbacks are now wrapped in better exception handling, meaning that errors are reported to the console rather than consumed by some DCCs (e.g. Maya)
 - Fixes a problem where the execution bits weren't being set correctly when a bundle was unzipped during install for executable content contained within the bundle.
-- The tank.bat & tank scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72.
+- This upgrade will run a migration ensuring that the `tank.bat` and `tank` scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72. This is to resolve a bug with file paths containing spaces.
 - Validation for the Pipeline Configuration name specified during project setup now uses the same logic as the project name.
 - The Toolkit dialog now defers handling of the close event to the contained widget allowing app developers to control what happens when the dialog or widget is closed.
 - Added tracking id to allow tracking of Shotgun queries through the server
