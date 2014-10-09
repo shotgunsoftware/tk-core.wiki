@@ -1,32 +1,21 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.75
-Updated bundle install process to correctly set execution bits.
+# v0.14.76
+Minor bug fixes and improvements
 
-- This fixes a problem where the execution bits weren't being set correctly when a bundle was unzipped during install for executable content contained within the bundle.
+- Added support for Flame style sequences, e.g. `/path/plates/render.[1001-1100].dpx` alongside our existing formats `%04d`, `$4F`, etc.
+- Toolkit menu callbacks are now wrapped in better exception handling, meaning that errors are reported to the console rather than consumed by some DCCs (e.g. Maya)
+- Fixes a problem where the execution bits weren't being set correctly when a bundle was unzipped during install for executable content contained within the bundle.
+- The tank.bat & tank scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72.
+- Validation for the Pipeline Configuration name specified during project setup now uses the same logic as the project name.
+- The Toolkit dialog now defers handling of the close event to the contained widget allowing app developers to control what happens when the dialog or widget is closed.
+- Added tracking id to allow tracking of Shotgun queries through the server
+- Configuration paths on OSX can now contain spaces. Previously, if the configuration was installed to a location that contained spaces in the path on OSX then the tank command would fail to run.  This has now been fixed.
 
 # v0.14.74
 Limited release to help debug performance issues
 
 - Added finer-grained control around Shotgun calls.
-
-# v0.14.73
-Various fixes and improvements.
-
-- The tank.bat & tank scripts will now be updated in all Pipeline Configurations when upgrading from core versions older than v0.14.72.
-- Validation for the Pipeline Configuration name specified during project setup now uses the same logic as the project name.
-- The Toolkit dialog now defers handling of the close event to the contained widget allowing app developers to control what happens when the dialog or widget is closed.
-- Command callbacks are now wrapped in an exception handler.  This fixes a problem in some engines (e.g. tk-maya) where exceptions were silently being ignored when a command was executed from the menu.
-
-# v0.14.71
-Limited release to help debug performance issues
-
-- Added tracking id to allow tracking of Shotgun queries through the server
-
-# v0.14.70
-Configuration paths on OSX can now contain spaces
-
-- Previously, if the configuration was installed to a location that contained spaces in the path on OSX then the tank command would fail to run.  This has now been fixed.
 
 # v0.14.69
 Improved Shotgun threading, tank command and backwards project setup compatibility.
