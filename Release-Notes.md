@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.14.76
+# v0.14.77
 Minor bug fixes and improvements
 
 - Added support for Flame style sequences, e.g. `/path/plates/render.[1001-1100].dpx` alongside our existing formats `%04d`, `$4F`, etc.
