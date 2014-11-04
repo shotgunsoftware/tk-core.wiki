@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.78
+Minor bug fixes.
+ - Added ability to call pre_setup_validation from the setup project wizard in order to fix an error reporting issue with the back button.
+
 # v0.14.77
 Minor bug fixes and improvements
 
