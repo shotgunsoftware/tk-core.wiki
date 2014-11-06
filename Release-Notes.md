@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.14.79
+Limited release to help debug performance issues
+
+- Reduced number of Shotgun connections created when running the tank command
+- Added additional logging
+
 # v0.14.78
 Minor bug fixes.
  - Added ability to call pre_setup_validation from the setup project wizard in order to fix an error reporting issue with the back button in the Shotgun Desktop project setup wizard.
