@@ -1,7 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.15.0
-# v0.15.0
 Improved folder synchronization and local caching. **This is a larger update and we strongly recommend testing prior to studio rollout.**
 
 **Details and highlights:**
