@@ -3,6 +3,10 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.15.1
 Improved folder synchronization and local caching. **This is a larger update and we strongly recommend testing prior to studio rollout.**
 
+## What has changed?
+
+## Technical Details
+
 ### Shotgun Path Cache
 
 - The v0.15 release introduces a stronger and more robust folder creation mechanism where the associations between folders on disk and entities in shotgun are tracked in shotgun rather than in a local file on disk (the so called path cache file).
