@@ -36,6 +36,13 @@ Improved folder synchronization and local caching. **This is a larger update and
 - When accessing a Shotgun API instance outside of a project/tk context, internal code is now sharing a single API handle, resulting in improved performance for several `tank` commands.
 - Core hook support has now been upgraded to support our second generation hooks which allow for inheritance and explicit method names. The first hook to support this new scheme is the cache location hook.
 
+### Deprecations
+
+The 0.15 release is a big one and we have done some significant refactoring under the hood. 
+The APIs and client facing interfaces are all unchanged, however some internal methods may have changed, so if your code is accessing private APIs and members, please test your intergration carefully. When possible, we have tried to provide legacy support even for internal methods.
+
+The `move_studio` command has been removed and is no longer supported due to its complex nature and because we are moving in a direction with more shared projects and localized setups. As part of the Shotgun Desktop release, we also added `attach_to_core` and `share_core` commands to better manipulate how core APIs are associated with projects. Please use these two commands instead of `move_studio` if you ever need to move a shared studio API around. Alternatively, don't hesitate to reach out to our support if you have a complex maintenance scenario you would like to get some help with.
+
 
 
 # v0.14.79
