@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.2
+Minor bug fixes following the big 0.15 release.
+
+- Fixed a long standing issue where new-style hooks for engines could not be executed.
+- Added additional QT error trapping to help with a use case where someone has upgraded to 0.15 but is still running older versions of the shotgun and shell engines.
+
 # v0.15.1
 Improved folder synchronization and local caching. **This is a larger update and we strongly recommend testing prior to studio rollout.**
 
