@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.4
+Limited release to help debug performance issues
+
+- Updated to include v0.15.x changes
+
 # v0.15.3
 Bug fix release which resolves an issue relating to cloned pipeline configurations.
 
