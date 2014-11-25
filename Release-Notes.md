@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.5
+Fix for subclassing hooks
+
+- Previously, sub-classing hooks would only work if the name of the derived class was alphabetically after the name of the base class.  This change fixes this problem so that the derived hook will be correctly instantiated.
+
 # v0.15.4
 Limited release to help debug performance issues
 
