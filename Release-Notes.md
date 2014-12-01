@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.6
+Hook loading is now thread-safe
+
+- Previously, if different threads attempted to load hooks at the same time (either the same hook or different hooks) the behaviour was undefined.  This has been fixed so that all hooks will load correctly.
+
 # v0.15.5
 Fix for subclassing hooks
 
