@@ -4,7 +4,7 @@ This page holds the release Notes for the Toolkit Core API.
 Path Cache and Localize fixes and improvements.
 
 - The `tank localize` command now spends much less time where the configuration which is being operated on is inaccessible. Previously, the command had its operations arranged in such a way that the configuration could not be used during the entire time the localization was happening. Now, the apps, engines and frameworks are copied across before the localization starts.
-- Fixed a bug where the path cache syncing wouldn't work with projects where some publishes referred to local storages which had been deleted. Such records are no ignored by the syncer.
+- Fixed a bug where the path cache syncing wouldn't work with projects where some publishes referred to local storages which had been deleted. Such records are now ignored by the syncer.
 
 # v0.15.6
 Hook loading is now thread-safe.
