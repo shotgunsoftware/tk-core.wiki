@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.8
+Fixed regression in Hook loading logic.
+
+- Hook loading was recently made more deterministic but as a side-effect of that work it became more strict and specifically, having derived classes in a single Hook file no longer works.  This is fixed with this change.
+
 # v0.15.7
 Path Cache and Localize fixes and improvements.
 
