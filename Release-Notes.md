@@ -3,7 +3,7 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.15.9
 Fixed a bug preventing multi folder level projects to be used on windows.
 
-Multi folder level projects (e.g. project names containing a slash character, for example `vfx/project_x`) were previously not recognized on windows. 
+* Multi folder level projects (e.g. project names containing a slash character, for example `vfx/project_x`) were previously not recognized on windows. 
 
 # v0.15.8
 Fixed regression in Hook loading logic.
