@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.10
+Fixed a regression which affects users running on windows with a storage on the form `X:`.
+
+- Windows local storages defined as a drive letter followed by a colon (and with no backslash) were not fully supported in Core v0.15, causing sgtk to fail to initialize. This releases fixes this regression.
+
 # v0.15.9
 Fixed a bug preventing multi folder level projects to be used on windows.
 
