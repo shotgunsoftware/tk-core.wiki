@@ -283,8 +283,11 @@ The version of the Sgtk Core API (e.g. 'v0.2.3').
 
 ## documentation_url property
 
-Return the relevant documentation url for this app. May return None
-if no documentation exists.
+Returns the relevant documentation url for the Core API.
+
+## configuration_name property
+
+Returns the name of the Pipeline Configuration associated with this API instance.
 
 
 
