@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.11
+Minor changes
+
+- Added a configuration_name property to the core api to allow inspection of the name of the currently loaded pipeline configuration.
+- Added a missing variable declaration to the Engine class.
+
 # v0.15.10
 Fixed a regression which affects some users running on windows with drive letter style storage defs.
 
