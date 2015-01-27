@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.12
+Improvements to the 0.14 path cache migration utility
+
+- Improved the path cache migration command to better handle syncing.
+- Better handling of defaults for localized installations running in command line mode.
+
 # v0.15.11
 Minor changes
 
