@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.13
+Bug fixes and optimizations
+
+- Fixes an issue where `sgtk_from_path()` would return an error message if there were overlapping project data locations.
+- Environment lookup is now cached, making the `tank` command faster to load.
+
 # v0.15.12
 Improvements to the 0.14 path cache migration utility
 
