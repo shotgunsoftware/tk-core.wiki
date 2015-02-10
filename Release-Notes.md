@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.14
+A minor PySide related bug fix.
+
+Fixed an issue in the global busy dialogue where it was explicitly importing pyside rather than using the local py-agnostic qt import mechanisms, causing the busy dialogue to fail to show in pyqt-based systems.
+
 # v0.15.13
 Bug fixes and optimizations
 
