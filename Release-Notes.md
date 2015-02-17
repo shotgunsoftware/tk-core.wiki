@@ -4,7 +4,7 @@ This page holds the release Notes for the Toolkit Core API.
 Tweaked the right hand side info UI.
 
 Removed tabs from the right hand side info UI since these tags were not visualized consistently
-across all our supported DCCs.
+across all supported DCCs.
 
 # v0.15.14
 A minor PySide related bug fix.
