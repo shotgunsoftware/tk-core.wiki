@@ -1,10 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.15.15
-Tweaked the right hand side info UI.
+# v0.15.16
+Tweaked the right hand side info UI. Removed optimizations.
 
-Removed tabs from the right hand side info UI since these tags were not visualized consistently
+- Removed tabs from the right hand side info UI since these tags were not visualized consistently
 across all supported DCCs.
+- Removed an optimization which was causing issues when trying to reload an existing environment.
 
 # v0.15.14
 A minor PySide related bug fix.
