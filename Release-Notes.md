@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.18
+
+Fixes for context comparison and HumanUser login/name consistency.
+
+- When comparing two context instances to determine if they are the same, the code now only checks the entity type and id for all entity dictionaries.  Previously the entire dictionary would have been compared which could lead to unexpected comparison failures.
+- The name field on the HumanUser entity is now stored as the name in the path cache instead of the login field.  This fixes an issue where a context created from a user sandbox path would end up with the login instead of the name in context.user["name"] resulting in odd/unexpected behaviour.
+
 # v0.15.17
 Improved template validation and tweaks project setup error reporting.
 
