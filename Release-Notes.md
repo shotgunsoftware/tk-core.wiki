@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.17
+Improved template validation and tweaks project setup error reporting.
+
+- Now raises a `TankErrorProjectIsSetup` exception rather than a `TankError` when a project already exists.
+- Added improved key validation to the template system.
+- Added periods to the set of valid characters for key names. 
+
 # v0.15.16
 Tweaked the right hand side info UI. Removed optimizations.
 
