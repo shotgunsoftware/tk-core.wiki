@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.19
+
+Preview release for Workfiles v2.
+
+- The environment .yaml files are now cached when loaded to avoid unnecessary disk access.
+- Added a new `tk.context_from_entity_dictionary()` method to improve performance of context creation when all required information is already known by the calling code.  This takes a single entity dictionary and looks at linked entities where needed to try to construct a full context, only falling back to Shotgun & path cache queries when any required information can't be found.
+- Labels can now be specified for template key choices by specifying a dictionary of `{choice:label}` pairs instead of a list.  When a list is provided, the label will be the choice itself.
+
 # v0.15.18
 
 Fixes for context comparison and HumanUser login/name consistency.
