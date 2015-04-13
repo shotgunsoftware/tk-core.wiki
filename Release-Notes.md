@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.0RC1
+
+Release Candidate for the 0.16.0 release of Toolkit.
+
 # v0.15.19
 
 Preview release for Workfiles v2.
