@@ -1,12 +1,47 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC1
+# v0.15.20
 
-Release Candidate for the 0.16.0 release of Toolkit.
+Improved unregister folders support. Tweaked error messages.
+
+This release adds several new ways to unregister folders:
+
+- Folders can be unregistered by passing a list of paths
+- API support has been added so that batch processing can be automated
+- Added `--all` flag to unregister all folders for a project
+- Added `-- filter` flag to make it easier to find and unregister patterns
+
+This is the new help documentation for the command:
+
+```
+----------------------------------------------------------------------
+Command: Unregister folders
+----------------------------------------------------------------------
+
+Unregister folders on your filesystem that are being tracked by Toolkit. When
+applications are launched and folders are created on your filesystem, new
+entries are stored in Shotgun as FilesystemLocation entities. These records
+are called the 'path cache', and are used to track the relationship between
+Shotgun entities and folders on disk. Use this command if you ever need to
+remove these associations.
+
+You can unregister all folders for a project:
+> tank unregister_folders --all
+
+You can unregister all folders matching a certain pattern:
+> tank unregister_folders --filter='john.smith'
+
+Pass in a Shotgun entity (by name or id):
+> tank Shot ABC123 unregister_folders
+
+Or pass in one or more paths:
+> tank unregister_folders /path/to/folder_a /path/to/folder_b ...
+
+```
 
 # v0.15.19
 
-Preview release for Workfiles v2.
+Preview release for Workfiles v2. Limited distribution.
 
 - The environment .yaml files are now cached when loaded to avoid unnecessary disk access.
 - Added a new `tk.context_from_entity_dictionary()` method to improve performance of context creation when all required information is already known by the calling code.  This takes a single entity dictionary and looks at linked entities where needed to try to construct a full context, only falling back to Shotgun & path cache queries when any required information can't be found.
