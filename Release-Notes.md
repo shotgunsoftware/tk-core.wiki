@@ -1,7 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.15.20
-
 Improved unregister folders support. Tweaked error messages.
 
 This release adds several new ways to unregister folders:
