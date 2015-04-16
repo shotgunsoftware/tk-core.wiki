@@ -1,8 +1,5 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC1
-
-placeholder
 
 # v0.15.20
 Improved unregister folders support. Tweaked error messages.
