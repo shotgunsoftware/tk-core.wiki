@@ -497,6 +497,62 @@ Factory method that constructs a context object from a Shotgun entity.
 
 
 
+## context_from_entity_dictionary()
+
+Factory method that constructs a Context object from a Shotgun entity dictionary.
+
+`Context` sgtk_api_obj.context_from_entity_dictionary(`dict` **entity_dictionary**)
+
+This method will try to use any linked information available in the supplied `entity_dictionary` to construct a valid
+Context.  If there isn't enough information then it will fall back to `context_from_entity()` which may result in a 
+Shotgun or Path Cache query and be considerably slower.
+
+The following values for **entity_dictionary** will result in a Context being created without falling back to
+`context_from_entity`.  Each entity in the dictionary (including linked entities) must have the fields **type**,
+**id** and **name** (or the name equivelent for specific entity types, e.g. **content** for Step entities, **code**
+for Shot entities, etc.).
+
+```python
+# Construct a Context containing just a Project
+{"type":"Project", "id":123, "name":"My Project"}
+
+# Construct a Context containing an entity (Shot) and Project
+{"type":"Shot", "id":456, "code":"Shot 001", 
+    "project":{"type":"Project", "id":123, "name":"My Project"}
+}
+
+# Construct a Context containing a Task, Step, entity (Shot) and Project
+{"type":"Task", "id":789, "name":"Animation",
+    "project":{"type":"Project", "id":123, "name":"My Project"}, 
+    "entity":{"type":"Shot", "id":456, "name":"Shot 001"},
+    "step":{"type":"Step", "id":101112, "name":"Anm"}
+    }
+```
+
+The following values for **entity_dictionary** don't contain enough information to fully form a Context so the 
+code will fall back to `context_from_entity()` which may then result in a Shotgun or Path Cache query to retrieve 
+the missing information.
+
+```python
+# missing project name
+{"type":"Project", "id":123}
+
+# missing linked project
+{"type":"Shot", "id":456, "code":"Shot 001"}
+
+# missing linked project name and linked step
+{"type":"Task", "id":789, "name":"Animation",
+  "project":{"type":"Project", "id":123},
+  "entity":{"type":"Shot", "id":456, "name":"Shot 001"}
+  }
+```
+
+**Parameters & Return Value**
+
+* `dict` **entity_dictionary** - A Shotgun entity dictionary containing at least 'type' and 'id'
+* **Returns:** a Context object.
+
+
 
 ## create_filesystem_structure()
 
@@ -578,7 +634,7 @@ We sometimes refer to the context as the *current work area*. Typically this wou
 current shot or asset that someone is working on.
 
 Context objects are not constructed by hand but are fabricated by the methods
-`tk.context_from_entity()` and `tk.context_from_path()`.
+`tk.context_from_entity()`, `tk.context_from_entity_dictionary()` and `tk.context_from_path()`.
 
 ## sgtk property
 
