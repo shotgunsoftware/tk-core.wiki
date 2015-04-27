@@ -9,7 +9,7 @@ This release adds several new ways to unregister folders:
 - Folders can be unregistered by passing a list of paths
 - API support has been added so that batch processing can be automated
 - Added `--all` flag to unregister all folders for a project
-- Added `-- filter` flag to make it easier to find and unregister patterns
+- Added `--filter` flag to make it easier to find and unregister patterns
 
 This is the new help documentation for the command:
 
