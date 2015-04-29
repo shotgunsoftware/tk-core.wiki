@@ -1,5 +1,20 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.15.21
+Optimizations, minor bug fixes and preparations for the v2 file manager.
+
+- Added in-memory caching of the yaml environment files. The yaml parsing in python
+  is slow and this helps improve performance around context switching.
+- Add a `context.from_entities()` method which makes it possible to more 
+  efficiently contstruct context objects when part of the context state is well 
+  known. This is being used by the file manager v2 app in order to speed up
+  context switching.
+- Template key choices can now be dictionary of `choice:label`. This allows a more 
+  UI friendly label to be defined for each choice. The previous list based approach
+  is still supported.
+- Cloned localized Core APIs no longer think they are primary. This resolves an issue where 
+  previously, if you ran python directly from a dev sandbox, it would report that it was
+  the primary configuration.
 
 # v0.15.20
 Improved unregister folders support. Tweaked error messages.
