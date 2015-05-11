@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC3
-Release Candidate 3.
+# v0.16.0RC4
+Release Candidate 4.
 
 # v0.15.21
 Optimizations, minor bug fixes and preparations for the v2 file manager.
