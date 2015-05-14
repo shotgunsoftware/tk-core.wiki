@@ -1511,6 +1511,7 @@ Creates a Published File in Shotgun.
 * `dict` **created_by** - a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
 * `datetime` **created_at** - a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
 * `dict` **version_entity** - a shotgun entity dictionary with id and type representing a version entity that this published file should be linked to
+* `dict` **sg_fields** - a  dictionary of additional Shotgun fields/values to set on the PublishedFile entity. This will not overwrite any field values provided in the default parameters. 
 
 **Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
