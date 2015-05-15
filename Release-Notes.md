@@ -1,8 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC5
+# v0.16.0RC6
 
-Release Candidate 5.
+Release Candidate 6.
 
 # v0.15.22
 Allow setting additional SG fields in register_publish() and error message improvement.
