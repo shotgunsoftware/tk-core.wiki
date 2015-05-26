@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0
+# v0.16.1
 Adding login based authentication in Toolkit. This is a larger update and we strongly recommend testing prior to studio rollout.
 
 As of this release, the default authentication strategy in Toolkit will be login based. While newer core configurations will default to this mode of authentication, exiting core configurations will still use script based authentication.
