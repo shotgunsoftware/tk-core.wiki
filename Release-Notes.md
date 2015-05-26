@@ -3,6 +3,12 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.16.0RC8
 Release Candidate 8.
 
+# v0.15.23
+Improvements to `context.as_template_fields()`
+
+- Fixed issue where `as_template_fields()` could return invalid fields for the context if for some reason the path cache contained out-of-date information (e.g. paths added before a change to the templates).  Previously this method could return fields belonging to completely different entities!
+- Added a `validate` parameter to `as_template_fields()`.  This will cause a `TankError` to be raised if one or more context fields that are required by the template aren't found.  This is useful if you need to be sure that a full set of context fields are returned by this method.
+
 # v0.15.22
 Allow setting additional SG fields in register_publish() and error message improvement.
 
