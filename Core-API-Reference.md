@@ -769,13 +769,17 @@ use a Context object as part of a call to the Sgtk API. In order for the system 
 values, you need to pass the template you intend to use the data with as a parameter
 to this method. The values are derived from existing paths on disk, or in the case of keys
 with `shotgun_entity_type` and `shotgun_entity_field` settings, direct queries to the Shotgun
-server.
+server.  The validate parameter can be used to ensure that the method returns all required context
+fields and if it can't then it will raise a TankError.
 
-`dict` context_obj.as_template_fields( `Template` **template_obj** )
+`dict` context_obj.as_template_fields( `Template` **template_obj**, `Bool` **validate**=False )
 
 **Parameters & Return Value**
 
 * `Template` **template_obj** - A template for which suitable values should be returned.
+* `Bool` **validate** - If True then the fields found will be checked to ensure that all expected fields for the context
+were found and if a field is missing then a TankError will be raised.  If False (default behaviour) then this validation
+is skipped and the method may return an incomplete list of fields.
 * **Returns:** Dictionary of template files representing the context. The dictionary is matched to the
   specified template and can be used for example as an input to the `apply_fields()` method.
 
