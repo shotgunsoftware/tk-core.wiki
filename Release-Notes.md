@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC8
-Release Candidate 8.
+# v0.16.0RC9
+Release Candidate 9.
 
 # v0.15.23
 Improvements to `context.as_template_fields()`
