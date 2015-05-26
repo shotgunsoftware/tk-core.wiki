@@ -1,7 +1,19 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0RC9
-Release Candidate 9.
+# v0.16.0
+Adding login based authentication in Toolkit. This is a larger update and we strongly recommend testing prior to studio rollout.
+
+As of this release, the default authentication strategy in Toolkit will be login based. While newer core configurations will default to this mode of authentication, exiting core configurations will still use script based authentication.
+
+If you wish to configure a new core using script users, simply setup your core with the usual commands and then manually add the script user in ```config/core/shotgun.yml```. If you wish to switch to login based authentication on an existing project, simply remove the script user from ```config/core/shotgun.yml```.
+
+Note that for login based authentication to work, you will need to use a version of Shotgun greater or equal to 6.0.2. If your version of Shotgun is not up to date, you should keep using script based authentication.
+
+Important changes to your workflow when using login based authentication are:
+- tank will now require you to enter a username and password the first time it is run.
+- Launching a Toolkit application from the browser will require the user to type in their password before launching the application.
+- Toolkit applications, tank and the Shotgun Desktop might ask you for your password from time to time if your session is expired. A session typically expires after 24 hours of inactivity. This is configurable on the Shotgun server.
+
 
 # v0.15.23
 Improvements to `context.as_template_fields()`
