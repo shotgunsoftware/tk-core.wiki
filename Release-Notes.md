@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.0
+# v0.16.1
 Support for login based authentication in Toolkit.
 This is a major update and we strongly recommend testing prior to studio rollout.
 
