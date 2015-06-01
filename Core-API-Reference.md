@@ -224,7 +224,7 @@ command_obj.execute( `dict` **params** )
 
 You instruct the Toolkit API which user the current session is associated with by executing the command `sgtk.set_authenticated_user(user)`. Conversely, you can use `sgtk.get_authenticated_user()` to retrieve the current user.
 
-The `user` object above is part of the **Shotgun Authentication** library. This library comes bundled with toolkit (in the `tank_vendor` folder) and wraps around the Shotgun API to provide a continuous and configurable experience around user based Shotgun connections. You use this module construct the user objects that the Toolkit core expects in the `sgtk.set_authenticated_user(user)` method above.
+The `user` object above is part of the **Shotgun Authentication** library. This library comes bundled with toolkit (in the `tank_vendor` folder) and wraps around the Shotgun API to provide a continuous and configurable experience around user based Shotgun connections. You use this module to construct the user objects that the Toolkit core expects in the `sgtk.set_authenticated_user(user)` method above.
 
 Normally, Toolkit handles this transparently and there is no need to call this method. However, if you are running a custom tool which has particular requirements around authentication, you can provide your own logic if desirable. For more information about the Shotgun Authentication library, please see the doc strings included in the module. For an overview of Toolkit security, please see
 
