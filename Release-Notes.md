@@ -14,6 +14,11 @@ Some things to note when switching to login based authentication are:
 - Toolkit will now require you to enter a login and password the first time it is run, even command line or Shotgun.
 - Toolkit applications, tank, and the Shotgun Desktop will ask you for your password from time to time when your session expires. A session typically expires after 24 hours of inactivity, but is renewed with any activity.
 
+For more information, please see our security documentation:
+
+LINKBOX_DOC:10#Security%20and%20Authentication:Toolkit security and authentication
+
+
 # v0.15.23
 Improvements to `context.as_template_fields()`
 
