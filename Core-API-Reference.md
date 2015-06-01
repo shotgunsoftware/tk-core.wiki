@@ -220,11 +220,15 @@ command_obj.execute( `dict` **params** )
 
 
 
+# Shotgun Authentication
 
+You instruct the Toolkit API which user the current session is associated with by executing the command `sgtk.set_authenticated_user(user)`. Conversely, you can use `sgtk.get_authenticated_user()` to retrieve the current user.
 
+The `user` object above is part of the **Shotgun Authentication** library. This library comes bundled with toolkit (in the `tank_vendor` folder) and wraps around the Shotgun API to provide a continuous and configurable experience around user based Shotgun connections. You use this module construct the user objects that the Toolkit core expects in the `sgtk.set_authenticated_user(user)` method above.
 
+Normally, Toolkit handles this transparently and there is no need to call this method. However, if you are running a custom tool which has particular requirements around authentication, you can provide your own logic if desirable. For more information about the Shotgun Authentication library, please see the doc strings included in the module. For an overview of Toolkit security, please see
 
-
+LINKBOX_DOC:10#Security%20and%20Authentication:Toolkit security and authentication
 
 # The Sgtk API Instance Object
 
@@ -504,7 +508,7 @@ Factory method that constructs a Context object from a Shotgun entity dictionary
 `Context` sgtk_api_obj.context_from_entity_dictionary(`dict` **entity_dictionary**)
 
 This method will try to use any linked information available in the supplied `entity_dictionary` to construct a valid
-Context.  If there isn't enough information then it will fall back to `context_from_entity()` which may result in a 
+Context.  If there isn't enough information then it will fall back to `context_from_entity()` which may result in a
 Shotgun or Path Cache query and be considerably slower.
 
 The following values for **entity_dictionary** will result in a Context being created without falling back to
@@ -517,20 +521,20 @@ for Shot entities, etc.).
 {"type":"Project", "id":123, "name":"My Project"}
 
 # Construct a Context containing an entity (Shot) and Project
-{"type":"Shot", "id":456, "code":"Shot 001", 
+{"type":"Shot", "id":456, "code":"Shot 001",
     "project":{"type":"Project", "id":123, "name":"My Project"}
 }
 
 # Construct a Context containing a Task, Step, entity (Shot) and Project
 {"type":"Task", "id":789, "name":"Animation",
-    "project":{"type":"Project", "id":123, "name":"My Project"}, 
+    "project":{"type":"Project", "id":123, "name":"My Project"},
     "entity":{"type":"Shot", "id":456, "name":"Shot 001"},
     "step":{"type":"Step", "id":101112, "name":"Anm"}
     }
 ```
 
-The following values for **entity_dictionary** don't contain enough information to fully form a Context so the 
-code will fall back to `context_from_entity()` which may then result in a Shotgun or Path Cache query to retrieve 
+The following values for **entity_dictionary** don't contain enough information to fully form a Context so the
+code will fall back to `context_from_entity()` which may then result in a Shotgun or Path Cache query to retrieve
 the missing information.
 
 ```python
@@ -1515,7 +1519,7 @@ Creates a Published File in Shotgun.
 * `dict` **created_by** - a shotgun entity dictionary with id and type (which should always be a HumanUser or an ApiUser).  If no value is specified then the current user will be used.
 * `datetime` **created_at** - a datetime representing the date and time the publish was created at.  If no value is specified then the current date and time will be used.
 * `dict` **version_entity** - a shotgun entity dictionary with id and type representing a version entity that this published file should be linked to
-* `dict` **sg_fields** - a  dictionary of additional Shotgun fields/values to set on the PublishedFile entity. This will not overwrite any field values provided in the default parameters. 
+* `dict` **sg_fields** - a  dictionary of additional Shotgun fields/values to set on the PublishedFile entity. This will not overwrite any field values provided in the default parameters.
 
 **Return Value**
 * **Returns:** Dictionary with PublishedFile entity information.
