@@ -5,7 +5,7 @@ Support for login based authentication in Toolkit.
 
 **This is a major update and we strongly recommend testing prior to studio rollout.**
 
-### What's new in 0.16?
+### What's new in Core v0.16?
 
 Toolkit Core v0.16 contains a number of major changes, all related to making Toolkit more secure.
 In a nutshell, your existing projects will operate exactly as before, but for new projects created by the Shotgun Desktop, Toolkit will start prompting users for their Shotgun login and password:
@@ -25,6 +25,8 @@ In order to run Toolkit Core v0.16, you need Shotgun v6.0.2 or higher.
 ### The Shotgun Desktop
 
 As part of 0.16, we have also created a new and much improved version of the Shotgun Desktop. If you are using the Shotgun Desktop, we strongly encourage you to download and install this new version which also contains improved security and an update framework which makes it much easier for us to release Shotgun Desktop updates and bug fixes in the future.
+
+LINKBOX_DOC:1#Downloading%20Shotgun%20Desktop:Download Shotgun Desktop
 
 ### Technical Details
 
