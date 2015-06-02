@@ -1,6 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.3
+Fixed ```install_engine```, ```install_app``` and ```switch_app``` commands.
+
+# v0.16.3
 Improved Toolkit security
 
 **This is a major update and we strongly recommend testing prior to studio rollout.**
