@@ -23,7 +23,7 @@ Previously, all Shotgun operations carried out by Toolkit were handled by a sing
 
 Core v0.16 is fully backwards compatible and **your existing projects will not change their login behavior.** New projects created with Core v0.16 via the Shotgun Desktop will require users to log in, however opting out of this behavior is straight forward. The logic around command line based project setup is unchanged, meaning that new projects created via the `tank` command or API will inherit the security settings from the project they were created from.
 
-In order to run Toolkit Core v0.16, you need Shotgun v6.0.2 or higher.
+In order to run a login based workflow, you need Shotgun v6.0.2 or higher.
 
 ### The Shotgun Desktop
 
@@ -36,8 +36,6 @@ LINKBOX_DOC:1#Downloading%20Shotgun%20Desktop:Download Shotgun Desktop
 As of this release, the default authentication strategy in Toolkit is login based. This means that the Shotgun connection used by Toolkit will be logged in to Shotgun as the user running Toolkit, and all Shotgun permissions will be in effect.  New core installs will default to login based authentication, but script based authentication is still available which existing core installs will use.
 
 If you wish to configure a new core using script users, simply setup your core with the usual commands and then manually add the script name and key in ```config/core/shotgun.yml```. If you wish to switch to login based authentication on an existing project, simply remove the script user from ```config/core/shotgun.yml```.
-
-Note that for login based authentication to work, you will need to use a version of Shotgun greater or equal than 6.0.2.
 
 Some things to note when switching to login based authentication are:
 - Toolkit will now require you to enter a login and password the first time it is run, even command line or Shotgun.
