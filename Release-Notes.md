@@ -2,7 +2,31 @@ This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.3
 Support for login based authentication in Toolkit.
-This is a major update and we strongly recommend testing prior to studio rollout.
+
+**This is a major update and we strongly recommend testing prior to studio rollout.**
+
+### What's new in 0.16?
+
+Toolkit Core v0.16 contains a number of major changes, all related to making Toolkit more secure.
+In a nutshell, your existing projects will operate exactly as before, but for new projects created by the Shotgun Desktop, Toolkit will start prompting users for their Shotgun login and password:
+
+<center>
+<img src='images/login.png' class='drop-shadow'>
+</center>
+
+Previously, all Shotgun operations carried out by Toolkit were handled by a single `Toolkit` script user. With new v0.16 projects, each user is required to log in to Toolkit and once they have logged in, all Shotgun operations will be associated with that user.
+
+### Backwards Compatibility
+
+Core v0.16 is fully backwards compatible and **your existing projects will not change their login behavior.** New projects created with Core v0.16 via the Shotgun Desktop will require users to log in, however opting out of this behavior is straight forward. The logic around command line based project setup is unchanged, meaning that new projects created via the `tank` command or API will inherit the security settings from the project they were created from.
+
+In order to run Toolkit Core v0.16, you need Shotgun v6.0.2 or higher.
+
+### The Shotgun Desktop
+
+As part of 0.16, we have also created a new and much improved version of the Shotgun Desktop. If you are using the Shotgun Desktop, we strongly encourage you to download and install this new version which also contains improved security and an update framework which makes it much easier for us to release Shotgun Desktop updates and bug fixes in the future.
+
+### Technical Details
 
 As of this release, the default authentication strategy in Toolkit is login based. This means that the Shotgun connection used by Toolkit will be logged in to Shotgun as the user running Toolkit, and all Shotgun permissions will be in effect.  New core installs will default to login based authentication, but script based authentication is still available which existing core installs will use.
 
@@ -13,6 +37,8 @@ Note that for login based authentication to work, you will need to use a version
 Some things to note when switching to login based authentication are:
 - Toolkit will now require you to enter a login and password the first time it is run, even command line or Shotgun.
 - Toolkit applications, tank, and the Shotgun Desktop will ask you for your password from time to time when your session expires. A session typically expires after 24 hours of inactivity, but is renewed with any activity.
+
+### Further Reading
 
 For more information, please see our security documentation:
 
