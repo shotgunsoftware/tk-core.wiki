@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.3
+# v0.16.4
 Fixed ```install_engine```, ```install_app``` and ```switch_app``` commands.
 
 # v0.16.3
