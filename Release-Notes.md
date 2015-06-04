@@ -35,7 +35,9 @@ As of this release, the default authentication strategy in Toolkit is login base
 If you wish to configure a new core using script users, simply setup your core with the usual commands and then manually add the script name and key in ```config/core/shotgun.yml```. If you wish to switch to login based authentication on an existing project, simply remove the script user from ```config/core/shotgun.yml```.
 
 Some things to note when switching to login based authentication are:
+
 - Toolkit will now require you to enter a login and password the first time it is run, even command line or Shotgun.
+
 - Toolkit applications, tank, and the Shotgun Desktop will ask you for your password from time to time when your session expires. A session typically expires after 24 hours of inactivity, but is renewed with any activity.
 
 ### Further Reading
