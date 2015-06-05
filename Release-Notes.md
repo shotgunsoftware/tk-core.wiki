@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.5
-Introduces the notion of site config on the pipeline configuration. This implies the following
+Introduces site configurations on the PipelineConfiguration class. This implies the following:
    - A Pipeline Configuration can now be created without a Project attached to it.
    - The site's configuration project id will be None.
    - However, for backwards compatibility reason, the project id passed to the cache_location script will be 0.
