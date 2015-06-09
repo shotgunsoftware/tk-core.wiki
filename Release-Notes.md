@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.6
+Introduces two factor authentication support for Shotgun in Toolkit.
+
 # v0.16.5
 Introduces site configurations on the PipelineConfiguration class. This implies the following:
    - A Pipeline Configuration can now be created without a Project attached to it.
