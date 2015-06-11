@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.7
+Better exception handling in the login dialog.
+
 # v0.16.6
 Introduces two factor authentication support for Shotgun in Toolkit. You will need to activate two factor authentication on your Shotgun site in order to access this feature.
 
