@@ -1393,6 +1393,8 @@ Retrieves a shotgun user dict for the current user. By default the current user 
 >>> sgtk.util.get_current_user(tk)
 
 {'name': 'John Snow',
+ 'firstname': 'John',
+ 'lastname': 'Snow',
  'image': 'http://some_url/files/0000/0000/0482/232/image.jpg',
  'email': 'john.snow@shotgunsoftware.com',
  'login': 'jsnow',
