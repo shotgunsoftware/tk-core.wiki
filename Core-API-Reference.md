@@ -1381,6 +1381,8 @@ Retrieves a shotgun user dict for the current user. By default the current user 
     * type
     * id
     * name
+    * firstname
+    * lastname
     * image (thumbnail url)
     * email
     * login
