@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.9
+Fixed regression in environment include processing.
+
+This fixes a regression where environment parsing would fail if an included file was empty.
+
 # v0.16.8
 Introduces site configurations on the PipelineConfiguration class.
 
