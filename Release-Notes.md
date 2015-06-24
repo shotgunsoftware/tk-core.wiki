@@ -1,5 +1,17 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.10
+Fixed a bug in the path cache sync causing it to run a full sync too often.
+
+This fixes an issue which was causing the path cache sync to kick into its
+full sync mode at a regular basis - in some cases every time. This fix means 
+that the path cache sync will be incremental most of the time, drastically 
+reducing startup time in many cases. Practically, it means that the "Hang on,
+Toolkit is preparing folders" window is showed less often. Also fixed a 
+minor issue where folder creation event log markers were inserted even when
+no actual folders got created.
+
+
 # v0.16.9
 Fixed regression in environment include processing.
 
