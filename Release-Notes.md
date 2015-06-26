@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.11
+setup_project_wizard doesn't strip credentials from shotgun.yml anymore.
+
 # v0.16.10
 Fixed a bug in the path cache sync causing it to run a full sync too often.
 
