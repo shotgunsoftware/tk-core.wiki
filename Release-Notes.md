@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.11
+# v0.16.12
 setup_project_wizard doesn't strip credentials from shotgun.yml anymore.
 
 # v0.16.10
