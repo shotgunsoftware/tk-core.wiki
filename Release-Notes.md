@@ -3,7 +3,7 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.16.13
 The ```setup_project_wizard``` command respects core configuration when cloning projects.
 
-This fixed an issue where the ```setup_project_wizard``` command used by the Shotgun Desktop doesn't respect how the core is configured when cloning a project's configuration. Because of this, the command always picked the core configuration of the site configuration instead of the original project's. This will ensure that script user information will be correctly carried over to the new project. This fix also ensures that if the original project used a shared core that the new project will also use the shared core.
+This fixes an issue where the ```setup_project_wizard``` command used by the Shotgun Desktop doesn't respect how the core is configured when cloning a project's configuration. Because of this, the command always picked the core configuration of the site configuration instead of the original project's. This will ensure that script user information will be correctly carried over to the new project. This fix also ensures that if the original project used a shared core that the new project will also use the shared core.
 
 # v0.16.12
 The ```setup_project_wizard``` command doesn't strip credentials from shotgun.yml anymore.
