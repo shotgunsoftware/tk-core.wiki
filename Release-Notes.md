@@ -21,7 +21,7 @@ Fixes a bug where an ```int``` field might match numbers that are not properly p
 
 With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour. If you need the old behaviour back, add ```strict_matching: false```to your templates.yml field.
 
-**Integer padding with spaces**
+**Integer padding with spaces**  
 Omitting the ```0``` in the ```format_spec``` will pad the number with spaces, as per python formatting rules.
 
 # v0.16.13
