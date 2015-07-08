@@ -1,5 +1,29 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.14
+Timestamp fields, strict number matching and space padding in templates.
+
+**Timestamp type**  
+```default``` field supports 4 types of values:  
+- ```now```: the field will be formatted using the current local time according to the format spec.  
+- ```utc_now```: the field will be formatted using the current UTC time according to the format spec.  
+- a string matching the format spec.  
+- nothing, in which case the code will need to provide a ```datetime.datetime``` object for that field  
+
+```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime``` (external site)](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).  
+
+**Strict integer matching**  
+Fixes a bug where an ```int``` field might match numbers that are not properly padded. For example, given a ```format_spec``` of ```03``` and a template of ```{name}.v{version}.ma```, the following would match with the old functionality:  
+- ```scene.v3.ma```  
+- ```scene.v03.ma```  
+- ```scene.v003.ma```  
+- ```scene.v0003.ma```  
+
+With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour. If you need the old behaviour back, add ```strict_matching: false```to your templates.yml field.
+
+**Integer padding with spaces**
+Omitting the ```0``` in the ```format_spec``` will pad the number with spaces, as per python formatting rules.
+
 # v0.16.13
 The ```setup_project_wizard``` command respects core configuration when cloning projects and various other bugfixes and performance enhancements.  
 
