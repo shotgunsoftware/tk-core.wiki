@@ -279,7 +279,17 @@ Path to the primary root directory for a project.
 ## shotgun property
 
 A Shotgun API Handle that is connected to the shotgun server
-associated with this Sgtk API instance.
+associated with this Sgtk API instance. The shotgun object is
+cached on a per-thread basis internally, meaning that calling
+`tk.shotgun` multiple times in a thread will always return the 
+same object and consequently only create a shotgun API instance once.
+
+## shotgun_url property
+
+A string containing the full url for the associated Shotgun site, for example 
+`https://mysite.shotgunstudio.com`. **Please Note:** Using this property is more
+efficient than using `shotgun.base_url`, which requires a shotgun API instance to be 
+created.
 
 ## version property
 
