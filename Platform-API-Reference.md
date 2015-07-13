@@ -163,10 +163,10 @@ at the root level of the app, engine or framework. Use a
 `{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
 
 ```
-    QWidget
-    {
-        color: {{SG_FOREGROUND_COLOR}};
-    }
+QWidget
+{
+    color: {{SG_FOREGROUND_COLOR}};
+}
 ```
 
 This property returns the values for all constants as a dictionary,
@@ -625,10 +625,10 @@ at the root level of the app, engine or framework. Use a
 `{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
 
 ```
-    QWidget
-    {
-        color: {{SG_FOREGROUND_COLOR}};
-    }
+QWidget
+{
+    color: {{SG_FOREGROUND_COLOR}};
+}
 ```
 
 This property returns the values for all constants as a dictionary,
@@ -952,10 +952,10 @@ at the root level of the app, engine or framework. Use a
 `{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
 
 ```
-    QWidget
-    {
-        color: {{SG_FOREGROUND_COLOR}};
-    }
+QWidget
+{
+    color: {{SG_FOREGROUND_COLOR}};
+}
 ```
 
 This property returns the values for all constants as a dictionary,
