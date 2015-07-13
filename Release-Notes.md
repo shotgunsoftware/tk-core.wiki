@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.14
+# v0.16.15
 Timestamp fields, strict number matching and space padding in templates.
 
 **Timestamp type**  
