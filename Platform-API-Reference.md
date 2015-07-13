@@ -155,6 +155,30 @@ A shortcut to retrieve the Shotgun API instance from the current engine
 ### context property
 A shortcut to retrieve the context from the current engine
 
+### style_constants property
+Returns a dictionary of style constants. These can be used to build
+UIs using standard colors and other style components. All keys returned
+in this dictionary can also be used inside a `style.qss` file that lives
+at the root level of the app, engine or framework. Use a
+`{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
+
+```
+    QWidget
+    {
+        color: {{SG_FOREGROUND_COLOR}};
+    }
+```
+
+This property returns the values for all constants as a dictionary,
+for example:
+
+```
+{
+  "SG_HIGHLIGHT_COLOR":  "#18A7E3",
+  "SG_ALERT_COLOR":      "#FC6246",
+  "SG_FOREGROUND_COLOR": "#C8C8C8"
+}
+```
 
 ### init_app()
 Implemented by deriving classes in order to initialize the app Called by the engine as it loads the app.
@@ -593,6 +617,30 @@ A shortcut to retrieve the Shotgun API instance from the current engine
 ### context property
 A shortcut to retrieve the context from the current engine
 
+### style_constants property
+Returns a dictionary of style constants. These can be used to build
+UIs using standard colors and other style components. All keys returned
+in this dictionary can also be used inside a `style.qss` file that lives
+at the root level of the app, engine or framework. Use a
+`{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
+
+```
+    QWidget
+    {
+        color: {{SG_FOREGROUND_COLOR}};
+    }
+```
+
+This property returns the values for all constants as a dictionary,
+for example:
+
+```
+{
+  "SG_HIGHLIGHT_COLOR":  "#18A7E3",
+  "SG_ALERT_COLOR":      "#FC6246",
+  "SG_FOREGROUND_COLOR": "#C8C8C8"
+}
+```
 
 ### init_framework()
 Implemented by deriving classes in order to initialize the app.
@@ -896,6 +944,31 @@ Dictionary with information about the current environment. Returns the following
 ### context property
 The current context associated with this engine.
 
+### style_constants property
+Returns a dictionary of style constants. These can be used to build
+UIs using standard colors and other style components. All keys returned
+in this dictionary can also be used inside a `style.qss` file that lives
+at the root level of the app, engine or framework. Use a
+`{{DOUBLE_BACKET}}` syntax in the stylesheet file, for example:
+
+```
+    QWidget
+    {
+        color: {{SG_FOREGROUND_COLOR}};
+    }
+```
+
+This property returns the values for all constants as a dictionary,
+for example:
+
+```
+{
+  "SG_HIGHLIGHT_COLOR":  "#18A7E3",
+  "SG_ALERT_COLOR":      "#FC6246",
+  "SG_FOREGROUND_COLOR": "#C8C8C8"
+}
+```
+
 ### apps property
 Dictionary of apps associated with this engine
 
@@ -930,7 +1003,7 @@ for some engines, depending if the host application for example is in batch mode
 UI mode.
 
 ### init_engine() \*
-\* *Deprecated: This method has now been deprecated and `pre_app_init()` should be used 
+\* *Deprecated: This method has now been deprecated and `pre_app_init()` should be used
 instead to do any engine initialisation needed before the apps are loaded.*
 
 ### pre_app_init()
