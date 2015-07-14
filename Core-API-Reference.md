@@ -281,14 +281,14 @@ Path to the primary root directory for a project.
 A Shotgun API Handle that is connected to the shotgun server
 associated with this Sgtk API instance. The shotgun object is
 cached on a per-thread basis internally, meaning that calling
-`tk.shotgun` multiple times in a thread will always return the 
+`tk.shotgun` multiple times in a thread will always return the
 same object and consequently only create a shotgun API instance once.
 
 ## shotgun_url property
 
-A string containing the full url for the associated Shotgun site, for example 
+A string containing the full url for the associated Shotgun site, for example
 `https://mysite.shotgunstudio.com`. **Please Note:** Using this property is more
-efficient than using `shotgun.base_url`, which requires a shotgun API instance to be 
+efficient than using `shotgun.base_url`, which requires a shotgun API instance to be
 created.
 
 ## version property
@@ -996,11 +996,15 @@ False
 The apply fields method takes a dictionary of fields (key value pairs) and returns a value based on those values in
 conjunction with the template pattern.
 
-`str` template_obj.apply_fields( `dict` **fields** )
+`str` template_obj.apply_fields( `dict` **fields**, `str` **platform** = `None` )
 
 **Parameters & Return Value**
 
 * `dict` **fields** - A dictionary of key names to key values.
+* `str` **platform** - Optional operating system platform. If you leave it at the
+  default value of None, paths will be created to match the current operating system.
+  If you pass in a sys.platform-style string (e.g. `win32`, `linux2` or `darwin`),
+  paths will be generated to match that platform.
 * **Returns:** a string representation of the template pattern using the field values.
 
 **Special formatting for sequence fields**
@@ -1033,6 +1037,9 @@ The following conversions are supported for sequence keys:
 
 >>> template_path.apply_fields(fields)
 '/studio_root/sgtk/demo_project_1/sequences/seq_1/shot_2/comp/publish/henry.v003.ma'
+
+>>> template_path.apply_fields(fields, platform='win32')
+'z:\studio_root\sgtk\demo_project_1\sequences\seq_1\shot_2\comp\publish\henry.v003.ma'
 
 >>> template_str.apply_fields(fields)
 'Maya Scene henry, v003'
