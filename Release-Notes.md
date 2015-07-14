@@ -1,11 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.15
-Timestamp fields, stricter number matching, panel support, app style sheets and per platform paths.
+Timestamp fields, stricter number matching, panel support, App stylesheets and Per platform paths.
 
 **Backwards compatibility heads up!**
 Please note that this release contains a couple of bug fixes relating to how Toolkit
-interprets integers. *If you are running a standard setup, this should not affect you 
+interprets integers. *If you are running a standard setup, this should not affect you
 in any way but if you are running a customized config we advise you to test prior
 to studio wide deployment!*
 
@@ -16,43 +16,70 @@ to studio wide deployment!*
 
 ### Stricter integer matching
 
-Fixes a bug where an ```int``` field might match numbers that are not properly padded. For example, given a ```format_spec``` of ```03``` and a template of ```{name}.v{version}.ma```, the following would match before this bugfix:  
-- ```scene.v3.ma```  
-- ```scene.v03.ma```  
-- ```scene.v003.ma```  
-- ```scene.v0003.ma```  
+Fixes a bug where toolkit previously wasn't being strict enough when matching integer
+values in the template system.
 
-With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour and may break some templates if you've been using external tools to generate incorrect number patterns. If you've been using the default templates configuration that came with Toolkit, it is very likely you won't run into any issues. If you need the old behaviour back, add ```strict_matching: false``` in ```templates.yml``` to the field that is broken. For example,
+Previously, an `int` field would match numbers that were not properly
+padded. For example, given a `format_spec` of `03` and a template of `{name}.v{version}.ma`,
+the following would match before this bugfix:  
+
+- `scene.v3.ma`  
+- `scene.v03.ma`  
+- `scene.v003.ma`  
+- `scene.v0003.ma`
+
+With this change, only `scene.v003.ma` will now match. This new behaviour may break some templates if you've been using external tools to generate incorrect number patterns. If you've been using the default templates configuration that came with Toolkit, it is very likely you won't run into any issues. If you need the old behaviour back, add `strict_matching: false` in `templates.yml` to the field that is broken. This will tell Toolkit to evaluate that integer key
+using the more loose logic that it has been using up to now:
+
 ```
 frame_no:
     type: integer
-    frame_spec: "03"
+    format_spec: "03"
     strict_matching: false
 ```
-would allow matching frame numbers that are incorrectly padded. Please contact us if you need more help on this issue.
+
+This would allow for matching of frame numbers that are incorrectly padded.
+
+Omitting the `0` in the `format_spec` will pad the number with spaces,
+as per python formatting rules:
+
+```
+spaces_number:
+    type: integer
+    format_spec: "6"
+```
+
+The above key, when used by the template `'{spaces_number}'` and the value 1234, would generate
+the string `'  1234'`. If you have any questions or concerns regarding these changes, don't heistate to contact our
+support team!
+
 
 ### New timestamp template key
 
 It is now possible to define template keys that contain time stamps. These time stamps
 can have default values such as `now`, and you can easily control the formatting of time values.
 
-The ```default``` field supports 4 types of values:  
-- ```now```: the field will be formatted using the current local time according to the format spec.  
-- ```utc_now```: the field will be formatted using the current UTC time according to the format spec.  
-- a string matching the format spec.  
-- nothing, in which case the code will need to provide a ```datetime.datetime``` object for that field  
+The `default` field supports 4 types of values:  
 
-```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime```](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
+- `now`: The field will be formatted using the current local time according to the format spec.  
+- `utc_now`: The field will be formatted using the current UTC time according to the format spec.  
+- A string matching the format spec.  
+- Nothing, in which case the code will need to provide a `datetime.datetime` object for that field  
 
-**Integer padding with spaces**  
-Omitting the ```0``` in the ```format_spec``` will pad the number with spaces, as per python formatting rules.
+The `format_spec` for the timestamp key supports formatting options following the conventions of
+[```strptime``` and ```strftime```](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
+
+
+
 
 ### Toolkit App QT stylesheet support
 
-We made it really easy to style your Toolkit Apps. Simply drop in a `style.qss` file in your app
+Styling your Toolkit Apps is now easy! Simply drop in a `style.qss` file in your app
 root and it will be automatically read and applied.
 
-This adds logic to the engine so that every time a dialog is opened, core will look for a ```style.qss``` file in the application's root directory, and if present, apply this to the top level dialog widget. This makes it really easy to drop in a ```qss``` file into any app. If you have made changes and want to reload, just re-open the dialog. No need to restart the engine.
+Logic has been added to the engine so that every time a dialog is opened, Toolkit will look for a `style.qss`
+file in the application's root directory, and if present, apply this to the top level dialog widget.
+If you have made changes and want to reload, just re-open the dialog. No need to restart the engine.
 
 Furthermore, it introduces some standard colors that can be be referenced in stylesheets:
 
@@ -60,8 +87,32 @@ Furthermore, it introduces some standard colors that can be be referenced in sty
 - `SG_FOREGROUND_COLOR`: `#C8C8C8`
 - `SG_ALERT_COLOR`: `#FC6246`
 
-In order to reference them in a ```style.qss``` file, use a double bracket syntax, e.g. ```{{SG_ALERT_COLOR}}``` and it will be replaced at runtime with the right values. These values are also accessible via the ```bundle.style_constants``` property.
+In order to reference them in a `style.qss` file, use a double bracket syntax, e.g. `{{SG_ALERT_COLOR}}` and it will be replaced at runtime with the right values. These values are also accessible via the `bundle.style_constants` property.
 
+### Panel Support
+
+Panel-style app dialogs are now officially supported in Toolkit.
+
+This adds `register_panel` and `show_panel` methods Toolkit, making it possible
+for Toolkit apps to create dockable widgets. Engines need to separately implement
+these new methods for it to be fully supported (we are releasing Maya and Nuke shortly).
+If an engine has not specifically implemented support for it, UIs will be shown using
+a modeless dialog instead.
+
+
+### Multi-platform paths from template system
+
+The `template.apply_fields()` method can now generate paths for other operating systems
+than the currently running one.
+
+In order to render paths for other operating systems, simply add a `platform` parameter:
+
+```python
+# always generate a windows path
+template_obj.apply_fields(fields, platform='win32')
+```
+
+The parameter uses values from `sys.platform` and valid values are currently `win32`, `linux2` and `darwin`.
 
 
 # v0.16.13
@@ -81,10 +132,10 @@ The ```setup_project_wizard``` command doesn't strip credentials from shotgun.ym
 Fixed a bug in the path cache sync causing it to run a full sync too often.
 
 This fixes an issue which was causing the path cache sync to kick into its
-full sync mode at a regular basis - in some cases every time. This fix means 
-that the path cache sync will be incremental most of the time, drastically 
+full sync mode at a regular basis - in some cases every time. This fix means
+that the path cache sync will be incremental most of the time, drastically
 reducing startup time in many cases. Practically, it means that the "Hang on,
-Toolkit is preparing folders" window is showed less often. Also fixed a 
+Toolkit is preparing folders" window is showed less often. Also fixed a
 minor issue where folder creation event log markers were inserted even when
 no actual folders got created.
 
@@ -185,14 +236,14 @@ Optimizations, minor bug fixes and preparations for the v2 file manager.
 
 - Added in-memory caching of the yaml environment files. The yaml parsing in python
   is slow and this helps improve performance around context switching.
-- Add a `context.from_entities()` method which makes it possible to more 
-  efficiently contstruct context objects when part of the context state is well 
+- Add a `context.from_entities()` method which makes it possible to more
+  efficiently contstruct context objects when part of the context state is well
   known. This is being used by the file manager v2 app in order to speed up
   context switching.
-- Template key choices can now be dictionary of `choice:label`. This allows a more 
+- Template key choices can now be dictionary of `choice:label`. This allows a more
   UI friendly label to be defined for each choice. The previous list based approach
   is still supported.
-- Cloned localized Core APIs no longer think they are primary. This resolves an issue where 
+- Cloned localized Core APIs no longer think they are primary. This resolves an issue where
   previously, if you ran python directly from a dev sandbox, it would report that it was
   the primary configuration.
 
@@ -254,7 +305,7 @@ Improved template validation and tweaks project setup error reporting.
 
 - Now raises a `TankErrorProjectIsSetup` exception rather than a `TankError` when a project already exists.
 - Added improved key validation to the template system.
-- Added periods to the set of valid characters for key names. 
+- Added periods to the set of valid characters for key names.
 
 # v0.15.16
 Tweaked the right hand side info UI. Removed optimizations.
@@ -294,7 +345,7 @@ Fixed a regression which affects some users running on windows with drive letter
 # v0.15.9
 Fixed a bug preventing multi folder level projects to be used on windows.
 
-* Multi folder level projects (e.g. project names containing a slash character, for example `vfx/project_x`) were previously not recognized on windows. 
+* Multi folder level projects (e.g. project names containing a slash character, for example `vfx/project_x`) were previously not recognized on windows.
 
 # v0.15.8
 Fixed regression in Hook loading logic.
@@ -363,13 +414,13 @@ Existing projects can be upgraded using a the command `tank upgrade_folders` if 
 
 ### Cache Location
 
-- The path cache file no longer exists in the primary project storage but instead resides on a user's local machine (inside `~/.shotgun` on Linux, in `%APPDATA%\Shotgun` on Windows and in `~/Library/Caches/Shotgun` on Macosx. 
+- The path cache file no longer exists in the primary project storage but instead resides on a user's local machine (inside `~/.shotgun` on Linux, in `%APPDATA%\Shotgun` on Windows and in `~/Library/Caches/Shotgun` on Macosx.
 - Other cache entries have also been moved into this location - the `cache_location` property on the Engine/Framework/App base class no longer points into the cache folder in the Pipeline Configuration but rather to the local folder mentioned above. This improves performance on setups with slow networked file storage.
 - The cache location is configurable per data type and can be overridden via a core hook if desirable.
 
 ### Project Configuration Files
 
-- The `tank_configs.yml` file which previously had to exist in each project root is no longer needed. Instead, this information is cached on disk inside the cache location mentioned above. 
+- The `tank_configs.yml` file which previously had to exist in each project root is no longer needed. Instead, this information is cached on disk inside the cache location mentioned above.
 - This disk cache keeps shotgun information so that the same lookup doesn't have to be carried out over and over again, resulting in overall performance improvements, especially for the `sgtk_from_entity()` method.
 
 ### Other
@@ -381,7 +432,7 @@ Existing projects can be upgraded using a the command `tank upgrade_folders` if 
 
 ### Deprecations
 
-The 0.15 release is a big one and we have done some significant refactoring under the hood. 
+The 0.15 release is a big one and we have done some significant refactoring under the hood.
 The APIs and client facing interfaces are all unchanged, however some internal methods may have changed, so if your code is accessing private APIs and members, please test your intergration carefully. When possible, we have tried to provide legacy support even for internal methods.
 
 The `move_studio` command has been removed and is no longer supported due to its complex nature and because we are moving in a direction with more shared projects and localized setups. As part of the Shotgun Desktop release, we also added `attach_to_core` and `share_core` commands to better manipulate how core APIs are associated with projects. Please use these two commands instead of `move_studio` if you ever need to move a shared studio API around. Alternatively, don't hesitate to reach out to our support if you have a complex maintenance scenario you would like to get some help with.
@@ -420,8 +471,8 @@ Improved Shotgun threading, tank command and backwards project setup compatibili
 - Changes the `tk.shotgun` property accessor such that it is stored in a threadlocal storage
   rather than as a normal member variable. This means that each thread will get a
   separate instance of the Shotgun API when calling `tk.shotgun`, even if
-  the tk instance is shared across threads. This provides a natural layer of protection 
-  around the Shotgun API which isn't thread safe. The result is that while you couldn't 
+  the tk instance is shared across threads. This provides a natural layer of protection
+  around the Shotgun API which isn't thread safe. The result is that while you couldn't
   previously have multiple threads picking up `tk.shotgun` and running concurrent queries,
   this is now possible. Note that this also affects some API methods (for
   example the publish method) which also uses this accessor. The overall
@@ -435,7 +486,7 @@ Improved Shotgun threading, tank command and backwards project setup compatibili
   to its previous behaviour and assume 123 is a shogun id and use that for
   the lookup instead.
 
-- For an explicit id lookup (which is also faster), you can now use a new `Shot @123` 
+- For an explicit id lookup (which is also faster), you can now use a new `Shot @123`
   syntax to look for a Shot with id 123.
 
 - If you are running a project tank command, the project prefix syntax
@@ -544,7 +595,7 @@ Improved dark UI theme support. Support for include statements containing enviro
 Added improved debug output around shotgun queries executed by the tank command.
 
 Include statements now supports environment variable expansion.
-This allows paths declared via the `include` or `includes` statements in 
+This allows paths declared via the `include` or `includes` statements in
 the `templates.yml` or environment files to contain environment variables.
 
 Improved dark UI theme support adds a new method to the engine base class:
@@ -583,9 +634,9 @@ Preview version (limited release) testing a potential performance improvement.
 Various fixes and improvements.
 
 - Added a new method `bundle.execute_hook_expression()`.
-  This method lets you execute a hook expression directly. 
+  This method lets you execute a hook expression directly.
 - Deprecated the method `bundle.execute_hook_by_name()`. Please use
-  `bundle.execute_hook_expression()` instead. The method is still 
+  `bundle.execute_hook_expression()` instead. The method is still
   available but has been removed from the official reference documentation.
 - The `install_app` and `install_engine` commands now support installation of apps
   straight from disk. These apps will be added with a dev location. The howto documentation
@@ -621,7 +672,7 @@ Fixed a bug in the second generation hooks inheritance stack management.
 
 Previously, whenever a 2nd gen style hook was executed, it would (regardless
 of whether the `sgtk.get_hook_baseclass()` call was used or not) build up an
-inheritance list and load each of the class objects from those files. 
+inheritance list and load each of the class objects from those files.
 If a file didn't exist, an exception was
 raised. This is normally not an issue since hooks specified in configs
 certainly must exist and default hooks that come with apps also need to
@@ -629,7 +680,7 @@ exist. However, if the `{engine_name}` token is used in the manifest,
 there is a case where an app does not provide a default hook for an
 engine - beause it doesn't officially support it yet - and therefore an
 exception was raised beucase that file was missing, effectively blocking
-a user from implementing their own support for that engine. 
+a user from implementing their own support for that engine.
 
 The logic is now tweaked so that the code checks if the default app hook
 exists and only then will it wedge it into the inheritance list. This
@@ -670,19 +721,19 @@ Minor features and bug fixes. Support for inheritance in hooks.
   would simply pick the first item in the case of a direct match. Now it
   instead looks for a single exact match to the search query and in that
   case it uses that match.
-- Added associated_entity_type parameter to task and step. When creating a step or task folder, toolkit 
-  needs to figure out which parent folder to associate the step or task with. This is currently done 
-  by looking up the folder tree and picking the first shotgun folder that is found. However, For 
-  complex folder setups, where for example you want to have a structure 
-  with `Sequence > Shot > Department > Step`, this approach won't work, because it will find 
+- Added associated_entity_type parameter to task and step. When creating a step or task folder, toolkit
+  needs to figure out which parent folder to associate the step or task with. This is currently done
+  by looking up the folder tree and picking the first shotgun folder that is found. However, For
+  complex folder setups, where for example you want to have a structure
+  with `Sequence > Shot > Department > Step`, this approach won't work, because it will find
   Department rather than the desired Shot level. This change adds an optional `associated_entity_type`
-  parameter to the folder configs which allows a user to explicitly specify the type of the parent 
-  folder to bind the task or step to. In the example above, we would set `associated_entity_type: Shot` 
-  in order to tell the system not to associate the step with the department object but instead 
+  parameter to the folder configs which allows a user to explicitly specify the type of the parent
+  folder to bind the task or step to. In the example above, we would set `associated_entity_type: Shot`
+  in order to tell the system not to associate the step with the department object but instead
   (correctly) with the Shot object.
 
 ### Details on Hook Inheritance
-This release adds an optional, backwards compatible support for inheritance in hooks. When new style 
+This release adds an optional, backwards compatible support for inheritance in hooks. When new style
 hooks are used, it is now possible to construct the following custom hook:
 
 ```python
@@ -691,11 +742,11 @@ import sgtk
 HookBaseClass = sgtk.get_hook_baseclass()
 
 class DerivedHook(HookBaseClass):
-    
+
     def some_method(self, param):
         data = HookBaseClass.some_method(self, param)
         data.append("derived class stuff")
-        return data        
+        return data
 ```
 
 The `sgtk.get_hook_baseclass()` will return the immediate parent class, allowing for flexible customization.
@@ -712,7 +763,7 @@ some_hook: '{tk-framework-perforce_v1.x.x}/path/to/foo.py:{config}/my_override.p
 ```
 
 This will generate three levels of inheritance; the perforce hook `foo.py` will inherit from the built-in hook, and then `my_override.py` will derive from the perforce hook.
- 
+
 
 
 
@@ -720,7 +771,7 @@ This will generate three levels of inheritance; the perforce hook `foo.py` will 
 Support for arbitrary method execution in hooks.
 
 Previously, each hook would only support the execution of an `execute()` method via the `execute_hook()`
-method generally available through the API. This release adds an `execute_hook_method()` method which 
+method generally available through the API. This release adds an `execute_hook_method()` method which
 makes it possible for apps to reach any method inside a hook. This makes it possible to structure hooks
 in classes, so that a collection of associated hooks gracefully can reside inside a single class.
 
@@ -729,13 +780,13 @@ Support for regular expression filters, a new hook syntax and incrementally upda
 
 - Git locator urls ending with a slash are now handled correctly.
 - It is now possible to define a regular expression for the `filter_by:` field that
-  is used to define what strings are valid for a particular template key. This 
+  is used to define what strings are valid for a particular template key. This
   setting exists for string fields and makes it possible to construct more
   complex naming convention validation rules.
 - When you define a framework dependency in an app, it is now possible to define
-  it to track a version rather than match an exact version. For example, if you 
+  it to track a version rather than match an exact version. For example, if you
   set a framework dependency to be version `v1.x.x`, it will track any framework
-  updates which are major version 1 and automatically pull in framework updates as part 
+  updates which are major version 1 and automatically pull in framework updates as part
   of the standard updates command.
 - Added new formats for referencing hook files in the environment configs:
   - `hook_setting: {$HOOK_PATH}/path/to/foo.py` - The path is resolved from an environment variable.
@@ -754,7 +805,7 @@ Support for regular expression filters, a new hook syntax and incrementally upda
      description: "Example of engine specific defaults."
   ```
 
-*Compatibility notes:* If you have *manually* been installing or configuring frameworks, this 
+*Compatibility notes:* If you have *manually* been installing or configuring frameworks, this
 release may generate errors as it now requires a framework instance name to be on the form
 `frameworkname_versionnumber`. Any framework instances named differently may report errors
 as they are loaded into the system.
@@ -780,7 +831,7 @@ The folder creation system now supports the generation of symbolic links. For mo
 information, see the file system configuration reference documentation.
 
 # v0.14.37
-Misc fixes and small features. Added API access to all tank commands. 
+Misc fixes and small features. Added API access to all tank commands.
 
 - Added support for recursive updates of default values within bundle manifests.
 - Project setup now supports git repositories as its input for starter templates. This makes it easier to run a studio workflow where there is a shared configuration managed in git.
@@ -789,7 +840,7 @@ Misc fixes and small features. Added API access to all tank commands.
 - Added support for nested query syntax for list fields in the folder creation configuration.
 - Added support for project folder names containing period characters.
 - Fixed a bug where the configuration was not correctly initialized when running the toolkit API via a non-localized pipeline configuration API proxy.
-- Added a new method called `sgtk.util.download_url()` which makes it easy 
+- Added a new method called `sgtk.util.download_url()` which makes it easy
 to download for example images. This method takes into account the proxy
 settings used by the shotgun API when it connects.
 - Added a studio level hook which lets you override the connection
@@ -798,7 +849,7 @@ useful if you for example have a dynamic proxy which changes depending
 on some external set of circumstances (e.g. your physical location).
 - Added API based access to all Tank commands
 - Added filter_by: alpha for template keys alongside existing filter_by: alphanumeric constraint.
- 
+
 
 # v0.14.34
 Fixed a couple of issues with schema validation for template settings:
@@ -816,12 +867,12 @@ Misc fixes and small features. Added a number of new tank command relating to co
 - The `updates` command now allows for selective updates in various ways.
 - The `install_app` command allows you to install an app from a git repository.
 - Added a `switch_app` command that lets you switch the location for an app between app store, git and dev.
-- Added a `push_configuration` command that pushes the configuration data safely from one pipeline 
+- Added a `push_configuration` command that pushes the configuration data safely from one pipeline
   config to another.
 - Added a `app_info` command that shows a breakdown of the apps in an environment.
-- Added a `cache_apps` command that ensures that all the app code that toolkit needs exists on disk for 
+- Added a `cache_apps` command that ensures that all the app code that toolkit needs exists on disk for
   a configuration.
-- Register_publish can now take the optional named parameter `version_entity`. This specifies the 
+- Register_publish can now take the optional named parameter `version_entity`. This specifies the
   version entity the published file should be linked to.
 
 # v0.14.32
@@ -839,13 +890,13 @@ Miscellaneous improvements and fixes
 Changes to how Toolkit ensures the correct core API is being executed for a configuration.
 
 Previously, only loose checks were carried out to ensure that the currently running code
-was compatible with the currently running configuration. This could lead scenarios where 
-a pipeline configuration contained apps and engines which required a certain version of 
+was compatible with the currently running configuration. This could lead scenarios where
+a pipeline configuration contained apps and engines which required a certain version of
 the core API, but could still be initialized with an older version of the core API, causing
-failures at runtime as a consequence. 
+failures at runtime as a consequence.
 
 Also, pipeline configurations now also have a proxy `sgtk` API wrapper created when constructed.
-Previously, only a `tank` wrapper was created. 
+Previously, only a `tank` wrapper was created.
 
 # v0.14.29
 Toolkit dialogs no-longer allow un-handled key press events to be passed to the host application.
@@ -856,7 +907,7 @@ Toolkit dialogs no-longer allow un-handled key press events to be passed to the 
 Miscellaneous bug fixes and minor improvements.
 
 - Added a `create_with_parent` option to static folder nodes.
-- The `setup_project` command now runs without an Internet connection, assuming that 
+- The `setup_project` command now runs without an Internet connection, assuming that
   you base your new project on an configuration that exists locally.
 - Added a `sgtk.reload_templates()` method that reloads the template definitions.
 - Added a protected `Engine._get_standard_qt_stylesheet()` method to the engine base class
@@ -864,14 +915,14 @@ Miscellaneous bug fixes and minor improvements.
   a consistent looking visual appearance.
 - Updated the standard QT stylesheet to properly render disabled dialog boxes.
 - Added timestamps to the debug logging that is generated from the `tank` command
-- Added meta methods `sgtk.platform.current_bundle()` and `sgtk.platform.get_framework()` 
-  to make it easy for app code inside modules to introspect and connect to the outer 
+- Added meta methods `sgtk.platform.current_bundle()` and `sgtk.platform.get_framework()`
+  to make it easy for app code inside modules to introspect and connect to the outer
   toolkit world.
 - Fixed a bug which would cause the `tank` command to malfunction on windows if the interpreter
   path contained a space.
-- Fixed a bug which would cause setups where the local storage path in Shotgun has been set up 
+- Fixed a bug which would cause setups where the local storage path in Shotgun has been set up
   with malformed paths to fail.
-- Added support for a post install hook which makes it possible to execute a script when an 
+- Added support for a post install hook which makes it possible to execute a script when an
   app, framework or engine is installed.
 
 # v0.14.26
@@ -886,7 +937,7 @@ Fixed a bug which caused windows setups that were using a driver letter and no s
 # v0.14.25
 Fixed a minor context bug.
 
-Fixed a bug where it was previously possible to contruct a context object representing 
+Fixed a bug where it was previously possible to contruct a context object representing
 a Project, but the name was not properly populated. This caused problems in certain engines
 and would also sometimes show up as "None" in the Shotgun menu.
 
@@ -898,7 +949,7 @@ Several tweaks, features and bug fixes, mostly relating to folder creation.
 * It is possible to use an custom entity when setting up a Step node in the folder creation configuration.
 * Added a new parameter to the publish method so that you can pass dependencies as a list of publish ids.
 * Added metrics and statistics collection to Shotgun API http user agent headers.
-* Fixed a bug where a context object sometimes would return a Project referenced in both the 
+* Fixed a bug where a context object sometimes would return a Project referenced in both the
   project and the entity property.
 
 # v0.14.23
@@ -1000,7 +1051,7 @@ Fixed issue with migrate_published_file_entities command.
 # v0.14.2
 Minor bug fixes and feature additions.
 
-* Added a special {TANK_ROOT} keyword which allows dev descriptors to 
+* Added a special {TANK_ROOT} keyword which allows dev descriptors to
   organize code local to a Pipeline Configuration.
 * Publishes done in a Project Context now linked to the Project.
 
@@ -1040,7 +1091,7 @@ Minor bug fixes.
 * It is now possible to run the Core API with a storage pointing at a server
   mapped as a UNC handle (`\\server`) and each project being represented by a
   UNC share (`\\server\share`).
-* When new projects are created, empty folders now contain placeholder files. 
+* When new projects are created, empty folders now contain placeholder files.
   This is to help SCMs such as Perforce and Git to be able to manage Configurations
   easily.
 
@@ -1055,7 +1106,7 @@ Folder creation tweaks, misc. functions and bug fixes.
 * Fixed a bug where settings of type `shotgun_query` would not resolve correctly.
 * Configuration and API now allows for multiple Shotgun users when connecting to Shotgun.
 * Fixed a bug in the engine base class which would cause errors not to be written on engines
-  which do not implement any error handling at all. 
+  which do not implement any error handling at all.
 
 
 # v0.13.22
@@ -1075,12 +1126,12 @@ Improved Tank Command. Bug Fixes and Polish.
 
 ### Tank Command
 
-* The tank command has been restructured to present commands and help in 
+* The tank command has been restructured to present commands and help in
   a better and more intuitive fashion.
-* The tank command will limit shotgun lookups to the current project when 
+* The tank command will limit shotgun lookups to the current project when
   executed from a pipeline configuration.
 * Improved ambiguity resolution - when there are more
-  than one match across multiple projects, you can prefix the item you are 
+  than one match across multiple projects, you can prefix the item you are
   looking for by a project in order to narrow down the matches.
 * Added an overview command which shows a breakdown of all configurations
   for a project.
@@ -1108,7 +1159,7 @@ Improved tank command resolve logic.
 This release changes the resolve logic when a local tank command or API
 instance is being used to start Tank.
 * Symbolic links are handled in a better way
-* The standard Tank UI toolbar now contains the project name and Configuration 
+* The standard Tank UI toolbar now contains the project name and Configuration
   name is known and non-standard.
 * The Tank command and API will perfer the Primary Configuration unless a specific
   tank command or API instance is being used to launch Tank.
@@ -1148,7 +1199,7 @@ The 0.13.x release contains a number of new features and some internal restructu
 * **Tank Command** - We have added better shell support for Tank in the form of a tank command which gives access to maintenance functions as well as the abiliy to run apps directly in the shell.
 
 * **New Shotgun and Shell Engines** - We have revamped the shotgun and shell engines to work with QT-based UIs. This means that you can run our normal multi-apps inside Shotgun and the Shell. Right now, you need to have Pyside or PyQt installed on your system in order to do this.
- 
+
 * **Development Workflows** - A Tank project can now be associated with more than one configuration. This means that you can "clone" a project configuration, essentially take a copy of the configuration that artists and producers are using, and do development in private, without anyone else being affected by changes you make. You can also invite people to your development sandbox so that they can try out your changes in a safe way.
 
 * **Includes and Overrides** - It is now possible to include config files in other config files, making tank easier and more flexible to configure.
@@ -1180,7 +1231,7 @@ You can now tell tank exactly how long a particular template key should be.
 # v0.12.22
 Fixed a bug where the tank git update subsystem would not work with Python v2.6.
 
-Previously, we were relying on a system call which was only available in Python2.7 
+Previously, we were relying on a system call which was only available in Python2.7
 and above, causing any update check against git-based locators to fail.
 
 # v0.12.21
@@ -1189,13 +1240,13 @@ Improved filter management in folder creation setups. Fixed and additions to con
 * A new settings type can now be used in the info.yml manifest. It is called a `config_path`
   and is a path which is relative to the configuration. At runtime, this is resolved into
   a full path.
-* Added support for a special `{engine_name}` token which can be used inside the info.yml 
+* Added support for a special `{engine_name}` token which can be used inside the info.yml
   manifest when declaring default values for hooks. This makes it possible to split up a default
   hook into several engine specific implementations, and at runtime, tank will choose the default
   hook based on the engine currently running.
 * The folder creation now correctly takes filters into account for setups where the same entity
-  type is processed more than once as part of a configuration. Imagine that you have two 
-  Asset folders in your setup, one representing assets starting with the letter X and one 
+  type is processed more than once as part of a configuration. Imagine that you have two
+  Asset folders in your setup, one representing assets starting with the letter X and one
   representing all other assets. Previously this would not work correctly, this release contains
   the necessary bug fixes for it to operate as expected.
 
@@ -1203,33 +1254,33 @@ Improved filter management in folder creation setups. Fixed and additions to con
 Minor bug fix release - Null values now working correctly in folder creation queries.
 
 This release contains a single bug fix relating to the folder configuration syntax.
-You can now create shotgun queries including null values and data types other than 
+You can now create shotgun queries including null values and data types other than
 strings - this was not previously possible.
 
 # v0.12.19
 Minor bug fix release - added support for display names for Shotgun entity types.
 
-When custom entities are defined in Shotgun, they have an API Name (`CustomEntity03`) and a 
+When custom entities are defined in Shotgun, they have an API Name (`CustomEntity03`) and a
 Display Name (whatever you set it to in the Shotgun preferences). Previous versions of Tank
 would exclusively only display the API Names, which was fine for built in Shotgun entity types
-(such as shots and assets) since their API Name is the same as their Display Name. However, 
+(such as shots and assets) since their API Name is the same as their Display Name. However,
 setups using custom entity types would look confusing. This release adds a method for looking
 up the display name given an API name. It also includes the display name in the `str()` operator
-for the context, so wherever the context is displayed in Tank, custom entities will now be 
+for the context, so wherever the context is displayed in Tank, custom entities will now be
 displayed correctly.
 
 # v0.12.18
 Bug fix release - better edge case checking with folder creation and added framework features.
 
 * When folders are created, better checks are now in place to ensure that Tank handles renaming,
-  deletion and general changes to items in Shotgun. 
-* This release allows frameworks to be loaded at any arbitrary point in the code - 
-  previously, there were some limitations related to Tank's import model. 
-* This release also allows arbitrary frameworks to be loaded from hooks. 
+  deletion and general changes to items in Shotgun.
+* This release allows frameworks to be loaded at any arbitrary point in the code -
+  previously, there were some limitations related to Tank's import model.
+* This release also allows arbitrary frameworks to be loaded from hooks.
 * The update checker now checks to make sure that all declared frameworks exists locally.
 * We have added support for deprecated items in our update process.
 * Added an `icon_256` property to app, engine and framework classes. This returns a 256px square app icon.
-* Added the ability to declare a support url for every app. If undefined, it will default to the 
+* Added the ability to declare a support url for every app. If undefined, it will default to the
   Tank support helpdesk.
 * Tank now features a new, experimental sidebar UI which gives quick access to common functionality.
 
@@ -1239,33 +1290,33 @@ Minor bug fix - Tank keeps a cache of loaded hook code and this is now cleared a
 This means that when the engine is restarted (for example by using the about work area app), all
 loaded hook code will be discarded. This is useful if you are doing hook development and want to
 load the latest version of the hook you are developing. Previously you had to restart the entire
-python interpreter (e.g. restart the host app) in order to reload the hook - now you can quickly 
+python interpreter (e.g. restart the host app) in order to reload the hook - now you can quickly
 reload things at runtime.
 
 # v0.12.16
 Minor bug fix - task precedence now handled correctly in the shotgun publish method.
 
-Previously, if a task was contained in the context object, this would always be used, 
+Previously, if a task was contained in the context object, this would always be used,
 even if the calling code was specifically passing a task to associate the publish with.
 Now the logic is the opposite - when a specific task is passed to the publish method,
-this is always used - if no task is passed, the method attempts to fall back on the 
+this is always used - if no task is passed, the method attempts to fall back on the
 task contained in the context.
 
 # v0.12.15
 The template validation running at startup now understands optional fields.
 
-Previously, when an app was starting up, it would validate every template settings against the 
-`info.yml` manifest file to ensure that all the required fields were present. This validation 
+Previously, when an app was starting up, it would validate every template settings against the
+`info.yml` manifest file to ensure that all the required fields were present. This validation
 would not take optional fields into account, so if you had a path `/{Shot}[/{Step}]/work`, it would
 previously only work with a context which contains both a step and a shot. As of this version of tank,
-a context without Step also is considered valid. 
+a context without Step also is considered valid.
 
 # v0.12.14
 Hook settings, new folder creation API methods and bug fixes.
 
 Added features:
 * The Tank Folder creation now creates all static folders it can possibly create during the folder
-  recursion. Previously, it was just creating the static folders that were directly related to 
+  recursion. Previously, it was just creating the static folders that were directly related to
   the items that were being created.
 * Added an `is_optional(field)` method to the template object.
 * Added a new utility method: `tank.util.prepend_path_to_env_var()`
@@ -1286,7 +1337,7 @@ This release was never released to the public.
 Path cache related bug fixes and tweaks.
 
 * Improved the error message that is returned when a duplicate entry is rejected by the path cache.
-* The path cache now by default only return paths to primary disk locations in order to preserve backwards interface compatibility. 
+* The path cache now by default only return paths to primary disk locations in order to preserve backwards interface compatibility.
 
 # v0.12.11
 New folder creation functionality and bug fixes.
@@ -1310,8 +1361,8 @@ Update the `setup_project` script to handle additional parameters so that it can
 # v0.12.8
 Added a `tank.platform.get_engine_path()` method.
 
-This method returns a path to an engine based on processing the environment, similar to 
-when the engine is started. 
+This method returns a path to an engine based on processing the environment, similar to
+when the engine is started.
 
 # v0.12.7
 Added a `str()` operator to the Context class.
@@ -1326,12 +1377,12 @@ Improved QT Support in the Tank Core.
 # v0.12.5
 A big patch release containing many fixes and improvements across several areas.
 
-* Extended Manifest -- We added several new options to the `info.yml` manifest. You can 
-  now define version constraints for your app (e.g. requires core v1.2.3), include a 
+* Extended Manifest -- We added several new options to the `info.yml` manifest. You can
+  now define version constraints for your app (e.g. requires core v1.2.3), include a
   short description and a name.
-* Auto-install of frameworks -- Apps that depend on frameworks will now have those 
+* Auto-install of frameworks -- Apps that depend on frameworks will now have those
   frameworks automatically installed together with the app.
-* Added a manual install location descriptor for cases where deployed code is managed by hand 
+* Added a manual install location descriptor for cases where deployed code is managed by hand
   rather than automatically by the Tank store.
 * Added init hooks for both the API and for any engine, app or framework. This lets a client
   run arbitrary code as part of the tank initialization.
@@ -1343,9 +1394,9 @@ A big patch release containing many fixes and improvements across several areas.
 * Apps can now be defined to work only for a particular operating system
 * In the environment file, it is possible to declare that certain apps should only be loaded on certain
   operating system platforms.
-* added a script to the scripts folder which makes it more easy to switch an app between its app 
+* added a script to the scripts folder which makes it more easy to switch an app between its app
   store version and a local development version.
-* Folder creation has been refactored so that the folder creation process runs as a single hook, 
+* Folder creation has been refactored so that the folder creation process runs as a single hook,
   making it possible to customize and take control over exactly how folders are written to disk.
 * Single Tasks and Steps can now be created by the folder creation system.
 * Added new folder node types representing tasks and steps.
@@ -1367,17 +1418,17 @@ Fixed a bug which would sometimes cause the wrong config to be downloaded at new
 # v0.12.3
 Experimental Python 2.5 support.
 
-We made a first pass on changes to make Tank Python 2.5 compatible. We are hoping that we 
+We made a first pass on changes to make Tank Python 2.5 compatible. We are hoping that we
 have covered most cases and situations where we were previously seeing compatibility
 issues, however there may be things we haven't yet encountered! If you want to run
-Tank in conjunction with Python 2.5, this is now possible, however proceed with 
+Tank in conjunction with Python 2.5, this is now possible, however proceed with
 slight caution!
 
 ### Bugs Fixed
 
 * Tank now also works with Python 2.6 versions earlier than 2.6.3. Note however that there is still
   a known bug relating to some proxy servers not connecting properly to the app store in python
-  versions earlier than 2.6.3. 
+  versions earlier than 2.6.3.
 
 
 # v0.12.2
@@ -1399,8 +1450,8 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   is passed to the user.
 
 * **Workspaces** - Folder creation is now split into two distinct phases, one that can run at any time,
-  and one that runs at application (engine) startup. This can not only be used for creating user 
-  sandbox folders, but can also be used to create workspaces at runtime - in some workflows this can 
+  and one that runs at application (engine) startup. This can not only be used for creating user
+  sandbox folders, but can also be used to create workspaces at runtime - in some workflows this can
   be a powerful feature - rather than creating folder structures on disk for every possible application
   at folder creation time, application specific folders are created just at engine startup.
 
@@ -1408,10 +1459,10 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   which makes everything fully reloadable. When an engine is restarted, all the code
   is reloaded. This is not only useful for development, but also means that for example
   two versions of the app can run concurrently in the system. A new method called
-  `import_module(module_name)` has been added to the engine and app base classes to 
+  `import_module(module_name)` has been added to the engine and app base classes to
   administer imports in apps and engines. For more information, see the API docs.
- 
-* **Frameworks** - Tank supports a new concept alongside engines and apps; a framework is 
+
+* **Frameworks** - Tank supports a new concept alongside engines and apps; a framework is
   a versioned library which can be included in apps and engines in order to share
   and encapsulate functionality. For more information, see the API docs.
 
@@ -1420,20 +1471,20 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   the app store, making it much easier to browse and install starter configurations.
 
 * **Improved Sequence Handling** - We have added methods and features to make it easier and
-  more efficient to work with image sequences in Tank. There is now a way to tell Tank that 
+  more efficient to work with image sequences in Tank. There is now a way to tell Tank that
   you want the sequence paths represented on a particular form (for example frame numbers
   represented as %04d, %08d, %d etc depending on how the data is stored on disk). We have
   also added a new file listing method which more efficiently handles 'abstract' paths, e.g.
   paths which contain tokens such as `%v` or `%04d`. It is now also possible to mark certain
   template fields as abstract, meaning that they can be returned in their abstract form from
-  some API methods. For more info, see the API docs. 
+  some API methods. For more info, see the API docs.
 
 * **App Store and Community** - As part of Tank v0.12, we are launching a much improvement
   App, Documentation and Community Site over at https://tank.shotgunsoftware.com. We invite
   to go have a look!
 
 ### Tweaks
-* Better logging output. 
+* Better logging output.
 
 ### Fixed Bugs
 * Multi engine apps now properly disable themselves when initialized into an unsupported engine.
@@ -1459,27 +1510,27 @@ Added a new standard configuration.
 A number of new features and a couple of smaller bug fixes.
 
 ### Features
-* Multi Engine Apps - Tank how officially supports the notion of an app that 
-  can execute in more than one engine. This makes it easy to build apps that 
+* Multi Engine Apps - Tank how officially supports the notion of an app that
+  can execute in more than one engine. This makes it easy to build apps that
   work across a range of applications.
 * Filter shotgun list fields to only include used values (e.g. asset type)
-* Folder creation: We added a `tank_ignore` file which lets a user define 
+* Folder creation: We added a `tank_ignore` file which lets a user define
   things that should not be copied across from the template location when
   folders are being created.
-* Templates can now define certain fields as optional using a special syntax. 
+* Templates can now define certain fields as optional using a special syntax.
   For example: `{shot}/{sequence}/work/{shot}[_{name}].v{version}.ext`
-* We have added an 'exclusions' pattern to templates, indicating that in 
+* We have added an 'exclusions' pattern to templates, indicating that in
   order for a value to be valid it must not include that particular pattern.
   This can be handy when you for example have an assets folder and a collection
-  of shot folders in the same location in the file system and you want to tell 
+  of shot folders in the same location in the file system and you want to tell
   them apart.
 * Templates can contain arbitrary shotgun fields. These are automatically populated
-  by the context object. 
+  by the context object.
 
 ### Tweaks
 * exception messages now contains the environment name.
 * It is now possible to turn off engines and applications
-  in the environment configurations using a disabled flag. 
+  in the environment configurations using a disabled flag.
 * The platform comes with its own set of core hooks which can be overridden.
 
 
@@ -1514,19 +1565,19 @@ Fixed a bug where tank.util.find_publish() would sometimes not return all matche
 # v0.10.8
 Tweaks and bug fixes.
 
-* Added a description property to the app and engine classes. 
+* Added a description property to the app and engine classes.
 * Added access to key properties in the environment from the engine.
 * Added state management at menu initialisation time. Each menu entry now
   knows which app it was generated by.
 * Fixed a bug where it was previously not possible to retrieve the fields
-  for a string template. 
+  for a string template.
 * Bug 17934: Fixed a bug which caused configurations where step high up the tree would fail.
 
 
 # v0.10.7
 Bug fixes and tweaks. Polish of the Starter Configuration.
 
-* Improvements and polish to the Starter Configuration. 
+* Improvements and polish to the Starter Configuration.
 * Bug: Fixed a bug which sometimes caused the wrong dependency chain to be generated
   in the case the same file was published multiple times.
 * Bug: Fixed an issue with permissions and the core installer on Windows
@@ -1551,10 +1602,10 @@ Minor changes to update scripts. Shotgun user retrieval method returns more data
 # v0.10.2
 Minor tweaks and a bug fix relating to template aliases.
 
-* Added documentation urls to all github connected projects - whenever an app is installed from 
+* Added documentation urls to all github connected projects - whenever an app is installed from
   github, the documentation will now point to the github wiki for that repository.
-* Made the environment parameter for check_for_updates script optional, so that if you run 
-  check_for_updates on a project, it will update all environments. 
+* Made the environment parameter for check_for_updates script optional, so that if you run
+  check_for_updates on a project, it will update all environments.
 * Fixed a bug which caused template aliasing to fail if a template containing an alias was
   contained inside a nested data structure in the configuration.
 
@@ -1567,11 +1618,11 @@ Minor tweaks following the big 0.10 release.
 # v0.10.0
 API Platform Refactor and new App Store Concept.
 
-This release contains a large number of major changes. It is not compatible with previous versions 
-of Tank and the entire distribution and deployment model is different as of v0.10.0. In addition 
+This release contains a large number of major changes. It is not compatible with previous versions
+of Tank and the entire distribution and deployment model is different as of v0.10.0. In addition
 to making changes to the way the Tank infrastructure works, we have also added a number of new features:
 
-* Tank work works with multiple roots on disk, so you can have assets located on one disk mount and 
+* Tank work works with multiple roots on disk, so you can have assets located on one disk mount and
   shots on another.
 * We have improved and changed the configuration formats for templates and metadata to make them
   more flexible and future proof.
@@ -1601,8 +1652,8 @@ Details:
 * Better error reporting when Shotgun data required by the folder creation is missing.
 * Better error reporting when apps error at startup.
 * Better error reporting when an environemnt cannot be initialized.
-      
-    
+
+
 # v0.8.3
 Fixed bugs.
 
@@ -1610,14 +1661,14 @@ Details:
 * Fixed an issue where some context strings were returned as unicode rather than string.
 * Fixed an issue with windows paths being incorrectly compared if a windows application was using slashes even on windows.
 * Fixed a bug where a context factory method raised an exception in some cases rather than returning an empty context.
-      
+
 # v0.8.2
 Fixed bugs.
 
 Details:
 * Fixed a bug where paths were incorrectly stored in our cache database on windows machines.
-    
-    
+
+
 # v0.8.1
 Fixed bugs.
 
@@ -1629,12 +1680,12 @@ Details:
 * Folder creation logic now suports Tasks.
 * Folder creation logic now supports more complex folder names.
 * Folder creation logic now validates the names and blocks illegal characters.
-   
+
 # v0.8.0
 The very first release of the Tank Core API.
 
 
 <span style='display:none'>
-Tell tank that we don't want a table of contents by adding this special markup: TANK_NO_TOC 
+Tell tank that we don't want a table of contents by adding this special markup: TANK_NO_TOC
 Note that we cannot use html tags because shotgun strips them out as part of its security stuff...
 </span>
