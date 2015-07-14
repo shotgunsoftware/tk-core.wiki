@@ -974,6 +974,10 @@ exist:
   padded number (e.g. 042), etc.  Specifying "3" would result in three digit long space padded number (e.g. "  3").
   For keys of type timestamp, the format_spec follows the 
   [strftime and strptime convention](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
+* `strict_matching: true` - Only works for keys of type type int. This settings means that the field will only match
+  numbers that have been properly formatted. For example, given "003" and strict_matching set to true, we would
+  match "002", "12345" and "042", but not "00003" or "2". If you need the matching to be less strict, set
+  strict_matching to false. The default behaviour is to strictly match.
 * `shotgun_entity_type` - When used in conjunction with the `shotgun_field_name` option, will
   cause contexts to query shotgun directly for values. This allows using values from fields not
   seen in the folder structure to be used in file names.
