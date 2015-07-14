@@ -25,7 +25,7 @@ Fixes a bug where an ```int``` field might match numbers that are not properly p
 With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour and may break some templates if you've been using external tools to generate incorrect number patterns. If you've been using the default templates configuration that came with Toolkit, it is very likely you won't run into any issues. If you need the old behaviour back, add ```strict_matching: false``` in ```templates.yml``` to the field that is broken. For example,
 ```
 frame_no:
-    type: integer
+    type: int
     frame_spec: "03"
     strict_matching: false
 ```
