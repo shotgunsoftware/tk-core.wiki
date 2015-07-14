@@ -6,6 +6,6 @@ on <a href="mailto:toolkitsupport@shotgunsoftware.com">toolkitsupport@shotgunsof
 
 - Core API Reference: [[Core-API-Reference]]
 - Platform API Reference: [[Platform-API-Reference]]
-- File System Confgiuration: [[File-System-Configuration]]
+- File System Configuration: [[File-System-Configuration]]
 - Environment Configuration: [[Environment-Configuration]]
 
