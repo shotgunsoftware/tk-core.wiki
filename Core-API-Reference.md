@@ -1143,11 +1143,6 @@ integer, sequence and timestamp.
 >>> timestamp_key = template_path.keys['render_time']
 >>> timestamp_key
 <Sgtk TimestampKey render_time>
-
->>> template_path = tk.templates['maya_shot_snapshot']
->>> str_key = template_path.keys['Asset']
->>> str_key
-
 ```
 
 ## name property
