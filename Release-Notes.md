@@ -10,7 +10,7 @@ Timestamp fields, strict number matching and space padding in templates.
 - a string matching the format spec.  
 - nothing, in which case the code will need to provide a ```datetime.datetime``` object for that field  
 
-```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime``` (external site)](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).  
+```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime```](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).  
 
 **Strict integer matching**  
 Fixes a bug where an ```int``` field might match numbers that are not properly padded. For example, given a ```format_spec``` of ```03``` and a template of ```{name}.v{version}.ma```, the following would match with the old functionality:  
