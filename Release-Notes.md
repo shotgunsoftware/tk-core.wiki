@@ -1,7 +1,23 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.15
-Timestamp fields, strict number matching and space padding in templates.
+Adds support for timestamp fields, strict number matching and space padding in templates. Strict number matching is a breaking change, but we don't expect it will affect many users.
+
+**Strict integer matching**  
+Fixes a bug where an ```int``` field might match numbers that are not properly padded. For example, given a ```format_spec``` of ```03``` and a template of ```{name}.v{version}.ma```, the following would match before this bugfix:  
+- ```scene.v3.ma```  
+- ```scene.v03.ma```  
+- ```scene.v003.ma```  
+- ```scene.v0003.ma```  
+
+With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour and may break some templates if you've been using external tools to generate incorrect number patterns. If you've been using the default templates configuration that came with Toolkit, it is very likely you won't run into any issues. If you need the old behaviour back, add ```strict_matching: false``` in ```templates.yml``` to the field that is broken. For example,
+```
+frame_no:
+    type: integer
+    frame_spec: "03"
+    strict_matching: false
+```
+would allow matching frame numbers that are incorrectly padded. Please contact us if you need more help on this issue.
 
 **Timestamp type**  
 ```default``` field supports 4 types of values:  
@@ -10,16 +26,7 @@ Timestamp fields, strict number matching and space padding in templates.
 - a string matching the format spec.  
 - nothing, in which case the code will need to provide a ```datetime.datetime``` object for that field  
 
-```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime```](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).  
-
-**Strict integer matching**  
-Fixes a bug where an ```int``` field might match numbers that are not properly padded. For example, given a ```format_spec``` of ```03``` and a template of ```{name}.v{version}.ma```, the following would match with the old functionality:  
-- ```scene.v3.ma```  
-- ```scene.v03.ma```  
-- ```scene.v003.ma```  
-- ```scene.v0003.ma```  
-
-With this change, only ```scene.v003.ma``` will now match. This new behaviour is the new default behaviour. If you need the old behaviour back, add ```strict_matching: false```to your templates.yml field.
+```format_spec``` supports formatting options following the conventions of [```strptime``` and ```strftime```](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
 
 **Integer padding with spaces**  
 Omitting the ```0``` in the ```format_spec``` will pad the number with spaces, as per python formatting rules.
