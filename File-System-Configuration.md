@@ -968,9 +968,16 @@ exist:
 * `filter_by: '^[0-9]{4}_[a-z]{3}$'` - Only works for keys of type string. You can define a regular
   expression as a validation mask. The above example would for example require the key to have four
   digits, then an underscore and finally three lower case letters. 
-* `format_spec: "04"` - Only works for keys of type int or sequence. This setting means that
-  the int or sequence number will be zero padded. Specifying "04" like in the example will result
-  in four zeroes padding. Specifying "03" would result in three zeroes padding, etc.
+* `format_spec: "04"` - For keys of type int and sequence, this setting means that
+  the int or sequence number will be zero or space padded. Specifying "04" like in the example will result
+  in a four digit long zero padded number (e.g. 0003). Specifying "03" would result in three digit long zero
+  padded number (e.g. 042), etc.  Specifying "3" would result in three digit long space padded number (e.g. "  3").
+  For keys of type timestamp, the format_spec follows the 
+  [strftime and strptime convention](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
+* `strict_matching: true` - Only works for keys of type type int. This settings means that the field will only match
+  numbers that have been properly formatted. For example, given "003" and strict_matching set to true, we would
+  match "002", "12345" and "042", but not "00003" or "2". If you need the matching to be less strict, set
+  strict_matching to false. The default behaviour is to strictly match.
 * `shotgun_entity_type` - When used in conjunction with the `shotgun_field_name` option, will
   cause contexts to query shotgun directly for values. This allows using values from fields not
   seen in the folder structure to be used in file names.
@@ -1001,6 +1008,15 @@ A version number that would match numbers such as 002, 102, 034, 12341
 version:
     type: int
     format_spec: "03"
+```
+
+A version number that would match numbers such as 002, 102, 034, 12341, but also 0002, 2 and 0102
+
+```yaml
+version:
+    type: int
+    format_spec: "03"
+    strict_matching: false
 ```
 
 ### Example - A stereo eye
@@ -1061,6 +1077,36 @@ nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{name}.v{nuke_versi
 maya_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/maya/{name}.v{maya_version}.ma
 
 ```
+
+### Example - Timestamp
+
+A timestamp that defaults to the current local time and is formatted as YYYY-MM-DD-HH-MM-SS.
+
+```yaml
+now:
+    type: timestamp
+    format_spec: "%Y-%m-%d-%H-%M-%S"
+    default: now
+```
+
+A timestamp that defaults to the current utc time and is formatted as YYYY.MM.DD.
+
+```yaml
+year_month_day:
+    type: timestamp
+    format_spec: "%Y.%m.%d"
+    default: utc_now
+```
+
+A timestamp that defaults to 9:00:00 and is formatted as HH-MM-SS.
+
+```yaml
+nine_am_time:
+    type: timestamp
+    format_spec: "%H-%M-%S"
+    default: "09-00-00"
+```
+
 
 ### Example - Shotgun mappings
 
