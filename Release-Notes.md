@@ -9,7 +9,7 @@ interprets integers. *If you are running a standard setup, this should not affec
 in any way but if you are running a customized config we advise you to test prior
 to studio wide deployment!*
 
-**Backwards compatibility Details:** In its template system, Toolkit defines validation masks for integer keys. Previously these masks were interpreted too loosely, meaning that input values would be valid even when the template said they wouldn't be. We have now fixed this to make sure validation is actually correct, but it may mean that paths that used to work will no longer work in 16.15. There is a simple workaround to mitigate this problem - please see the detailed section below for details.
+**Backwards compatibility Details:** In its template system, Toolkit defines validation masks for integer keys. Previously these masks were interpreted too loosely, meaning that input values would be valid even when the template said they wouldn't be. We have now fixed this to make sure validation is correct, but it may mean that paths that used to work will no longer work in 16.15. There is a simple workaround to mitigate this problem - please see the detailed section below for details.
 
 
 
