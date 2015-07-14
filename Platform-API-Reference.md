@@ -972,6 +972,10 @@ for example:
 ### apps property
 Dictionary of apps associated with this engine
 
+### panels property
+Returns all the panels which have been registered with the engine via the `register_panel()` method.
+Returns A dictionary keyed by panel unqiue ids. Each value is a dictionary with keys `callback` and `properties`.
+
 ### shotgun property
 Delegates to the Sgtk API instance's shotgun connection, which is lazily created the first time it is
 requested.
@@ -1076,6 +1080,45 @@ engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **propert
 {'callback': <function __main__.foo>, 'properties': {}}
 ```
 
+### register_panel()
+
+Similar to register_command, but instead of registering a menu item in the form of a
+command, this method registers a UI panel. Needs to be called from the init_app() 
+method of an app.
+        
+engine_obj.register_panel( `function` **callback**, `str` **panel_name** = `"main"`, `dict` **properties** = `None` )
+
+Panels need to be registered if they should persist between DCC sessions (e.g. 
+for example 'saved layouts'). 
+
+Just like with the register_command() method, panel registration should be executed 
+from within the init phase of the app. Once a panel has been registered, it is possible
+for the engine to correctly restore panel UIs at startup and profile switches. 
+
+Not all engines support this feature, but in for example Nuke, a panel can be added to 
+a saved layout. Apps wanting to be able to take advantage of the persistence given by
+these saved layouts will need to call register_panel as part of their init_app phase.
+
+In order to show or focus on a panel, use the show_panel() method instead.
+
+:returns: A unique identifier that can be used to consistently identify the 
+          panel across sessions. This identifier should be used to identify the panel
+          in all subsequent calls, e.g. for example show_panel().
+
+
+**Parameters and Return Value**
+
+* `function` **callback** - Factory method for showing a panel and returning the panel object
+* `str` **panel_name** - A string to distinguish this panel from other panels created by 
+                         the app. This will be used as part of the unique id for the panel. Defaults to 
+                         `main`. If your app creates more than one panel, you need to explicity set one
+                         of the panels not to be `main` in order to ensure uniqueness
+* `dict` **properties** - Properties dictionary with panel specific settings.
+* **Returns** - A unique identifier that can be used to consistently identify the 
+  panel across sessions. This identifier should be used to identify the panel
+  in all subsequent calls, e.g. for example `show_panel()`.
+
+
 ### get_setting()
 Get a value from the engine's settings
 
@@ -1092,6 +1135,9 @@ engine_obj.get_setting( `str` **key**, **default** )
 >>> engine.get_setting('debug_logging')
 False
 ```
+
+
+
 
 ### execute_hook_method()
 Method for executing external code inside of hooks.
@@ -1267,6 +1313,28 @@ engine_obj.show_modal( `str` **title**, `Bundle` **bundle**, `QWidget` **widget_
 * `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
 * **\*args** and **\*\*kwargs** - These are passed to the class constructor
 * **Returns:** (A dialog return status, A widget object)
+
+
+### show_panel()
+Create a widget docked inside a panel.
+
+engine_obj.show_panel( `str` **panel_id**, `str` **title**, `Bundle` **bundle**, `QWidget` **widget_class**, **\*args** **\*\*kwargs** )
+
+Shows a panel in a way suitable for this engine. Engines should attempt to
+integrate panel support as seamlessly as possible into the host application. 
+Some engines have extensive panel support and workflows, others have none at all.
+
+If the engine does not specifically implement panel support, the window will 
+be shown as a modeless dialog instead and the call is equivalent to 
+calling `show_dialog()`.
+        
+**Parameters and Return Value**
+* `str` **panel_id** - Unique identifier for the panel, as obtained by register_panel().
+* `str` **title** - The title of the panel
+* `Bundle` **bundle** - The app, engine or framework object associated with the panel
+* `QWidget` **widget_class** - class to instantiate. Must be derived from `QWidget`.
+* **\*args** and **\*\*kwargs** - These are passed to the class constructor
+* **Returns:** A panel object
 
 
 ### _create_dialog_with_widget()
