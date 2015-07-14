@@ -1119,15 +1119,15 @@ The get_fields method returns a mapping of fields to values based on an input st
 
 # The Template Key Object
 TemplateKeys are used by Template object to move between key values and resolved strings. The template keys
-handle the manner in which this conversion should occur. Template keys come in three flavors: string,
-integer, and sequence.
+handle the manner in which this conversion should occur. Template keys come in four flavors: string,
+integer, sequence and timestamp.
 
 **Example**
 
 ```python
 >>> import sgtk
 >>> tk = sgtk.sgtk_from_path("/studio.08/demo_project")
->>> template_path = tk.templates['nuke_asset_render']
+>>> template_path = tk.templates['nuke_asset_render'] # .../{name}/v{version}/{width}x{height}/{Asset}_{name}_{output}_{render_time}.{frame}.exr'
 >>> str_key = template_path.keys['Asset']
 >>> str_key
 <Sgtk StringKey Asset>
@@ -1139,6 +1139,14 @@ integer, and sequence.
 >>> seq_key = template_path.keys['frame']
 >>> seq_key
 <Sgtk SequenceKey frame>
+
+>>> timestamp_key = template_path.keys['render_time']
+>>> timestamp_key
+<Sgtk TimestampKey render_time>
+
+>>> template_path = tk.templates['maya_shot_snapshot']
+>>> str_key = template_path.keys['Asset']
+>>> str_key
 
 ```
 
@@ -1381,7 +1389,7 @@ frameworks:
 # Utility Functions
 
 ## get_current_user()
-Retrieves a shotgun user dict for the current user. By default the current user is retrieved from the OS but this behaviour can be overridden by customising the `get_current_login` core hook.  This method connects to shotgun.
+Retrieves a shotgun user dict for the current user. When using script based authentication, the current user is retrieved from the OS but this behaviour can be overridden by customizing the `get_current_login` core hook. When using login based authentication, the current user is the authenticated user (retrieved from `sgtk.get_authenticated_user`). This method connects to shotgun.
 
 `dict` sgtk.util.get_current_user( `Sgtk` **tk** )
 
