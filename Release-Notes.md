@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.15
-Timestamp fields, stricter number matching, panel support, App stylesheets and Per platform paths.
+Timestamp fields, stricter number matching, panel support, app stylesheets and per platform paths.
 
 **Backwards compatibility heads up!**
 Please note that this release contains a couple of bug fixes relating to how Toolkit
@@ -14,7 +14,7 @@ to studio wide deployment!*
 
 
 
-### Stricter integer matching
+### Stricter integer matching and space padding
 
 Fixes a bug where toolkit previously wasn't being strict enough when matching integer
 values in the template system.
