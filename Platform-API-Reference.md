@@ -1099,7 +1099,7 @@ Not all engines support this feature, but in for example Nuke, a panel can be ad
 a saved layout. Apps wanting to be able to take advantage of the persistence given by
 these saved layouts will need to call register_panel as part of their init_app phase.
 
-In order to show or focus on a panel, use the show_panel() method instead.
+In order to show or focus on a panel, use the `show_panel()` method instead.
 
 **Parameters and Return Value**
 
