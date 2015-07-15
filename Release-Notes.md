@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.15
-Timestamp fields, stricter number matching, panel support, app stylesheets and per platform paths.
+Timestamp fields, stricter integer matching, panel support, app stylesheets and per platform paths.
 
 **Backwards compatibility heads up!**
 Please note that this release contains a couple of bug fixes relating to how Toolkit
