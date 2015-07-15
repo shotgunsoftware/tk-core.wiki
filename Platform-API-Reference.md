@@ -974,7 +974,7 @@ Dictionary of apps associated with this engine
 
 ### panels property
 Returns all the panels which have been registered with the engine via the `register_panel()` method.
-Returns A dictionary keyed by panel unqiue ids. Each value is a dictionary with keys `callback` and `properties`.
+Returns a dictionary keyed by panel unqiue ids. Each value is a dictionary with keys `callback` and `properties`.
 
 ### shotgun property
 Delegates to the Sgtk API instance's shotgun connection, which is lazily created the first time it is
@@ -1082,8 +1082,8 @@ engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **propert
 
 ### register_panel()
 
-Similar to register_command, but instead of registering a menu item in the form of a
-command, this method registers a UI panel. Needs to be called from the init_app() 
+Similar to `register_command()`, but instead of registering a menu item in the form of a
+command, this method registers a UI panel. Needs to be called from the `init_app()` 
 method of an app.
         
 engine_obj.register_panel( `function` **callback**, `str` **panel_name** = `"main"`, `dict` **properties** = `None` )
@@ -1091,12 +1091,12 @@ engine_obj.register_panel( `function` **callback**, `str` **panel_name** = `"mai
 Panels need to be registered if they should persist between DCC sessions (e.g. 
 for example 'saved layouts'). 
 
-Just like with the register_command() method, panel registration should be executed 
+Just like with the `register_command()` method, panel registration should be executed 
 from within the init phase of the app. Once a panel has been registered, it is possible
 for the engine to correctly restore panel UIs at startup and profile switches. 
 
 Not all engines support this feature, but in for example Nuke, a panel can be added to 
-a saved layout. Apps wanting to be able to take advantage of the persistence given by
+a saved layout. Apps wanting to be able to take advantage of the persistence provided by
 these saved layouts will need to call register_panel as part of their init_app phase.
 
 In order to show or focus on a panel, use the `show_panel()` method instead.
