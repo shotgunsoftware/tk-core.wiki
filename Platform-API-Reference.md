@@ -1101,11 +1101,6 @@ these saved layouts will need to call register_panel as part of their init_app p
 
 In order to show or focus on a panel, use the show_panel() method instead.
 
-:returns: A unique identifier that can be used to consistently identify the 
-          panel across sessions. This identifier should be used to identify the panel
-          in all subsequent calls, e.g. for example show_panel().
-
-
 **Parameters and Return Value**
 
 * `function` **callback** - Factory method for showing a panel and returning the panel object
