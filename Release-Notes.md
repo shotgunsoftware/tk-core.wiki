@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.16
+
+Better handling of forward slashes as folder separators on Windows.
+
 # v0.16.15
 Timestamp fields, stricter integer matching, panel support, app stylesheets and per platform paths.
 
