@@ -4,6 +4,8 @@ This page holds the release Notes for the Toolkit Core API.
 
 Better handling of forward slashes as folder separators on Windows.
 
+This fixes a regression where Toolkit didn't take into account that the forward slash under Windows is a supported character when creating a Sgtk instance from an entity or a path.
+
 # v0.16.15
 Timestamp fields, stricter integer matching, panel support, app stylesheets and per platform paths.
 
