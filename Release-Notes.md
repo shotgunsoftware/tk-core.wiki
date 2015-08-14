@@ -1,7 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.17
+# v0.16.18
+Shared Frameworks loaded by hooks are now registered correctly.
 
+*Details*
+
+- Previously, shared frameworks loaded via `Hook.load_framework()` were not registered as shared frameworks so a new instance was loaded and created each time.  This change means they are now registered correctly and the same instance will be returned each time `load_framework()` is called.
+
+# v0.16.17
 Fixed issues with proxies and error reporting in the login dialog.
 
 The Shotgun Desktop was hit by a unicode bug in the httplib2 library that prevented it from using proxies. We've overhauled the error reporting in the login dialog so that HTTP and connection errors are cleaner. We've also integrated a newer version of the Shotgun API which integrates a bugfix for the httplib2 issue.
