@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.16
+# v0.16.17
 
 Fixed issues with proxies and error reporting in the login dialog.
 
