@@ -2,6 +2,12 @@ This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.16
 
+Fixed issues with proxies and error reporting in the login dialog.
+
+The Shotgun Desktop was hit by a unicode bug in the httplib2 library that prevented it from using proxies. We've overhauled the error reporting in the login dialog so that HTTP and connection errors are cleaner. We've also integrated a newer version of the Shotgun API which integrates a bugfix for the httplib2 issue.
+
+# v0.16.16
+
 Better handling of forward slashes as folder separators on Windows.
 
 This fixes a regression on Windows where Toolkit didn't take into account that the forward slash is a supported folder separator when creating a Sgtk instance from an entity or a path and cause issues when trying to match one with forward slashes with one with backward slashes.
