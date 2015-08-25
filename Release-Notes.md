@@ -1,12 +1,18 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.19
+Fixed issue where a pipeline configuration could be detected as a duplicate of itself.
+
+*Details*
+
+- If there are multiple Local Storage definitions with the same path, this fix ensures that the matching pipeline configurations don't get added more than once. Previously if you had more than one storage defined with the same path, the project path would be the same for each storage and the associated pipeline configuration would be added for each one. This created duplicate pc paths and generated a bogus error saying "The path '[project path]' is associated with more than one primary pipeline configuration."
+
 # v0.16.18
 Shared Frameworks loaded by hooks are now registered correctly.
 
 *Details*
 
 - Previously, shared frameworks loaded via `Hook.load_framework()` were not registered as shared frameworks so a new instance was loaded and created each time.  This change means they are now registered correctly and the same instance will be returned each time `load_framework()` is called.
-
 # v0.16.17
 Fixed issues with proxies and error reporting in the login dialog.
 
