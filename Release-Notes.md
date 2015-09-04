@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.20
+Added constant required by the Perforce integration.
+
+This constant was removed from a previous version of the Core API because it wasn't being used anywhere. However, it is still required for the Perforce integration and hence its removal was breaking the perforce processing daemon. This minor bug fix release puts the constant back.
+
 # v0.16.19
 Fixed issue where a pipeline configuration could be detected as a duplicate of itself.
 
