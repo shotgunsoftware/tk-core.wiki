@@ -1,5 +1,25 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.21
+Updated the Shotgun API to v3.0.22, changed unit test rig to use external `mockgun` module.
+
+Now uses the `mockgun` object that comes bundled with the Shotgun API
+(as of Shotgun API v3.0.22). 
+This change separates the mockgun Shotgun schema from the unit test fixtures, making it possible for a unit test to provide its own mockgun schema fixtures. This was not possible previously.
+
+```
+class ExampleTest(TankTestBase):
+
+    def setUp(self):
+        p = {"mockgun_schema_path": "/foo/bar/schema.bin", 
+             "mockgun_schema_entity_path": "/foo/bar/schema_entity.bin"}
+        super(TestSchemaCreateFolders, self).setUp(parameters=p)
+        self.setup_fixtures()
+```
+
+This drastically simplifies writing app unit tests for apps that need to be 
+tested against a specific Shotgun site and/or schema.
+
 # v0.16.20
 Added constant required by the Perforce integration.
 
