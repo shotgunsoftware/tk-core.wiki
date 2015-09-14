@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.22
+Updated hook setting validation to handle inheritance
+
+Now checks that all of the hook files specified in a hook setting exist in order to handle cases where users are using inheritance to override methods in multiple hook files (e.g. `actions_hook: '{config}/multi-loader2/tk-multi_actions.py:{config}/multi-loader2/tk-houdini_actions.py'`. The validation was previously assuming hook settings would only contain a single file path.
+
+
 # v0.16.21
 Updated the Shotgun API to v3.0.22, changed unit test rig to use external `mockgun` module.
 
