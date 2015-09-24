@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.23
+Sanitizes paths coming from the `install_location.yml`. 
+
+This fixes an issue where Toolkit is not able to match paths inside `install_location.py` with a pipeline configuration's paths in Shotgun because they didn't use the same folder separating convention.
+
 # v0.16.22
 Updated hook setting validation to handle inheritance
 
