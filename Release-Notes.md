@@ -650,9 +650,9 @@ Various improvements including support for spaces in paths on Windows and an ove
 
 - Toolkit now checks when a hook setting contains {engine_name} that a hook for that engine actually exists otherwise it will warn at install time.
 - The default logging for tank commands no longer breaks long words over multiple lines.
-- Spaces are now supported for Windows project/data & configuration paths when using the tank command.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact toolkitsupport@shotgunsoftware.com for further details.
-- Toolkit now accepts spaces in the Python install path on Windows.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact toolkitsupport@shotgunsoftware.com for further details.
-- Improved template parsing to be more robust and handle a number of templates where it would previously fail.  It is possible that this change may cause problems with some existing templates...  If this happens, please contact toolkitsupport@shotgunsoftware.com for advice.
+- Spaces are now supported for Windows project/data & configuration paths when using the tank command.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact support@shotgunsoftware.com for further details.
+- Toolkit now accepts spaces in the Python install path on Windows.  If you need this functionality for an existing configuration then you will need to manually update tank.bat after updating core with the versions from the new core.  Please contact support@shotgunsoftware.com for further details.
+- Improved template parsing to be more robust and handle a number of templates where it would previously fail.  It is possible that this change may cause problems with some existing templates...  If this happens, please contact support@shotgunsoftware.com for advice.
 
 
 # v0.14.56
