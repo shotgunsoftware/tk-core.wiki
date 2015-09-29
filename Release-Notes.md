@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.24
+# v0.16.25
 Fixed path comparison on Windows and a regression with template keys.
 
 ### Path slash fix for Windows
