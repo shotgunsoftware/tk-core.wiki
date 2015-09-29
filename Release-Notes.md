@@ -1546,7 +1546,7 @@ Frameworks, Configs, Better Sequence Handling, Hot Reload, Workspaces and User S
   some API methods. For more info, see the API docs.
 
 * **App Store and Community** - As part of Tank v0.12, we are launching a much improvement
-  App, Documentation and Community Site over at https://tank.shotgunsoftware.com. We invite
+  App, Documentation and Community Site over at https://support.shotgunsoftware.com/entries/94042238-Toolkit-Home-Page. We invite
   to go have a look!
 
 ### Tweaks
