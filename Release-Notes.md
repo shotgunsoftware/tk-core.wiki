@@ -1,9 +1,15 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.23
-Sanitizes paths coming from the `install_location.yml`. 
+# v0.16.24
+Fixed path comparison on Windows and a regression with template keys.
 
-This fixes an issue where Toolkit is not able to match paths inside `install_location.py` with a pipeline configuration's paths in Shotgun because they didn't use the same folder separating convention.
+*Details*:
+
+### Path slash fix for Windows
+We are now sanitizing paths coming from the `install_location.yml`. This fixes an issue where Toolkit is not able to match paths inside `install_location.py` with a pipeline configuration's paths in Shotgun because they didn't use the same folder separating convention.
+
+### Template key regression
+A template key's default value can once again be overridden programmatically. This fixes a regression introduced by the [v0.16.15](#v01615) release.
 
 # v0.16.22
 Updated hook setting validation to handle inheritance
