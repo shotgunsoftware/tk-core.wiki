@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.27
+Folder creation was failing when a user workspace with deferred creation was specified in the schema and the folder creation was happening via script. This fix moves the check to see if a user workspace folder should be created before the sg user validation.
+
 # v0.16.26
 Added support for passing multiple defer keywords to folder creation as a comma-separated string. 
 
