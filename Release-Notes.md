@@ -1,5 +1,24 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.28
+Adds a new, optional structure preserving yaml parser and an improved update workflow.
+
+- Added yaml library https://pypi.python.org/pypi/ruamel.yaml which preserves comments and overall state much better
+  than `pyyaml` that we currently use. Parts of the yaml file that isn't updated is not being modified at all.
+  Because this is a big change, the old parser is used for all read and write operations, meaning that the 
+  behaviour is exactly the same as it was before. For write operations, you can also **opt in** to using the 
+  new yaml parser by passing a 
+  `--preserve-yaml ` flag to `tank updates`, `tank install_app`, `tank install_engine` or `tank switch_app`. 
+  Once this flag is detected, the new parser is used instead, but only when making modifications to yaml files.
+
+- Now dumps out yaml on multi-line form by default, resulting in more verbose and (generally) more readable yaml.
+
+- Fixes an issue where previously non-unicode values would be written out as unicode, causing issues when they were read back in.
+
+- The `tank updates` command now takes an `--external` flag, allowing for a workflow where an external config is easily updated.
+
+
+
 # v0.16.27
 Folder creation was failing when a user workspace with deferred creation was specified in the schema and the folder creation was happening via script. This fix moves the check to see if a user workspace folder should be created before the sg user validation.
 
