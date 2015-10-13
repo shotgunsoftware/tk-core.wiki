@@ -10,6 +10,7 @@ Adds a new, optional structure preserving yaml parser and an improved update wor
   new yaml parser by passing a 
   `--preserve-yaml ` flag to `tank updates`, `tank install_app`, `tank install_engine` or `tank switch_app`. 
   Once this flag is detected, the new parser is used instead, but only when making modifications to yaml files.
+  Setting the `TK_PRESERVE_YAML` environment variable will also result in the new parser being used.
 
 - Now dumps out yaml on multi-line form by default, resulting in more verbose and (generally) more readable yaml.
 
