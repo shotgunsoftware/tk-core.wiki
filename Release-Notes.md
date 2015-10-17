@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.29
+# v0.16.30
 Adds a new, optional structure preserving yaml parser and an improved update workflow.
 
 - Added yaml library https://pypi.python.org/pypi/ruamel.yaml which preserves comments and overall state much better
