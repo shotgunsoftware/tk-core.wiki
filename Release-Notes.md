@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.31
+Adds an optional engine_instance_name argument to the engine find_app_settings method.
+
+Providing an engine's instance name will cause an additional check to be performed such that app settings for engines are pulled based on both system name and instance name. This allows multiple DCC applications to use the same engine, but with different app configurations for a given context.
+
 # v0.16.30
 Adds a new, optional structure preserving yaml parser and an improved update workflow.
 
