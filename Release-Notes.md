@@ -1,7 +1,28 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.32
+Initializes frameworks as shared by default and adds support for cyclic dependencies.
+
+This changes the loading and allocation behaviour for frameworks to
+improve performance and allow for cyclic dependencies. Previously, each
+app would load its individual framework code from disk, resulting in a
+very sandboxed setup. Alongside this approach, we also allowed for the possibility of a shared
+framework, where a single framework is loaded on the engine level and
+shared between apps. 
+
+This change makes everything shared by default with
+a couple of immediate benefits:
+
+- Less loading of code from disk. This will affect users running 
+  on show file system setups.
+- Less memory usage
+- It's now possible to load a framework chain with cycles.
+
+Frameworks needing explicit sandboxing can still opt in to this.
+
+
 # v0.16.31
-Adds an optional engine_instance_name argument to the engine find_app_settings method.
+Adds an optional `engine_instance_name` argument to the engine `find_app_settings()` method.
 
 Providing an engine's instance name will cause an additional check to be performed such that app settings for engines are pulled based on both system name and instance name. This allows multiple DCC applications to use the same engine, but with different app configurations for a given context.
 
