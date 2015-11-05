@@ -1066,7 +1066,7 @@ module_obj = self.import_module("tk_multi_myapp")
 Register a command with a name and a callback function. Properties can store implementation specific
 configuration, like if a tooltip is supported.  Typically called from the init_app() method of an app.
 
-engine_obj.engine_obj( `str` **name**, `function` **callback**, `dict` **properties** )
+engine_obj.register_command( `str` **name**, `function` **callback**, `dict` **properties** )
 
 **Parameters and Return Value**
 * `str` **name**
