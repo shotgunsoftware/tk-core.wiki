@@ -1113,6 +1113,42 @@ In order to show or focus on a panel, use the `show_panel()` method instead.
   panel across sessions. This identifier should be used to identify the panel
   in all subsequent calls, e.g. for example `show_panel()`.
 
+### get_matching_commands()
+Finds all the commands that match the given selectors.
+Command selector structures are typically found in engine configurations
+and are typically defined on the following form in yaml:
+
+```
+menu_favourites:
+- {app_instance: tk-multi-workfiles, name: Shotgun File Manager...}
+- {app_instance: tk-multi-snapshot,  name: Snapshot...}
+- {app_instance: tk-multi-workfiles, name: Shotgun Save As...}
+- {app_instance: tk-multi-publish,   name: Publish...}
+```
+
+Note that selectors that do not match a command will output a warning.
+
+engine_obj.get_matching_commands( `list` **selectors** )
+
+**Parameters and Return Value**
+* `list` **selectors** - A list of command selectors, with each selector having the following structure:
+```
+{
+  name: command-name,
+  app_instance: instance-name
+}
+```
+An empty name (`''`) will select all the commands of the given instance-name.
+* **Returns** - A list of tuples for all commands that match the selectors. Each tuple has the format:
+```
+(instance-name, command-name, callback)
+```
+
+**Example**
+```python
+>>> favourites = engine.get_setting('menu_favourites')
+>>> engine.get_matching_commands(favourites)
+```
 
 ### get_setting()
 Get a value from the engine's settings
