@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.34
+Fixed bugs preventing the new yaml parser to handle yaml-level includes correctly.
+
 # v0.16.33
 Add function to get a list of matching commands
 
