@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.35
+Added a way to invoke a method in the main thread asynchronously.
+
+*Details:*
+
+`sgtk.platform.Engine` now has a method called `async_execute_in_main_thread`. This allows the user to execute a method in the main thread without waiting for it to complete. As such, the method doesn't return a value, contrary to `execute_in_main_thread` which does, since there is no guarantee the code will have been executed when `async_execute_in_main_thread` returns.
+
 # v0.16.34
 Fixed bugs preventing the new yaml parser to handle yaml-level includes correctly.
 
