@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.36
+Small fix for `tank` command to correctly detect Windows platform when on Windows 10 using a linux-type shell.
+
 # v0.16.35
 Added a way to invoke a method in the main thread asynchronously.
 
