@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.37
+Tank Command to get the commands for entities
+
+*Details:*
+Adds the `get_entity_commands` tank command (API only) to get the list of possible commands that can be executed on certain entities. This list is fetched by invoking the ./tank executable of another pipeline configuration. It fetches it from the other project's cache (and updates it first if needed).
+
 # v0.16.36
 Small fix for `tank` command to correctly detect Windows platform when on Windows 10 using a linux-type shell.
 
