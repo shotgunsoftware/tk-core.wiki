@@ -4,10 +4,10 @@ This page holds the release Notes for the Toolkit Core API.
 The python interpreter file can now contain an alias/bash function instead of a path.
 
 # v0.16.38
-Engine startup speed optimizations and new "cache_yaml" tank action.
+Engine startup speed optimizations and new tank commands.
 
 *Details:*
-Optimizations for speed, plus the addition of a Tank action (cache_yaml) that will crawl a config and cache all yaml data into a .pickle file at the root of the config. Upon initialization, core will pre-populate its in-memory yaml cache with this data as a starting point, and then maintain the cache in memory the same as before (mtime, file size of .yml files).
+Optimizations for speed, plus the addition of a Tank command "cache_yaml" that will crawl a config and cache all yaml data into a .pickle file at the root of the config. Upon initialization, core will pre-populate its in-memory yaml cache with this data as a starting point, and then maintain the cache in memory the same as before (mtime, file size of .yml files). Adds the `get_entity_commands` tank command (API only) to get the list of possible commands that can be executed on certain entities. This list is fetched by invoking the ./tank executable of another pipeline configuration. It fetches it from the other project's cache (and updates it first if needed). Also, a small fix for `tank` command to correctly detect Windows platform when on Windows 10 using a linux-type shell is included.
 
 # v0.16.37
 Tank Command to get the commands for entities
