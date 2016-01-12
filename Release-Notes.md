@@ -1,7 +1,5 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.39
-The python interpreter file can now contain an alias/bash function instead of a path.
 
 # v0.16.38
 Engine startup speed optimizations and new tank commands.
