@@ -1,5 +1,21 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.39
+Upgrade to v3.0.25 of the Shotgun API.
+
+*Details:*
+
+This is in response to the SHA-2 certificate changes that
+will be happening shortly. For more information see, please the
+following links:
+
+Blog post with information:
+http://blog.shotgunsoftware.com/2016/01/important-ssl-certificate-renewal-and.html
+
+Shotgun API release notes:
+https://github.com/shotgunsoftware/python-api/releases/tag/v3.0.25
+
+
 
 # v0.16.38
 Engine startup speed optimizations and new tank commands.
