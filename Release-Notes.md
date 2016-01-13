@@ -8,11 +8,9 @@ This is in response to the SHA-2 certificate changes that
 will be happening shortly. For more information see, please the
 following links:
 
-Blog post with information:
-http://blog.shotgunsoftware.com/2016/01/important-ssl-certificate-renewal-and.html
+- Blog post with information: http://blog.shotgunsoftware.com/2016/01/important-ssl-certificate-renewal-and.html
 
-Shotgun API release notes:
-https://github.com/shotgunsoftware/python-api/releases/tag/v3.0.25
+- Shotgun API release notes: https://github.com/shotgunsoftware/python-api/releases/tag/v3.0.25
 
 
 
