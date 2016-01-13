@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.16.39
-Upgrade to v3.0.25 of the Shotgun API.
+# v0.16.40
+Upgrades Core to use v3.0.25 of the Shotgun API.
 
 *Details:*
 This is in response to the SHA-2 certificate changes that
