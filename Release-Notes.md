@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.16.41
+Misc fixes and tweaks.
+
+*Details:*
+- Adds support for unregistering folders for individual tasks in task-based file system setups.
+- Git framework and code locator now supports arbitrary levels of version nesting (e.g. vA.B.C.D.x.x version patterns are now supported in the git version comparison code).
+- Improved error messages around configuration path resolution in toolkit startup.
+
 # v0.16.40
 Upgrades Core to use v3.0.25 of the Shotgun API.
 
