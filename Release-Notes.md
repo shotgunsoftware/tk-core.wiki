@@ -1,6 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.16.41
+Fixes a regression in the context validation that was introduced in Core v16.40.
+
+# v0.16.41
 Misc fixes and tweaks.
 
 *Details:*
