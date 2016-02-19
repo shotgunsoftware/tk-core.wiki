@@ -1,5 +1,10 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.1
+Toolkit metrics logging.
+
+These changes add the ability to dispatch metrics to SG. Metrics are collected into a queue during normal Toolkit execution and activity.  During engine startup, one (the default) or more dispatcher worker threads begin pulling metrics from the queue and forwarding them to a new metrics logging endpoint in SG.
+
 # v0.17.0
 Adds on-the-fly context changing support to Toolkit engines and apps.
 
