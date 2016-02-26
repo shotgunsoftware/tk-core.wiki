@@ -1,5 +1,8 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.4
+Fixes regression with metrics logging attempting to access shotgun connection without authenticated user.
+
 # v0.17.3
 Make sure HTTP proxy authentication works with the @ character in a password.
 
