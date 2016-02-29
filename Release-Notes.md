@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.5
+Fixes regression with some Apps not executing correctly from Shotgun.
+
+This fixes an issue where shotgun apps which supports the 
+multi select property wouldn't execute. This includes "create folders"
+in Shotgun and several others.
+
 # v0.17.4
 Fixes regression with metrics logging attempting to access shotgun connection without authenticated user.
 
