@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.6
+Username in session cache is now case insensitive.
+
+*Details:*
+
+This fixes an issue where the authentication framework couldn't recognize that two logins with different casing were actually the same and therefore prompted you for a password.
+
 # v0.17.5
 Fixes regression with some Apps not executing correctly from Shotgun.
 
