@@ -1,5 +1,12 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.7
+`attach_to_core()` can now be run non-interactively via the API.
+
+*Details:*
+
+The non-interactive mode of the `attach_to_core()` command was not suppressing prompts making it impossible to run this command via the API without user interaction. We now correctly pass the correct boolean flag to suppress the user prompts when running non-interactively via the API.
+
 # v0.17.6
 Username in session cache is now case insensitive.
 
