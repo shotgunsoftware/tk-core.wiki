@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.8
+
+Adds an optional flag to log_metric for apps
+
+*Details:*
+
+Since we're often logging the app version when we log a metric for app execution, this change adds an optional flag to take care of both with one call.
+
 # v0.17.7
 `attach_to_core()` can now be run non-interactively via the API.
 
