@@ -399,7 +399,7 @@ Sequence fields are abstract by default.
 
 Note: The result is not ordered in any particular way.
 
-`list` sgtk_api_obj.abstract_paths_from_template( `Template` **template**, `dict` **fields**, `list` **skip_keys** = None )
+`list` sgtk_api_obj.abstract_paths_from_template( `Template` **template**, `dict` **fields** )
 
 
 **Example**
@@ -429,7 +429,6 @@ and versions for a particular sequence and shot, we can do:
 * `Template` **template** - The template object to look for.
 * `dict` **fields** - Fields to constrain the search by. You can only specify real values here,
                        not abstract fields such as `%04d` or `%v`.
-* `list` **skip_keys** - keys inside the *fields* dictionary that you want to ignore.
 * **Returns:** a matching list of *abstract* file paths.
 
 
