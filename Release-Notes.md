@@ -1,5 +1,14 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.9
+
+Update Python API to v3.0.29
+
+*Details:*
+
+- The timezone objects returned in the datetime objects from the Python API are now serializable.
+- The change for the default field name for thumbnail uploading in the Python API has been reverted.
+
 # v0.17.8
 
 Adds an optional flag to log_metric for apps
