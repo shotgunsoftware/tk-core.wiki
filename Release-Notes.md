@@ -279,7 +279,7 @@ using the more loose logic that it has been using up to now:
 
 ```
 frame_no:
-    type: integer
+    type: int
     format_spec: "03"
     strict_matching: false
 ```
@@ -291,12 +291,12 @@ as per python formatting rules:
 
 ```
 spaces_number:
-    type: integer
+    type: int
     format_spec: "6"
 ```
 
 The above key, when used by the template `'{spaces_number}'` and the value 1234, would generate
-the string `'  1234'`. If you have any questions or concerns regarding these changes, don't heistate to contact our
+the string `'  1234'`. If you have any questions or concerns regarding these changes, don't hesitate to contact our
 support team!
 
 
