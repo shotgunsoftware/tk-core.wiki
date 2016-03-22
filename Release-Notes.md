@@ -1,5 +1,15 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.10
+
+Fixes a race condition in `sgtk.platform.current_bundle`.
+
+*Details:*
+
+- Fixed a bug where multiple threads calling `import_module` at the same time would corrupt the import stack.
+- Fixed a bug where a thread calling `import_module` would cause a side-effect in an unrelated thread.
+
+
 # v0.17.9
 
 Update Python API to v3.0.29
