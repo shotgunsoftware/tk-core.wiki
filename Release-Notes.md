@@ -1,5 +1,15 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.11
+
+Adds config syntax to source hooks from the currently running engine 
+
+This change adds a new config syntax for hooks to allow them to be sourced from within the current engine. The new syntax looks like this:
+
+hook_setting: {engine}/my_hook.py
+
+At runtime, the {engine} token will be evaluated to the hooks directory within the currently running engine. This change makes it possible to package DCC-specific behavior with the engine rather than in each of the individual multi-apps.
+
 # v0.17.10
 
 Fixes a race condition in `sgtk.platform.current_bundle`.
