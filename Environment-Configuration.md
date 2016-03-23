@@ -28,7 +28,7 @@ Three major components exists in Toolkit:
 An *environment file* contains the configuration settings for a collection of engines, apps and frameworks.
 Such a collection is called an Environment. Sgtk launches different environments for different files
 or different people. You can for example have an environment for Shot production and environment
-for Rigging. Each environment is a single yaml.
+for Rigging. Each environment is a single yaml file.
 
 Environment files are located at `/<sgtk_root>/software/shotgun/<project_name>/config/env`
 
@@ -69,10 +69,13 @@ frameworks:
 ```
 
 
-Each app and engine defined a bunch of settings. These settings need to correspond with the list of
-settings that the app expects. This list is defined in a manifest file called `info.yml`.
+Each app and engine can be configured via settings. These settings correspond with the list of
+settings that the app/engine exposes in its manifest file called `info.yml`. As of `v0.18.x` of
+Sgtk Core, settings only need to be specified if they differ from the default values specified
+in the manifest file. In addition to the manifest file, the configurable settings can typically
+be found on the app/engine page within the Toolkit App Store.
 
-In addition to the various specific settings that needs to be defined for each item, each app,
+In addition to the various settings that can be defined for each item, each app,
  engine and framework also needs to define where its code is located. This is done using a special `location`
 parameter.
 
@@ -223,8 +226,7 @@ Possible values for the *deny_platforms* parameter are `windows`, `linux`, and `
 Apps, engines and frameworks each have a metadata file. It always resides in the root of the app or engine
 and is always named **info.yml**. This metadata file contains important information about the item:
 
-* All the settings that the app or engine expects to have been specified in any environment
-  where the item is loaded.
+* All the configurable settings available for an app or engine.
 * All custom Shotgun fields that are required by the app or engine code.
 * An optional field defining a display name for the app.
 * An optional field to specify which engines this app works with.
@@ -400,8 +402,8 @@ that you want your framework to be shared.
 ## The Configuration Section
 If an app requires a setting in its code, it should be defined in the info.yml.
 The Sgtk Core will keep tabs on all requested settings and make sure that they
-have all been defined and are valid before apps are launched. It will also use this
-metadata when performing upgrades and installations.
+have all been defined (or have default values) and are valid before apps are
+launched. It will also use this metadata when performing upgrades and installations.
 
 A configuration entry typically looks like this:
 
@@ -420,12 +422,10 @@ Data types typically have specific optional settings. All data types and their o
 outlines in the following sections.
 
 ### A note about default values
-In the configuration you can define default value for the various app parameters that you define.
-Please note that these default values are not being read at run-time, but only used to populate the
-environment configuration when an app is being installed or upgraded. Sgtk's configuration files are
-non-sparse, meaning that all parameters need to be populated in the configuration. A default value
-effectively means a value which will be set at install or upgrade time in case no other
-value is provided.
+In the configuration you can define default value for the various app settings that you define.
+As of `v0.18.x` of Sgtk Core, these values will be read at run-time if the setting is not
+specified in the environment. Prior to `v0.18.x`, Sgtk's configuration files were required to be
+non-sparse, meaning that all parameters needed to be populated in the configuration.
 
 ### Default values per engine
 It is possible to define defaults per engine using the following syntax:
@@ -444,12 +444,14 @@ setting_name:
 When the app is being installed or updated, toolkit will first look for a default value
 for the engine which the app is being installed into. If that is not found, it will look
 for a general `default_value` setting. If that is not found, the user will be prompted to
-manually supply a default value.
+manually supply a value to populate in the environment. As of `v0.18.x` of Sgtk Core,
+settings with a default value will not be explicitly added to the installed/updated
+app's settings.
 
 ### Values that are procedurally populated by hooks
 For advanced use cases, it is possible to specify a configuration value as a special hook evaluator
 rather than as a template setting. This means that when you configure your environment,
-rahter than specifying an actual value for a setting to use with your app, you can specify a piece of
+rather than specifying an actual value for a setting to use with your app, you can specify a piece of
 code that returns the value to use. This makes it possible to create very complex
 settings logic. For more information, see the `example_template_hook.py` located in the
 core hooks area.
