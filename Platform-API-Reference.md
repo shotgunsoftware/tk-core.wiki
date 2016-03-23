@@ -809,6 +809,7 @@ Supported formats:
 - `{$HOOK_PATH}/path/to/foo.py`  -- expression based around an environment variable.
 - `{self}/path/to/foo.py` -- looks in the hooks folder in the local app, engine of framework.
 - `{config}/path/to/foo.py` -- Looks in the hooks folder in the project config.
+- `{engine}/path/to/foo.py` -- Looks in the hooks folder of the engine in which an app is running.
 - `{tk-framework-perforce_v1.x.x}/path/to/foo.py` -- looks in the hooks folder of a
   framework instance that exists in the current environment. Basically, each entry inside the
   frameworks section in the current environment can be specified here - all these entries are

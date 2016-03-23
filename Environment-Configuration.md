@@ -628,6 +628,8 @@ you configure where toolkit should go look for the hook:
   local `hooks` folder.
 - `hook_setting: {config}/path/to/foo.py` -- This will look for the hook file in the current
   pipeline configuration's `hooks` folder.
+- `hook_setting: {engine}/path/to/foo.py` -- This will look for the hook file in the `hooks` folder
+  of the engine in which an app is running.
 - `hook_setting: {tk-framework-perforce_v1.x.x}/path/to/foo.py` -- This syntax will attempt to locate
   the *framework instance* inside the current environment and then look for the hook file inside
   that framework's `hooks` folder.
