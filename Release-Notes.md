@@ -1,5 +1,17 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.12
+
+Set a default timeout for the Toolkit App Store connections
+
+When launched, SG Desktop attempts to connect to the Toolkit app store to check for updates to the desktop startup framework. For studios that have blocked internet access, connections to the Toolkit app store are usually rejected, which is handled correctly and the startup process will continue normally and will emit a log message stating the app store was unreachable.
+
+However, if the firewall is configured to drop the connection rather than reject it, the client is left waiting for a response. In this case the "client" is the Shotgun API handle that Toolkit uses, which by default specifies no explicit connection timeout value. This means the timeout used by the API falls back on the default value set by the specific socket implementation for your platform. This could mean the connection waits forever causing SG Desktop to hang upon startup.
+
+This fix ensures a reasonable default (5 seconds) is set on the API connection for the Toolkit App Store. If the connection fails to return a response after the timeout, an exception is raised which will be caught by the desktop startup framework.
+
+Note that because the SG API (currently) retries failed connections 3 times by default, this means the full timeout will take 15 seconds. Also (currently) the timeout isn't settable until the SG API instance has been created. Since the SG API also connects to the server by default when instantiated, this would mean the timeout would still be `None` on the initial connection, defeating the purpose. So we also set the `connect` parameter to `False` so that we don't actually connect to the SG server when the SG API instance is created. This allows us to set the timeout before a connection is made.
+
 # v0.17.11
 
 Adds config syntax to source hooks from the currently running engine 
