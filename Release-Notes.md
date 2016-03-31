@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.13
+
+Set an http proxy for the Toolkit App Store connection.
+
+This is meant to be used mostly with local installs of Shotgun. Such an install doesn't require an http proxy to connect to the Shotgun site, but could require one to connect to the Internet and therefore the Toolkit App Store. The new setting, `app_store_http_proxy` can be set inside `shotgun.yml` and will be used only for App Store connection. Note that if both `app_store_http_proxy` and `http_proxy` are specified, `app_store_http_proxy` takes precedence. As always, if only `http_proxy` is set, it will be used both for App Store connections and connections to the Shotgun site.
+
 # v0.17.12
 
 Set a default timeout for the Toolkit App Store connections
