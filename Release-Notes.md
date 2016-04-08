@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.16
+
+Allows to upgrade or downgrade a pipeline's core using the `--version` parameter.
+
+When running the `tank core` command, it is now possible to specify a specific version of core you wish to upgrade or downgrade to. For example, if you wanted to downgrade to `v0.17.10`, you would type `tank core --version v0.17.10`. Note that if you downgrade to a version prior to `v0.17.16`, you won't be able to use the `--version` argument anymore until you've run `tank core` to upgrade to the latest version.
+
 # v0.17.14
 
 Set an http proxy for the Toolkit App Store connection.
