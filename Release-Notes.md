@@ -1,5 +1,24 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.17
+
+Copies core API files during `push_configuration` command when appropriate 
+
+In a localized config, there are files (`interpreter_*.cfg` and `shotgun.yml`) related to the core API that need to exist for the config to function. These files were not being copied over to the target config which caused the target config to raise the error: 
+
+```
+The Toolkit configuration path points to an invalid configuration.
+```
+
+This change will copy the necessary files only when both the source and target pipeline configurations are localized. When the source is localized and the target is not localized, we don't copy these files. We do issue a warning saying that the files will not be copied over and provide a list of the files in question.
+
+In summary, when running `push_configuration`:
+
+* source config localized, target config localized ==> copy core api files
+* source config localized, target config not localized ==> do not copy core api files (issue warning)
+* source config localized, target config localized ==> do not copy core api files
+* source config localized, target config localized ==> do not copy core api files
+
 # v0.17.16
 
 Allows to upgrade or downgrade a pipeline's core using the `--version` parameter.
