@@ -2,7 +2,7 @@ This page holds the release Notes for the Toolkit Core API.
 
 # v0.17.18
 
-Fixes an issue when a new dependency is already present in environment.
+Fixes an issue when a new dependency is already present in an environment.
 
 Fixed an edge case that prevented new frameworks from always being installed in the same file as the bundle that required it. In that edge case, the framework was registered in the main environment file, which meant other environments which included the file defining the bundle wouldn't have access to the framework through its `frameworks` section.
 
