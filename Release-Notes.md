@@ -1,5 +1,16 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.19
+Defaults to the whitespace-preserving yaml parser
+
+This switches the yaml parsers around so that the ruamel (the new, smarter parser) 
+is the default one and you can opt out of this if needed.
+
+The previous tank command flag `--preserve-yaml` has been deprecated
+and replaced by a `--use-legacy-yaml` flag instead that can be added
+if you want to opt out. Similarly, the `TK_PRESERVE_YAML` environment variable
+has been replaced by a `TK_USE_LEGACY_YAML` one.
+
 # v0.17.18
 
 Fixes an issue when a new dependency is already present in an environment.
