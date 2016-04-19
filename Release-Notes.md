@@ -1,6 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.17.20
+Fixes multi-project path cache synchronization issues.
 
 Fixes a bug which would cause unnecessary full syncs of the path path cache in 
 some situations when more than one project was being active at once.
