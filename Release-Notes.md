@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.17.20
+# v0.17.21
 Adds a new exception for missing method in hook
 
 This is a small change that adds a new exception type to core called
