@@ -4,7 +4,7 @@ This page holds the release Notes for the Toolkit Core API.
 Adds a new exception for missing method in hook
 
 This is a small change that adds a new exception type to core called
-TankHookMethodDoesNotExistError. This is raised when execute_hook_method fails
+`TankHookMethodDoesNotExistError`. This is raised when `execute_hook_method` fails
 because the specified method does not exist in the hook.
 
 # v0.17.20
