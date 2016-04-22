@@ -1,5 +1,11 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.22
+Fixes two authentication related bugs:
+
+- The `--script-user` and `--script-key` arguments were ignored in certain circumstances on the `tank` command line.
+- Console based and UI based authentication now perform whitespace cleanup of a user's site and login.
+
 # v0.17.21
 Adds a new exception for missing method in hook
 
