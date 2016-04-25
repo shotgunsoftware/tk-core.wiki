@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.17.23
-Fixes two authentication related bugs:
+# v0.17.24
+Fixes two authentication related bugs and the core command.
 
 - The `--script-user` and `--script-key` arguments were ignored in certain circumstances on the `tank` command line.
 - Console based and UI based authentication now perform whitespace cleanup of a user's site and login.
