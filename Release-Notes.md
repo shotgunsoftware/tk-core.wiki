@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.25
+
+Upgraded Shotgun API to v3.0.30.
+
 # v0.17.24
 Fixes two authentication related bugs and the core command.
 
