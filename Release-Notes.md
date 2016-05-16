@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.17.26
+
+Added core hook allowing to listen for context change events.
+
+*Details:*
+
+The new core hooks, implemented in `hooks/change_context.py`, allows a developer to listen for context change events at the core level. The hook can actually be used to listen to two different event types, `pre_context_change` and `post_context_changed`. In each case, the previous and new context will be passed in. Note that when a context change is invoked with the same context, the hook will still be executed.
+
 # v0.17.25
 
 Upgraded Shotgun API to v3.0.30.
