@@ -3,7 +3,7 @@ This page holds the release Notes for the Toolkit Core API.
 # v0.17.28
 
 - Incorporates v3.0.31 of the Shotgun Python API.
-- Added core hook allowing to listen for context change events. See `hooks/context_change.py` for more information.
+- Added core hook allowing to listen for context change events.
 
 *Details:*
 
