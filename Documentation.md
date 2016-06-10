@@ -4,8 +4,7 @@ browse or search through. As always, if you have any questions, do not hesitate 
 on <a href="mailto:support@shotgunsoftware.com">support@shotgunsoftware.com</a>.
 
 
-- Core API Reference: [[Core-API-Reference]]
-- Platform API Reference: [[Platform-API-Reference]]
+- Core API Reference: http://developer.shotgunsoftware.com/tk-core
 - File System Configuration: [[File-System-Configuration]]
 - Environment Configuration: [[Environment-Configuration]]
 

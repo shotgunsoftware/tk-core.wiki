@@ -2,7 +2,7 @@ This page holds the release Notes for the Toolkit Core API.
 
 # v0.18.0RC1
 We are starting final stages of 0.18 Release QA now. This is a placeholder entry
-for uocoming release notes.
+for upcoming release notes.
 
 # v0.17.28
 
