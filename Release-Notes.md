@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.18.0
+We are starting final stages of 0.18 Release QA now. This is a placeholder entry
+for uocoming release notes.
+
 # v0.17.28
 
 - Incorporates v3.0.31 of the Shotgun Python API.
