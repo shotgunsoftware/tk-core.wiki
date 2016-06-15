@@ -406,8 +406,9 @@ application starts up.
 Most folder types support a deferred flag, which is false by default.
 
 ```yaml
-# only create this folder when maya or nuke launches
-defer_creation: ["tk-maya", "tk-nuke"]
+# only create this folder when tk.create_filesystem_structure is
+# called with tk-maya, tk-nuke or any-custom-string.
+defer_creation: ["tk-maya", "tk-nuke", "any-custom-string]
 
 # create this folder when any application launches, but not when normal folder
 # creation runs
@@ -432,9 +433,16 @@ type: "static"
 
 # only create this folder for maya
 defer_creation: "tk-maya"
-
 ```
 
+```yaml
+# type of content
+type: "static"
+
+# only create this folder when tk.create_filesystem_structure is
+# called with any-custom-string.
+defer_creation: "any-custom-string"
+```
 
 
 ## Static folders
