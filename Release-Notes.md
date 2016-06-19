@@ -1,8 +1,107 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.18.0RC1
-We are starting final stages of 0.18 Release QA now. This is a placeholder entry
-for upcoming release notes.
+# v0.18.0
+Toolkit as a Plugin, improved logging, documentation and APIs 
+
+**This is a major update and we strongly recommend testing prior to studio rollout.**
+
+### What's new in Core v0.18?
+
+Toolkit Core v0.18 contains a number of major changes:
+
+- Developer reference has been migrated to Sphinx: http://developer.shotgunsoftware.com/tk-core
+- A centralized and unified logging system has been added
+- It is now possible to bootstrap without prior setup. This allows for a workflow where toolkit 
+  can be embedded inside other environments, a workflow sometimes referred to as 'Toolkit as a Plugin'.
+- The descriptor framework has been made an official part of the Toolkit API and contains several new types 
+  and and new functionality.
+- Toolkit now includes the concept of a *global bundle cache* where apps, engines and frameworks can be cached
+  and shared across multiple projects and configurations.
+- The API has had several internal reshuffles. Certain submodules have been moved from tank_vendor into 
+  the main sgtk package. Several previously private parts of toolkit have been made public and are
+  part of the API documentation.
+- Configuration is now sparse by default, meaning that only non-default configuration values are required
+  in the environment configuration files.
+
+
+### Backwards Compatibility
+
+Core v0.18 is fully backwards compatible with previous releases of Toolkit. Its documented
+and public facing API is fully backwwards compatible. Please note however that there have been extensive
+internal refactoring and relocation of code in order to reach a more standardized, future proof and
+easily maintainable internal structure. **If you have code that accesses Toolkit internals, make sure to 
+test this code prior to site wide rollout.**
+
+### Descriptors
+
+Toolkit's descriptor API is now part of the public API. You can find reference 
+documentation here: http://developer.shotgunsoftware.com/tk-core/descriptor.html
+
+The following things have been added to the descriptor system:
+
+- API Cores and Configs are now also fully supported descriptor types. This is
+  utilized by the core deploy process which now fully caches cores, configs for
+  reuse. 
+- A string based uri format has been introduced for descriptors. This is fully
+  interchangeable and compatible with the dictionary based location system.
+- A set of fallback paths can be specified, allowing for a complex set of 
+  descriptor caches.
+- A global bundle cache has been added to toolkit where bundles can be shared 
+  between projects and services. Toolkit projects launched via the new bootstrap
+  process utilizes this feature by default. Traditional toolkit projects which
+  have been set up via the project setup process work the same way as previously.
+  Projects can be manually configured to use bundle fallback locations by setting
+  the bundle_cache_fallback_roots in the pipeline_configuration.yml config file.
+- A new git_branch descriptor has been added which makes it possible to set up
+  configurations to track a particular branch in git.
+- A new shotgun descriptor has been added which makes it possible to use a 
+  Shotgun attachment field as a code deploy mechanism.
+
+### Core API Changes
+
+- Reference documentation for the Core API can be found here: http://developer.shotgunsoftware.com/tk-core/core.html
+
+- Reference documentation for the Toolkit Platform can be found here: http://developer.shotgunsoftware.com/tk-core/platform.html
+
+- Several new utility methods have been added and documented here: http://developer.shotgunsoftware.com/tk-core/utils.html#
+
+- The Authentication module have been moved from `tank_vendor.shotgun_authentication` to `sgtk.authentication`.
+  A backwards compatibility layer is in place to support the previous access point.
+  Documentation can be found here: http://developer.shotgunsoftware.com/tk-core/authentication.html
+
+### Toolkit as a Plugin
+
+You can read more about Toolkit as a Plugin 
+here: http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit
+
+### Improved Logging
+
+The new logging system is extensively documented 
+here: http://developer.shotgunsoftware.com/tk-core/utils.html#module-sgtk.log
+
+The new logging system includes:
+ 
+- Improved logging for core and external scripts 
+- Easier access and consumption of logs
+- Automatic backend log files
+- A `TK_DEBUG` environment variable that handles logging on a global level
+- Improved engine logging
+- Per-command session in-app logging
+- New decorators and utilities for easy access to logging
+
+
+### Configuration changes
+
+- Sparse configurations are now the default. This means that toolkit now requires non-default
+  options as part of the environment configuration. 
+
+- global bundle cache
+- sparse configs
+- cache hook v2
+- path structures
+
+
+
 
 # v0.17.28
 
