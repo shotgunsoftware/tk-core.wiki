@@ -82,7 +82,13 @@ parameter.
 
 ## Code Locations
 
-Sgtk currently supports app installation and management using the following descriptor:
+Each app, engine or framework defined in the environment file has got a `location` parameter 
+which defines which version of the app to run and where to download it from. Most of the time 
+this is handled automatically by the `tank updates` and `tank install` commands. However, if you 
+are doing hand editing of configurations, a variety of options are available for you to help
+deploy and structure Toolkit: 
+
+Toolkit currently supports app installation and management using the following location *descriptors*:
 
 - An **app_store** descriptor represents an item in the Toolkit App Store
 - A **shotgun** descriptor represents an item stored in Shotgun
@@ -90,8 +96,7 @@ Sgtk currently supports app installation and management using the following desc
 - A **git_branch** descriptor represents a commit in a git branch
 - A **path** descriptor represents a location on disk
 - A **dev** descriptor represents a developer sandbox
-
-Each of the above has a slightly different definition in the environment file.
+- A **manual** descriptor that is used for custom deployment and rollout
 
 For documentation on how to use the different descriptors, please
 see the [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#descriptor-types).
