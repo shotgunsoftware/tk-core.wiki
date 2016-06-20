@@ -1,7 +1,7 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.18.0
-Toolkit as a Plugin, improved logging, documentation and APIs 
+Toolkit as a Plugin, improved logging, documentation and APIs.
 
 **This is a major update and we strongly recommend testing prior to studio rollout.**
 
@@ -10,15 +10,16 @@ Toolkit as a Plugin, improved logging, documentation and APIs
 Toolkit Core v0.18 contains a number of major changes:
 
 - Developer reference has been migrated to Sphinx: http://developer.shotgunsoftware.com/tk-core
-- A centralized and unified logging system has been added
+- A centralized and unified logging system has been added.
 - It is now possible to bootstrap Toolkit without any prior setup. This allows for a workflow where Toolkit 
-  can be embedded inside other environments, sometimes referred to as 'Toolkit as a Plugin'.
+  can be embedded inside other environments, sometimes referred to 
+  as ['Toolkit as a Plugin'](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit).
 - The descriptor framework has been made an official part of the Toolkit API and contains several new types 
   and and new functionality.
 - Toolkit now includes the concept of a *global bundle cache* where apps, engines and frameworks can be cached
   and shared across multiple projects and configurations.
-- The API has had several internal reshuffles. Certain submodules have been moved from tank_vendor into 
-  the main sgtk package. Several previously private parts of toolkit have been made public and are
+- The API has had several internal reshuffles. Certain submodules have been moved from `tank_vendor` into 
+  the main `sgtk` package. Several previously private areas of Toolkit have been made public and are
   part of the API documentation.
 - Configuration is now sparse by default, meaning that only non-default configuration values are required
   in the environment configuration files.
@@ -74,7 +75,7 @@ The following things have been added to the descriptor system:
 - The Shotgun API has been upgraded to use v3.0.31.
 
 - You can read more about Toolkit as a Plugin 
-here: http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit
+[here](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). 
 
 ### Improved Logging
 
