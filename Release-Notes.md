@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.18.0RC2
+# v0.18.0RC3
 Toolkit as a Plugin, improved logging, documentation and APIs.
 
 **This is a major update and we strongly recommend testing prior to studio rollout.**
