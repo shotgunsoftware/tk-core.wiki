@@ -11,8 +11,8 @@ Toolkit Core v0.18 contains a number of major changes:
 
 - Developer reference has been migrated to Sphinx: http://developer.shotgunsoftware.com/tk-core
 - A centralized and unified logging system has been added
-- It is now possible to bootstrap without prior setup. This allows for a workflow where toolkit 
-  can be embedded inside other environments, a workflow sometimes referred to as 'Toolkit as a Plugin'.
+- It is now possible to bootstrap Toolkit without any prior setup. This allows for a workflow where Toolkit 
+  can be embedded inside other environments, sometimes referred to as 'Toolkit as a Plugin'.
 - The descriptor framework has been made an official part of the Toolkit API and contains several new types 
   and and new functionality.
 - Toolkit now includes the concept of a *global bundle cache* where apps, engines and frameworks can be cached
@@ -27,10 +27,10 @@ Toolkit Core v0.18 contains a number of major changes:
 ### Backwards Compatibility
 
 Core v0.18 is fully backwards compatible with previous releases of Toolkit. Its documented
-and public facing API is fully backwwards compatible. Please note however that there have been extensive
+and public facing API is fully backwards compatible. However, please note that there have been extensive
 internal refactoring and relocation of code in order to reach a more standardized, future proof and
 easily maintainable internal structure. **If you have code that accesses Toolkit internals, make sure to 
-test this code prior to site wide rollout.**
+test this prior to site wide rollout.**
 
 ### Descriptors
 
@@ -39,23 +39,25 @@ documentation here: http://developer.shotgunsoftware.com/tk-core/descriptor.html
 
 The following things have been added to the descriptor system:
 
-- API Cores and Configs are now also fully supported descriptor types. This is
-  utilized by the core deploy process which now fully caches cores, configs for
-  reuse. 
+- The Toolkit core and Toolkit Configs are now also fully supported descriptor types. This is
+  utilized by the core deploy process which now fully caches cores and configs for
+  reuse.
 - A string based uri format has been introduced for descriptors. This is fully
   interchangeable and compatible with the dictionary based location system.
 - A set of fallback paths can be specified, allowing for a complex set of 
   descriptor caches.
 - A global bundle cache has been added to toolkit where bundles can be shared 
   between projects and services. Toolkit projects launched via the new bootstrap
-  process utilizes this feature by default. Traditional toolkit projects which
+  process utilizes this feature by default. Traditional Toolkit projects which
   have been set up via the project setup process work the same way as previously.
   Projects can be manually configured to use bundle fallback locations by setting
-  the bundle_cache_fallback_roots in the pipeline_configuration.yml config file.
-- A new git_branch descriptor has been added which makes it possible to set up
+  the `bundle_cache_fallback_roots` in the `pipeline_configuration.yml` config file.
+- A new `git_branch` descriptor has been added which makes it possible to set up
   configurations to track a particular branch in git.
-- A new shotgun descriptor has been added which makes it possible to use a 
+- A new `shotgun` descriptor has been added which makes it possible to use a 
   Shotgun attachment field as a code deploy mechanism.
+- A `path` descriptor has been added. This is identical to a `dev` descriptor, with
+  the exception that it is not intended for development purposes.
 
 ### Core API Changes
 
@@ -63,15 +65,15 @@ The following things have been added to the descriptor system:
 
 - Reference documentation for the Toolkit Platform can be found here: http://developer.shotgunsoftware.com/tk-core/platform.html
 
-- Several new utility methods have been added and documented here: http://developer.shotgunsoftware.com/tk-core/utils.html#
+- Several new utility methods have been added and documented here: http://developer.shotgunsoftware.com/tk-core/utils.html
 
 - The Authentication module have been moved from `tank_vendor.shotgun_authentication` to `sgtk.authentication`.
   A backwards compatibility layer is in place to support the previous access point.
   Documentation can be found here: http://developer.shotgunsoftware.com/tk-core/authentication.html
 
-### Toolkit as a Plugin
+- The Shotgun API has been upgraded to use v3.0.31.
 
-You can read more about Toolkit as a Plugin 
+- You can read more about Toolkit as a Plugin 
 here: http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit
 
 ### Improved Logging
@@ -92,15 +94,29 @@ The new logging system includes:
 
 ### Configuration changes
 
-- Sparse configurations are now the default. This means that toolkit now requires non-default
-  options as part of the environment configuration. 
+- Sparse configurations are now the default. When apps, engines or frameworks
+  are installed or updated, only config options with non-default values will be
+  stored in the environment files. A new `tank dump_config` command has been added
+  to handle conversion between sparse and full configs.
 
-- global bundle cache
-- sparse configs
-- cache hook v2
-- path structures
+- Apps, engines, frameworks, configs and cores can now be stored in built-in location 
+  called the *global bundle cache*. This allows for effective sharing of executable 
+  Toolkit payload between projects and configurations. 
+  
+- The `cache_location` core hook has been extended to better handle Toolkit Plugins.
+  If you have customized this hook, we strongly recommend tweaking it for 0.18.
 
+- Storage locations for cache files, settings and log files have changed in order to 
+  create shorter paths and a better structure. 
+  A [public API](http://developer.shotgunsoftware.com/tk-core/utils.html#localfilestoragemanager) 
+  is available to access this is now available. 
 
+- A new hook keyword `{engine}` has been introduced, allowing apps to access hooks inside 
+  the currenrtly running engine.
+
+- An app store connection setting has been added, ensuring that connection attempts to the app store
+  do not exceed five seconds.
+  
 
 
 # v0.17.28
