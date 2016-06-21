@@ -23,6 +23,8 @@ Toolkit Core v0.18 contains a number of major changes:
   part of the API documentation.
 - Configuration is now sparse by default, meaning that only non-default configuration values are required
   in the environment configuration files.
+- Improved handling of desktop auto-update and when an app store connection cannot be established. 
+  Previously, this could cause extensive hangs in certain IT setups. Now it is capped with a five second timeout.
 
 
 ### Backwards Compatibility
@@ -113,10 +115,9 @@ The new logging system includes:
   is available to access this is now available. 
 
 - A new hook keyword `{engine}` has been introduced, allowing apps to access hooks inside 
-  the currenrtly running engine.
+  the currently running engine.
 
-- An app store connection setting has been added, ensuring that connection attempts to the app store
-  do not exceed five seconds.
+
   
 
 
