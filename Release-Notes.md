@@ -9,47 +9,102 @@ Toolkit as a Plugin, improved logging, documentation and APIs.
 
 Toolkit Core v0.18 contains a number of major changes:
 
-- Developer reference has been migrated to Sphinx: http://developer.shotgunsoftware.com/tk-core
-- A centralized and unified logging system has been added.
-- It is now possible to bootstrap Toolkit without any prior setup. This allows for a workflow where Toolkit 
-  can be embedded inside other environments, sometimes referred to 
-  as ['Toolkit as a Plugin'](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit).
-- The descriptor framework has been made an official part of the Toolkit API and contains several new types 
-  and and new functionality.
-- Toolkit now includes the concept of a *global bundle cache* where apps, engines and frameworks can be cached
-  and shared across multiple projects and configurations.
-- The API has had several internal reshuffles. Certain submodules have been moved from `tank_vendor` into 
-  the main `sgtk` package. Several previously private areas of Toolkit have been made public and are
-  part of the API documentation.
-- Configuration is now sparse by default, meaning that only non-default configuration values are required
-  in the environment configuration files.
-- Improved handling of desktop auto-update and when an app store connection cannot be established. 
+- We have a brand new and improved set of developer reference docs: http://developer.shotgunsoftware.com/tk-core
+
+- Toolkit logging has been extended and improved. This makes debugging toolkit application much easier.
+  For a summary of what has changed, see below. Alternatively, 
+  check out the [reference documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#module-sgtk.log) 
+  for details.
+
+- Sparse environment configurations are now supported. A sparse environment configuration only contains
+  the settings values that are non-default, thereby drastically cutting down on the size of configuration files.
+  Sparse configurations are default from 0.18, so if you run `tank install_app` or `tank updates`, toolkit will
+  no longer bake default settings values into the config. You can overview and convert your existing configurations
+  using the new `tank dump_config` command.
+  
+- The `cache_location` core hook has been updated to better handle Toolkit Plugins.
+  If you have customized this hook, we strongly recommend tweaking it for 0.18.
+
+- Storage locations for cache files, settings and log files have changed in order to 
+  create shorter paths and a better structure. As of Toolkit 0.18, cache and settings files 
+  will start to be stored in a new area on disk. Backwards compatibility logic is provided in 
+  most cases via the `cache_location` core hook, meaning that Toolkit will first check the 
+  previous cache location and if this is detected, it will be used for backwards compatibility.
+  Toolkit cache, logging and data locations have been formalized and can be accessed via a new
+  [public API](http://developer.shotgunsoftware.com/tk-core/utils.html#localfilestoragemanager). 
+
+- A new hook keyword `{engine}` has been introduced, allowing apps to access hooks inside 
+  the currently running engine. This means that apps can configured to use hooks that are 
+  distributed with an engine. This makes it possible to upgrade for example the Maya engine
+  to be distributed with hooks for referencing and importing content and then all apps that 
+  rely on such fuctionality (for example the Toolkit Loader and the Toolkit Panel) can reference
+  the hook that comes with the engine rather than having to distribute their own.
+  
+- Configurations can now explicitly specify which core they require by adding a 
+  `core/core_api.yml` file containing a `location` key.
+  
+- Improved handling of desktop auto-update and when a connection to the toolkit app store could not be be established. 
   Previously, this could cause extensive hangs in certain IT setups. Now it is capped with a five second timeout.
+
+- Improved handling of cases when the shotgun host and proxy information is unicode
+
+- Added default shotgun menu shortcut to the folder where log files are being stored 
+
+- It is now possible to bootstrap Toolkit without any prior setup. This allows for a workflow where Toolkit 
+  can be embedded inside other environments, sometimes referred to as **Toolkit as a Plugin**. There is no need to 
+  set up a pipeline configuraton in Shotgun with this workflow and it makes it straight forward to package
+  up and deploy tools and functionality on top of the Toolkit platform without requiring the user configure 
+  anything. You could for example use this to ship a Toolkit based tool that runs directly from a Maya plugin. 
+  For more information, see 
+  the [reference documentation](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit).
+
+- The Core API has been extended with several new additions:
+ 
+  - Previously an internal mechanism, the [Descriptor API](http://developer.shotgunsoftware.com/tk-core/descriptor.html)
+    makes it easy to handle remote file location and locally cache items out of cloud based systems. 
+    
+  - The [authentication API](http://developer.shotgunsoftware.com/tk-core/authentication.html) have been moved 
+    from `tank_vendor.shotgun_authentication` to `sgtk.authentication`.
+    A backwards compatibility layer is in place to support the previous access point.
+  
+  - Several new utility methods have been added to help manage 
+    [cache files and I/O](http://developer.shotgunsoftware.com/tk-core/utils.html).
+  
+  - The Shotgun API has been upgraded to use v3.0.31.
 
 
 ### Backwards Compatibility
 
 Core v0.18 is fully backwards compatible with previous releases of Toolkit. Its documented
-and public facing API is fully backwards compatible. However, please note that there have been extensive
+and public facing API is fully backwards compatible. 
+
+Please note however that there have been extensive
 internal refactoring and relocation of code in order to reach a more standardized, future proof and
 easily maintainable internal structure. **If you have code that accesses Toolkit internals, make sure to 
 test this prior to site wide rollout.**
 
-### Descriptors
+### Descriptors - A new API for handling remote locations
 
-Toolkit's descriptor API is now part of the public API. You can find reference 
-documentation here: http://developer.shotgunsoftware.com/tk-core/descriptor.html
+Toolkit's [descriptor API](http://developer.shotgunsoftware.com/tk-core/descriptor.html) is now part 
+of the public API. The descriptor API is used to cache and retrieve remote payloads from 
+Shotgun, the file system, the Toolkit app store, git etc. The descriptor system is already used 
+extensively by toolkit internally. As of Core v0.18 it is available for general use. 
 
-The following things have been added to the descriptor system:
+The following things are notable extensions to the descriptor system:
 
-- The Toolkit core and Toolkit Configs are now also fully supported descriptor types. This is
-  utilized by the core deploy process which now fully caches cores and configs for
-  reuse.
-- A string based uri format has been introduced for descriptors. This is fully
-  interchangeable and compatible with the dictionary based location system.
+- A string based uri format has been introduced for descriptors. Previously, 
+  descriptors were always expressed as dictionaries such as the `location` in 
+  the environment configuration. Now, a fully compatible string based format
+  has been introduced. The two forms are interchangeable.
+- The Toolkit Core and Toolkit Configs are now also fully supported descriptor types.
+  Previously, only apps, engines, configurations and frameworks could be expressed 
+  as descriptors. This is utilized by the core deploy process which now fully caches 
+  cores and configs for reuse. It also makes it possible to specify which core 
+  should be used in a particular configuration via the new `core/core_api.yml` 
+  config file.
 - A set of fallback paths can be specified, allowing for a complex set of 
   descriptor caches.
-- A global bundle cache has been added to toolkit where bundles can be shared 
+- A 'global bundle cache' has been added to toolkit where bundles can be shared 
   between projects and services. Toolkit projects launched via the new bootstrap
   process utilizes this feature by default. Traditional Toolkit projects which
   have been set up via the project setup process work the same way as previously.
@@ -62,62 +117,27 @@ The following things have been added to the descriptor system:
 - A `path` descriptor has been added. This is identical to a `dev` descriptor, with
   the exception that it is not intended for development purposes.
 
-### Core API Changes
-
-- Reference documentation for the Core API can be found here: http://developer.shotgunsoftware.com/tk-core/core.html
-
-- Reference documentation for the Toolkit Platform can be found here: http://developer.shotgunsoftware.com/tk-core/platform.html
-
-- Several new utility methods have been added and documented here: http://developer.shotgunsoftware.com/tk-core/utils.html
-
-- The Authentication module have been moved from `tank_vendor.shotgun_authentication` to `sgtk.authentication`.
-  A backwards compatibility layer is in place to support the previous access point.
-  Documentation can be found here: http://developer.shotgunsoftware.com/tk-core/authentication.html
-
-- The Shotgun API has been upgraded to use v3.0.31.
-
-- You can read more about Toolkit as a Plugin 
-[here](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). 
 
 ### Improved Logging
 
 The new logging system is extensively documented 
-here: http://developer.shotgunsoftware.com/tk-core/utils.html#module-sgtk.log
+in the [API reference documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#module-sgtk.log).
 
-The new logging system includes:
+In a nutshell, the new logging system includes:
  
-- Improved logging for core and external scripts 
-- Easier access and consumption of logs
-- Automatic backend log files
-- A `TK_DEBUG` environment variable that handles logging on a global level
-- Improved engine logging
-- Per-command session in-app logging
-- New decorators and utilities for easy access to logging
-
-
-### Configuration changes
-
-- Sparse configurations are now the default. When apps, engines or frameworks
-  are installed or updated, only config options with non-default values will be
-  stored in the environment files. A new `tank dump_config` command has been added
-  to handle conversion between sparse and full configs.
-
-- Apps, engines, frameworks, configs and cores can now be stored in built-in location 
-  called the *global bundle cache*. This allows for effective sharing of executable 
-  Toolkit payload between projects and configurations. 
-  
-- The `cache_location` core hook has been extended to better handle Toolkit Plugins.
-  If you have customized this hook, we strongly recommend tweaking it for 0.18.
-
-- Storage locations for cache files, settings and log files have changed in order to 
-  create shorter paths and a better structure. 
-  A [public API](http://developer.shotgunsoftware.com/tk-core/utils.html#localfilestoragemanager) 
-  is available to access this is now available. 
-
-- A new hook keyword `{engine}` has been introduced, allowing apps to access hooks inside 
-  the currently running engine.
-
-
+- Improved logging for core and external scripts. You can now very easily include a standard 
+  toolkit logger at the top of your file by simply including `logger = sgtk.LogManager.get_logger(__name__)`.
+- You can now log inside your app/engine/framework python code by simply including 
+  `logger = sgtk.platform.get_logger(__name__)` at the top of the file.
+- All of toolkit now uses this generic logging and all logs end up in a single log hierarchy with an
+  `sgtk` parent logging node.
+- A new `sgtk.LogManager` class makes it easy to add your own handlers for displaying log information.
+- Automatic backend log files are written out by Toolkit into a default log location. This makes it 
+  easier to troubleshoot issues.
+- A `TK_DEBUG` environment variable has been introduced. If this is detected, Toolkit will switch 
+  to debug logging across the board. A `global_debug` flag is also available to control this behaviour.
+- Logging in engines have been improved and refactored, allowing for future refactors of each engine.
+- Several new decorators and utilities have been added for easy access to logging.
   
 
 
