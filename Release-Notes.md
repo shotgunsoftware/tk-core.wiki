@@ -48,11 +48,13 @@ Toolkit Core v0.18 contains a number of major changes:
 
 - Improved handling of cases when the shotgun host and proxy information is unicode
 
-- Added default shotgun menu shortcut to the folder where log files are being stored 
+- Added a new menu item that will appear on the context menu in all engines, allowing a user to quickly open up 
+  the folder that now contains all the auto-generated Toolkit log files. This makes it easy to locate these 
+  log files in order to for example pass them on to our support team  for further investigation.
 
 - It is now possible to bootstrap Toolkit without any prior setup. This allows for a workflow where Toolkit 
   can be embedded inside other environments, sometimes referred to as **Toolkit as a Plugin**. There is no need to 
-  set up a pipeline configuraton in Shotgun with this workflow and it makes it straight forward to package
+  set up a pipeline configuration in Shotgun with this workflow and it makes it straightforward to package
   up and deploy tools and functionality on top of the Toolkit platform without requiring the user configure 
   anything. You could for example use this to ship a Toolkit based tool that runs directly from a Maya plugin. 
   For more information, see 
