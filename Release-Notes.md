@@ -9,14 +9,14 @@ Toolkit as a Plugin, improved logging, documentation and APIs.
 
 Toolkit Core v0.18 contains a number of major changes:
 
-- We have a brand new and improved set of developer reference docs: http://developer.shotgunsoftware.com/tk-core
+- We have a brand new and improved set of **developer reference** docs: http://developer.shotgunsoftware.com/tk-core
 
-- Toolkit logging has been extended and improved. This makes debugging toolkit application much easier.
+- **Toolkit logging** has been extended and improved. This makes debugging toolkit application much easier.
   For a summary of what has changed, see below. Alternatively, 
   check out the [reference documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#module-sgtk.log) 
   for details.
 
-- Sparse environment configurations are now supported. A sparse environment configuration only contains
+- **Sparse environment configurations** are now supported. A sparse environment configuration only contains
   the settings values that are non-default, thereby drastically cutting down on the size of configuration files.
   Sparse configurations are default from 0.18, so if you run `tank install_app` or `tank updates`, toolkit will
   no longer bake default settings values into the config. You can overview and convert your existing configurations
@@ -25,7 +25,7 @@ Toolkit Core v0.18 contains a number of major changes:
 - The `cache_location` core hook has been updated to better handle Toolkit Plugins.
   If you have customized this hook, we strongly recommend tweaking it for 0.18.
 
-- Storage locations for cache files, settings and log files have changed in order to 
+- Local directories storing cache files, settings and log files have changed in order to 
   create shorter paths and a better structure. As of Toolkit 0.18, cache and settings files 
   will start to be stored in a new area on disk. Backwards compatibility logic is provided in 
   most cases via the `cache_location` core hook, meaning that Toolkit will first check the 
