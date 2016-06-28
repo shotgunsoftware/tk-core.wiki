@@ -1,5 +1,9 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.18.1
+
+Fixes an issue when an unexpected error occurs when connecting to the Toolkit App Store.
+
 # v0.18.0
 Toolkit as a Plugin, improved logging, documentation and APIs.
 
