@@ -9,7 +9,7 @@ Toolkit as a Plugin, improved logging, documentation and APIs.
 
 Toolkit Core v0.18 contains a number of major changes:
 
-- We have a brand new and improved set of **developer reference** docs: http://developer.shotgunsoftware.com/tk-core
+- We have a brand new and improved set of **developer reference** docs: [http://developer.shotgunsoftware.com/tk-core](http://developer.shotgunsoftware.com/tk-core)
 
 - **Toolkit logging** has been extended and improved. This makes debugging toolkit application much easier.
   For a summary of what has changed, see below. Alternatively, 
