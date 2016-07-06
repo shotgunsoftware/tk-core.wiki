@@ -1,7 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
 # v0.18.2
-
 Compatibility fixes and tweaks.
 
 Details:
@@ -11,7 +10,6 @@ Details:
 - Improved API documentation for [register_command](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine.register_command)
 
 # v0.18.1
-
 Fixes an issue when an unexpected error occurs when connecting to the Toolkit App Store.
 
 # v0.18.0
