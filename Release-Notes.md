@@ -4,6 +4,7 @@ This page holds the release Notes for the Toolkit Core API.
 Compatibility fixes and tweaks.
 
 Details:
+
 - Added back a constant for backwards compatibility - this was causing the Desktop project setup wizard to fail when a project's config was selected from an existing project.
 - Dev descriptors now supports paths with `~` (e.g. home directory) folders.
 - Added stylesheet constant `SG_LINK_COLOR` for hyperlinks.
