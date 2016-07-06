@@ -1,5 +1,13 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.18.2
+
+Compatibility fixes and tweaks.
+- Added back a constant for backwards compatibility - this was causing the Desktop project setup wizard to fail when a project's config was selected from an existing project.
+- Dev descriptors now supports paths with `~` (e.g. home directory) folders.
+- Added stylesheet constant `SG_LINK_COLOR` for hyperlinks.
+- Improved API documentation for [register_command](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine.register_command)
+
 # v0.18.1
 
 Fixes an issue when an unexpected error occurs when connecting to the Toolkit App Store.
