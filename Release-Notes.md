@@ -1,5 +1,28 @@
 This page holds the release Notes for the Toolkit Core API.
 
+# v0.18.3
+Misc tweaks and fixes.
+
+Details:
+
+- The config_path settings type is now less strict and doesn't raise an exception
+  when a target is missing. In practice, this means that for example missing multi
+  publish icons will not stop the publish app from loading, but instead fall back
+  on using a default icon graphic.
+- Improved storing of user settings. Users exclusively using the `tank` command and
+  not the Shotgun Desktop previously had to log in each time.
+- Add access method to retrieve the cache location for a project other than the current.
+- Toolkit initialization speedups, particularly for TaaP scenarios.
+- Added additional timing and debug around shotgun calls.
+- When publishing, register publish now uses an explicit storage syntax.
+  On Shotgun versions where supported (6.3 and later), the register publish 
+  call now explicitly sets the storage it wants to associate with a published file. 
+  If not supported or if the storage is not found in Shotgun, it gracefully falls back 
+  on the previous implementation, e.g. passing the entire path to Shotgun and relying on 
+  Shotgun to compute which storage to associate with server side. Also added debug logging 
+  around the publish process. This eliminates the previous ambiguity that could occur for 
+  example when storage roots would overlap each other or form a parent/child structure.
+
 # v0.18.2
 Compatibility fixes and tweaks.
 
