@@ -5,7 +5,7 @@ Misc tweaks and fixes.
 
 Details:
 
-- The config_path settings type is now less strict and doesn't raise an exception
+- The `config_path` settings type is now less strict and doesn't raise an exception
   when a target is missing. In practice, this means that for example missing multi
   publish icons will not stop the publish app from loading, but instead fall back
   on using a default icon graphic.
