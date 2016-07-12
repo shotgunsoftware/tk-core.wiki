@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.4
+# v0.18.5
 Misc tweaks and fixes.
 
 Details:
@@ -21,6 +21,8 @@ Details:
 - Add access method to retrieve the cache location for a project other than the current.
 - Toolkit initialization speedups, particularly for TaaP scenarios.
 - Added additional timing and debug around shotgun calls.
+- Fixed regression causing apps with manifests containing `requires_shotgun_fields` sections 
+  containing fields not starting with `sg_` to fail.
 
 
 # v0.18.2
