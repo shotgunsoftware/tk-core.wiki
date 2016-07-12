@@ -3,7 +3,7 @@ This page holds the release Notes for the Toolkit Core API.
 <small>
 Note: Version numbers not appearing in this list have not been publically released - 
 usually due to issues discovered in our Release QA process. While such versions will never
-be available through the Toolkit App Store, they still exists as tag in Github. We recommend
+be available through the Toolkit App Store, they may still exist as tags within Github. We recommend
 avoiding such releases in production as they may not be completely stable.
 </small>
 
