@@ -1,6 +1,6 @@
 This page holds the release Notes for the Toolkit Core API.
 
-# v0.18.3
+# v0.18.4
 Misc tweaks and fixes.
 
 Details:
@@ -14,14 +14,7 @@ Details:
 - Add access method to retrieve the cache location for a project other than the current.
 - Toolkit initialization speedups, particularly for TaaP scenarios.
 - Added additional timing and debug around shotgun calls.
-- When publishing, register publish now uses an explicit storage syntax.
-  On Shotgun versions where supported (6.3 and later), the register publish 
-  call now explicitly sets the storage it wants to associate with a published file. 
-  If not supported or if the storage is not found in Shotgun, it gracefully falls back 
-  on the previous implementation, e.g. passing the entire path to Shotgun and relying on 
-  Shotgun to compute which storage to associate with server side. Also added debug logging 
-  around the publish process. This eliminates the previous ambiguity that could occur for 
-  example when storage roots would overlap each other or form a parent/child structure.
+
 
 # v0.18.2
 Compatibility fixes and tweaks.
