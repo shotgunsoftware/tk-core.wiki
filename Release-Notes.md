@@ -63,20 +63,12 @@ Toolkit Core v0.18 contains a number of major changes:
 - The `cache_location` core hook has been updated to better handle Toolkit Plugins.
   If you have customized this hook, we strongly recommend tweaking it for 0.18.
 
-- Local directories storing cache files, downloaded apps, settings and log files have changed in 
-  order to create shorter paths and a better structure - primarily to max Toolkit less likely
-  to run into issues with [MAX_PATH](https://msdn.microsoft.com/en-us/library/aa365247(VS.85).aspx#maxpath) 
-  on Windows. As of Toolkit 0.18, 
-  cache and settings files will start to be stored in a new area on disk. Backwards 
-  compatibility logic is provided in most cases via the `cache_location` core hook, 
-  meaning that Toolkit will first check the previous cache location and if this is 
-  detected, it will be used for backwards compatibility. Toolkit cache, logging and 
-  data locations have been formalized and can be accessed via a new public 
-  [API](http://developer.shotgunsoftware.com/tk-core/utils.html#localfilestoragemanager).
-
-- Local directories storing cache files, settings and log files have changed in order to 
-  create shorter paths and a better structure. As of Toolkit 0.18, cache and settings files 
-  will start to be stored in a new area on disk. Backwards compatibility logic is provided in 
+- The local directory structure storing cache files, downloaded apps, settings and log files 
+  has changed in order to have shorter paths and a less redundant structure, primarily to make 
+  Toolkit less likely to run into issues with 
+  [MAX_PATH](https://msdn.microsoft.com/en-us/library/aa365247(VS.85).aspx#maxpath) on Windows.
+  As of Toolkit 0.18, cache and settings files 
+  will start to be stored in a new layout on disk. Backwards compatibility logic is provided in 
   most cases via the `cache_location` core hook, meaning that Toolkit will first check the 
   previous cache location and if this is detected, it will be used for backwards compatibility.
   Toolkit cache, logging and data locations have been formalized and can be accessed via a new
