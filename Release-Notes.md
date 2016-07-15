@@ -86,7 +86,7 @@ Toolkit Core v0.18 contains a number of major changes:
 - The `cache_location` core hook has been updated to better handle Toolkit Plugins.
   If you have customized this hook, we strongly recommend tweaking it for 0.18.
 
-- The local directory structure storing cache files, downloaded apps, settings and log files 
+- The local directory structure storing cache files, settings and log files 
   has changed in order to have shorter paths and a less redundant structure, primarily to make 
   Toolkit less likely to run into issues with 
   [MAX_PATH](https://msdn.microsoft.com/en-us/library/aa365247(VS.85).aspx#maxpath) on Windows.
@@ -96,6 +96,12 @@ Toolkit Core v0.18 contains a number of major changes:
   previous cache location and if this is detected, it will be used for backwards compatibility.
   Toolkit cache, logging and data locations have been formalized and can be accessed via a new
   [public API](http://developer.shotgunsoftware.com/tk-core/utils.html#localfilestoragemanager). 
+
+- Similarly, the `install` location on disk which caches apps, engines and frameworks has a slightly
+  different structure in the interest of shortening paths. Toolkit descriptors now support a search
+  path, allowing it to look for a cached app in multiple locations on disk, and the legacy `install`
+  locations are automatically added to this search path, meaning that Toolkit will be able to locate
+  all old app caches. As toolkit upgrades or installs new apps, these will end up in the new structure.
 
 - A new hook keyword `{engine}` has been introduced, allowing apps to access hooks inside 
   the currently running engine. This means that apps can configured to use hooks that are 
