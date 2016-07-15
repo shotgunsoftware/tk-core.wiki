@@ -7,26 +7,25 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.6
+# v0.18.7
 Fixed localize bug causing project setup to fail when basing a new project on an existing config.
 
 Details:
 
-Fixed a bug which was causing certain items to be missing from a new project's app cache when it the project was created from another project's config. This issue was caused by the fact that toolkit maintains a global in-memory cache of descriptors. The assumption is that if a descriptor points at Core 1.2.3, this descriptor can be used by any process that wants to pick up v1.2.3.
+- Fixed a bug which was causing certain items to be missing from a new project's app cache when it the 
+  project was created from another project's config. This issue was caused by the fact that toolkit 
+  maintains a global in-memory cache of descriptors, which wasn't working well with some of the 
+  localize logic. A new `descriptor.clone_cache()` method has been added, making it easy to build 
+  and maintain bundle cache collections and the localize command has been updated to use 
+  this interface. 
 
-Special logic was used inside the localize method to determine if an item should be copied or not, making assumptions about how descriptors were implemented under the hood. These assumptions not only conflict with this global cache, but generally going forward with the whole concept of the global bundle cache (so a good thing that we found this issue).
+- Tweaked the logic for how the `skip_list` parameter is handled within `utils.filesystem.copy_folder()`.
 
-In 0.18.6, the entire install folder is now copied across at localization time - we cannot make any clever assumptions around descriptors and install locations anymore since descriptors now can be stored in many different places. This means that the implementation is going back to something that is similar to its original design.
 
-Notable points:
+- Modified the default permissions for the copy file I/O method. This was introduced 
+  in 0.18 and they were wrong.
 
-- Everything in the install folder is now copied across, including versions that are not used by the config. This is not necessarily a bad thing, but in some cases can increase the I/O burden.
-
-- Modified the default permissions for the copy file I/O method. This was introduced in 0.18 and they were wrong.
-
-- This change may affect larger setups which rely on complex localization workflows. Such clients are unlikely to be affected negatively by this change but should check carefully.
-
-- Improved use of internal I/O methods
+- Improved use of internal I/O methods.
 
 - Added logging around descriptors.
 
