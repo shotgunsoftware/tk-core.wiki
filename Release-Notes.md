@@ -7,8 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.8
+# v0.18.9
+Fixes download statistics for the core on the app store.
 
+# v0.18.8
 PySide 1 emulation layer for PySide 2 environments.
 
 *Details:*
