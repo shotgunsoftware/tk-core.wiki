@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.10
+
+Adds engine events.
+
+*Details:*
+
+Engine events are emitted by an engine when something occurs in the host DCC application that child sgtk apps need to be notified of. As of this initial implementation, the FileOpenEvent is available. When an event is emitted by an engine, each of its child apps will have their event_engine method called, regardless of the event type, and then the event-type-specific method will also be called (ie: event_file_open). This closely mirrors the Qt framework's event system.
+
 # v0.18.9
 Fixes download statistics for the core on the app store.
 
