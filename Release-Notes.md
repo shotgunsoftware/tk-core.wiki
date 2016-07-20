@@ -8,7 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.11
-
 Improved retry for failed downloads. Bug fixes around git based project setup
 
 *Details:*
@@ -32,7 +31,6 @@ Improved retry for failed downloads. Bug fixes around git based project setup
 
 
 # v0.18.10
-
 Adds engine events.
 
 *Details:*
