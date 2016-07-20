@@ -7,13 +7,37 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.11
+
+Improved retry for failed downloads. Bug fixes around git based project setup
+
+*Details:*
+
+- Fixed an older bug causing the `tank` command to fail in Python 2.5
+- Improvements to documentation and error messages
+- Fixed a regression in 0.18 related to when projects are being set up from a git repo.
+  Previously, the content would always be pulled from the git repo's master branch. In 
+  v0.18, the behavious accidentally changed to be pulling from the tag with the highest
+  version number. This patch release reverts the behaviour back to always fetching from 
+  master.
+- Fixes an issue where warnings would sometimes be reported when downloading new apps.
+  These warnings were false positives and not indicating any problematic state.
+- Adds smarter retries when a bad attachment is downloaded or when app store or shotgun attachment 
+  downloads fail for whatever reason. This helps with the particularly annoying issue where 
+  Shotgun Desktop says "file is not a zip file" during project setup. Also helps with intermittent 
+  connections. Toolkit will now retry 4 times (which likely will resolve the issue) and if that 
+  still fails, it will emit a human friendly error message along the lines of 
+  "Failed to download Toolkit App Store Config tk-config-default v0.15.11. 
+   Error: Failed to download attachment after 5 retries. See error log for details.".
+
+
 # v0.18.10
 
 Adds engine events.
 
 *Details:*
 
-Engine events are emitted by an engine when something occurs in the host DCC application that child sgtk apps need to be notified of. As of this initial implementation, the FileOpenEvent is available. When an event is emitted by an engine, each of its child apps will have their event_engine method called, regardless of the event type, and then the event-type-specific method will also be called (ie: event_file_open). This closely mirrors the Qt framework's event system.
+Engine events are emitted by an engine when something occurs in the host DCC application that child sgtk apps need to be notified of. As of this initial implementation, the `FileOpenEvent` is available. When an event is emitted by an engine, each of its child apps will have their `event_engine()` method called, regardless of the event type, and then the event-type-specific method will also be called (ie: `event_file_open()`). This closely mirrors the Qt framework's event system.
 
 # v0.18.9
 Fixes download statistics for the core on the app store.
