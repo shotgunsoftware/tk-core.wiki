@@ -7,6 +7,27 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.13
+Fleshed out dump_config command usage, context serialization fix and tweaked LogManager API.
+
+*Details:*
+
+### `dump_config` command
+
+This change is limited to the `dump_config` command and fleshes out the usage and information displayed when invalid/insufficient parameters are passed. Also includes a little more output to indicate when the process completes.
+
+The `--no-debug-comments` option has been changed to `--no_debug_comments` to be consistent with other commands.
+
+### Context serialization
+
+Methods `sgtk.context.serialize` and `sgtk.context.deserialize` have been deprecated. Application code should now invoke the new `serialize` method on `sgtk.Context` objects and the class method `sgtk.Context.deserialize` to deserialize a context.
+
+The `sgk.Context.serialize` method also has an optional parameter that allows to serialize a context without the user credentials. This is handy when your application needs to restore a context without restoring the user credentials, for example on a render farm.
+
+### LogManager API
+
+The `sgtk.LogManager` methods `initialize_base_file_handler` and `uninitialize_base_file_handler` now return a file path instead of a logger name. Also, `initialize_base_file_handler_from_path` has been introduced to that a log file can be stored anywhere on disk.
+
 # v0.18.12
 Improved retry for failed downloads. Bug fixes around git based project setup
 
