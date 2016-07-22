@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.14
+Fixes an issue with the authentication module when no current host is set.
+
 # v0.18.13
 Fleshed out dump_config command usage, context serialization fix and tweaked LogManager API.
 
