@@ -11,7 +11,8 @@ avoiding such releases in production as they may not be completely stable.
 Adds a global configuration file to specify proxy settings.
 
 *Details:*
-This global configuration file will provide default values for the Shotgun proxy and app store proxy then authentication module can't find any proxy settings in `shotgun.yml`. Visit the [Toolkit reference documentation](file:///var/folders/jt/x0fhgjqx41jg9fj6y9rbqzkw0000gn/T/sgtk_app_store_sphinx_build_f9110c04d0764ed59d38da2cdaff3362/utils.html#centralizing-your-settings) to learn more about this file.
+
+This global configuration file will provide default values for the Shotgun proxy and app store proxy then authentication module can't find any proxy settings in `shotgun.yml`. Visit the Toolkit reference documentation to learn more about this file.
 
 # v0.18.14
 Fixes an issue with the authentication module when no current host is set.
