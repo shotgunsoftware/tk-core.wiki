@@ -35,7 +35,7 @@ The `sgk.Context.serialize` method also has an optional parameter that allows to
 
 ### LogManager API
 
-The `sgtk.LogManager` methods `initialize_base_file_handler` and `uninitialize_base_file_handler` now return a file path instead of a logger name. Also, `initialize_base_file_handler_from_path` has been introduced to that a log file can be stored anywhere on disk.
+The `sgtk.LogManager` methods `initialize_base_file_handler` and `uninitialize_base_file_handler` now return a file path instead of a logger name. Also, `initialize_base_file_handler_from_path` has been introduced. It allows to store a log file anywhere on disk.
 
 # v0.18.12
 Improved retry for failed downloads. Bug fixes around git based project setup
