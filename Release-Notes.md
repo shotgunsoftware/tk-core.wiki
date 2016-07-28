@@ -8,11 +8,13 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.16
-Adds a global configuration file to specify proxy settings.
+Adds a global configuration file to specify proxy settings. Fixes to project setup.
 
 *Details:*
 
-This global configuration file will provide default values for the Shotgun proxy and app store proxy then authentication module can't find any proxy settings in `shotgun.yml`. Visit the [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings) to learn more about this file.
+This global configuration file will provide default values for the Shotgun proxy and app store proxy when the authentication module cannot find any proxy settings in the `shotgun.yml` settings file. Visit the [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings) to learn more about this new file.
+
+This release also fixes a 0.18 regression which would cause certain projects to not set up correctly. If you were using the Shotgun Desktop and creating a new project based on an old project's configuration, and this configuration was using Core 0.17 (or earlier), an error would be displayed, saying that the desktop engine couldn't start. This was caused by the apps, engines and frameworks being copied to the new app store cache structure, which is default in 0.18 but not known to the 0.17 cores. This is now fixed, and whenever a 0.17 core is being used in conjunction with the project setup, the entire `install` folder is copied across to ensure that all cached information is being correctly carried across.
 
 # v0.18.14
 Fixes an issue with the authentication module when no current host is set.
