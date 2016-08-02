@@ -20,6 +20,7 @@ This cleans up and simplifies git support in toolkit. Previously it was a little
 - Improved docstrings and docs.
 - Improved and more consistent error reporting on failure.
 - Added unit tests.
+- The `clone_cache()` method no longer copies content if it already exists on disk. 
 
 # v0.18.16
 Adds a global configuration file to specify proxy settings. Fixes to project setup.
