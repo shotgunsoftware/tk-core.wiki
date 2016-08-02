@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.17
-Improved git support.
+Improved git support. 
 
 *Details:*
 This cleans up and simplifies git support in toolkit. Previously it was a little inconsistent.
@@ -20,7 +20,9 @@ This cleans up and simplifies git support in toolkit. Previously it was a little
 - Improved docstrings and docs.
 - Improved and more consistent error reporting on failure.
 - Added unit tests.
-- The `clone_cache()` method no longer copies content if it already exists on disk. 
+- The `clone_cache()` method no longer copies content if it already exists on disk.
+- Descriptor search path is now traversed starting with the fallback paths and then
+  the primary location.
 
 # v0.18.16
 Adds a global configuration file to specify proxy settings. Fixes to project setup.
