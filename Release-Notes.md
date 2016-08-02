@@ -7,6 +7,20 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.17
+Improved git support.
+
+*Details:*
+This cleans up and simplifies git support in toolkit. Previously it was a little inconsistent.
+
+- All git operations are now completely encapsulated within the git descriptor.
+- Simplifies code and makes things more coherent.
+- Removed unused internal interfaces and parameters.
+- Git repos are now copied across rather than cloned when using the copy method.
+- Improved docstrings and docs.
+- Improved and more consistent error reporting on failure.
+- Added unit tests.
+
 # v0.18.16
 Adds a global configuration file to specify proxy settings. Fixes to project setup.
 
