@@ -7,6 +7,26 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.19
+Off-line descriptors and plugin build script.
+
+*Details:*
+- This adds a new script to toolkit, located in `scripts/build_plugin.py`. This script makes it easier to build and release toolkit plugins.
+- Adds a `sgtk.__version__` to core.
+- Descriptor primary and fallback paths now support environment variables and tildes.
+- The bootstrap logic has been changed so that if a base_configuration descriptor is passed in without a version number, it is assumed to be auto updated. If however, the version number is provided, it will not auto update at bootstrap time.
+- Optimized the core upgrade to download less from the app store.
+- Shotgun attachment download now logs download speed to debug.
+- Added documentation for engine events.
+- Adds support for off-line descriptor fallback to the bootstrap and the rest of toolkit.
+- The create_descriptor() call has been augmented in the case when you pass `resolve_latest=True`. In this case, it now tries a remote resolve first and if that fails attempts a local resolve of the latest version given all items that exist in the cache.
+- A new `find_latest_cached_version()` method has been added to the official descriptor API with similar characteristics to the `find_latest_version()` method.
+- Introduced a `has_remote_access()` method to probe whether or not a descriptor can reach its remote.
+- Git branch descriptor now caches into a `gitbranch` folder rather than `git`.
+- Shotgun descriptor now caches into a more elaborate structure on disk in order to allow for cache computations.
+- Fixed issue with shotgun descriptors and bundle cache - sg descriptors are now cached by sg site to ensure uniqueness.
+- Fixed bug in shotgun descriptor project handling.
+
 # v0.18.18
 Improved git support. 
 
