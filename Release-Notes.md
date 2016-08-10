@@ -27,6 +27,7 @@ Off-line descriptors and plugin build script.
 - Fixed issue with shotgun descriptors and bundle cache - sg descriptors are now cached by sg site to ensure uniqueness.
 - Fixed bug in shotgun descriptor project handling.
 
+
 # v0.18.18
 Improved git support. 
 
