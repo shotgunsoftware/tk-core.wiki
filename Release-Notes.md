@@ -7,13 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.20
+# v0.18.21
 Adds toolkit manager runtime Shotgun configuration lookups.
 
 *Details:*
 This means that it is now possible to implement dynamic overrides via the existing Pipeline Configuration concept in Shotgun, allowing for shotgun users to take control over the behaviour, configuration and deployment of plugin based payloads. Notable points:
 
-- The system will look for the fields `project` and `entry_point` or `sg_entry_point` to determine a suitable set of pipeline configurations. The latter field is to ensure backwards compatibility with older shotgun versions, where you can create this field by hand. It will then determine which configuration to use based on the value of the `pipeline_configuration` property. If this is set to `None` (the default value), it will try to determine the most suitable configuration, taking into account the `users` field. If it's set to an explicit value, this will be used. If the lookup fails, the manager always falls back onto the `base_configuration`.
+- The system will look for the fields `project` and `plugin_ids` or `sg_plugin_ids` to determine a suitable set of pipeline configurations. The latter field is to ensure backwards compatibility with older shotgun versions, where you can create this field by hand. It will then determine which configuration to use based on the value of the `pipeline_configuration` property. If this is set to `None` (the default value), it will try to determine the most suitable configuration, taking into account the `users` field. If it's set to an explicit value, this will be used. If the lookup fails, the manager always falls back onto the `base_configuration`.
 
 - Once having detected a pipeline configuration, the lookup will first check the traditional path fields, then look for the fields descriptor and sg_descriptor where it expects to find a descriptor uri string to resolve the config from.
 
