@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.21
+# v0.18.22
 Adds toolkit manager runtime Shotgun configuration lookups.
 
 *Details:*
@@ -19,7 +19,7 @@ This means that it is now possible to implement dynamic overrides via the existi
 
 - The `ToolkitManager.pipeline_configuration` property has shifted its default value to be `None` rather than primary. If `None`, it will automatically determine the pipeline configuration to be used by looking at the `users` field in Shotgun. This makes it easy to support dev sandbox workflow for toolkit plugins.
 
- 
+- The plugin build script has moved from the `scripts` folder into a new `developer` folder.
 
 # v0.18.19
 Off-line descriptors and plugin build script.
