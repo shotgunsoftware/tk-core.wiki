@@ -7,6 +7,29 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+
+# v0.18.23
+Exposes the QT5 modules when PySide2 is available, UI enhancements, bugfixes to some tank commands a fixes a regression when configuring git-based projects.
+
+*Details:*
+
+### Exposing QT5
+
+In environments where QT5 has been made available, Toolkit will expose all available modules under `sgtk.platform.qt5`. To learn more about how QT5 has been exposed in Toolkit, please read our [reference documentation](http://developer.shotgunsoftware.com/tk-core/platform.html#using-qt-5-inside-your-toolkit-app).
+
+### UI enhancements
+
+The login dialog will now always display placeholder text in a text box, even if it is focused.
+
+### Fixes to `migrate_desktop` and `upgrade_folders`
+
+This fixes a regression introduced in v0.18.0 where the `migrate_desktop` and `upgrade_folders` commands would crash on exit.
+
+### Fixes to git-based project configuration
+
+This fixes a regression introduced in v0.18.0 where configuring a git-based pipeline configuration would not copy over the `.git` folder.
+
+
 # v0.18.22
 Adds toolkit manager runtime Shotgun configuration lookups.
 
