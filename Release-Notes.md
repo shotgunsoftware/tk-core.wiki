@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 
-# v0.18.23
+# v0.18.24
 Exposes the QT5 modules, UI enhancements and regression fixes.
 
 *Details:*
