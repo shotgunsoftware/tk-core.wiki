@@ -7,6 +7,20 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.26
+Changed entry point concept to be called plugin id. Site wide config overrides.
+
+*Details:*
+
+- Changed the bootstrap API to use [`plugin_id`](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#sgtk.bootstrap.ToolkitManager.plugin_id) rather than `entry_point`. The change
+is backwards compatible, however it is strongly recommended that any plugins created with earlier 
+versions of v0.18 are rebuilt and modified to use `plugin_id` instead.
+
+- Improved progress reporting during the bootstrap process.
+
+- Added site wide shotgun pipeline overrides, allowing for a single pipeline configuration
+  to drive the configuration of a given set of plugins across all shotgun projects.
+
 # v0.18.25
 Threaded bootstrapping, baked builds and bug fixes.
 
