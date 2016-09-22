@@ -27,7 +27,7 @@ Threaded bootstrapping, baked builds and bug fixes.
 *Details:*
 
 - Adds method `ToolkitManager.bootstrap_engine_async()` which launches the bootstrap process and returns immediately. Sgtk is bootstrapped asynchronously in a background thread, followed by launching the engine in the main application thread. This allows the host application to continue its execution and remain responsive when bootstrapping the toolkit involves downloading files and installing apps from the toolkit app store.
-- THe plugin build script now handles baked configurations in a more complete fashion. Any plugins with a config of type `baked` will be built in such a way that no installation is installed at bootstrap. The setup runs from within the immutable plugin .
+- The plugin build script now handles baked configurations in a more complete fashion. Any plugins with a config of type `baked` will be built in such a way that no installation is installed at bootstrap. The setup runs from within the immutable plugin .
 - The baked descriptor type already introduced in the build script is extended to carry through into the built data - for these baked descriptors, a complete and installed configuration is baked in.
 - `sgtk.util.shotgun.get_associated_sg_base_url()` now uses the authenticated user's base url if available and only falls back on shotgun.yml if needed.
 - Build script outputs file sizes.
