@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.27
+Updates core's python-api to the latest release ([v3.0.32](https://github.com/shotgunsoftware/python-api/releases/tag/v3.0.32)).
+
 # v0.18.26
 Changed entry point concept to be called plugin id. Site wide config overrides.
 
