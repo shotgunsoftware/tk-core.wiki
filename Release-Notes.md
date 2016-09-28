@@ -7,6 +7,24 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.28
+Misc updates and fixes.
+
+*Details:*
+
+- In a filesystem configuration where there are task folders but no step folders, 
+  `context_from_path()` now returns a context which includes both step and task when
+  a task folder is being passed. Previously, it would generate a context which had
+  a task entry but no step.
+- Improved handling of a concurrency case where two processes where trying to run 
+  an incremental path cache sync and both of them tried to insert the same record
+  at the same time, generating sql uniqueness constraint errors. Now, the first 
+  writer will succeed and the second writer will silently continue after it has
+  determined that the record already exists.
+- Minor fixes around asynchronous bootstrap thread handling.
+- Fixed an issue with the Pyside2 handling of `QDesktopServices` where the return 
+  value was incorrect.
+
 # v0.18.27
 Updates core's python-api to the latest release ([v3.0.32](https://github.com/shotgunsoftware/python-api/releases/tag/v3.0.32)).
 
