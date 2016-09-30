@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.29
+Override for Shotgun home folder and fix when rotating logs.
+
+*Details:*
+
+- Introduced the `SHOTGUN_HOME` environment variable, which allows to override the root folder where Toolkit will output its logs, caches and session information.
+- Fixed an issue on Windows where two processes writing to the same log file at the same time prevented either of them to log anything once the maximum log size was reached.
+
+
 # v0.18.28
 Misc updates and fixes.
 
