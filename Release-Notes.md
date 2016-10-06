@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.13
+# v0.18.30
 Fixes a regression introduced in [v0.18.13](https://github.com/shotgunsoftware/tk-core/wiki/Release-Notes#v01813) that broke the `TK_DEBUG` environment variable.
 
 # v0.18.29
