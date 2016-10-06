@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.13
-Fixes a regression introduced in [Core v0.18.13](https://github.com/shotgunsoftware/tk-core/wiki/Release-Notes#v01813) that broke the `TK_DEBUG` environment variable.
+Fixes a regression introduced in [v0.18.13](https://github.com/shotgunsoftware/tk-core/wiki/Release-Notes#v01813) that broke the `TK_DEBUG` environment variable.
 
 # v0.18.29
 Override for Shotgun home folder and fix when rotating logs.
