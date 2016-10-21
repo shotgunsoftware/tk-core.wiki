@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.31
+Fixes an issue where environment variables specified at the front of environment or template includes don't get evaluated on Windows.
+
 # v0.18.30
 Fixes a regression introduced in [v0.18.13](https://github.com/shotgunsoftware/tk-core/wiki/Release-Notes#v01813) that broke the `TK_DEBUG` environment variable.
 
