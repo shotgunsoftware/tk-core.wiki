@@ -7,9 +7,6 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.32
-Adds two new properties to string keys: subset and subset_format, allowing a template to be configured to extract a substring pattern given a field value.
-
 # v0.18.31
 Fixes an issue where environment variables specified at the front of environment or template includes don't get evaluated on Windows.
 
