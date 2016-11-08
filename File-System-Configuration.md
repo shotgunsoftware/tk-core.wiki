@@ -997,6 +997,9 @@ exist:
   allowing you to create for example an initials key from a full username or a key that holds the three
   first letters of every shot name.
 
+
+For technical details about template keys, see the [API reference](http://developer.shotgunsoftware.com/tk-core/core.html#template-system).
+
 ### Example - An alphanumeric name
 
 A name that defaults to "comp" and that is alphanumeric
