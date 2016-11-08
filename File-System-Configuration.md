@@ -33,7 +33,7 @@ following the separation outlined above:
 
 
 
-# Part 1 -- Folder Creation Syntax
+# Folder Creation Syntax
 
 
 The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
@@ -913,7 +913,7 @@ class ProcessFolderCreation(Hook):
 
 
 
-# Part 2 -- Configuring File System Templates
+# Configuring File System Templates
 
 The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
@@ -993,6 +993,9 @@ exist:
 * `abstract` - Denotes that the field is abstract. Abstract fields are used when a pattern is
   needed to describe a path - for example image sequences (%04d) or stereo (%V). Abstract fields
   require a default value.
+* `subset` and `subset_format` - Extracts a subset of the given input string and makes that the key value,
+  allowing you to create for example an initials key from a full username or a key that holds the three
+  first letters of every shot name.
 
 ### Example - An alphanumeric name
 
@@ -1181,6 +1184,23 @@ The exclusions field above allows us to define two templates that both correctly
 sequence_work_area: {sequence}/{shot}/work
 asset_work_area: assets/{asset}/work 
 ```
+
+### Example - Substrings
+
+The following example extends a previous example and shows how to prefix
+filenames with a user's initials.
+
+```yaml
+user_initials:
+    type: str
+    shotgun_entity_type: HumanUser
+    shotgun_field_name: login
+    subset: '([A-Z])[a-z]* ([A-Z])[a-z]*'
+    subset_format: '{0}{1}'
+
+nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{user_initials}_{name}.v{version}.nk
+```
+
 
 
 ## The Paths Section 
