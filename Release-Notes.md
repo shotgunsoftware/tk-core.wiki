@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.34
+Bundles *Open Sans* font with core. This is now the default font for engines using the bundled dark look and feel. The font is loaded automatically and allows any app to make use of the font via stylesheets.
+
 # v0.18.33
 Only log metrics for custom core hooks once per session.
 
