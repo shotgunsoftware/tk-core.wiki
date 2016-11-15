@@ -23,7 +23,7 @@ pip install git+https://github.com/shotgunsoftware/tk-core@v0.18.32
 ```
 
 The following simple example illustrates how to add the latest sgtk 
-API into a virtual environment:
+API to a virtual environment:
 
 ```bash
 $ virtualenv /tmp/pip_test
