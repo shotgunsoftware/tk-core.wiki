@@ -7,20 +7,66 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.25
+Adds `pip` support to Toolkit. 
+
+*Details:*
+You can now install `sgtk` from the `pip` command or add it to your `requirements.txt`. This is useful in conjunction with toolkit plugins and the [Toolkit Bootstrap Process](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). Use the following syntax:
+
+```
+# install the latest tag
+pip install git+https://github.com/shotgunsoftware/tk-core
+
+# install a specific version
+pip install git+https://github.com/shotgunsoftware/tk-core@v0.18.32
+```
+
+The following simple example illustrates how to add the latest sgtk 
+API into a virtual environment:
+
+```bash
+$ virtualenv /tmp/pip_test
+New python executable in /tmp/pip_test/bin/python
+Installing setuptools, pip, wheel...done.
+   
+$ source /tmp/pip_test/bin/activate
+    
+(pip_test)$ pip install git+https://github.com/shotgunsoftware/tk-core
+Collecting git+https://github.com/shotgunsoftware/tk-core
+  Cloning https://github.com/shotgunsoftware/tk-core to /var/folders/v6/f96y2r0x3vz91h_sw6xgxly40000gp/T/pip-WQjekN-build
+Installing collected packages: sgtk
+  Running setup.py install for sgtk
+Successfully installed sgtk-0.18.35
+   
+(pip_test)$ python 
+Python 2.7.10 (default, Oct 23 2015, 19:19:21) 
+[GCC 4.2.1 Compatible Apple LLVM 7.0.0 (clang-700.0.59.5)] on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import sgtk
+```
+
 # v0.18.34
-Bundles *Open Sans* font with core. This is now the default font for engines using the bundled dark look and feel. The font is loaded automatically and allows any app to make use of the font via stylesheets.
+Bundles *Open Sans* font with core. 
+
+*Details:*
+
+This is now the default font for engines using the bundled dark look and feel. The font is loaded automatically and allows any app to make use of the font via stylesheets.
 
 # v0.18.33
-Only log metrics for custom core hooks once per session.
+Toolkit now only logs metrics for custom core hooks once per session.
 
 # v0.18.32
-Adds two new properties to string keys: subset and subset_format, allowing a template to be configured to extract a substring pattern given a field value.
+Adds two new properties to string keys: subset and subset_format
+
+*Details:*
+
+This new format allows for a template to be configured to extract a substring pattern given a field value, for example a user's initials given a full name or the three first characters of a Shot name.
 
 # v0.18.31
 Fixes an issue where environment variables specified at the front of environment or template includes don't get evaluated on Windows.
 
 # v0.18.30
-Fixes a regression introduced in [v0.18.13](https://github.com/shotgunsoftware/tk-core/wiki/Release-Notes#v01813) that broke the `TK_DEBUG` environment variable.
+Fixes a regression introduced in v0.18.13 that broke the TK_DEBUG environment variable.
 
 # v0.18.29
 Override for Shotgun home folder and fix when rotating logs.
