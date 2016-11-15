@@ -12,7 +12,7 @@ Adds `pip` support to Toolkit.
 
 *Details:*
 
-You can now install `sgtk` from the `pip` command or add it to your `requirements.txt`. This is useful in conjunction with toolkit plugins and the [Toolkit Bootstrap Process](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). Use the following syntax:
+You can now install `sgtk` from the [pip](https://docs.python.org/2.7/installing/) command or add it to your `requirements.txt`. This is useful in conjunction with toolkit plugins and the [Toolkit Bootstrap Process](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). Use the following syntax:
 
 ```
 # install the latest tag
