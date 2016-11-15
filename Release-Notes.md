@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.25
+# v0.18.35
 Adds `pip` support to Toolkit. 
 
 *Details:*
@@ -15,11 +15,7 @@ Adds `pip` support to Toolkit.
 You can now install `sgtk` from the [pip](https://docs.python.org/2.7/installing/) command or add it to your `requirements.txt`. This is useful in conjunction with toolkit plugins and the [Toolkit Bootstrap Process](http://developer.shotgunsoftware.com/tk-core/bootstrap.html#bootstrapping-toolkit). Use the following syntax:
 
 ```
-# install the latest tag
-pip install git+https://github.com/shotgunsoftware/tk-core
-
-# install a specific version
-pip install git+https://github.com/shotgunsoftware/tk-core@v0.18.32
+pip install git+https://github.com/shotgunsoftware/tk-core@v0.18.35
 ```
 
 The following simple example illustrates how to add the latest sgtk 
@@ -32,7 +28,7 @@ Installing setuptools, pip, wheel...done.
    
 $ source /tmp/pip_test/bin/activate
     
-(pip_test)$ pip install git+https://github.com/shotgunsoftware/tk-core
+(pip_test)$ pip install git+https://github.com/shotgunsoftware/tk-core@v0.18.35
 Collecting git+https://github.com/shotgunsoftware/tk-core
   Cloning https://github.com/shotgunsoftware/tk-core to /var/folders/v6/f96y2r0x3vz91h_sw6xgxly40000gp/T/pip-WQjekN-build
 Installing collected packages: sgtk
