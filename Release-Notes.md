@@ -8,6 +8,9 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.35
+Fixes an issue where the global busy dialog text was being cut off due to new font. 
+
+# v0.18.35
 Adds `pip` support to Toolkit. 
 
 *Details:*
