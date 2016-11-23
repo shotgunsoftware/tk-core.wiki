@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.37
+Fixes a regression when launching engines where Qt is unavailable.
+
 # v0.18.36
 Fixes an issue where the global busy dialog text was being cut off due to new font. 
 
