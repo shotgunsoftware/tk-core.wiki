@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.38
+Recaches engine settings during context change.
+
 # v0.18.37
 Fixes a regression when launching engines where Qt is unavailable.
 
