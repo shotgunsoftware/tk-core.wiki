@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.40
+Tweaks the summary printed at the end of a run of the "tank updates" command to include forced-updated frameworks.
+
 # v0.18.39
 Adds a "minimum_version" setting to bundle framework requirements.
 
