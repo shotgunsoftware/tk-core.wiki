@@ -1,7 +1,7 @@
 # Introduction
 
 This document explains how to configure Toolkit's file system centric configuration. Since
-toolkit handles a lot of files and directories, a way of expressing how paths are put together
+Toolkit handles a lot of files and directories, a way of expressing how paths are put together
 and what they mean is essential to the Toolkit System. The file system is typically accessed
 at a couple of key points in the life cycle of a work flow:
 
@@ -17,7 +17,7 @@ Toolkit splits its file system configuration in two distinct and completely sepa
 following the separation outlined above:
 
 - Toolkit automates folder creation so that when you launch an application (for example you 
-  launch Maya for shot ABC), toolkit ensures that folders exist prior to launching Maya. If 
+  launch Maya for shot ABC), Toolkit ensures that folders exist prior to launching Maya. If 
   folders do not exist, these are created on the fly. Folders can also be created using API
   methods, using the `tank` command in the shell and via Shotgun. A special set of configuration 
   files drives this folder creation process and this is outlined in Part 1 of the document below.
