@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.42
+Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
+
+*Details:*
+
+The method `sgtk.Context.as_template_fields` will no longer raise an exception if the `validate` flag is set to `False` and the context is missing an entity required by field in the templates.
+
 # v0.18.41
 When there is no file system locations, hide the 'Jump to File System' button.
 
