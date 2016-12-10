@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.43
+Enforces utf-8 encoding of yaml unicode
+
+*Details:*
+
+When specifying 
+
 # v0.18.42
 Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
 
