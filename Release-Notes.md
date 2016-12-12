@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.44
+Only download needed apps when bootstrapping.
+
+*Details:*
+
+When caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine.
+
 # v0.18.43
 Enforces utf-8 encoding of yaml unicode
 
