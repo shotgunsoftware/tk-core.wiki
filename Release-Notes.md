@@ -12,7 +12,7 @@ Enforces utf-8 encoding of yaml unicode
 
 *Details:*
 
-When specifying 
+Use utf-8 encoding when creating Python str objects from yaml unicode to allow for the storage of non-ascii characters in environment configuration and bundle manifest yaml files. This overrides the default behavior of the yaml and ruamel_yaml modules, which use 'ascii' encoding instead.
 
 # v0.18.42
 Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
