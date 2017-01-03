@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.46
+(minor) Bug fix for busy dialog clicks.
+
 # v0.18.45
 Only download needed apps when bootstrapping and enforces utf-8 encoding of yaml unicode
 
