@@ -13,7 +13,7 @@ Only download needed apps when bootstrapping. Minor bug fixes.
 *Details:*
 
 - When caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine.
-- Bug fix to ensure that the busy dialog is correctly terminated if clicked on by a user.
+- Bug fix to ensure that the busy dialog is correctly closed if clicked on by a user.
 
 # v0.18.42
 Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
