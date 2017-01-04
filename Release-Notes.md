@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.46
-Only download needed apps when bootstrapping and bug fixes.
+Only download needed apps when bootstrapping. Minor bug fixes.
 
 *Details:*
 
