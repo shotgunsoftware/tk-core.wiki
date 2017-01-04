@@ -8,15 +8,12 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.46
-(minor) Bug fix for busy dialog clicks.
-
-# v0.18.45
-Only download needed apps when bootstrapping and enforces utf-8 encoding of yaml unicode
+Only download needed apps when bootstrapping and bug fixes.
 
 *Details:*
 
 - When caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine.
-- Use utf-8 encoding when creating Python str objects from yaml unicode to allow for the storage of non-ascii characters in environment configuration and bundle manifest yaml files. This overrides the default behavior of the yaml and ruamel_yaml modules, which use 'ascii' encoding instead.
+- Bug fix to ensure that the busy dialog is correctly terminated if clicked on by a user.
 
 # v0.18.42
 Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
