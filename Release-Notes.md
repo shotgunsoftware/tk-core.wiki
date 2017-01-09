@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.47
+Use utf-8 encoding when parsing strings from yaml.
+
+*Details:*
+Use utf-8 encoding when creating Python str objects from yaml unicode to allow for the storage of non-ascii characters in environment configuration and bundle manifest yaml files. This overrides the default behavior of the yaml and ruamel_yaml modules, which use 'ascii' encoding instead. Handles ImportError exceptions from older versions of tk-framework-desktopstartup (<= v1.3.20) that do not have the ruamel_yaml module installed.  Unit tests added to validate functionality.
+
 # v0.18.46
 Only download needed apps when bootstrapping. Minor bug fixes.
 
