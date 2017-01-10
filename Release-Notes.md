@@ -11,6 +11,7 @@ avoiding such releases in production as they may not be completely stable.
 Add a caching policy property to ToolkitManager.
 
 *Details:*
+
 Add property `ToolkitManager.caching_policy` to specify the config caching policy to use when bootstrapping.
 
 - Setting it to `ToolkitManager.CACHE_SPARSE` will make the manager download and cache the sole config dependencies needed to run the engine being started. This is the default caching policy.
