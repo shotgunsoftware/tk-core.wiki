@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.48
+Add a caching policy property to ToolkitManager.
+
+*Details:*
+Add property `ToolkitManager.caching_policy` to specify the config caching policy to use when bootstrapping.
+
+- Setting it to `ToolkitManager.CACHE_SPARSE` will make the manager download and cache the sole config dependencies needed to run the engine being started. This is the default caching policy.
+- Setting it to `ToolkitManager.CACHE_FULL` will make the manager download and cache all the config dependencies.
+
+
 # v0.18.47
 Use utf-8 encoding when parsing strings from yaml.
 
