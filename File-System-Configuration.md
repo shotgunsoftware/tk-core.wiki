@@ -1,85 +1,45 @@
 # Introduction
 
-This document explains how to configure Toolkit's file system centric configuration. Since
-Toolkit handles a lot of files and directories, a way of expressing how paths are put together
-and what they mean is essential to the Toolkit System. The file system is typically accessed
-at a couple of key points in the life cycle of a work flow:
+This document explains how to configure the part of Toolkit's configuration related to your file system, including examples. Toolkit handles a lot of files and directories, and you can leverage Toolkit’s configuration as a way of expressing how paths are put together and what they mean. The file system is typically accessed in two different and completely separate ways:
 
-- After an object has been created in Shotgun, folders on disk need to be created before work
-  can commence. This can be as simple as having a folder on disk representing the Shot, but can
-  also be more complex, for example setting up a user specific work sandbox so that each
-  user that works on the shot will work in a separate area on disk.
-- When work happens, files need to be loaded and saved into standardized locations on disk,
-  according to some sort of rules. These file locations typically align with the folder structure
-  created prior to the work starting.
+1. **Folder Creation:** After an object has been created in Shotgun, folders on disk need to be created before work can begin. This can be as simple as having a folder on disk representing the Shot, or can be more complex—for example setting up a user specific work sandbox so that each user that works on the shot will work in a separate area on disk.
 
-Toolkit splits its file system configuration in two distinct and completely separate parts - 
-following the separation outlined above:
+* Toolkit automates folder creation when you launch an application (for example you launch Maya for shot BECH_0010), Toolkit ensures that folders exist prior to launching Maya. If folders do not exist, they are created on the fly. Folders can also be created using API methods, using the [tank command in the shell] (https://support.shotgunsoftware.com/hc/en-us/articles/219033178-Administering-Toolkit#Useful%20tank%20commands) and via the [Create Folders menu in Shotgun] (https://support.shotgunsoftware.com/hc/en-us/articles/219040688-Beyond-your-first-project#Shotgun%20Integration). A special set of configuration files drives this folder creation process and this is outlined in <a href="#1">Part 1</a> of the document below.
 
-- Toolkit automates folder creation so that when you launch an application (for example you 
-  launch Maya for shot ABC), Toolkit ensures that folders exist prior to launching Maya. If 
-  folders do not exist, these are created on the fly. Folders can also be created using API
-  methods, using the `tank` command in the shell and via Shotgun. A special set of configuration 
-  files drives this folder creation process and this is outlined in Part 1 of the document below.
+2. **Opening and Saving Work:** While working, files need to be opened from and saved into standardized locations on disk. These file locations typically exist within the folder structure created prior to work beginning.
 
-- Once a folder structure has been established, we can use that structure to identify key locations
-  on disk. These locations are called *templates*. You can for example define a template called 
-  `maya_shot_publish` to refer to published maya files for Shots. Toolkit apps will then use this
-  template: a publish app may use it to control where it should be writing its files, an loader
-  app may use the template to understand where to load files from. Inside toolkit's *environment
-  configuration*, you can control which templates each app should be using. All the key file 
-  locations used by toolkit are therefore defined in a single templates file and are easy to 
-  overview. 
+* Once a folder structure has been established, we can use that structure to identify key locations on disk. These locations are called <a href="#Templates">Templates</a>. For example, you can define a template called `maya_shot_publish` to refer to published Maya files for Shots. [Toolkit apps] (https://support.shotgunsoftware.com/hc/en-us/articles/219039798) will then use this template—a publish app may use it to control where it should be writing its files, while a [Workfiles App] (https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files) may use the template to understand where to open files from. Inside Toolkit's environment configuration, you can control which templates each app uses. All the key file locations used by Toolkit are therefore defined in a single template file and are easy to overview.
+
+# <h2><a name="#1"></a>Part 1 - Folder Creation Syntax</h2>
 
 
-
-# Folder Creation Syntax
-
-
-The folder configuration basically maps entities in Shotgun to locations on disk. Rather than
-using a single configuration file, the configuration is in the form of a "mini file system" which is 
-expanded for each unit which is configured. Folders and files will be copied across from this
-mini file system into their target location when the toolkit folder creation executes. It is possible
-to create dynamic behavior, so that for example a folder can represent a Shot in Shotgun, and you
-can control the naming of that folder, for example pull the name from several Shotgun fields and
-then perform character conversions before the folder is created.  
+The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this “mini file system” to their target location when Toolkit’s folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
 
 <center>
 ![configuration](images/core_config.png) 
 </center>
 
-The above image shows the configuration. It always starts with a folder named "project". 
-This always represents the connected project in Shotgun. Below this level we have static 
-folders which the folder creator will automatically create, for example the **sequences** folder.
+The above image shows a schema configuration. When you run the Toolkit folder creation, a connection is established between an entity in Shotgun and a folder on disk. Toolkit uses this folder schema configuration to generate a series of folders on disk and each of these folders are registered as a [`Filesystem Location`] (https://support.shotgunsoftware.com/hc/en-us/articles/219040418-What-is-the-Path-Cache-What-are-Filesystem-Locations-) entity in Shotgun. One way to think about this is that Shotgun data (e.g., Shot and Asset names) and the configuration is "baked" out into actual folders on disk and in Shotgun. Configurations always start with a folder named "project". This will always represent the connected project in Shotgun and will be replaced with the Toolkit name for the project. Below this level are static folders. The folder creator will automatically create the **sequences** folder, for example.
 
-However, inside the sequences folder, there is an **sequence** folder and a **sequence.yml** file. 
-Whenever Sgtk detects a yml file with the same name as a folder, it will read the contents of the yml file
-and add the desired dynamic behaviour. In this case, the **sequence.yml** file contains the following
+Digging further inside the sequences folder, there is a **sequence** folder and a **sequence.yml** file. Whenever Toolkit detects a YAML file with the same name as a folder, it will read the contents of the YAML file and add the desired dynamic behavior. In this case, the **sequence.yml** file contains the structure underneath the project folder, which consists of three types of items:
 
+1. **Normal folders and files:** these are simply copied across to the target location.
+2. **A folder with a YAML file** (having the same name as the folder): this represents dynamic content. For example, there may be a **shot** and **shot.yml** and when folders are created, this **shot** folder is the template used to generate a number of folders—one folder per shot.
+3. **A file named name.symlink.yml** which will generate a symbolic link as folders are being processed. <a href="#symlinks">Symbolic links are covered later in this document</a>.
 
-The structure underneath the project folder can consist of three types of items:
+The dynamic configuration setup expressed in the YAML files currently supports the following modes:
 
-* Normal Folders and files - these are simply copied across to the target location.
-* A folder with a yml file (having the same name as the folder) - This represents 
-  dynamic content - for example, it may be **shot** and **shot.yml** and when folders
-  are created, this **shot** folder is expanded into a number of folders, one folder
-  per shot. 
-* A file named `name.symlink.yml` which will generate a symbolic link as folders are being 
-  processed.
+* **<a href="#query">Shotgun Query folders:</a>** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
 
-The dynamic configuration setup expressed in the yml files currently supports the following
-modes:
+* **<a href="#list">Shotgun List Field folders:</a>** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field “Asset Type”, found on the Asset Entity in Shotgun.
 
-* Dynamic fields based on a Shotgun Database Query. For example, this mode can be used to create
-  a folder for every shot in a project.
-* Dynamic fields based on a Shotgun List Field. For example, this mode can be used to create a 
-  folder for every value in the Shotgun List field Asset Type found on the Asset Entity.
-* Deferred folders which are only executed during a second folder creation pass.
-* A special folder, typically created in a second folder creation pass, which represents the current user.
+* **<a href="#deferred">Deferred folders:</a>** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit’s various application launchers just prior to starting up an application.
 
+* **<a href="#current">Current User Folders:</a>** A special folder, which represents the current user.
 
+Let’s dive deeper into these modes.
 
-## Shotgun Query Folders
+## <h2><a name="query"></a>Shotgun Query Folders</h2>
 
 When you want a dynamic folder which corresponds to a Shotgun query, use the following syntax 
 in your yml file:
@@ -182,7 +142,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
     
 
-## Shotgun List Field Folders
+## <h2><a name="list"></a>Shotgun List Field Folders</h2>
 
 When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
 following syntax in your yml file:
@@ -374,7 +334,7 @@ associated_entity_type: Shot
 For more information about this advanced use case, you can always contact our support team.
 
 
-## Current User Folder
+## <h2><a name="current"></a>Current User Folder</h2>
 
 The current user folder is a special construct that let's you set up user work areas for different users.
 The configuration file needs to include the following options:
@@ -401,7 +361,7 @@ prior to starting up an application, meaning that a user folder is created on di
 application starts up.
 
 
-## Workspaces and Deferred Folder Creation
+## <h2><a name="deferred"></a>Workspaces and Deferred Folder Creation</h2>
 
 Most folder types support a deferred flag, which is false by default.
 
@@ -491,7 +451,7 @@ created together with its parent:
 create_with_parent: false
 ```
 
-## Symbolic Links
+## <h2><a name="symlinks"></a>Symbolic Links</h2>
 
 You can create symbolic links as part of the dynamic folder creation. If you want 
 to create a symbolic link with the name `artwork`, create a file in your schema
@@ -913,7 +873,7 @@ class ProcessFolderCreation(Hook):
 
 
 
-# Configuring File System Templates
+# <h2><a name="Templates"></a>Configuring File System Templates</h2>
 
 The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
