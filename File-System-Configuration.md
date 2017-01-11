@@ -41,8 +41,7 @@ Let's dive deeper into these modes.
 
 ## <h2><a name="query"></a>Shotgun Query Folders</h2>
 
-When you want a dynamic folder which corresponds to a Shotgun query, use the following syntax 
-in your yml file:
+For a dynamic folder which corresponds to a Shotgun query, use the following syntax in your YAML file:
 
 ```yaml
 # the type of dynamic content
@@ -62,60 +61,46 @@ name: code
 filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
 
-* Set type **type** field to be **shotgun_entity**
-* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
-* The **name** field is the name that should be given to each folder. 
-    * You can use a single
-  field, like in the example above (e.g. `name: code`). 
-    * You can use multiple fields in brackets (e.g. `name: "{asset_type}_{code}"`). 
-    * If you want to include fields from other linked entities,
-      you can use the standard Shotgun dot syntax (e.g `name: "{sg_sequence.Sequence.code}_{code}"`).
-* The **filters** field is a Shotgun Query. It follows the Shotgun API syntax relatively closely.
-  It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation* and
-  *values*. For shotgun entity links, you can use the $syntax to refer to a parent folder in the 
-  configuration - this is explained more in depth in the examples below.
+* Set the value of dynamic content **type** field to be **shotgun_entity**.
+* The **entity_type** field should be set to the Shotgun entity from which we want to pull data from (e.g., “Asset”, “Shot”, “Sequence”, “CustomEntity02”, etc).
+* The **name** field is the name that should be given to each folder based on the data in Shotgun. 
+    * You can use a single field, like in the example above (e.g., `name: code`).
+    * You can use multiple fields in brackets (e.g., `name:` `"{asset_type}_{code}"`).
+    * If you want to include fields from other linked entities, you can use the standard Shotgun dot syntax (e.g., `name: "{sg_sequence.Sequence.code}_{code}"`).
+* The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax] (http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration—this is explained more in depth in the <a href="#examples">examples below:</a>.
   
 
 ### Create With Parent Folder
-A shotgun_entity folder also supports an optional flag to control whether the folder creation process
-should try recurse down into it:
+In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
+
+Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.
+
+A shotgun_entity type folder supports an optional flag to control whether the folder creation process tries to recurse down into it when a parent is created, so that the child will also be created. Flags are settings that can only have certain fixed values, in this case "true" or "false". To add this flag, use this example:
 
 ```yaml
 # recurse down from parent folder
 create_with_parent: true
 ```
 
-This setting is optional and set to *false* by default. If you set it to *true*, Sgtk will try to 
-create folders for any child entities it finds. This setting is useful whenever there is nesting 
-inside shotgun data structures. For example, Sequences are typically parents to Shots in the file 
-system. If you want Shots to be created whenever their parent sequence is created, 
-set `create_with_parent` to true for the shot. The default setting is `false`, 
-meaning that if you create folders for a sequence, it wont create shot folders automatically.
+As mentioned, this setting is optional and set to false by default. If you set it to true, Toolkit create folders for any child entity it finds. To continue with our example, if you want Shots to be created whenever their parent Sequence is created, set `create_with_parent` to `true` for the Shot. 
+
+Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior. 
 
 ### Optional fields
-Normally when you define the folder name (e.g. `{code}_{sg_extra_field}`), Sgtk requires all fields
-to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be 
-generated. If you have a field that is sometimes populated and sometimes not, you can mark it as
-*optional*. This means that Sgtk will include it if it has a value, and exclude it if the value
-is blank.
+Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), Toolkit requires all fields to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be generated. If you have a field that is sometimes populated and sometimes not, you can mark it as optional. This means that Toolkit will include the field if it has a value, and exclude it if the value is blank—without error.
 
-You define optional fields using square brackets, like this: `{code}[_{sg_extra_field}]`. 
-This would generate the following folder names:
+You define optional fields using square brackets, like: `{code}[_{sg_extra_field}]`. This will generate the following folder names:
 
-* If `code` is AAA and `sg_extra_field` is extra, the folder name will be `AAA_extra`
-* If `code` is AAA and `sg_extra_field` is blank, the folder name will be `AAA`  
+* If the `code` is BECH_0010 and the `sg_extra_field` is extra, the folder name will be `BECH_0010_extra`.
+* If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.  
 
+Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.
 
-### Examples
+### <h2><a name="examples"></a>Examples</h2>
 
-Below are a collection of examples showing how to use the filters syntax:
+Below are a collection of examples showing how to use the filters syntax.
 
-To find all *shots* which belong to the current project and are in progress, use the syntax below.
-Note that the Shotgun Shot Entity has a link field named *project* which connects a shot to a 
-project. We want to make sure that we only create folders for the shots that are associated with 
-the current project. Because there is a project level higher up in the configuration file 
-system, we can refer to this via the $syntax - Sgtk will automatically create this to a 
-shotgun entity link reference.
+* To **find all shots which belong to the current project and are in progress**, use the syntax below. Note that the Shotgun Shot entity has a link field called project which connects a shot to a project. We want to make sure that we only create folders for the shots that are associated with the current project. Since there is a project level higher up in the configuration file system, we can refer to this via the $syntax and Toolkit will automatically create to this Shotgun entity link reference. Remember, valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy).
 
 ```yaml
 entity_type: Shot
@@ -124,8 +109,7 @@ filters:
     - { "path": "status", "relation": "is", "values": [ "ip" ] }  
 ```
 
-If you have a Sequence folder higher up the tree and want to create folders for all shots
-which belong to that sequence, you could create the following filters:
+* If you have a Sequence folder higher up the tree and want to **create folders for all Shots which belong to that Sequence**, you can create the following filters:
 
 ```yaml
 entity_type: Shot
@@ -134,7 +118,7 @@ filters:
     - { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] }
 ```
 
-To find all *assets* use this syntax:
+* To **find all assets** use this syntax:
 
 ```yaml
 entity_type: Asset
