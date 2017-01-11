@@ -1,6 +1,6 @@
 # Introduction
 
-This document explains how to configure the part of Toolkit's configuration related to your file system, including examples. Toolkit handles a lot of files and directories, and you can leverage Toolkit’s configuration as a way of expressing how paths are put together and what they mean. The file system is typically accessed in two different and completely separate ways:
+This document explains how to configure the part of Toolkit's configuration related to your file system, including examples. Toolkit handles a lot of files and directories, and you can leverage Toolkit's configuration as a way of expressing how paths are put together and what they mean. The file system is typically accessed in two different and completely separate ways:
 
 1. **Folder Creation:** After an object has been created in Shotgun, folders on disk need to be created before work can begin. This can be as simple as having a folder on disk representing the Shot, or can be more complex—for example setting up a user specific work sandbox so that each user that works on the shot will work in a separate area on disk.
 
@@ -13,7 +13,7 @@ This document explains how to configure the part of Toolkit's configuration rela
 # <h2><a name="1"></a>Part 1 - Folder Creation Syntax</h2>
 
 
-The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this “mini file system” to their target location when Toolkit’s folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
+The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this “mini file system” to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
 
 <center>
 ![configuration](images/core_config.png) 
@@ -33,11 +33,11 @@ The dynamic configuration setup expressed in the YAML files currently supports t
 
 * **<a href="#list">Shotgun List Field folders:</a>** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field “Asset Type”, found on the Asset Entity in Shotgun.
 
-* **<a href="#deferred">Deferred folders:</a>** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit’s various application launchers just prior to starting up an application.
+* **<a href="#deferred">Deferred folders:</a>** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
 
 * **<a href="#current">Current User Folders:</a>** A special folder, which represents the current user.
 
-Let’s dive deeper into these modes.
+Let's dive deeper into these modes.
 
 ## <h2><a name="query"></a>Shotgun Query Folders</h2>
 
