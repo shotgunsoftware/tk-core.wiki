@@ -70,7 +70,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 * The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax] (http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration—this is explained more in depth in the <a href="#examples">examples below</a>.
   
 
-### Create With Parent Folder
+### <h2><a name="parent"></a>Create With Parent Folder</h2>
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
 
 Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.
@@ -86,7 +86,7 @@ As mentioned, this setting is optional and set to false by default. If you set i
 
 Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior. 
 
-### Optional fields
+### <h2><a name="optional"></a>Optional fields</h2>
 Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), Toolkit requires all fields to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be generated. If you have a field that is sometimes populated and sometimes not, you can mark it as optional. This means that Toolkit will include the field if it has a value, and exclude it if the value is blank—without error.
 
 You define optional fields using square brackets, like: `{code}[_{sg_extra_field}]`. This will generate the following folder names:
@@ -128,8 +128,11 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 ## <h2><a name="list"></a>Shotgun List Field Folders</h2>
 
-When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the 
-following syntax in your yml file:
+[Shotgun list field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008) folders are useful if you want to create one folder for every asset type in Shotgun, for instance. Asset types are list fields in Shotgun, and this folder config type makes it possible to define a layer in the file system that reflects those asset type listings.
+
+Note: once folders have been created on disk, we strongly advise not to change the value (e.g., the asset type) on the associated data.
+
+When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the following syntax in your YAML file:
 
 ```yaml
 # the type of dynamic content
@@ -151,24 +154,14 @@ create_with_parent: false
 field_name: "{sg_asset_type}_type"
 ```
 
-* Set type **type** field to be **shotgun_list_field**
-* The **entity_type** field should be set to the Shotgun entity from which we want to pull data.
-* The **field_name** field should be set to the shotgun field from which we should pull the data.
-  This shotgun field must be of type list. You can use expressions if you want to add 
-  static text alongside the dynamic content.
-* The optional **skip_unused** parameter will prevent the creation of directories for list field values 
-  which are not used. Note that setting this to True may negatively affect folder creation performance.
-  Also note that the culling algorithm is currently crude and does not work in scenarios where
-  complex filters have applied onto the associated entity. 
-* The optional **create_with_parent** parameter forces the creation of the list_field node, even
-  if there isn't an child entity level node that is currently being processed. 
-
-This folder type can be useful if you for example want to create one folder for every asset type
-in Shotgun. Asset types are just a list field in Shotgun, and this folder config type makes it possible
-to define a layer in the file system that reflects those asset type listings.
-
-Please note that once folders have been created on disk, we strongly advise not to change the value
-(e.g. the asset type) on the associated data. 
+* Set value of dynamic content **type** field to be `shotgun_list_field`.
+* The `entity_type` field should be set to the Shotgun entity from which we want to pull data (for instance, “Asset”, “Sequence”, “Shot”, etc.).
+* The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
+`field_name: "{sg_asset_type}_type"`
+This example expression includes text as well as a template key.
+* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the <a href="#optional">Optional Fields</a> section above). 
+Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.
+* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see <a href="#parent">Create With Parent Folder</a> section above). 
 
 
 
