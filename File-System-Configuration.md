@@ -10,7 +10,7 @@ This document explains how to configure the part of Toolkit's configuration rela
 
   * Once a folder structure has been established, we can use that structure to identify key locations on disk. These locations are called <a href="#Templates">Templates</a>. For example, you can define a template called `maya_shot_publish` to refer to published Maya files for Shots. [Toolkit apps] (https://support.shotgunsoftware.com/hc/en-us/articles/219039798) will then use this template—a publish app may use it to control where it should be writing its files, while a [Workfiles App] (https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files) may use the template to understand where to open files from. Inside Toolkit's environment configuration, you can control which templates each app uses. All the key file locations used by Toolkit are therefore defined in a single template file and are easy to overview.
 
-# <h2><a name="1"></a>Part 1 - Folder Creation Syntax</h2>
+# <h2><a name="1"></a>Part 1 — Folder Creation Syntax</h2>
 
 
 The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this “mini file system” to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
