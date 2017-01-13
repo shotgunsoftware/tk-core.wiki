@@ -167,7 +167,7 @@ Note: setting this to True may negatively affect folder creation performance. Al
 
 ## Pipeline Step Folder
 
-The pipeline step folder represents a pipeline step in Shotgun. 
+The Pipeline Step folder represents a [Pipeline Step] (https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps. 
 
 ```yaml
 # the type of dynamic content
@@ -177,15 +177,11 @@ type: "shotgun_step"
 name: "short_name"    
 ```
 
-Note that you can use name expressions, just like you can with the Shotgun entity described above.
-The node will look at its parent, grand parent etc. until a Shotgun Entity Folder configuration is
-found. This entity folder will be associated with the step and will be used to determine which 
-steps to create. (If you want to create a top level folder with pipeline steps, just use 
-the shotgun entity node and set the associated type to be step!).   
+You can use name expressions here, just like you can with the <a href="#list">Shotgun entity described above</a>. The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
 
-By default, the step folder will try to create all the relevant steps for a particular 
-entity automatically. For example, if the folder creation is triggered for a shot which has a
-step node associated, steps folders will automatically be created. 
+*Note: If you want to create a top level folder with Pipeline Steps, just use the Shotgun entity node and set the associated type to step.* 
+
+By default, the Step folder will try to create all the relevant Steps for a particular entity automatically. For example, if the folder creation is triggered for a shot which has five Steps (Layout, Animation, FX, Lighting, Compositing), Step folders will automatically be created for those five Steps (Layout, Animation, FX, Lighting, Compositing).
 
 You can, however, turn this off by using the following syntax:
 
@@ -194,75 +190,38 @@ You can, however, turn this off by using the following syntax:
 create_with_parent: false
 ```
 
-Adding this setting to the configuration means that no step folders will be created when 
-a shot folder is created. Instead, only when you run the folder creation for a task,
-folders will be created. This can be useful if you want to configure user sandboxes 
-and other structure which is created just before work starts.
+Adding this setting to the configuration means that no Step folders will be created when a Shot folder is created. Instead, Step folders will be created only when you run the folder creation on a Task. This can be useful if you want to configure user sandboxes and other structures which are created just before work starts.
 
 ### Different file system layouts for different pipeline steps
 
-If you want to have different file system layouts for different pipeline steps, you can achieve
-this by adding a `filter` clause to your config. This filter will allow you to scope which pipeline
-steps will be covered by a particular step configuration. Imagine you want to have one folder
-structure for Lighting and Comp and one for everything else. To achieve this, you could create two 
-configuration files, `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following
-filter:
+Imagine you want to have one folder structure for Lighting and Comp and one for everything else. If you want to have different file system layouts for different Pipeline Steps, you can achieve this by adding a `filter` clause to your config. This filter allows you to scope which Pipeline Steps will be covered by a particular Step’s configuration. In our example, you can create two configuration files: `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following filter:
 
 ```yaml
 filters: [ { "path": "short_name", "relation": "in", "values": [ "Light", "Comp"  ] } ]  
 ```
 
-The above syntax will only be used when step folders of type `Light` or `Comp` are being created.
-For the other file, we want to create a rule for everything else:
+The above syntax will only be used when Step folders of the type `Light` or `Comp` are being created. For the other file, we want to create a rule for everything else:
 
 ```yaml
 filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "Comp"  ] } ]
 ```
 
-Now in each of these folders, you can now define separate sub structures.
+Now you can define separate sub structures in each of these folders.
 
 
 ### Advanced: Specifying a parent
 
-As part of the folder creation, toolkit needs to associate a pipeline step with an entity. Toolkit
-does this by default by looking up the folder tree and picking the first shotgun entity folder
-it finds. For example, if you have a structure with `Sequence > Shot > Step`, the step folder will
-automatically be associated with the Shot, which is typically what you want.
+As part of the folder creation, Toolkit needs to associate a Pipeline Step with an entity (e.g., “Shot”, “Asset”, etc). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Step`, the Step folder will automatically be associated with the Shot, which is typically what you want.
 
-However, if you have a structure with entities *below* your primary entity, for example 
-`Sequence > Shot > Department > Step`, toolkit would by default associate the step with the 
-department level, which is incorrect. In this case, we need to explicitly tell it where to 
-go look. We can do this by adding the following to the step configuration:
+However, if you have a hierarchy with entities below your primary entity, for example `Sequence > Shot > Department > Step`, Toolkit will, by default, associate the Step with the Department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look. We can do this by adding the following to the Step configuration:
 
 ```
 associated_entity_type: Shot  
 ```
 
-For more information about this advanced use case, you can always contact our support team.
-
-### Advanced: A Custom Pipeline Step
-
-In some advanced cases, it is useful to have an *alternative* pipeline step; Shotgun's built-in
-pipeline step is used for scheduling purposes, but another custom entity is used in order to
-structure the file system and group individual tasks together. You can accomplish this simply
-by creating a custom link field from Task to a custom entity and this is then used by the system
-to group tasks together, via the step node. 
-
-In the folder configuration, then add two special options to tell it to use your custom
-step setup rather than Shotgun's built in Pipeline Step:
-
-```yaml
-entity_type: "CustomNonProjectEntity05"
-task_link_field: "sg_task_type"
-```
-
-For more information about this advanced use case, you can always contact our support team.
-
-
 ## Shotgun Task Folder
 
- 
-The task folder represents a task in Shotgun. 
+The Task folder represents a [Task] (https://support.shotgunsoftware.com/hc/en-us/articles/219031248) in Shotgun. By default, the Task folder will not will not be created with its parent. For example, if the folder creation is triggered for a Shot which has a Task node associated, the Task folders will not be created automatically. Instead, Task folders will only be created when the folder creation is executed for the Task (e.g., launching a Task from Shotgun).
 
 ```yaml
 # the type of dynamic content
@@ -272,44 +231,28 @@ type: "shotgun_task"
 name: "content"    
 ```
 
-Note that you can use name expressions, just like you can with the Shotgun entity described above.
-The node will look at its parent, grand parent etc. until a Shotgun Entity Folder configuration is
-found. This entity folder will be associated with the task and will be used to determine which 
-task folders to create. 
-
-By default, the task folder will not recurse down - for example, if the folder creation is triggered 
-for a shot which has a task node associated, task folders will not automatically be created. Instead,
-these folders would only be created when the folder creation is executed for that task.
-
-You can, however, turn on creation so that tasks are created with their parent entity 
-by using the following syntax:
+You can, however, turn on creation so that Tasks are created with their parent entity by using the following syntax:
 
 ```yaml
 # recurse down from parent folder
 create_with_parent: true
 ```
 
-Similar to step, you can also optionally supply a `filter` parameter if you want to filter which 
-tasks your folder configuration should operate on.
+Similar to a Step, you can also optionally supply a `filter` parameter if you want to filter which Tasks your folder configuration should operate on.
+
+Once again, you can use name expressions, just like you can with the <a href="#list">Shotgun entity described above</a>, where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context. 
+`name: “task_{content}"`
+The node will look at its parent, grandparent etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the task and will be used to determine which task folders to create.
 
 ### Advanced: Specifying a parent
 
-As part of the folder creation, toolkit needs to associate a task with an entity. Toolkit
-does this by default by looking up the folder tree and picking the first shotgun entity folder
-it finds. For example, if you have a structure with `Sequence > Shot > Task`, the task folder will
-automatically be associated with the Shot, which is typically what you want.
+As part of the folder creation, Toolkit needs to associate a Task with an entity (e.g., a Shot, an Asset, etc.). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Task`, the Task folder will automatically be associated with the Shot, which is typically what you want.
 
-However, if you have a structure with entities *below* your primary entity, for example 
-`Sequence > Shot > Department > Task`, toolkit would by default associate the task with the 
-department level, which is incorrect. In this case, we need to explicitly tell it where to 
-go look. We can do this by adding the following to the task configuration:
+However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the previous section. We can do this by adding the following to the Task configuration:
 
 ```
 associated_entity_type: Shot  
 ```
-
-For more information about this advanced use case, you can always contact our support team.
-
 
 ## <h2><a name="current"></a>Current User Folder</h2>
 
