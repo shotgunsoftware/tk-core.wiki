@@ -209,7 +209,7 @@ filters: [ { "path": "short_name", "relation": "not_in", "values": [ "Light", "C
 Now you can define separate sub structures in each of these folders.
 
 
-### Advanced: Specifying a parent
+### <h2><a name="parent"></a>Advanced: Specifying a parent</h2>
 
 As part of the folder creation, Toolkit needs to associate a Pipeline Step with an entity (e.g., “Shot”, “Asset”, etc). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Step`, the Step folder will automatically be associated with the Shot, which is typically what you want.
 
@@ -241,14 +241,16 @@ create_with_parent: true
 Similar to a Step, you can also optionally supply a `filter` parameter if you want to filter which Tasks your folder configuration should operate on.
 
 Once again, you can use name expressions, just like you can with the <a href="#list">Shotgun entity described above</a>, where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context. 
+
 `name: “task_{content}"`
+
 The node will look at its parent, grandparent etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the task and will be used to determine which task folders to create.
 
 ### Advanced: Specifying a parent
 
 As part of the folder creation, Toolkit needs to associate a Task with an entity (e.g., a Shot, an Asset, etc.). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Task`, the Task folder will automatically be associated with the Shot, which is typically what you want.
 
-However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the previous section. We can do this by adding the following to the Task configuration:
+However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the <a href="#parent">previous section</a>. We can do this by adding the following to the Task configuration:
 
 ```
 associated_entity_type: Shot  
