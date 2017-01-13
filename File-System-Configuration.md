@@ -256,36 +256,9 @@ However, if you have a hierarchy with entities below your primary entity (e.g., 
 associated_entity_type: Shot  
 ```
 
-## <h2><a name="current"></a>Current User Folder</h2>
-
-The current user folder is a special construct that let's you set up user work areas for different users.
-The configuration file needs to include the following options:
-
-```yaml
-# the type of dynamic content
-type: "user_workspace"
-
-name: "login"
-```
-
-* Set type **type** field to be **user_workspace**
-* The **name** field is the name that should be given to a user folder. It must consist of a combination
-  of fields fetched from the Shotgun `HumanUser` entity. 
-    * You can use a single field, like in the example above (e.g. `name: login`). 
-    * You can use multiple fields in brackets (e.g. `name: "{firstname}_{lastname}"`). 
-    * If you want to include fields from other linked entities,
-      you can use the standard Shotgun dot syntax (e.g `name: "{sg_group.Group.code}_{login}"`).
-
-The current user folder is created as a deferred folder by default, meaning that it will only be executed
-when a second folder creation pass is requested via the optional `engine` parameter in the create folders
-method in the Sgtk API. Typically, this method is executed by Sgtk's various application launchers, just
-prior to starting up an application, meaning that a user folder is created on disk just before the 
-application starts up.
-
-
 ## <h2><a name="deferred"></a>Workspaces and Deferred Folder Creation</h2>
 
-Most folder types support a deferred flag, which is false by default.
+Deferred folder creation means that creation will only be executed when a second folder creation pass is requested via the optional `engine` parameter in the create folders method of the Toolkit API. Typically, this method is executed by Toolkit’s various application launchers just prior to starting up an application. Most folder types support a deferred flag, which is `false` by default. To make deferred folder creation `true`, you can add this flag:
 
 ```yaml
 # only create this folder when tk.create_filesystem_structure is
@@ -297,17 +270,14 @@ defer_creation: ["tk-maya", "tk-nuke", "any-custom-string]
 defer_creation: true
 ```
 
-This flag makes it possible to split the folder creation in half - one part that runs in a first "global" 
-pass and a second pass that runs at a later point. Typically, this pass is associated with the engine
-launching (although it does not happen automatically) and allows for a user to create folders just before
-engine startup. This allows for two primary workflows:
+This flag makes it possible to split the folder creation in half—one part that runs in a first "global" pass and a second pass that runs at a later point. Typically, the second pass is associated with the engine launching (although it does not happen automatically since the default is `false`) and allows for a user to create folders just before engine startup. This allows for two primary workflows:
 
-* **Workspaces** - application specific folder setups - can be created just before an application launches. 
-* **User folders** - a user folder is created just before application launch. The user folder config
-  construct (described above) is deferred by default.
+1. **Workspaces:** Application specific folder setups. Folders can be created just before an application launches.
+  * A common workflow for this is to have a Pipeline Step that might require Houdini, Maya, and another Engine, depending on what the shot requires and how an Artist chooses to tackle it. The Artist can create maya/, houdini/, and other directories for that Pipeline Step initially, but if the Artist on a given shot only ever works in Maya, empty folders for Houdini and any other Engine are unnecessary. So, if you defer the folder creation to happen at the time of the launch of individual engines, then if an Artist never uses Houdini, the houdini/ folder will not be created for that shot.
+2. **User folders:** A user folder is created just before application launch. The user folder config construct (described above) is deferred by default.
+  * This can happen so that instead of basing a user folder on the assigned user in Shotgun, you can create a folder for the current user whenever they launch an Engine. For instance, if you start working on a shot, and you launch Maya, a username folder will be created for you (based on your username in Shotgun), and you will not interfere with anyone else’s work.
 
-If you want a normal, static folder to be created just in time when an application (like maya) launches,
-just create a config yml file named the same as the folder and add the following:
+*Tip: If you prefer a normal, static folder to be created when an application (like Maya) launches, just create a config YAML file named the same as the folder and add the following:*
 
 ```yaml
 # type of content
@@ -326,19 +296,31 @@ type: "static"
 defer_creation: "any-custom-string"
 ```
 
+## <h2><a name="current"></a>Current User Folder</h2>
+
+The current user folder is a special construct that lets you set up work areas for different users. A common scenario is if you have multiple artists from a department working on the same shot. User folders can be used so that artists can store their workfiles in their own directories and be able to filter just for their files in the [Workfiles App] (https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files). In this case, the configuration file needs to include the following options:
+
+```yaml
+# the type of dynamic content
+type: "user_workspace"
+
+name: "login"
+```
+
+* Set value of **type** field to be `user_workspace`.
+* The **name** field is the name that should be given to a user folder. It must consist of a combination of fields fetched from People in Shotgun (`HumanUser` in Shotgun).
+  * You can use a single field, like in the example above (e.g., `name: login`).
+  * You can use multiple fields in brackets (e.g., `name: "{firstname}_{lastname}"`).
+  * If you want to include fields from other linked entities, you can use the standard Shotgun dot syntax (e.g., `name: "{sg_group.Group.code}_{login}"`).
+
+The current user folder is created as a deferred folder by default, meaning that it will only be executed when a second folder creation pass is requested via the optional `engine` parameter in the create folders method of the Toolkit API.
+
 
 ## Static folders
 
-Static folders (and files) are the simplest. Simply drop them into the configuration structure,
-and they will get automatically copied across when the folder creation process runs. 
+Static folders (and files) are the most simple type. You can drop them into the configuration structure, and they will automatically get copied across when the folder creation process executes. [Here are some examples of static folders] (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) in the default configuration (note that static folders do not have a corresponding YAML file).
 
-Most of the 
-time you don't need to go beyond this for static folder, however Toolkit does support some more
-advanced functionality for static folders. It is possible to define dynamic conditions to 
-determine if a folder should be created or not. For example, you may want to have a special static 
-folder that only gets created for pipeline steps of type Editorial. In this case, you need to add
-an yml configuration file next to the static folder and give it the same name, and the extension
-yml. You can then use the following syntax:
+Often, you will not need to go beyond this for static folders; however, Toolkit does support some more advanced functionality for static folders. It is possible to define dynamic conditions to determine if a static folder should get created. For example, you may want to have special static folders that only get created for Pipeline Steps of the Editorial type. In this case, you need to add a YAML configuration file next to the static folder and give it the same name, with the extension “yml”. Then, use the following syntax:
 
 ```yaml
 
@@ -363,10 +345,7 @@ constraints:
 
 ```
 
-Furthermore, by default, static folders will be automatically created together with 
-their parent folder. There may be cases where this is not desirable, and in those 
-cases you can add a special flag to indicate that the static folder should not be 
-created together with its parent:
+By default, static folders will automatically get created together with their parent folder. There may be cases where this is not desirable, and in those cases you can add a special flag to indicate that the static folder should not be created together with its parent:
 
 ```yaml
 # do not recurse down automatically
@@ -375,12 +354,9 @@ create_with_parent: false
 
 ## <h2><a name="symlinks"></a>Symbolic Links</h2>
 
-You can create symbolic links as part of the dynamic folder creation. If you want 
-to create a symbolic link with the name `artwork`, create a file in your schema
-configuration named `artwork.symlink.yml`. This will be identified by the system as a 
-symbolic link request and will not copied across but instead processed.
+You can create symbolic links (symlink) as part of the dynamic folder creation. If you want to create a symbolic link with the name `artwork`, create a file in your schema configuration named `artwork.symlink.yml`. This will be identified by the system as a symbolic link request and will not be copied across, but will instead be processed.
 
-The `artwork.symlink.yml` file must at the very least contain a `target` key:
+The `artwork.symlink.yml` file must, at the very least, contain a `target` key:
 
 ```
 # Example of a .symlink.yml file 
@@ -395,15 +371,9 @@ additional_param1: abc
 additional_param2: def
 ```
 
-If the target parameter contains `$EntityType` tokens such as `$Asset`, `$Shot` or `$Project`, these will
-be attempted to be resolved with the name of the folder representing that entity. Toolkit will look
-up the filesystem tree for these values and if they are not defined higher up the tree, an error will be 
-reported.
+If the target parameter contains `$EntityType` tokens such as `$Asset`, `$Shot`, or `$Project`, these will attempt to be resolved with the name of the folder representing that entity (Asset, Shot, Project, etc.). Toolkit will look up the filesystem tree for these values and if they are not defined higher up in the tree, an error will be reported.
 
-Symlink creation happens (like all I/O) inside the folder processing hook. A special `symlink` action
-is passed from the system into the hook and along with this request you get the name of the symlink,
-the fully resolved target and all the yml metadata contained within the definition file. For our example
-above, it may look like this:
+Symlink creation happens (like all input/output, or I/O) inside the folder processing hook. A special `symlink` action is passed from the system into the hook, and you will get the name of the symlink, the fully resolved target, and all the YAML metadata contained within the definition file along with this request. For our `artwork` example above, we create the folder under the Shot like this:
 
 ```python
  {'action': 'symlink',
@@ -415,17 +385,12 @@ above, it may look like this:
 
 
 ## Ignoring files and folders
-Files that are placed in the schema scaffold will be copied across into the target
-area as part of the folder creation. This copy process is handled by a core hook
-so for example permissions handling can be customized for a project or studio.
 
-Sometimes it can be useful to exclude certain files and folders from being copied across as 
-part of the folder creation. For example, if you store your folder creation configs
-in git or svn, you will have `.git` and `.svn` folders that you don't want to copy
-to each shot or asset folder. *If there are files which you do not want to have copied, a file named
-`ignore_files` can be placed in `config/core/schema` folder inside the project configuration.* 
-This file should contain glob style
-patterns to define files not to copy. Each pattern should be on a separate line.
+Files that are placed in the schema scaffold will be copied across into the target area as part of the folder creation. This copy process is handled by a core hook, so for example, permissions handling can be customized for a project or studio.
+
+*Note: There are more details on this kind of handling in the <a href="#permissions">Customizing I/O and Permissions section</a> under Simple Customization. We have a [process_folder_creation core hook] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71)  (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) that handles a lot of folder setup. You can add chmod calls into this hook (and/or set permissions as you mkdir), thereby setting permissions for the folders you are creating.*
+
+Sometimes it can be useful to exclude certain files and folders from being copied across as part of the folder creation. For example, if you store your folder creation configs in Git or SVN, you will have `.git` and `.svn` folders that you will not want to copy to each Shot or Asset folder. If there are files which you do not want to have copied, a file named `ignore_files` can be placed in the `config/core/schema` folder inside the project configuration. This file should contain glob-style patterns to define files not to copy. Each pattern should be on a separate line:
 
 ```
 # This is a good example of a standard ignore_files file
@@ -435,39 +400,29 @@ patterns to define files not to copy. Each pattern should be on a separate line.
 .DS_Store           # no mac temp files to be copied across at folder creation time
 ```
 
-You can also use wild cards, for example if you need to exclude all files with the 
-`tmp` extension, just add a `*.tmp` line to the file.  
+You can also use wildcards. For example, if you need to exclude all files with the TMP extension, just add a *.tmp line to the file.
 
+```
+# This is a good example of a standard ignore_files file
 
+.svn                # no svn temp files to be copied across at folder creation time 
+.git                # no git temp files to be copied across at folder creation time
+*.tmp           # no files with tmp extension to be copied across at folder creation time  
+```
 
 ## Customizing I/O and Permissions
 
-Shot and Asset folders often need to be created with special permissions and parameters.
-Sometimes this is a simple as setting permission bits during the folder creation, and sometimes
-it may be as complex as sending a remote request to a special folder creation server that will 
-create the folders with the appropriate credentials, groups and permissions.
+Shot and Asset folders often need to be created with special permissions and parameters. Sometimes this is as simple as setting permission bits during the folder creation, and sometimes it may be as complex as sending a remote request to a special folder creation server that will create the folders with the appropriate credentials, groups, and permissions.
 
-It is also common that folders on different levels in the file system tree need to have different
-permissions; a work area folder is typically writeable for everybody, whereas a shot folder may 
-have much stricter permissions.
+It is also common that folders on different levels in the file system tree need to have different permissions; a work area folder is typically writeable for everybody, whereas a shot folder may have much stricter permissions.
 
-Sgtk allows for customization of the folder creation via a single hook. This is a core hook
-and it is named `process_folder_creation.py`.
-As the folder creation 
-API call is traversing the folder configuration and deciding which folders should be created, 
-it builds up a list of items that need to be created. These items can be both files and folders.
-As the final step of the folder creation, this list is past into a hook to handle the actual folder
-processing. 
+Toolkit allows for customization of the folder creation via a single hook. This is a core hook and it is named `process_folder_creation.py`. As the folder creation API call is traversing the folder configuration and deciding which folders should be created, it builds up a list of items that could be created. These items can be both files and folders. As the final step of the folder creation, this list is passed to a hook to handle the actual folder processing. You can examine the default [process_folder_creation core hook here] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71). 
 
 ### Data passed to the hook
 
-The folder creation hook is executed just once for each folder creation request. All the 
-folder creation data is passed in a list to the hook and the hook typically
-loops over this and creates the folders according to the parameters passed from the Core API.
+The folder creation hook is executed just once for each folder creation request. All the folder creation data is passed in a list to the hook and the hook typically loops over this and creates the folders according to the parameters passed from the Core API.
 
-The data in the list is always a depth first recursion, starting with the top level folders 
-and files first and the traversing deeper and deeper. Here is an example of what the data 
-passed to the hook may look like: 
+The data in the list is always a depth first recursion, starting with the top level folders and files and then traversing deeper and deeper. Here is an example of what the data passed to the hook may look like: 
 
 ```python
 [
@@ -531,26 +486,17 @@ passed to the hook may look like:
 ]
 ```
 
-The data is a list of dictionaries. Each dictionary has a key called `action`. This key denotes
-the type of I/O item that is requested. If you are implementing the folder creation hook, you need
-to add support for the following different actions:
+The data is a list of dictionaries. Each dictionary has a key called `action`. This key denotes the type of I/O item that is requested. If you are implementing the folder creation hook, you need to add support for the following different actions:
 
-- `entity_folder` - A folder on disk which is associated with a Shotgun entity. 
-- `folder` - A folder on disk.  
-- `copy` - A file that needs to be copied from a source location to a target location.
-- `create_file` - A file that needs to be created on disk.
-- `symlink` - A symbolic link should be created
+* `entity_folder`: A folder on disk which is associated with a Shotgun entity.
+* `folder`: A folder on disk.
+* `copy`: A file that needs to be copied from a source location to a target location.
+* `create_file`:- A file that needs to be created on disk.
+* `symlink`: A symbolic link should be created.
 
-Each of the actions have different set of dictionary keys. For example, the `entity_folder` action
-has an `entity` key which contains the details of the entity that it is connected to and the
-`create_file` has a `source_path` and a `target_path` key which inform the hook which file to copy
-and where.
+Each of the actions have a different set of dictionary keys. For example, the `entity_folder` action has an `entity key` which contains the details of the entity that it is connected to. The `create_file` has a `source_path` and a `target_path` key which inform the hook which file to copy and where.
 
-All `actions` also have a key called `metadata`. This key represents the yaml configuration data 
-that comes from the associated configuration file in the schema setup. You can see in the example
-above how the `metadata` key for a shotgun folder contains all the filter and naming information
-that is set up in the schema configuration. For example, the metadata for the shot folder in 
-the example above:
+All `actions` also have a key called `metadata`. This key represents the YAML configuration data that comes from the associated configuration file in the schema setup. You can see in the example above how the `metadata` key for a Shotgun folder contains all the filter and naming information that is set up within the schema configuration. For example, here is the metadata for the Shot folder in the example above:
 
 ```python
 {'action': 'entity_folder',
@@ -564,7 +510,7 @@ the example above:
   'path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87'}
 ```
 
-Corresponds to the `shot.yml` schema configuration file:
+...which corresponds to the `shot.yml` schema configuration file:
 
 ```yaml
 # Copyright (c) 2013 Shotgun Software Inc.
@@ -596,13 +542,11 @@ filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] 
 
 ```
 
-Note that the dynamic token `$sequence` has been resolved into an actual object at runtime.
+*Note that the dynamic token `$sequence` has been resolved into an actual object at runtime.*
 
 ### Passing your own folder creation directives to the hook
    
-In addition to the various configuration directives required by toolkit, you could also
-define your own configuration items as part of the schema configuration. These would be passed
-into the hook via the `metadata` key described above and could be used to drive folder creation.
+In addition to the various configuration directives required by Toolkit, you can also define your own configuration items as part of the schema configuration. These are passed into the hook via the `metadata` key described above, and can be used to drive folder creation.
 
 For example, if you had the following structure in your schema setup:
 
@@ -623,7 +567,7 @@ filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] 
 studio_permissions_level: "admin"
 ```
 
-The data passed via the folder creation hook would be:
+...the data passed via the folder creation hook would be:
 
 ```python
 {'action': 'entity_folder',
@@ -638,20 +582,13 @@ The data passed via the folder creation hook would be:
   'path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87'}
 ```
 
-Now the special parameter `studio_permissions_level` is passed into the hook and you can use
-that to control for example file permissons. You can pass arbitrarily complex data structures
-using this method. The typical use case here is to be able to control permissions at a very 
-detailed level.
+Now the special parameter `studio_permissions_level` is passed into the hook and you can use that, for example, to control file permissions. You can also pass arbitrarily complex data structures using this method. A typical usecase for this would be to control permissions at a very detailed level.
 
 ### Adding custom configuration to static folders
 
-Normally, when you create a folder inside the folder schema configuration, and it does not have 
-a corresponding yaml file, toolkit will assume that it is a static folder and will simply create it.
+Typically, when you create a folder inside the folder schema configuration, and it does not have a corresponding YAML file, Toolkit will assume that it is a static folder and will simply create it.
 
-If you want to associate custom configuration metadata with a static folder, you have to create a
-a yaml configuration file with type `static`. For example, if you have a static `assets` folder just
-under the project root, to group together assets, and want to add custom configuration metadata to
-this, create the following `assets.yml` file:
+If you would like to associate custom configuration metadata with a static folder, you have to create a YAML configuration file with the `static` type. For example, let’s say you have a static `assets` folder just under the project root and would like to group together assets and add custom configuration metadata. To achieve this, create the following `assets.yml` file:
 
 ```yaml
 type: static
@@ -666,10 +603,9 @@ The configuration data passed to the hook will then contain the following:
  'path': '/mnt/projects/chasing_the_light/assets'},
 ```
 
-Again, arbitrarily complex data can be passed this way from the yaml configuration file into 
-the hook.
+Again, arbitrarily complex data can be passed from the YAML configuration file into the hook in this way.
 
-### Simple customization of how folders are created
+### <h2><a name="permissions"></a>Simple customization of how folders are created</h2>
 
 A simple folder creation hook could look something like this:
 
@@ -795,7 +731,7 @@ class ProcessFolderCreation(Hook):
 
 
 
-# <h2><a name="Templates"></a>Configuring File System Templates</h2>
+# <h2><a name="Templates"></a>Part 2 — Configuring File System Templates</h2>
 
 The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
