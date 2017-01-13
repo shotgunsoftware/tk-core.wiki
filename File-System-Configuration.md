@@ -73,7 +73,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ### <h2><a name="parent"></a>Create With Parent Folder</h2>
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
 
-Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.
+*Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.*
 
 A shotgun_entity type folder supports an optional flag to control whether the folder creation process tries to recurse down into it when a parent is created, so that the child will also be created. Flags are settings that can only have certain fixed values, in this case "true" or "false". To add this flag, use this example:
 
@@ -84,7 +84,7 @@ create_with_parent: true
 
 As mentioned, this setting is optional and set to false by default. If you set it to true, Toolkit create folders for any child entity it finds. To continue with our example, if you want Shots to be created whenever their parent Sequence is created, set `create_with_parent` to `true` for the Shot. 
 
-Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior. 
+*Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior.* 
 
 ### <h2><a name="optional"></a>Optional fields</h2>
 Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), Toolkit requires all fields to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be generated. If you have a field that is sometimes populated and sometimes not, you can mark it as optional. This means that Toolkit will include the field if it has a value, and exclude it if the value is blank—without error.
@@ -94,7 +94,7 @@ You define optional fields using square brackets, like: `{code}[_{sg_extra_field
 * If the `code` is BECH_0010 and the `sg_extra_field` is extra, the folder name will be `BECH_0010_extra`.
 * If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.  
 
-Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.
+*Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.*
 
 ### <h2><a name="examples"></a>Examples</h2>
 
@@ -130,7 +130,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 [Shotgun list field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008) folders are useful if you want to create one folder for every asset type in Shotgun, for instance. Asset types are list fields in Shotgun, and this folder config type makes it possible to define a layer in the file system that reflects those asset type listings.
 
-Note: once folders have been created on disk, we strongly advise not to change the value (e.g., the asset type) on the associated data.
+*Note: once folders have been created on disk, we strongly advise not to change the value (e.g., the asset type) on the associated data.*
 
 When you want a dynamic folder which corresponds to all the items in a Shotgun list field, use the following syntax in your YAML file:
 
@@ -160,7 +160,7 @@ field_name: "{sg_asset_type}_type"
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
 * The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the <a href="#optional">Optional Fields</a> section above). 
-Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.
+*Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.*
 * The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see <a href="#parent">Create With Parent Folder</a> section above). 
 
 
