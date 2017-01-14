@@ -13,7 +13,7 @@ This document explains how to configure the part of Toolkit's configuration rela
 # <h2><a name="1"></a>Part 1 — Folder Creation Syntax</h2>
 
 
-The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this “mini file system” to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
+The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this "mini file system" to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
 
 <center>
 ![configuration](images/core_config.png) 
@@ -31,7 +31,7 @@ The dynamic configuration setup expressed in the YAML files currently supports t
 
 * **<a href="#query">Shotgun Query folders:</a>** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
 
-* **<a href="#list">Shotgun List Field folders:</a>** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field “Asset Type”, found on the Asset Entity in Shotgun.
+* **<a href="#list">Shotgun List Field folders:</a>** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
 
 * **<a href="#deferred">Deferred folders:</a>** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
 
@@ -62,7 +62,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
 
 * Set the value of dynamic content **type** field to be **shotgun_entity**.
-* The **entity_type** field should be set to the Shotgun entity from which we want to pull data from (e.g., “Asset”, “Shot”, “Sequence”, “CustomEntity02”, etc).
+* The **entity_type** field should be set to the Shotgun entity from which we want to pull data from (e.g., "Asset", "Shot", "Sequence", "CustomEntity02", etc).
 * The **name** field is the name that should be given to each folder based on the data in Shotgun. 
     * You can use a single field, like in the example above (e.g., `name: code`).
     * You can use multiple fields in brackets (e.g., `name:` `"{asset_type}_{code}"`).
@@ -155,7 +155,7 @@ field_name: "{sg_asset_type}_type"
 ```
 
 * Set value of dynamic content **type** field to be `shotgun_list_field`.
-* The `entity_type` field should be set to the Shotgun entity from which we want to pull data (for instance, “Asset”, “Sequence”, “Shot”, etc.).
+* The `entity_type` field should be set to the Shotgun entity from which we want to pull data (for instance, "Asset", "Sequence", "Shot", etc.).
 * The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
@@ -194,7 +194,7 @@ Adding this setting to the configuration means that no Step folders will be crea
 
 ### Different file system layouts for different pipeline steps
 
-Imagine you want to have one folder structure for Lighting and Comp and one for everything else. If you want to have different file system layouts for different Pipeline Steps, you can achieve this by adding a `filter` clause to your config. This filter allows you to scope which Pipeline Steps will be covered by a particular Step’s configuration. In our example, you can create two configuration files: `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following filter:
+Imagine you want to have one folder structure for Lighting and Comp and one for everything else. If you want to have different file system layouts for different Pipeline Steps, you can achieve this by adding a `filter` clause to your config. This filter allows you to scope which Pipeline Steps will be covered by a particular Step's configuration. In our example, you can create two configuration files: `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following filter:
 
 ```yaml
 filters: [ { "path": "short_name", "relation": "in", "values": [ "Light", "Comp"  ] } ]  
@@ -211,7 +211,7 @@ Now you can define separate sub structures in each of these folders.
 
 ### <h2><a name="parent"></a>Advanced: Specifying a parent</h2>
 
-As part of the folder creation, Toolkit needs to associate a Pipeline Step with an entity (e.g., “Shot”, “Asset”, etc). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Step`, the Step folder will automatically be associated with the Shot, which is typically what you want.
+As part of the folder creation, Toolkit needs to associate a Pipeline Step with an entity (e.g., "Shot", "Asset", etc). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Step`, the Step folder will automatically be associated with the Shot, which is typically what you want.
 
 However, if you have a hierarchy with entities below your primary entity, for example `Sequence > Shot > Department > Step`, Toolkit will, by default, associate the Step with the Department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look. We can do this by adding the following to the Step configuration:
 
@@ -242,7 +242,7 @@ Similar to a Step, you can also optionally supply a `filter` parameter if you wa
 
 Once again, you can use name expressions, just like you can with the <a href="#list">Shotgun entity described above</a>, where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context. 
 
-`name: “task_{content}"`
+`name: "task_{content}"`
 
 The node will look at its parent, grandparent etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the task and will be used to determine which task folders to create.
 
@@ -258,7 +258,7 @@ associated_entity_type: Shot
 
 ## <h2><a name="deferred"></a>Workspaces and Deferred Folder Creation</h2>
 
-Deferred folder creation means that creation will only be executed when a second folder creation pass is requested via the optional `engine` parameter in the create folders method of the Toolkit API. Typically, this method is executed by Toolkit’s various application launchers just prior to starting up an application. Most folder types support a deferred flag, which is `false` by default. To make deferred folder creation `true`, you can add this flag:
+Deferred folder creation means that creation will only be executed when a second folder creation pass is requested via the optional `engine` parameter in the create folders method of the Toolkit API. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application. Most folder types support a deferred flag, which is `false` by default. To make deferred folder creation `true`, you can add this flag:
 
 ```yaml
 # only create this folder when tk.create_filesystem_structure is
@@ -275,7 +275,7 @@ This flag makes it possible to split the folder creation in half—one part that
 1. **Workspaces:** Application specific folder setups. Folders can be created just before an application launches.
   * A common workflow for this is to have a Pipeline Step that might require Houdini, Maya, and another Engine, depending on what the shot requires and how an Artist chooses to tackle it. The Artist can create maya/, houdini/, and other directories for that Pipeline Step initially, but if the Artist on a given shot only ever works in Maya, empty folders for Houdini and any other Engine are unnecessary. So, if you defer the folder creation to happen at the time of the launch of individual engines, then if an Artist never uses Houdini, the houdini/ folder will not be created for that shot.
 2. **User folders:** A user folder is created just before application launch. The user folder config construct (described above) is deferred by default.
-  * This can happen so that instead of basing a user folder on the assigned user in Shotgun, you can create a folder for the current user whenever they launch an Engine. For instance, if you start working on a shot, and you launch Maya, a username folder will be created for you (based on your username in Shotgun), and you will not interfere with anyone else’s work.
+  * This can happen so that instead of basing a user folder on the assigned user in Shotgun, you can create a folder for the current user whenever they launch an Engine. For instance, if you start working on a shot, and you launch Maya, a username folder will be created for you (based on your username in Shotgun), and you will not interfere with anyone else's work.
 
 *Tip: If you prefer a normal, static folder to be created when an application (like Maya) launches, just create a config YAML file named the same as the folder and add the following:*
 
@@ -320,7 +320,7 @@ The current user folder is created as a deferred folder by default, meaning that
 
 Static folders (and files) are the most simple type. You can drop them into the configuration structure, and they will automatically get copied across when the folder creation process executes. [Here are some examples of static folders] (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) in the default configuration (note that static folders do not have a corresponding YAML file).
 
-Often, you will not need to go beyond this for static folders; however, Toolkit does support some more advanced functionality for static folders. It is possible to define dynamic conditions to determine if a static folder should get created. For example, you may want to have special static folders that only get created for Pipeline Steps of the Editorial type. In this case, you need to add a YAML configuration file next to the static folder and give it the same name, with the extension “yml”. Then, use the following syntax:
+Often, you will not need to go beyond this for static folders; however, Toolkit does support some more advanced functionality for static folders. It is possible to define dynamic conditions to determine if a static folder should get created. For example, you may want to have special static folders that only get created for Pipeline Steps of the Editorial type. In this case, you need to add a YAML configuration file next to the static folder and give it the same name, with the extension "yml". Then, use the following syntax:
 
 ```yaml
 
@@ -588,7 +588,7 @@ Now the special parameter `studio_permissions_level` is passed into the hook and
 
 Typically, when you create a folder inside the folder schema configuration, and it does not have a corresponding YAML file, Toolkit will assume that it is a static folder and will simply create it.
 
-If you would like to associate custom configuration metadata with a static folder, you have to create a YAML configuration file with the `static` type. For example, let’s say you have a static `assets` folder just under the project root and would like to group together assets and add custom configuration metadata. To achieve this, create the following `assets.yml` file:
+If you would like to associate custom configuration metadata with a static folder, you have to create a YAML configuration file with the `static` type. For example, let's say you have a static `assets` folder just under the project root and would like to group together assets and add custom configuration metadata. To achieve this, create the following `assets.yml` file:
 
 ```yaml
 type: static
@@ -820,7 +820,7 @@ For technical details about template keys, see the [API reference](http://develo
 
 ### Example - An alphanumeric name
 
-A name that defaults to "comp" and that is alphanumeric
+A name that defaults to "comp" and that is alphanumeric:
 
 ```yaml
 name:
@@ -942,8 +942,7 @@ nine_am_time:
 
 ### Example - Shotgun mappings
 
-This is useful when you want to add shotgun fields to for example a file name. For example, if you wanted
-to include the user name in a file name, you could use the following definition:
+This is useful when you would like to  to add Shotgun fields to a file name, for example. Let's say we would like to  include the user name in a file name— we'd use the following definition:
 
 ```yaml
 current_user_name:
@@ -967,13 +966,29 @@ Shotgun to pull the data from.
 
 ### Example - String field with two valid values
 
-A string value with two valid values:
+Often times a studio will have a project that needs to save out ASCII and Binary Maya files. In this scenario, a string value with two valid values looks like:
 
 ```yaml
 maya_file_extension:
     type: str
     choices: ["ma", "mb"]
 ```
+
+*Note: the default apps use either .ma or .mb based on what's configured in the templates.yml. So, for example, if you want to change the work files app to save .mb instead of .ma in a project, you can change these three templates (for Shots):*
+
+```
+maya_shot_work: '@shot_root/work/maya/{name}.v{version}.ma'
+maya_shot_snapshot: '@shot_root/work/maya/snapshots/{name}.v{version}.{timestamp}.ma'
+maya_shot_publish: '@shot_root/publish/maya/{name}.v{version}.ma'
+
+If you instead end them with .mb, then the apps will save out as Maya binary:
+
+maya_shot_work: '@shot_root/work/maya/{name}.v{version}.mb'
+maya_shot_snapshot: '@shot_root/work/maya/snapshots/{name}.v{version}.{timestamp}.mb'
+maya_shot_publish: '@shot_root/publish/maya/{name}.v{version}.mb'
+```
+
+Check out <a href="#paths">The Paths Section</a> below for more details.
 
 ### Example - Disallowing a value
 
@@ -1024,11 +1039,9 @@ nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{user_initials}_{na
 
 
 
-## The Paths Section 
+## <h2><a name="paths"></a>The Paths Section</h2>
 
-All paths consist of at least a name and a definition,
-where the definition is a combination of key names in brackets intersperced with non-key 
-values representing a path. For example, a definition for a shot work file might look like:
+The Paths section specifies where work will be saved. All paths consist of at least a name and a definition, where the definition is a combination of key names in brackets interspersed with non-key values representing a path. For example, a definition for a shot work file might look like:
 
 ```yaml
 shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
@@ -1036,33 +1049,21 @@ shot_work: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
 
 With Sequence, Shot, Step and version being keys defined in the same template file.
 
-An extended configuration format for paths is:
+*Note: If a string key's name matches the entity type of a dynamic schema folder that has an associated Shotgun entity, then that folder name will be substituted in for the token. For example, if you are using a {Sequence} template key of type 'string' like the above snippet, and in your schema, you have a dynamic folder named "sequence", and in its corresponding `sequence.yml` file, it's defined to be of type `shotgun_entity`, and is connected to the "Sequence" entity type in Shotgun. Toolkit will recognize that your template key corresponds to this dynamic folder's entity type (in that they are both Sequence). So, Toolkit will take the resulting folder name (i.e., the name of the specific sequence in question), and substitutes that in for the template key.*
 
-```yaml
-path_name:
-  definition: path_definition
-  option: option_value
-```
+This form is required if any optional attributes need to be defined. Currently, the only optional attribute is `root_name`, which can be used to specify a project root for a path in a project that has multiple roots. [Multiple roots] (https://support.shotgunsoftware.com/hc/en-us/articles/219040478) are used when you'd like to add a new storage root to store some of your project files.
 
-This form is required if any optional attributes are to be defined. 
-Currently the only optional attribute `root_name`, which can be used to specify a project 
-root for a path in a project that has multiple roots.
-
-```yaml
-root_name: name_of_project_root
-```
+`root_name: name_of_project_root`
 
 For example, it may look like this:
 
-```yaml
+```
 shot_work: 
   definition: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
   root_name: primary
 ```
 
-You need to use the above format if you want to use another storage root than the primary one. 
-Using the simple format described first in this paragraph implies that you are
-using the `primary` root for all entries.
+You need to use the above format if you want to use another storage root than the primary one. In this example, using this simple format implies that you are using the primary root for all entries.
 
 ## The Strings Section
 
@@ -1085,24 +1086,22 @@ With name and version as key names defined in the same file.
 
 
 ## Using Optional Keys in Templates
+Optional keys in templates are useful for a number of reasons. One common case is when `{SEQ}` is optional for rendered images. In this example, there can be a set of exrs that that are comprised of frame numbers, like `/path/to/render/shot.101.exr` (and 102, 103, etc), while you are also able to use the same template for quicktime movies, like `/path/to/render/shot.qt`. Another more common case is when you are rendering stereo images. If you are in a studio where the convention is: `left eye: file.LFT.exr, right eye: file.RGT.exr, stereo image: file.exr?`, you can make `{eye}` optional.
+
 Optional sections can be defined using square brackets:
 
 ```yaml
 shot_work: sequences/{Shot}/work/{Shot}.[v{version}.]ma
 ```
 
-The optional section must contain at least one key. If the path is resolved with no value
-for the key(s) in an optional section, the path will resolve as if that section did not
-exist in the definition. The example above can be thought of as two templates baked into 
-a single definition;
+The optional section must contain at least one key. If the path is resolved with no value for the key(s) in an optional section, the path will resolve as if that section did not exist in the definition. The example above can be thought of as two templates baked into a single definition:
 
 ```yaml
 shot_work: sequences/{Shot}/work/{Shot}.v{version}.ma
 shot_work: sequences/{Shot}/work/{Shot}.ma
 ```
 
-As you pass in a dictionary of fields, Toolkit will choose the right version of the template 
-depending on the values:
+As you pass in a dictionary of fields, Toolkit will choose the right version of the template depending on the values:
 
 ```python
 >>> template = tk.templates["shot_work"]
