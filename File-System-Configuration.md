@@ -733,7 +733,7 @@ class ProcessFolderCreation(Hook):
 
 # <h2><a name="Templates"></a>Part 2 — Configuring File System Templates</h2>
 
-The Sgtk templates file is one of the hubs of the Sgtk configuration. There is always one
+The Toolkit templates file is one of the hubs of the Toolkit configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
 configuration.
 
@@ -774,7 +774,7 @@ In addition to specifying the type, you can also specify additional options. The
 exist:
 
 * `default: default_value` - Value used if no value was supplied. This can happen if you are 
-  using the Sgtk API and trying to resolve a set of field values into a path for example.
+  using the Toolkit API and trying to resolve a set of field values into a path for example.
 * `choices: [choice1, choice2, etc]` - An enumeration of possible values for this key.
 * `exclusions: [bad1, bad2, etc]` - An enumeration of forbidden values for this key. If
   key is of type sequence, frame spec values cannot be invalidated with this setting.
@@ -886,7 +886,7 @@ nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{
 ### Example - Two fields both named 'version' via an alias
 
 Two definitions of version number that can both be used by code that expects a 
-key which is named "version". This is useful if you have two Sgtk apps that both need a 
+key which is named "version". This is useful if you have two Toolkit apps that both need a 
 *version* field but you want these version field to be formatted differently.
 
 ```yaml
@@ -954,14 +954,14 @@ current_user_name:
 nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{current_user_name}_{name}.v{version}.nk
 ```
 
-When a Sgtk app populates all the context fields (via the `context.as_template_fields()` method, it 
+When a Toolkit app populates all the context fields (via the `context.as_template_fields()` method, it 
 will populate the higher level fields `Shot`, `Sequence` and `Step` automatically. It will also 
 scan through all fields which have `shotgun_entity_type` defined (like our `current_user_name` field
 above). If the Shotgun Entity is defined in the context, it will be able to automatically resolve the 
 value. The current user is always tracked in the context, and in the above example, it would also be 
 possible to pull data from fields on Shot, Sequence and Step since these are defined as part of the 
 higher level path and therefore part of the context. However, trying to refer to an Asset entity in 
-a field wouldn't work in the above example since Sgtk would have no way of knowing which asset in 
+a field wouldn't work in the above example since Toolkit would have no way of knowing which asset in 
 Shotgun to pull the data from.
 
 
@@ -989,7 +989,7 @@ project
   \--- assets 
 ```
 
-In order for Sgtk to correctly understand that the assets folder 
+In order for Toolkit to correctly understand that the assets folder 
 is not just another sequence, we can define that "assets" is not a valid value for 
 the sequence template. 
 
@@ -1101,7 +1101,7 @@ shot_work: sequences/{Shot}/work/{Shot}.v{version}.ma
 shot_work: sequences/{Shot}/work/{Shot}.ma
 ```
 
-As you pass in a dictionary of fields, Sgtk will choose the right version of the template 
+As you pass in a dictionary of fields, Toolkit will choose the right version of the template 
 depending on the values:
 
 ```python
