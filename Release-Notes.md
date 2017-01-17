@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.48
+# v0.18.49
 Add a caching policy property to ToolkitManager.
 
 *Details:*
@@ -16,14 +16,6 @@ Add property `ToolkitManager.caching_policy` to specify the config caching polic
 
 - Setting it to `ToolkitManager.CACHE_SPARSE` will make the manager download and cache the sole config dependencies needed to run the engine being started. This is the default caching policy.
 - Setting it to `ToolkitManager.CACHE_FULL` will make the manager download and cache all the config dependencies.
-
-
-# v0.18.47
-Use utf-8 encoding when parsing strings from yaml.
-
-*Details:*
-
-Use utf-8 encoding when creating Python str objects from yaml unicode to allow for the storage of non-ascii characters in environment configuration and bundle manifest yaml files. This overrides the default behavior of the yaml and ruamel_yaml modules, which use 'ascii' encoding instead. Handles ImportError exceptions from older versions of tk-framework-desktopstartup (<= v1.3.20) that do not have the ruamel_yaml module installed.  Unit tests added to validate functionality.
 
 # v0.18.46
 Only download needed apps when bootstrapping. Minor bug fixes.
