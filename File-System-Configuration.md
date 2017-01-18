@@ -13,10 +13,10 @@ This document explains how to configure the part of Toolkit's configuration rela
 # <h2><a name="1"></a>Part 1 — Folder Creation Syntax</h2>
 
 
-The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this "mini file system" to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.  
+The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured—this is called the **schema configuration**. Folders and files will be copied across from this "mini file system" to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.
 
 <center>
-![configuration](images/core_config.png) 
+![configuration](images/core_config.png)
 </center>
 
 The above image shows a schema configuration. When you run the Toolkit folder creation, a connection is established between an entity in Shotgun and a folder on disk. Toolkit uses this folder schema configuration to generate a series of folders on disk and each of these folders are registered as a [`Filesystem Location`] (https://support.shotgunsoftware.com/hc/en-us/articles/219040418-What-is-the-Path-Cache-What-are-Filesystem-Locations-) entity in Shotgun. One way to think about this is that Shotgun data (e.g., Shot and Asset names) and the configuration is "baked" out into actual folders on disk and in Shotgun. Configurations always start with a folder named "project". This will always represent the connected project in Shotgun and will be replaced with the Toolkit name for the project. Below this level are static folders. The folder creator will automatically create the **sequences** folder, for example.
@@ -51,10 +51,10 @@ type: shotgun_entity
 entity_type: Asset
 
 # the shotgun field to use for the folder name
-name: code    
+name: code
 
 # shotgun filters to apply when getting the list of items
-# this should be a list of dicts, each dict containing 
+# this should be a list of dicts, each dict containing
 # three fields: path, relation and values
 # (this is std shotgun API syntax)
 # any values starting with $ are resolved into path objects
@@ -63,12 +63,12 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 * Set the value of dynamic content **type** field to be **shotgun_entity**.
 * The **entity_type** field should be set to the Shotgun entity from which we want to pull data from (e.g., "Asset", "Shot", "Sequence", "CustomEntity02", etc).
-* The **name** field is the name that should be given to each folder based on the data in Shotgun. 
+* The **name** field is the name that should be given to each folder based on the data in Shotgun.
     * You can use a single field, like in the example above (e.g., `name: code`).
     * You can use multiple fields in brackets (e.g., `name:` `"{asset_type}_{code}"`).
     * If you want to include fields from other linked entities, you can use the standard Shotgun dot syntax (e.g., `name: "{sg_sequence.Sequence.code}_{code}"`).
 * The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax] (http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration—this is explained more in depth in the <a href="#examples">examples below</a>.
-  
+
 
 ### <h2><a name="parent"></a>Create With Parent Folder</h2>
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
@@ -82,9 +82,9 @@ A shotgun_entity type folder supports an optional flag to control whether the fo
 create_with_parent: true
 ```
 
-As mentioned, this setting is optional and set to false by default. If you set it to true, Toolkit create folders for any child entity it finds. To continue with our example, if you want Shots to be created whenever their parent Sequence is created, set `create_with_parent` to `true` for the Shot. 
+As mentioned, this setting is optional and set to false by default. If you set it to true, Toolkit create folders for any child entity it finds. To continue with our example, if you want Shots to be created whenever their parent Sequence is created, set `create_with_parent` to `true` for the Shot.
 
-*Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior.* 
+*Note: the default setting is `false`, meaning that if you create folders for a Sequence, shot folders will not be created automatically. Also, you will need to add this flag to make it true. There will not be a flag in the shotgun_entity folder specifying false since false is the default behavior.*
 
 ### <h2><a name="optional"></a>Optional fields</h2>
 Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), Toolkit requires all fields to have values in Shotgun. For example, if the `sg_extra_field` is blank, an error message will be generated. If you have a field that is sometimes populated and sometimes not, you can mark it as optional. This means that Toolkit will include the field if it has a value, and exclude it if the value is blank—without error.
@@ -92,10 +92,10 @@ Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), To
 You define optional fields using square brackets, like: `{code}[_{sg_extra_field}]`. This will generate the following folder names:
 
 * If the `code` is BECH_0010 and the `sg_extra_field` is extra, the folder name will be `BECH_0010_extra`.
-* If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.  
+* If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.
 
 <center>
-![Optional_fields_BECH_0010](https://github.com/shotgunsoftware/tk-core/wiki/images/Optional_fields_BECH_0010) 
+![Optional_fields_BECH_0010](https://github.com/shotgunsoftware/tk-core/wiki/images/Optional_fields_BECH_0010)
 </center>
 
 *Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.*
@@ -108,16 +108,16 @@ Below are a collection of examples showing how to use the filters syntax.
 
 ```yaml
 entity_type: Shot
-filters: 
+filters:
     - { "path": "project", "relation": "is", "values": [ "$project" ] }
-    - { "path": "status", "relation": "is", "values": [ "ip" ] }  
+    - { "path": "status", "relation": "is", "values": [ "ip" ] }
 ```
 
 * If you have a Sequence folder higher up the tree and want to **create folders for all Shots which belong to that Sequence**, you can create the following filters:
 
 ```yaml
 entity_type: Shot
-filters: 
+filters:
     - { "path": "project", "relation": "is", "values": [ "$project" ] }
     - { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] }
 ```
@@ -128,7 +128,7 @@ filters:
 entity_type: Asset
 filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
-    
+
 
 ## <h2><a name="list"></a>Shotgun List Field Folders</h2>
 
@@ -163,27 +163,27 @@ field_name: "{sg_asset_type}_type"
 * The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
-* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the <a href="#optional">Optional Fields</a> section above). 
+* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the <a href="#optional">Optional Fields</a> section above).
 *Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.*
-* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see <a href="#parent">Create With Parent Folder</a> section above). 
+* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see <a href="#parent">Create With Parent Folder</a> section above).
 
 
 
 ## Pipeline Step Folder
 
-The Pipeline Step folder represents a [Pipeline Step] (https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps. 
+The Pipeline Step folder represents a [Pipeline Step] (https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps.
 
 ```yaml
 # the type of dynamic content
 type: "shotgun_step"
 
 # the shotgun field to use for the folder name. This field needs to come from a step entity.
-name: "short_name"    
+name: "short_name"
 ```
 
 You can use name expressions here, just like you can with the <a href="#list">Shotgun entity described above</a>. The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
 
-*Note: If you want to create a top level folder with Pipeline Steps, just use the Shotgun entity node and set the associated type to step.* 
+*Note: If you want to create a top level folder with Pipeline Steps, just use the Shotgun entity node and set the associated type to step.*
 
 By default, the Step folder will try to create all the relevant Steps for a particular entity automatically. For example, if the folder creation is triggered for a shot which has five Steps (Layout, Animation, FX, Lighting, Compositing), Step folders will automatically be created for those five Steps (Layout, Animation, FX, Lighting, Compositing).
 
@@ -201,7 +201,7 @@ Adding this setting to the configuration means that no Step folders will be crea
 Imagine you want to have one folder structure for Lighting and Comp and one for everything else. If you want to have different file system layouts for different Pipeline Steps, you can achieve this by adding a `filter` clause to your config. This filter allows you to scope which Pipeline Steps will be covered by a particular Step's configuration. In our example, you can create two configuration files: `step_lightcomp.yml` and `step.yml`. In the first one, you would add the following filter:
 
 ```yaml
-filters: [ { "path": "short_name", "relation": "in", "values": [ "Light", "Comp"  ] } ]  
+filters: [ { "path": "short_name", "relation": "in", "values": [ "Light", "Comp"  ] } ]
 ```
 
 The above syntax will only be used when Step folders of the type `Light` or `Comp` are being created. For the other file, we want to create a rule for everything else:
@@ -220,7 +220,7 @@ As part of the folder creation, Toolkit needs to associate a Pipeline Step with 
 However, if you have a hierarchy with entities below your primary entity, for example `Sequence > Shot > Department > Step`, Toolkit will, by default, associate the Step with the Department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look. We can do this by adding the following to the Step configuration:
 
 ```
-associated_entity_type: Shot  
+associated_entity_type: Shot
 ```
 
 ## Shotgun Task Folder
@@ -232,7 +232,7 @@ The Task folder represents a [Task] (https://support.shotgunsoftware.com/hc/en-u
 type: "shotgun_task"
 
 # the shotgun field to use for the folder name. This field needs to come from a task entity.
-name: "content"    
+name: "content"
 ```
 
 You can, however, turn on creation so that Tasks are created with their parent entity by using the following syntax:
@@ -244,7 +244,7 @@ create_with_parent: true
 
 Similar to a Step, you can also optionally supply a `filter` parameter if you want to filter which Tasks your folder configuration should operate on.
 
-Once again, you can use name expressions, just like you can with the <a href="#list">Shotgun entity described above</a>, where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context. 
+Once again, you can use name expressions, just like you can with the <a href="#list">Shotgun entity described above</a>, where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context.
 
 `name: "task_{content}"`
 
@@ -257,7 +257,7 @@ As part of the folder creation, Toolkit needs to associate a Task with an entity
 However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the <a href="#parent">previous section</a>. We can do this by adding the following to the Task configuration:
 
 ```
-associated_entity_type: Shot  
+associated_entity_type: Shot
 ```
 
 ## <h2><a name="deferred"></a>Workspaces and Deferred Folder Creation</h2>
@@ -343,7 +343,7 @@ constrain_by_entity: "$step"
 #
 # In our example, if the parent step matches the constraints given
 # in the filter below, the static folder will be created. If not,
-# it (and its children) will be ignored by the folder creation process. 
+# it (and its children) will be ignored by the folder creation process.
 constraints:
     - { "path": "short_name", "relation": "is", "values": [ "edit" ] }
 
@@ -363,9 +363,9 @@ You can create symbolic links (symlink) as part of the dynamic folder creation. 
 The `artwork.symlink.yml` file must, at the very least, contain a `target` key:
 
 ```
-# Example of a .symlink.yml file 
+# Example of a .symlink.yml file
 
-# A target parameter is required. 
+# A target parameter is required.
 target: "../Stuff/$Project/$Shot"
 
 # Additional parameters will be passed to the hook as metadata
@@ -399,7 +399,7 @@ Sometimes it can be useful to exclude certain files and folders from being copie
 ```
 # This is a good example of a standard ignore_files file
 
-.svn                # no svn temp files to be copied across at folder creation time 
+.svn                # no svn temp files to be copied across at folder creation time
 .git                # no git temp files to be copied across at folder creation time
 .DS_Store           # no mac temp files to be copied across at folder creation time
 ```
@@ -409,9 +409,9 @@ You can also use wildcards. For example, if you need to exclude all files with t
 ```
 # This is a good example of a standard ignore_files file
 
-.svn                # no svn temp files to be copied across at folder creation time 
+.svn                # no svn temp files to be copied across at folder creation time
 .git                # no git temp files to be copied across at folder creation time
-*.tmp           # no files with tmp extension to be copied across at folder creation time  
+*.tmp           # no files with tmp extension to be copied across at folder creation time
 ```
 
 ## Customizing I/O and Permissions
@@ -420,13 +420,13 @@ Shot and Asset folders often need to be created with special permissions and par
 
 It is also common that folders on different levels in the file system tree need to have different permissions; a work area folder is typically writeable for everybody, whereas a shot folder may have much stricter permissions.
 
-Toolkit allows for customization of the folder creation via a single hook. This is a core hook and it is named `process_folder_creation.py`. As the folder creation API call is traversing the folder configuration and deciding which folders should be created, it builds up a list of items that could be created. These items can be both files and folders. As the final step of the folder creation, this list is passed to a hook to handle the actual folder processing. You can examine the default [process_folder_creation core hook here] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71). 
+Toolkit allows for customization of the folder creation via a single hook. This is a core hook and it is named `process_folder_creation.py`. As the folder creation API call is traversing the folder configuration and deciding which folders should be created, it builds up a list of items that could be created. These items can be both files and folders. As the final step of the folder creation, this list is passed to a hook to handle the actual folder processing. You can examine the default [process_folder_creation core hook here] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71).
 
 ### Data passed to the hook
 
 The folder creation hook is executed just once for each folder creation request. All the folder creation data is passed in a list to the hook and the hook typically loops over this and creates the folders according to the parameters passed from the Core API.
 
-The data in the list is always a depth first recursion, starting with the top level folders and files and then traversing deeper and deeper. Here is an example of what the data passed to the hook may look like: 
+The data in the list is always a depth first recursion, starting with the top level folders and files and then traversing deeper and deeper. Here is an example of what the data passed to the hook may look like:
 
 ```python
 [
@@ -435,11 +435,11 @@ The data in the list is always a depth first recursion, starting with the top le
   'entity': {'id': 88, 'name': 'Chasing the Light', 'type': 'Project'},
   'metadata': {'root_name': 'primary', 'type': 'project'},
   'path': '/mnt/projects/chasing_the_light'},
- 
+
  {'action': 'folder',
   'metadata': {'type': 'static'},
   'path': '/mnt/projects/chasing_the_light/sequences'},
-  
+
  {'action': 'entity_folder',
   'entity': {'id': 32, 'name': 'aa2', 'type': 'Sequence'},
   'metadata': {'entity_type': 'Sequence',
@@ -449,7 +449,7 @@ The data in the list is always a depth first recursion, starting with the top le
                'name': 'code',
                'type': 'shotgun_entity'},
   'path': '/mnt/projects/chasing_the_light/sequences/aa2'},
- 
+
  {'action': 'entity_folder',
   'entity': {'id': 1184, 'name': 'moo87', 'type': 'Shot'},
   'metadata': {'entity_type': 'Shot',
@@ -479,13 +479,13 @@ The data in the list is always a depth first recursion, starting with the top le
                'type': 'shotgun_entity'},
   'content': 'foo bar',
   'target_path': '/mnt/projects/chasing_the_light/sequences/aa2/moo87/automatic_content.txt'},
-  
+
  {'action': 'symlink',
   'path': '/mnt/projects/chasing_the_light/Sequences/AA/AA001/artwork'
   'target': '../Stuff/chasing_the_light/AA001',
   'metadata': {'target': '../Stuff/$Project/$Shot', 'additional_param1': 'abc', 'additional_param2': 'def'}
   },
-  
+
 
 ]
 ```
@@ -518,13 +518,13 @@ All `actions` also have a key called `metadata`. This key represents the YAML co
 
 ```yaml
 # Copyright (c) 2013 Shotgun Software Inc.
-# 
+#
 # CONFIDENTIAL AND PROPRIETARY
-# 
-# This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit 
+#
+# This work is provided "AS IS" and subject to the Shotgun Pipeline Toolkit
 # Source Code License included in this distribution package. See LICENSE.
-# By accessing, using, copying or modifying this work you indicate your 
-# agreement to the Shotgun Pipeline Toolkit Source Code License. All rights 
+# By accessing, using, copying or modifying this work you indicate your
+# agreement to the Shotgun Pipeline Toolkit Source Code License. All rights
 # not expressly granted therein are reserved by Shotgun Software Inc.
 
 # the type of dynamic content
@@ -537,7 +537,7 @@ name: "code"
 entity_type: "Shot"
 
 # shotgun filters to apply when getting the list of items
-# this should be a list of dicts, each dict containing 
+# this should be a list of dicts, each dict containing
 # three fields: path, relation and values
 # (this is std shotgun API syntax)
 # any values starting with $ are resolved into path objects
@@ -549,7 +549,7 @@ filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] 
 *Note that the dynamic token `$sequence` has been resolved into an actual object at runtime.*
 
 ### Passing your own folder creation directives to the hook
-   
+
 In addition to the various configuration directives required by Toolkit, you can also define your own configuration items as part of the schema configuration. These are passed into the hook via the `metadata` key described above, and can be used to drive folder creation.
 
 For example, if you had the following structure in your schema setup:
@@ -616,59 +616,59 @@ A simple folder creation hook could look something like this:
 ```python
 
 class ProcessFolderCreation(Hook):
-    
+
     def execute(self, items, preview_mode, **kwargs):
         """
         The default implementation creates folders recursively using open permissions.
-        
+
         This hook should return a list of created items.
-        
+
         Items is a list of dictionaries. Each dictionary can be of the following type:
-        
+
         Standard Folder
         ---------------
         This represents a standard folder in the file system which is not associated
         with anything in Shotgun. It contains the following keys:
-        
+
         * "action": "folder"
         * "metadata": The configuration yaml data for this item
         * "path": path on disk to the item
-        
+
         Entity Folder
         -------------
-        This represents a folder in the file system which is associated with a 
+        This represents a folder in the file system which is associated with a
         shotgun entity. It contains the following keys:
-        
+
         * "action": "entity_folder"
         * "metadata": The configuration yaml data for this item
         * "path": path on disk to the item
         * "entity": Shotgun entity link dict with keys type, id and name.
-        
+
         File Copy
         ---------
         This represents a file copy operation which should be carried out.
         It contains the following keys:
-        
+
         * "action": "copy"
-        * "metadata": The configuration yaml data associated with the directory level 
+        * "metadata": The configuration yaml data associated with the directory level
                       on which this object exists.
         * "source_path": location of the file that should be copied
         * "target_path": target location to where the file should be copied.
-                
-        
+
+
         File Creation
         -------------
         This is similar to the file copy, but instead of a source path, a chunk
         of data is specified. It contains the following keys:
-        
+
         * "action": "create_file"
-        * "metadata": The configuration yaml data associated with the directory level 
+        * "metadata": The configuration yaml data associated with the directory level
                       on which this object exists.
         * "content": file content
         * "target_path": target location to where the file should be copied.
- 
+
         """
-        
+
         # set the umask so that we get true permissions
         old_umask = os.umask(0)
         folders = []
@@ -676,18 +676,18 @@ class ProcessFolderCreation(Hook):
 
             # loop through our list of items
             for i in items:
-                
+
                 action = i.get("action")
-                
+
                 if action == "entity_folder" or action == "folder":
                     # folder creation
-                    path = i.get("path")    
+                    path = i.get("path")
                     if not os.path.exists(path):
                         if not preview_mode:
                             # create the folder using open permissions
                             os.makedirs(path, 0777)
                         folders.append(path)
-                
+
                 elif action == "copy":
                     # a file copy
                     source_path = i.get("source_path")
@@ -699,7 +699,7 @@ class ProcessFolderCreation(Hook):
                             # set permissions to open
                             os.chmod(target_path, 0666)
                         folders.append(target_path)
-    
+
                 elif action == "create_file":
                     # create a new file based on content
                     path = i.get("path")
@@ -716,10 +716,10 @@ class ProcessFolderCreation(Hook):
                             # and set permissions to open
                             os.chmod(path, 0666)
                         folders.append(path)
-                    
+
                 else:
                     raise Exception("Unknown folder hook action '%s'" % action)
-        
+
         finally:
             # reset umask
             os.umask(old_umask)
@@ -742,25 +742,25 @@ of these files per project and it resides inside the **config/core** folder insi
 configuration.
 
 <center>
-![configuration](images/templates_file.png) 
+![configuration](images/templates_file.png)
 </center>
 
-This file contains definitions for *templates* and their *keys*. 
+This file contains definitions for *templates* and their *keys*.
 
 A **key** is a dynamic field we defined. It can be a name, a version number, a screen resolution,
 a shot name etc. Keys are configured with types, so we can define that a key should be a string
-or an int for example. They are also formatted, so we can define that a string should only 
+or an int for example. They are also formatted, so we can define that a string should only
 contain alpha numeric characters, or that all integers should be padded with eight zeroes.
 
-A **template** is a dynamic path. An example of a template is 
+A **template** is a dynamic path. An example of a template is
 `shots/{shot}/publish/{name}.{version}.ma`. This template could for represent maya publishes for a
-shot - the bracketed fields are keys. 
+shot - the bracketed fields are keys.
 
 The templates file is divided into three sections: keys, paths and strings.
 
 ## The Keys Section
 
-Keys define what values are acceptable for fields. In the template config file keys 
+Keys define what values are acceptable for fields. In the template config file keys
 are defined in the form:
 
 ```yaml
@@ -770,14 +770,14 @@ key_name:
    option: option_value
 ```
 
-Key type is either `str`, `int`, or `sequence`. Str keys are keys whose values are strings, 
-int keys are keys whose values are integers, and sequence keys are keys whose values are 
-sequences of integers. 
+Key type is either `str`, `int`, or `sequence`. Str keys are keys whose values are strings,
+int keys are keys whose values are integers, and sequence keys are keys whose values are
+sequences of integers.
 
 In addition to specifying the type, you can also specify additional options. The following options
 exist:
 
-* `default: default_value` - Value used if no value was supplied. This can happen if you are 
+* `default: default_value` - Value used if no value was supplied. This can happen if you are
   using the Toolkit API and trying to resolve a set of field values into a path for example.
 * `choices: [choice1, choice2, etc]` - An enumeration of possible values for this key.
 * `exclusions: [bad1, bad2, etc]` - An enumeration of forbidden values for this key. If
@@ -785,9 +785,9 @@ exist:
 * `length: 12` - This key needs to be of an exact length.
 * `alias: new_name` - Provides a name which will be used by templates using this key rather than
   the key_name. For example if you have two concepts of a version number, one is four zero padded
-  because that is how the client wants it, and one is three zero padded because that how it is 
+  because that is how the client wants it, and one is three zero padded because that how it is
   handled internally - in this case you really want both keys named "version" but this is not really
-  possible since key names need to be unique. In this case you can create an alias. See one of the 
+  possible since key names need to be unique. In this case you can create an alias. See one of the
   examples below for more information.
 * `filter_by: alphanumeric` - Only works for keys of type string. If this option is specified,
   only strings containing alphanumeric values (typically a-z, A-Z and 0-9 for ascii strings
@@ -797,17 +797,17 @@ exist:
   but may include other characters if your input data is unicode) will be considered valid values.
 * `filter_by: '^[0-9]{4}_[a-z]{3}$'` - Only works for keys of type string. You can define a regular
   expression as a validation mask. The above example would for example require the key to have four
-  digits, then an underscore and finally three lower case letters. 
+  digits, then an underscore and finally three lower case letters.
 * `format_spec: "04"` - For keys of type int and sequence, this setting means that
   the int or sequence number will be zero or space padded. Specifying "04" like in the example will result
   in a four digit long zero padded number (e.g. 0003). Specifying "03" would result in three digit long zero
   padded number (e.g. 042), etc.  Specifying "3" would result in three digit long space padded number (e.g. "  3").
-  For keys of type timestamp, the format_spec follows the 
+  For keys of type timestamp, the format_spec follows the
   [strftime and strptime convention](https://docs.python.org/2/library/datetime.html#strftime-strptime-behavior).
 * `strict_matching: true` - Only works for keys of type type int. This settings means that the field will only match
   numbers that have been properly formatted. For example, given "003" and strict_matching set to true, we would
   match "002", "12345" and "042", but not "00003" or "2". If you need the matching to be less strict, set
-  strict_matching to false. The default behaviour is to strictly match.
+  strict_matching to false. The default behavior is to strictly match.
 * `shotgun_entity_type` - When used in conjunction with the `shotgun_field_name` option, will
   cause contexts to query shotgun directly for values. This allows using values from fields not
   seen in the folder structure to be used in file names.
@@ -857,7 +857,7 @@ version:
 
 ### Example - A stereo eye
 
-A typical stereo eye setup. The eye field is either L or R, but when used in software, it is 
+A typical stereo eye setup. The eye field is either L or R, but when used in software, it is
 often referred to in a generic, abstract fashion as %V. Since %V does not really refer to a file
 name but rather a collection of files, we set the *abstract* flag. Abstract fields need to have a
 default value that is pulled in whenever the abstract representation is being requested.
@@ -889,8 +889,8 @@ nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{
 
 ### Example - Two fields both named 'version' via an alias
 
-Two definitions of version number that can both be used by code that expects a 
-key which is named "version". This is useful if you have two Toolkit apps that both need a 
+Two definitions of version number that can both be used by code that expects a
+key which is named "version". This is useful if you have two Toolkit apps that both need a
 *version* field but you want these version field to be formatted differently.
 
 ```yaml
@@ -905,8 +905,8 @@ maya_version:
 
 # nuke versions are using numbers on the form 003, 004, 005
 # the nuke publish app requires a field called {version}
-# however {nuke_version} is a valid replacement for {version} 
-# because it has an alias defined 
+# however {nuke_version} is a valid replacement for {version}
+# because it has an alias defined
 nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{name}.v{nuke_version}.nk
 
 # maya versions are using numbers on the form 0004, 0005, 0006
@@ -957,14 +957,14 @@ current_user_name:
 nuke_shot_work: sequences/{Sequence}/{Shot}/{Step}/work/nuke/{current_user_name}_{name}.v{version}.nk
 ```
 
-When a Toolkit app populates all the context fields (via the `context.as_template_fields()` method, it 
-will populate the higher level fields `Shot`, `Sequence` and `Step` automatically. It will also 
+When a Toolkit app populates all the context fields (via the `context.as_template_fields()` method, it
+will populate the higher level fields `Shot`, `Sequence` and `Step` automatically. It will also
 scan through all fields which have `shotgun_entity_type` defined (like our `current_user_name` field
-above). If the Shotgun Entity is defined in the context, it will be able to automatically resolve the 
-value. The current user is always tracked in the context, and in the above example, it would also be 
-possible to pull data from fields on Shot, Sequence and Step since these are defined as part of the 
-higher level path and therefore part of the context. However, trying to refer to an Asset entity in 
-a field wouldn't work in the above example since Toolkit would have no way of knowing which asset in 
+above). If the Shotgun Entity is defined in the context, it will be able to automatically resolve the
+value. The current user is always tracked in the context, and in the above example, it would also be
+possible to pull data from fields on Shot, Sequence and Step since these are defined as part of the
+higher level path and therefore part of the context. However, trying to refer to an Asset entity in
+a field wouldn't work in the above example since Toolkit would have no way of knowing which asset in
 Shotgun to pull the data from.
 
 
@@ -1005,12 +1005,12 @@ project
   |--- sequence1
   |--- sequence2
   |--- sequence3
-  \--- assets 
+  \--- assets
 ```
 
-In order for Toolkit to correctly understand that the assets folder 
-is not just another sequence, we can define that "assets" is not a valid value for 
-the sequence template. 
+In order for Toolkit to correctly understand that the assets folder
+is not just another sequence, we can define that "assets" is not a valid value for
+the sequence template.
 
 ```yaml
 sequence:
@@ -1022,7 +1022,7 @@ The exclusions field above allows us to define two templates that both correctly
 
 ```yaml
 sequence_work_area: {sequence}/{shot}/work
-asset_work_area: assets/{asset}/work 
+asset_work_area: assets/{asset}/work
 ```
 
 ### Example - Substrings
@@ -1062,7 +1062,7 @@ This form is required if any optional attributes need to be defined. Currently, 
 For example, it may look like this:
 
 ```
-shot_work: 
+shot_work:
   definition: sequences/{Sequence}/{Shot}/{Step}/work/{Shot}.v{version}.ma
   root_name: primary
 ```
@@ -1071,15 +1071,15 @@ You need to use the above format if you want to use another storage root than th
 
 ## The Strings Section
 
-Strings are similar to paths in that they must include a name and definition, which can 
+Strings are similar to paths in that they must include a name and definition, which can
 be supplied in the simple form:
 
 ```yaml
 string_name: string_definition
 ```
 
-String definitions are templates consisting of key names and other values which together 
-resolve to a string rather than a file system path. 
+String definitions are templates consisting of key names and other values which together
+resolve to a string rather than a file system path.
 An example might the name used in Shotgun for a publish:
 
 ```yaml
