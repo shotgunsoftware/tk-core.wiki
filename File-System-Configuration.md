@@ -94,6 +94,10 @@ You define optional fields using square brackets, like: `{code}[_{sg_extra_field
 * If the `code` is BECH_0010 and the `sg_extra_field` is extra, the folder name will be `BECH_0010_extra`.
 * If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.  
 
+<center>
+![configuration](images/Optional_fields_BECH_0010.png) 
+</center>
+
 *Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.*
 
 ### <h2><a name="examples"></a>Examples</h2>
