@@ -73,6 +73,10 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ### <h2><a name="parent"></a>Create With Parent Folder</h2>
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
 
+<center>
+![create_with_parent_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/create_with_parent_folder_01.png)
+</center>
+
 *Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.*
 
 A shotgun_entity type folder supports an optional flag to control whether the folder creation process tries to recurse down into it when a parent is created, so that the child will also be created. Flags are settings that can only have certain fixed values, in this case "true" or "false". To add this flag, use this example:
@@ -92,10 +96,15 @@ Typically, when you define the folder name (e.g., `{code}_{sg_extra_field}`), To
 You define optional fields using square brackets, like: `{code}[_{sg_extra_field}]`. This will generate the following folder names:
 
 * If the `code` is BECH_0010 and the `sg_extra_field` is extra, the folder name will be `BECH_0010_extra`.
+
+<center>
+![optional_fields_BECH_0010_extra](https://github.com/shotgunsoftware/tk-core/wiki/images/optional_fields_BECH_0010_extra.png)
+</center>
+
 * If the `code` is BECH_0010 and the `sg_extra_field` is blank, the folder name will be `BECH_0010`.
 
 <center>
-![Optional_fields_BECH_0010](https://github.com/shotgunsoftware/tk-core/wiki/images/Optional_fields_BECH_0010)
+![optional_fields_BECH_0010](https://github.com/shotgunsoftware/tk-core/wiki/images/optional_fields_BECH_0010.png)
 </center>
 
 *Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.*
@@ -133,6 +142,10 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ## <h2><a name="list"></a>Shotgun List Field Folders</h2>
 
 [Shotgun list field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008) folders are useful if you want to create one folder for every asset type in Shotgun, for instance. Asset types are list fields in Shotgun, and this folder config type makes it possible to define a layer in the file system that reflects those asset type listings.
+
+<center>
+![list_field_folders](https://github.com/shotgunsoftware/tk-core/wiki/images/list_field_folders.png)
+</center>
 
 *Note: once folders have been created on disk, we strongly advise not to change the value (e.g., the asset type) on the associated data.*
 
@@ -172,6 +185,10 @@ This example expression includes text as well as a template key.
 ## Pipeline Step Folder
 
 The Pipeline Step folder represents a [Pipeline Step] (https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps.
+
+<center>
+![pipeline_step_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/pipeline_step_folder.png)
+</center>
 
 ```yaml
 # the type of dynamic content
@@ -226,6 +243,10 @@ associated_entity_type: Shot
 ## Shotgun Task Folder
 
 The Task folder represents a [Task] (https://support.shotgunsoftware.com/hc/en-us/articles/219031248) in Shotgun. By default, the Task folder will not will not be created with its parent. For example, if the folder creation is triggered for a Shot which has a Task node associated, the Task folders will not be created automatically. Instead, Task folders will only be created when the folder creation is executed for the Task (e.g., launching a Task from Shotgun).
+
+<center>
+![task_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/task_folder.png)
+</center>
 
 ```yaml
 # the type of dynamic content
