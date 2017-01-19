@@ -8,21 +8,17 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.49
-Add a caching policy property to ToolkitManager.
+Better app caching selection and control, and minor bug fix.
 
 *Details:*
+
+While bootstrapping, when caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine, in order to download only the needed apps.
 
 Add property `ToolkitManager.caching_policy` to specify the config caching policy to use when bootstrapping.
 - Setting it to `ToolkitManager.CACHE_SPARSE` will make the manager download and cache the sole config dependencies needed to run the engine being started. This is the default caching policy.
 - Setting it to `ToolkitManager.CACHE_FULL` will make the manager download and cache all the config dependencies.
 
-# v0.18.46
-Only download needed apps when bootstrapping. Minor bug fixes.
-
-*Details:*
-
-- When caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine.
-- Bug fix to ensure that the busy dialog is correctly closed if clicked on by a user.
+Bug fix to ensure that the busy dialog is correctly closed if clicked on by a user.
 
 # v0.18.42
 Fixes a bug with the `validate` flag in `sgtk.Context.as_template_fields`.
