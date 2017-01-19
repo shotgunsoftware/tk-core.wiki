@@ -15,6 +15,7 @@ Better app caching selection and control, and minor bug fix.
 While bootstrapping, when caching the apps associated with a given toolkit instance, select the environment based on the current configuration, then select the descriptors for the current configuration engine, in order to download only the needed apps.
 
 Add property `ToolkitManager.caching_policy` to specify the config caching policy to use when bootstrapping.
+
 - Setting it to `ToolkitManager.CACHE_SPARSE` will make the manager download and cache the sole config dependencies needed to run the engine being started. This is the default caching policy.
 - Setting it to `ToolkitManager.CACHE_FULL` will make the manager download and cache all the config dependencies.
 
