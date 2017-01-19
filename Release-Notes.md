@@ -16,9 +16,7 @@ When the http proxy is not set in the user settings, fall back on the operating 
 
 Note the following restriction when looking for proxy information from Mac OS X System Configuration or Windows Systems Registry: in these cases, the use of proxies which require authentication (username and password) is not supported.
 
-Refer to the documentation for details:
-
-    http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings
+Refer to the [documentation](http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings) for details.
 
 # v0.18.49
 Better app caching selection and control, and minor bug fix.
