@@ -7,6 +7,19 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.50
+Support standard operating system http proxy settings.
+
+*Details:*
+
+When the http proxy is not set in the user settings, fall back on the operating system http proxy.
+
+Note the following restriction when looking for proxy information from Mac OS X System Configuration or Windows Systems Registry: in these cases, the use of proxies which require authentication (username and password) is not supported.
+
+Refer to the documentation for details:
+
+    http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings
+
 # v0.18.49
 Better app caching selection and control, and minor bug fix.
 
