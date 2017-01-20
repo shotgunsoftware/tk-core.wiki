@@ -73,7 +73,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
 
 <center>
-![create_with_parent_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/create_with parent_folder_02_DS.png)
+![create_with_parent_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/create_with_parent_folder_02_DS.png)
 </center>
 
 *Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy](https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.*
