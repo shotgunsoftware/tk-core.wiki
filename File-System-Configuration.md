@@ -115,7 +115,8 @@ Below are a collection of examples showing how to use the filters syntax.
 
 * To **find all shots which belong to the current project and are in progress**, use the syntax below. Note that the Shotgun Shot entity has a link field called project which connects a shot to a project. We want to make sure that we only create folders for the shots that are associated with the current project. Since there is a project level higher up in the configuration file system, we can refer to this via the $syntax and Toolkit will automatically create to this Shotgun entity link reference. Remember, valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy).
 
-```yaml
+```
+yaml
 entity_type: Shot
 filters:
     - { "path": "project", "relation": "is", "values": [ "$project" ] }
@@ -124,7 +125,8 @@ filters:
 
 * If you have a Sequence folder higher up the tree and want to **create folders for all Shots which belong to that Sequence**, you can create the following filters:
 
-```yaml
+```
+yaml
 entity_type: Shot
 filters:
     - { "path": "project", "relation": "is", "values": [ "$project" ] }
@@ -133,7 +135,8 @@ filters:
 
 * To **find all assets** use this syntax:
 
-```yaml
+```
+yaml
 entity_type: Asset
 filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
