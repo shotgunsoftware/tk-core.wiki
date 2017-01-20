@@ -4,11 +4,11 @@ This document explains how to configure the part of Toolkit's configuration rela
 
 1. **Folder Creation:** After an object has been created in Shotgun, folders on disk need to be created before work can begin. This can be as simple as having a folder on disk representing the Shot, or can be more complex-for example setting up a user specific work sandbox so that each user that works on the shot will work in a separate area on disk.
 
-  * Toolkit automates folder creation when you launch an application (for example you launch Maya for shot BECH_0010), Toolkit ensures that folders exist prior to launching Maya. If folders do not exist, they are created on the fly. Folders can also be created using API methods, using the [tank command in the shell] (https://support.shotgunsoftware.com/hc/en-us/articles/219033178-Administering-Toolkit#Useful%20tank%20commands) and via the [Create Folders menu in Shotgun] (https://support.shotgunsoftware.com/hc/en-us/articles/219040688-Beyond-your-first-project#Shotgun%20Integration). A special set of configuration files drives this folder creation process and this is outlined in [Part 1] (#part_1_-_folder_creation_syntax) of the document below.
+  Toolkit automates folder creation when you launch an application (for example you launch Maya for shot BECH_0010), Toolkit ensures that folders exist prior to launching Maya. If folders do not exist, they are created on the fly. Folders can also be created using API methods, using the [tank command in the shell](https://support.shotgunsoftware.com/hc/en-us/articles/219033178-Administering-Toolkit#Useful%20tank%20commands) and via the [Create Folders menu in Shotgun](https://support.shotgunsoftware.com/hc/en-us/articles/219040688-Beyond-your-first-project#Shotgun%20Integration). A special set of configuration files drives this folder creation process and this is outlined in [Part 1](#part_1_-_folder_creation_syntax) of the document below.
 
 2. **Opening and Saving Work:** While working, files need to be opened from and saved into standardized locations on disk. These file locations typically exist within the folder structure created prior to work beginning.
 
-  * Once a folder structure has been established, we can use that structure to identify key locations on disk. These locations are called [Templates] (#part_2_-_configuring_file_system_templates). For example, you can define a template called `maya_shot_publish` to refer to published Maya files for Shots. [Toolkit apps] (https://support.shotgunsoftware.com/hc/en-us/articles/219039798) will then use this template-a publish app may use it to control where it should be writing its files, while a [Workfiles App] (https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files) may use the template to understand where to open files from. Inside Toolkit's environment configuration, you can control which templates each app uses. All the key file locations used by Toolkit are therefore defined in a single template file and are easy to overview.
+  Once a folder structure has been established, we can use that structure to identify key locations on disk. These locations are called [Templates](#part_2_-_configuring_file_system_templates). For example, you can define a template called `maya_shot_publish` to refer to published Maya files for Shots. [Toolkit apps](https://support.shotgunsoftware.com/hc/en-us/articles/219039798) will then use this template-a publish app may use it to control where it should be writing its files, while a [Workfiles App](https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files) may use the template to understand where to open files from. Inside Toolkit's environment configuration, you can control which templates each app uses. All the key file locations used by Toolkit are therefore defined in a single template file and are easy to overview.
 
 ## Part 1 - Folder Creation Syntax
 
@@ -19,7 +19,7 @@ The folder configuration maps entities in Shotgun to locations on disk. Rather t
 ![configuration](https://github.com/shotgunsoftware/tk-core/wiki/images/core_config.png)
 </center>
 
-The above image shows a schema configuration. When you run the Toolkit folder creation, a connection is established between an entity in Shotgun and a folder on disk. Toolkit uses this folder schema configuration to generate a series of folders on disk and each of these folders are registered as a [`Filesystem Location`] (https://support.shotgunsoftware.com/hc/en-us/articles/219040418-What-is-the-Path-Cache-What-are-Filesystem-Locations-) entity in Shotgun. One way to think about this is that Shotgun data (e.g., Shot and Asset names) and the configuration is "baked" out into actual folders on disk and in Shotgun. Configurations always start with a folder named "project". This will always represent the connected project in Shotgun and will be replaced with the Toolkit name for the project. Below this level are static folders. The folder creator will automatically create the **sequences** folder, for example.
+The above image shows a schema configuration. When you run the Toolkit folder creation, a connection is established between an entity in Shotgun and a folder on disk. Toolkit uses this folder schema configuration to generate a series of folders on disk and each of these folders are registered as a [`Filesystem Location`](https://support.shotgunsoftware.com/hc/en-us/articles/219040418-What-is-the-Path-Cache-What-are-Filesystem-Locations-) entity in Shotgun. One way to think about this is that Shotgun data (e.g., Shot and Asset names) and the configuration is "baked" out into actual folders on disk and in Shotgun. Configurations always start with a folder named "project". This will always represent the connected project in Shotgun and will be replaced with the Toolkit name for the project. Below this level are static folders. The folder creator will automatically create the **sequences** folder, for example.
 
 Digging further inside the sequences folder, there is a **sequence** folder and a **sequence.yml** file. Whenever Toolkit detects a YAML file with the same name as a folder, it will read the contents of the YAML file and add the desired dynamic behavior. In this case, the **sequence.yml** file contains the structure underneath the project folder, which consists of three types of items:
 
@@ -29,13 +29,13 @@ Digging further inside the sequences folder, there is a **sequence** folder and 
 
 The dynamic configuration setup expressed in the YAML files currently supports the following modes:
 
-* **[Shotgun Query folders:] (#shotgun_query_folders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
+* **[Shotgun Query folders:](#shotgun_query_folders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
 
-* **[Shotgun List Field folders:] (#shotgun_list_field_folders)** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
+* **[Shotgun List Field folders:](#shotgun_list_field_folders)** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
 
-* **[Deferred folders:] (#workspaces_and_deferred_folder_creation)** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
+* **[Deferred folders:](#workspaces_and_deferred_folder_creation)** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
 
-* **[Current User Folders:] (#current_user_folder)** A special folder, which represents the current user.
+* **[Current User Folders:](#current_user_folder)** A special folder, which represents the current user.
 
 Let's dive deeper into these modes.
 
@@ -67,7 +67,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
     * You can use a single field, like in the example above (e.g., `name: code`).
     * You can use multiple fields in brackets (e.g., `name:` `"{asset_type}_{code}"`).
     * If you want to include fields from other linked entities, you can use the standard Shotgun dot syntax (e.g., `name: "{sg_sequence.Sequence.code}_{code}"`).
-* The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax] (http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration-this is explained more in depth in the [examples below] (#examples).
+* The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax](http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration-this is explained more in depth in the [examples below](#examples).
 
 ## Create With Parent Folder
 
@@ -77,7 +77,7 @@ In Shotgun, there is nesting within Shotgun data structures. This nesting can be
 ![create_with_parent_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/create_with_parent_folder_01.png)
 </center>
 
-*Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.*
+*Note: This filesystem nesting relationship is independent from the [Shotgun Hierarchy](https://support.shotgunsoftware.com/hc/en-us/articles/219030828), and there is no connection between the two. They are configured completely independently.*
 
 A shotgun_entity type folder supports an optional flag to control whether the folder creation process tries to recurse down into it when a parent is created, so that the child will also be created. Flags are settings that can only have certain fixed values, in this case "true" or "false". To add this flag, use this example:
 
@@ -141,7 +141,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 ## Shotgun List Field Folders
 
-[Shotgun list field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008) folders are useful if you want to create one folder for every asset type in Shotgun, for instance. Asset types are list fields in Shotgun, and this folder config type makes it possible to define a layer in the file system that reflects those asset type listings.
+[Shotgun list field](https://support.shotgunsoftware.com/hc/en-us/articles/219031008) folders are useful if you want to create one folder for every asset type in Shotgun, for instance. Asset types are list fields in Shotgun, and this folder config type makes it possible to define a layer in the file system that reflects those asset type listings.
 
 <center>
 ![list_field_folders](https://github.com/shotgunsoftware/tk-core/wiki/images/list_field_folders.png)
@@ -173,18 +173,18 @@ field_name: "{sg_asset_type}_type"
 
 * Set value of dynamic content **type** field to be `shotgun_list_field`.
 * The `entity_type` field should be set to the Shotgun entity from which we want to pull data (for instance, "Asset", "Sequence", "Shot", etc.).
-* The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field] (https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
+* The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field](https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
-* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the [Optional Fields] (#optional_fields) section above).
+* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the [Optional Fields](#optional_fields) section above).
 *Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.*
-* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see [Create With Parent Folder] (#create_with_parent_folder) section above).
+* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see [Create With Parent Folder](#create_with_parent_folder) section above).
 
 
 
 ## Pipeline Step Folder
 
-The Pipeline Step folder represents a [Pipeline Step] (https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps.
+The Pipeline Step folder represents a [Pipeline Step](https://support.shotgunsoftware.com/hc/en-us/articles/219031288) in Shotgun. Pipeline Steps are also referred to as Steps.
 
 <center>
 ![pipeline_step_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/pipeline_step_folder.png)
@@ -198,7 +198,7 @@ type: "shotgun_step"
 name: "short_name"
 ```
 
-You can use name expressions here, just like you can with the [Shotgun entity described above] (#shotgun_list_field_folders). The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
+You can use name expressions here, just like you can with the [Shotgun entity described above](#shotgun_list_field_folders). The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
 
 *Note: If you want to create a top level folder with Pipeline Steps, just use the Shotgun entity node and set the associated type to step.*
 
@@ -241,7 +241,7 @@ associated_entity_type: Shot
 
 ## Shotgun Task Folder
 
-The Task folder represents a [Task] (https://support.shotgunsoftware.com/hc/en-us/articles/219031248) in Shotgun. By default, the Task folder will not will not be created with its parent. For example, if the folder creation is triggered for a Shot which has a Task node associated, the Task folders will not be created automatically. Instead, Task folders will only be created when the folder creation is executed for the Task (e.g., launching a Task from Shotgun).
+The Task folder represents a [Task](https://support.shotgunsoftware.com/hc/en-us/articles/219031248) in Shotgun. By default, the Task folder will not will not be created with its parent. For example, if the folder creation is triggered for a Shot which has a Task node associated, the Task folders will not be created automatically. Instead, Task folders will only be created when the folder creation is executed for the Task (e.g., launching a Task from Shotgun).
 
 <center>
 ![task_folder](https://github.com/shotgunsoftware/tk-core/wiki/images/task_folder.png)
@@ -264,7 +264,7 @@ create_with_parent: true
 
 Similar to a Step, you can also optionally supply a `filter` parameter if you want to filter which Tasks your folder configuration should operate on.
 
-Once again, you can use name expressions, just like you can with the [Shotgun entity described above] (#shotgun_list_field_folders), where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context.
+Once again, you can use name expressions, just like you can with the [Shotgun entity described above](#shotgun_list_field_folders), where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context.
 
 `name: "task_{content}"`
 
@@ -274,7 +274,7 @@ The node will look at its parent, grandparent etc., until a Shotgun entity folde
 
 As part of the folder creation, Toolkit needs to associate a Task with an entity (e.g., a Shot, an Asset, etc.). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Task`, the Task folder will automatically be associated with the Shot, which is typically what you want.
 
-However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the [previous section] (#create_with_parent_folder). We can do this by adding the following to the Task configuration:
+However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the [previous section](#create_with_parent_folder). We can do this by adding the following to the Task configuration:
 
 ```
 associated_entity_type: Shot
@@ -322,7 +322,7 @@ defer_creation: "any-custom-string"
 
 ## Current User Folder
 
-The current user folder is a special construct that lets you set up work areas for different users. A common scenario is if you have multiple artists from a department working on the same shot. User folders can be used so that artists can store their workfiles in their own directories and be able to filter just for their files in the [Workfiles App] (https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files). In this case, the configuration file needs to include the following options:
+The current user folder is a special construct that lets you set up work areas for different users. A common scenario is if you have multiple artists from a department working on the same shot. User folders can be used so that artists can store their workfiles in their own directories and be able to filter just for their files in the [Workfiles App](https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files). In this case, the configuration file needs to include the following options:
 
 ```yaml
 # the type of dynamic content
@@ -342,7 +342,7 @@ The current user folder is created as a deferred folder by default, meaning that
 
 ## Static folders
 
-Static folders (and files) are the most simple type. You can drop them into the configuration structure, and they will automatically get copied across when the folder creation process executes. [Here are some examples of static folders] (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) in the default configuration (note that static folders do not have a corresponding YAML file).
+Static folders (and files) are the most simple type. You can drop them into the configuration structure, and they will automatically get copied across when the folder creation process executes. [Here are some examples of static folders](https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) (https://github.com/shotgunsoftware/tk-config-default/tree/master/core/schema/project) in the default configuration (note that static folders do not have a corresponding YAML file).
 
 Often, you will not need to go beyond this for static folders; however, Toolkit does support some more advanced functionality for static folders. It is possible to define dynamic conditions to determine if a static folder should get created. For example, you may want to have special static folders that only get created for Pipeline Steps of the Editorial type. In this case, you need to add a YAML configuration file next to the static folder and give it the same name, with the extension "yml". Then, use the following syntax:
 
@@ -412,7 +412,7 @@ Symlink creation happens (like all input/output, or I/O) inside the folder proce
 
 Files that are placed in the schema scaffold will be copied across into the target area as part of the folder creation. This copy process is handled by a core hook, so for example, permissions handling can be customized for a project or studio.
 
-*Note: There are more details on this kind of handling in the [Customizing I/O and Permissions section] (#simple_customization_of_how_folders_are_created)Customizing I/O and Permissions section under Simple Customization. We have a [process_folder_creation core hook] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71)  (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) that handles a lot of folder setup. You can add chmod calls into this hook (and/or set permissions as you mkdir), thereby setting permissions for the folders you are creating.*
+*Note: There are more details on this kind of handling in the [Customizing I/O and Permissions section](#simple_customization_of_how_folders_are_created)Customizing I/O and Permissions section under Simple Customization. We have a [process_folder_creation core hook](https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71)  (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) that handles a lot of folder setup. You can add chmod calls into this hook (and/or set permissions as you mkdir), thereby setting permissions for the folders you are creating.*
 
 Sometimes it can be useful to exclude certain files and folders from being copied across as part of the folder creation. For example, if you store your folder creation configs in Git or SVN, you will have `.git` and `.svn` folders that you will not want to copy to each Shot or Asset folder. If there are files which you do not want to have copied, a file named `ignore_files` can be placed in the `config/core/schema` folder inside the project configuration. This file should contain glob-style patterns to define files not to copy. Each pattern should be on a separate line:
 
@@ -440,7 +440,7 @@ Shot and Asset folders often need to be created with special permissions and par
 
 It is also common that folders on different levels in the file system tree need to have different permissions; a work area folder is typically writeable for everybody, whereas a shot folder may have much stricter permissions.
 
-Toolkit allows for customization of the folder creation via a single hook. This is a core hook and it is named `process_folder_creation.py`. As the folder creation API call is traversing the folder configuration and deciding which folders should be created, it builds up a list of items that could be created. These items can be both files and folders. As the final step of the folder creation, this list is passed to a hook to handle the actual folder processing. You can examine the default [process_folder_creation core hook here] (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71).
+Toolkit allows for customization of the folder creation via a single hook. This is a core hook and it is named `process_folder_creation.py`. As the folder creation API call is traversing the folder configuration and deciding which folders should be created, it builds up a list of items that could be created. These items can be both files and folders. As the final step of the folder creation, this list is passed to a hook to handle the actual folder processing. You can examine the default [process_folder_creation core hook here](https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71) (https://github.com/shotgunsoftware/tk-core/blob/master/hooks/process_folder_creation.py#L62-L71).
 
 ### Data passed to the hook
 
@@ -1012,7 +1012,7 @@ maya_shot_snapshot: '@shot_root/work/maya/snapshots/{name}.v{version}.{timestamp
 maya_shot_publish: '@shot_root/publish/maya/{name}.v{version}.mb'
 ```
 
-Check out [The Paths Section] (#the_paths_section) below for more details.
+Check out [The Paths Section](#the_paths_section) below for more details.
 
 ### Example - Disallowing a value
 
@@ -1073,7 +1073,7 @@ With Sequence, Shot, Step and version being keys defined in the same template fi
 
 *Note: If a string key's name matches the entity type of a dynamic schema folder that has an associated Shotgun entity, then that folder name will be substituted in for the token. For example, if you are using a {Sequence} template key of type 'string' like the above snippet, and in your schema, you have a dynamic folder named "sequence", and in its corresponding `sequence.yml` file, it's defined to be of type `shotgun_entity`, and is connected to the "Sequence" entity type in Shotgun. Toolkit will recognize that your template key corresponds to this dynamic folder's entity type (in that they are both Sequence). So, Toolkit will take the resulting folder name (i.e., the name of the specific sequence in question), and substitutes that in for the template key.*
 
-This form is required if any optional attributes need to be defined. Currently, the only optional attribute is `root_name`, which can be used to specify a project root for a path in a project that has multiple roots. [Multiple roots] (https://support.shotgunsoftware.com/hc/en-us/articles/219040478) are used when you'd like to add a new storage root to store some of your project files.
+This form is required if any optional attributes need to be defined. Currently, the only optional attribute is `root_name`, which can be used to specify a project root for a path in a project that has multiple roots. [Multiple roots](https://support.shotgunsoftware.com/hc/en-us/articles/219040478) are used when you'd like to add a new storage root to store some of your project files.
 
 `root_name: name_of_project_root`
 
