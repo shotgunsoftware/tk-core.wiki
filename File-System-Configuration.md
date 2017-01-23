@@ -175,7 +175,7 @@ field_name: "{sg_asset_type}_type"
 * The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field](https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
-* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the [Optional Fields](#Optional%20fields) section above).
+* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used as covered under the [Optional Fields](#Optional%20fields) section above.
 *Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.*
 * The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see [Create With Parent Folder](#Create%20With%20Parent%20Folder) section above).
 
