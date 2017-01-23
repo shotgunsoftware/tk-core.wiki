@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.53
+Raise a meaningful exception for an unknown project id.
+
+*Details:*
+
+For an unknown project id, a meaningful python `ValueError` exception is now raised. For example:
+
+`Shotgun initialization failed: Configuration could not be installed: Unknown project id 123456789.`
+
 # v0.18.52
 Added new features to hooks.
 
