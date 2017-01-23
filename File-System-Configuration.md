@@ -28,7 +28,7 @@ Digging further inside the sequences folder, there is a **sequence** folder and 
 
 The dynamic configuration setup expressed in the YAML files currently supports the following modes:
 
-* **[Shotgun Query folders:](#ShotgunQueryFolders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
+* **[Shotgun Query folders:](#%20Query%20Folders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
 
 * **[Shotgun List Field folders:](#Shotgun%20List%20Field%20Folders)** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
 
