@@ -16,9 +16,9 @@ Added hook new features
   to the default toolkit logging systems. For more information, see the [API Reference](http://developer.shotgunsoftware.com/tk-core/core.html?highlight=hook#sgtk.Hook.logger).
 - The hook base class now has a `disk_location` property which makes it easy for a hook to 
   locate files relative to the hook files. For more information, see the [API Reference](http://developer.shotgunsoftware.com/tk-core/core.html?highlight=hook#sgtk.Hook.disk_location).
-- Added [Bundle.create_hook_instance()](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Application.create_hook_instance) method which allows for the 
+- Added [bundle.create_hook_instance()](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Application.create_hook_instance) method which allows for the 
   instantiation of hooks, allowing for stateful hook workflows.
-
+- Tweaks to the caching policy bootstrap logic.
 
 # v0.18.50
 Support standard operating system http proxy settings.
