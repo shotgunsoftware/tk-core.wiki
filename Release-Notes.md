@@ -12,7 +12,7 @@ Raise a meaningful exception for an unknown project id.
 
 *Details:*
 
-For an unknown project id, a meaningful python `ValueError` exception is now raised. For example:
+For an unknown project id, a meaningful python `ValueError` exception is now raised when bootstrapping. For example:
 
 `Shotgun initialization failed: Configuration could not be installed: Unknown project id 123456789.`
 
