@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.51
-Added hook new features
+Added new features to hooks.
 
 *Details:*
 
