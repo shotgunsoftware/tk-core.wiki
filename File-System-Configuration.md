@@ -28,13 +28,13 @@ Digging further inside the sequences folder, there is a **sequence** folder and 
 
 The dynamic configuration setup expressed in the YAML files currently supports the following modes:
 
-* **[Shotgun Query folders:](#Shotgun%20Query%20Folders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
+* **[Shotgun Query folders:](#https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Shotgun%20Query%20Folders)** Dynamic folder names based on a Shotgun Database Query. For example, this mode can be used to create a folder for every Shot in a project.
 
-* **[Shotgun List Field folders:](#Shotgun%20List%20Field%20Folders)** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
+* **[Shotgun List Field folders:](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Shotgun%20List%20Field%20Folders)** Dynamic folder names based on a Shotgun List Field. For example, this mode can be used to create a folder for every value in the Shotgun List field "Asset Type", found on the Asset Entity in Shotgun.
 
-* **[Deferred folders:](#Workspaces%20and%20Deferred%20Folder%20Creation)** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
+* **[Deferred folders:](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Workspaces%20and%20Deferred%20Folder%20Creation)** Only executed when a second folder creation pass is requested via the create folders method of the Toolkit API, usually when an application (such as Maya) is launched. Typically, this method is executed by Toolkit's various application launchers just prior to starting up an application.
 
-* **[Current User Folders:](#Current%20User%20Folder)** A special folder, which represents the current user.
+* **[Current User Folders:](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Current%20User%20Folder)** A special folder, which represents the current user.
 
 Let's dive deeper into these modes.
 
@@ -175,9 +175,9 @@ field_name: "{sg_asset_type}_type"
 * The `field_name` field should be set to the Shotgun field from which the data is pulled from and must be a [list type field](https://support.shotgunsoftware.com/hc/en-us/articles/219031008). You can use expressions if you want to add static text alongside the dynamic content.
 `field_name: "{sg_asset_type}_type"`
 This example expression includes text as well as a template key.
-* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the [Optional Fields](#Optional%20fields) section above).
+* The optional `skip_unused` parameter will prevent the creation of directories for list type field values which are not used (as covered under the [Optional Fields](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Optional%20fields) section above).
 *Note: setting this to True may negatively affect folder creation performance. Also, the culling algorithm is currently crude and does not work in scenarios where complex filters have been applied to the associated entity.*
-* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see [Create With Parent Folder](#Create%20With%20Parent%20Folder) section above).
+* The optional `create_with_parent` parameter forces the creation of the list_field node, even if there isn't a child entity level node that is currently being processed (see [Create With Parent Folder](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Create%20With%20Parent%20Folder) section above).
 
 
 
@@ -197,7 +197,7 @@ type: "shotgun_step"
 name: "short_name"
 ```
 
-You can use name expressions here, just like you can with the [Shotgun entity described above](#Shotgun%20List%20Field%20Folders). The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
+You can use name expressions here, just like you can with the [Shotgun entity described above](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Shotgun%20List%20Field%20Folders). The node will look at its parent, grandparent, etc., until a Shotgun entity folder configuration is found. This entity folder will be associated with the Step and the type of the entity will be used to determine which Steps to create.
 
 *Note: If you want to create a top level folder with Pipeline Steps, just use the Shotgun entity node and set the associated type to step.*
 
@@ -263,7 +263,7 @@ create_with_parent: true
 
 Similar to a Step, you can also optionally supply a `filter` parameter if you want to filter which Tasks your folder configuration should operate on.
 
-Once again, you can use name expressions, just like you can with the [Shotgun entity described above](#Shotgun%20List%20Field%20Folders), where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context.
+Once again, you can use name expressions, just like you can with the [Shotgun entity described above](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Shotgun%20List%20Field%20Folders), where static text can be used alongside dynamic content so that you can create a name that has both dynamic and static context.
 
 `name: "task_{content}"`
 
@@ -273,7 +273,7 @@ The node will look at its parent, grandparent etc., until a Shotgun entity folde
 
 As part of the folder creation, Toolkit needs to associate a Task with an entity (e.g., a Shot, an Asset, etc.). Toolkit does this by default by looking up the folder tree and picking the first Shotgun entity folder it finds. For example, if you have the hierarchy `Sequence > Shot > Task`, the Task folder will automatically be associated with the Shot, which is typically what you want.
 
-However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the [previous section](#Create%20With%20Parent%20Folder). We can do this by adding the following to the Task configuration:
+However, if you have a hierarchy with entities below your primary entity (e.g., below Shot), like `Sequence > Shot > Department > Task,` Toolkit would by default associate the Task with the department level, which is not desired. In this case, we need to explicitly tell Toolkit where to look, similarly to how we updated this with Steps in the [previous section](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Create%20With%20Parent%20Folder). We can do this by adding the following to the Task configuration:
 
 ```
 associated_entity_type: Shot
@@ -906,7 +906,7 @@ nuke_shot_render_stereo: sequences/{Sequence}/{Shot}/{Step}/work/images/{Shot}_{
 ```
 
 
-### Example - Two fields both named 'version' via an alias
+### Example - Two fields both named version via an alias
 
 Two definitions of version number that can both be used by code that expects a
 key which is named "version". This is useful if you have two Toolkit apps that both need a
@@ -1011,7 +1011,7 @@ maya_shot_snapshot: '@shot_root/work/maya/snapshots/{name}.v{version}.{timestamp
 maya_shot_publish: '@shot_root/publish/maya/{name}.v{version}.mb'
 ```
 
-Check out [The Paths Section](#The%20Paths%20Section) below for more details.
+Check out [The Paths Section](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#The%20Paths%20Section) below for more details.
 
 ### Example - Disallowing a value
 
