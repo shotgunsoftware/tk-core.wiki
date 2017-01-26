@@ -7,6 +7,18 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.54
+Updated SG authorization and added a new parameter (w/ default) to `sgtk.util.download_url()` method.
+
+*Details:*
+
+Integrated authorization features from the Shotgun API download_attachment() method that will allow input URLs containing a shotgun server name to correctly redirect to an s3 location. 
+
+Added `use_url_extension` parameter to append the filetype extension of the resolved url to the input download location. In some cases, the target content of the url is not known beforehand. For example, the url `https://my-site.shotgunstudio.com/thumbnail/full/Asset/1227` may redirect into `https://some-site/path/to/a/thumbnail.png`. In such cases, setting the `use_url_extension` parameter to True will cause the method to append the file extension of the resolved url to the filename passed in via the location parameter. So for the urls given above, you would get the following results:
+
+    - location="/path/to/file" and use_url_extension=False would return "/path/to/file"
+    - location="/path/to/file" and use_url_extension=True would return "/path/to/file.png"
+
 # v0.18.53
 Raise a meaningful exception for an unknown project id.
 
