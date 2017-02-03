@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.55
+Log a user activity metric when an engine is bootstrapped.
+
 # v0.18.54
 Updated SG authorization and added a new parameter (w/ default) to `sgtk.util.download_url()` method.
 
