@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.57
+Corrects the error message presented to the user after a failed "folders" action related to a Step entity.
+
 # v0.18.56
 Resolves an issue with dependent publish look ups by path.
 
