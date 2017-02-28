@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.59
+Bug fixes, updated tests and improved documentation.
+
+*Details:*
+
+- Fixed a bug in `hook.disk_location` affecting complex hook inheritance scenarios.
+- Updated docstrings for `register_command`
+- Improved tests for descriptors
+- Updated documentation related to the publish_type data type.
+
 # v0.18.58
 Bundle existence is determined by directory existence rather than checking for its info.yml.
 
