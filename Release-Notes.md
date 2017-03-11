@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.61
+
+Strips png file profiles. This silences a libpng error from Qt on icon load.
+
 # v0.18.59
 Bug fixes, updated tests and improved documentation.
 
