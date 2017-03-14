@@ -12,10 +12,20 @@ avoiding such releases in production as they may not be completely stable.
 
 Improvements to `sgtk.util.register_publish()`. 
 
-The method now offers two new levels of fallback. If the path is not associated with 
-any root belonging to the current toolkit project, the publisher will attempt to 
-find a suitable local storage in Shotgun. Failing this, the publish will be
-registered with a `file://` url. For more details, see the [API reference](http://developer.shotgunsoftware.com/tk-core/utils.html#sgtk.util.register_publish).
+- The method now offers two new levels of storage fallback. If the path is not associated with 
+  any root belonging to the current toolkit project, the publisher will attempt to 
+  find a suitable local storage in Shotgun. Failing this, the publish will be
+  registered with a `file://` url. For more details, see 
+  the [API reference](http://developer.shotgunsoftware.com/tk-core/utils.html#sgtk.util.register_publish).
+
+- Improved exception handling. If publishing fails, a `sgtk.util.ShotgunPublishError`
+  exception will be raised. This exception includes information about the state of the
+  publish at the time it was raised, allowing calling methods to make intelligent 
+  decisions around for example rollback logic. For more details, see
+  the [API reference](http://developer.shotgunsoftware.com/tk-core/utils.html#utils.html#sgtk.util.ShotgunPublishError).
+
+
+
 
 # v0.18.61
 
