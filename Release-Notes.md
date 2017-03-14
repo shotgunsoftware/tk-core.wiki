@@ -10,7 +10,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.62
 
-Improvements to register_publish. 
+Improvements to `sgtk.util.register_publish()`. 
 
 The method now offers two new levels of fallback. If the path is not associated with 
 any root belonging to the current toolkit project, the publisher will attempt to 
