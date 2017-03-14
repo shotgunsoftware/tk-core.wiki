@@ -9,7 +9,6 @@ avoiding such releases in production as they may not be completely stable.
 
 
 # v0.18.63
-
 Improvements to register_publish(). Improved png handling. Grouping of registered commands.
 
 *Details:*
