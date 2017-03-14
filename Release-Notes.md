@@ -8,9 +8,11 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 
-# v0.18.62
+# v0.18.63
 
-Improvements to `sgtk.util.register_publish()`. 
+Improvements to `sgtk.util.register_publish()`. Improved png handling. Grouped registered commands.
+
+*Details:*
 
 - The method now offers two new levels of storage fallback. If the path is not associated with 
   any root belonging to the current toolkit project, the publisher will attempt to 
@@ -24,12 +26,22 @@ Improvements to `sgtk.util.register_publish()`.
   decisions around for example rollback logic. For more details, see
   the [API reference](http://developer.shotgunsoftware.com/tk-core/utils.html#utils.html#sgtk.util.ShotgunPublishError).
 
+- Fixes a bug where Windows UNC paths with forward slashes (e.g. `//server/share/path/to/file`) were
+  treated as urls. These are now correctly interpreted to be paths.
 
+- Strips png file profiles. This silences a libpng error from Qt on icon load.
 
+- Added support for grouped registered commands. This introduces a standard for 
+  clustering registered commands together into groups. Engines may implement the 
+  standard in different ways, or not at all. This change to core defines the 
+  convention and adds graceful handling for colliding registrations. 
+  For more details, see the [API reference](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine.register_command).
 
-# v0.18.61
-
-Strips png file profiles. This silences a libpng error from Qt on icon load.
+- Fixes an issue with descriptor cloning. If the destination of a clone is inside 
+  one of the fallback bundle cache, the get_path method will return a different 
+  value after creating the destination folder. This ensures that the folder is not used.
+  This fixes a known issue with the plugin build script sometimes not including 
+  all items in the bundle cache.
 
 # v0.18.59
 Bug fixes, updated tests and improved documentation.
