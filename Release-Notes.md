@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.64
+Removes problematic profiles from png files used as icons.
+
+*Details:*
+
+This will silence libpng warnings from Qt when the png files are loaded as pixmaps. This is a second attempt as this profile stripping, and uses ImageMagick's "mogrify" command to achieve the desired result, which maintains color consistency.
 
 # v0.18.63
 Improvements to register_publish(). Improved png handling. Grouping of registered commands.
