@@ -8,13 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.64
-Removes problematic profiles from png files used as icons.
-
-*Details:*
-
-This will silence libpng warnings from Qt when the png files are loaded as pixmaps. This is a second attempt as this profile stripping, and uses ImageMagick's "mogrify" command to achieve the desired result, which maintains color consistency.
-
-# v0.18.63
 Improvements to register_publish(). Improved png handling. Grouping of registered commands.
 
 *Details:*
@@ -34,7 +27,7 @@ Improvements to register_publish(). Improved png handling. Grouping of registere
 - Fixes a bug where Windows UNC paths with forward slashes (e.g. `//server/share/path/to/file`) were
   treated as urls. These are now correctly interpreted to be paths.
 
-- Strips png file profiles. This silences a libpng error from Qt on icon load.
+- Silences libpng warnings from Qt when the png files are loaded as pixmaps. 
 
 - Added support for grouped registered commands. This introduces a standard for 
   clustering registered commands together into groups. Engines may implement the 
