@@ -8,6 +8,9 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.65
+Modifications to the core upgrade logic.
+
+# v0.18.65
 Switches core update from copy/remove to more atomic move (when possible).
 
 # v0.18.64
