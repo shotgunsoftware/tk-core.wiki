@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.65
+Switches core update from copy/remove to more atomic move (when possible).
+
 # v0.18.64
 Improvements to register_publish(). Improved png handling. Grouping of registered commands.
 
