@@ -7,11 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.66
-Modifications to the core upgrade logic.
+# v0.18.67
+Speeded up the path cache syncing process.
 
-# v0.18.65
-Switches core update from copy/remove to more atomic move (when possible).
+When syncing the path cache, any delete events are now played back on top of the current state of the path cache instead of rebuilding it from scratch.
 
 # v0.18.64
 Improvements to register_publish(). Improved png handling. Grouping of registered commands.
