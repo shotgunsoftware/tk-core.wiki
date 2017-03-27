@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.67
+# v0.18.68
 Speeded up the path cache syncing process.
 
 When syncing the path cache, any delete events are now played back on top of the current state of the path cache instead of rebuilding it from scratch.
