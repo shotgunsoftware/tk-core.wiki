@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.70
+# v0.18.71
 Improved publish path resolve logic. Other small changes.
 
 Improves the `Hook.get_publish_path()` logic to handle smarter resolves and better error reporting. 
@@ -18,9 +18,7 @@ First, the `resolve_publish` core hook will be called. This hook can be used eit
 
 If the publish is a local file link, its local OS representation will be used. Local file links are generated automatically by `register_publish()` if the path you are publishing matches any local file storage defined in the Shotgun Site Preferences. Read more about local file links here.
 
-Local file storage mappings in Shotgun are global and affect all machines, all users and all projects. Sometimes there are cases when you want to override these globals to behave differently on a specific machine or for a user. This can be done by defining an environment variable named of the form `SHOTGUN_PATH_OS_STORAGENAME`. For example, if you are running Windows, your `PRIMARY` storage has been set up in Shotgun to be `F:\` and you want paths on your machine to resolve to `G:\` instead, set an environment variable `SHOTGUN_PATH_WINDOWS_PRIMARY=G:\`. The corresponding variables on Linux and Mac would be `SHOTGUN_PATH_LINUX_PRIMARY` and `SHOTGUN_PATH_MAC_PRIMARY`.
-
-The method also supports the resolution of `file://` urls. Such urls are not multi platform and the local storages and environment variables will therefore be used to try to resolve such paths in case of ambiguity. First, local storage settings will be downloaded from Shotgun and added to a path translation table. Next, similar to the local file linking above, any environment variables of the form `SHOTGUN_PATH_WINDOWS|MAC|LINUX` or `SHOTGUN_PATH_WINDOWS|MAC|LINUX_STORAGENAME` will be added to the translation table.
+The method also supports the resolution of `file://` urls. Such urls are not multi platform and the local storages and environment variables will therefore be used to try to resolve such paths in case of ambiguity. First, local storage settings will be downloaded from Shotgun and added to a path translation table. Next, any environment variables of the form `SHOTGUN_PATH_WINDOWS|MAC|LINUX` or `SHOTGUN_PATH_WINDOWS|MAC|LINUX_STORAGENAME` will be added to the translation table.
 The `file://` path will be compared against all the existing roots for all operating systems. The first match detected will be used to translate the path into the current operating system platform.
 If no root matches, the file path will be returned as is.
 
@@ -39,10 +37,17 @@ For more information, see the API docs. In addition to the above:
 - Added setters to `ShotgunPath` os accessors `.macosx`, `.windows`, `.linux` and `.current_os`
 - Added `ShotgunPath.normalize()` method for path sanitation
 - Added extensive test coverage of the changes above.
-
-Other notes:
-* Adds a `dry_run` option to the `register_publish` method which will return the dictionary of data that would be supplied to SG for creating the publish entry.
-* Fixes a bug with the hook validation when using inheritance. 
+- The project context string representation now returns `Project Test` instead of just `Test`
+- App store descriptor optional label support: This allows for a workflow where a single stream of 
+  updates from the app store can target several different plugin releases. The primary 
+  use case for this is that you want a single config to drive plugin based integration. 
+  For more info, see the descriptor documentation.
+- The hard coded list of entity types available for use as context in the `tank` command 
+  has been updated to reflect the available types provided on new sites. 44 new entity 
+  types added. The list has also been sorted alphabetically to make it easier to look over.
+- Adds a `dry_run` option to the `register_publish` method which will return the dictionary 
+  of data that would be supplied to SG for creating the publish entry.
+- Fixes a bug with the hook validation when using inheritance. 
 
 # v0.18.69
 Speeded up the path cache syncing process.
