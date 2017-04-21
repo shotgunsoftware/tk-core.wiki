@@ -10,7 +10,7 @@ This document explains how to configure the part of Toolkit's configuration rela
 
     * Once a folder structure has been established, we can use that structure to identify key locations on disk. These locations are called [Templates](#Part%202%20-%20Configuring%20File%20System%20Templates). For example, you can define a template called `maya_shot_publish` to refer to published Maya files for Shots. [Toolkit apps](https://support.shotgunsoftware.com/hc/en-us/articles/219039798) will then use this template-a publish app may use it to control where it should be writing its files, while a [Workfiles App](https://support.shotgunsoftware.com/hc/en-us/articles/219033088-Your-Work-Files) may use the template to understand where to open files from. Inside Toolkit's environment configuration, you can control which templates each app uses. All the key file locations used by Toolkit are therefore defined in a single template file and are easy to overview.
 
-## Part 1 - Folder Creation Syntax
+# Part 1 - Folder Creation Syntax
 
 The folder configuration maps entities in Shotgun to locations on disk. Rather than using a single configuration file, the configuration is in the form of a "mini file system" which acts as a template for each unit that is configured-this is called the **schema configuration**. Folders and files will be copied across from this "mini file system" to their target location when Toolkit's folder creation executes. It is possible to create dynamic behavior. For example, a folder can represent a Shot in Shotgun, and you can control the naming of that folder. More specifically, you can pull the name of that folder from several Shotgun fields and then perform character conversions before the folder is created.
 
@@ -754,7 +754,7 @@ class ProcessFolderCreation(Hook):
 
 
 
-## Part 2 - Configuring File System Templates
+# Part 2 - Configuring File System Templates
 
 The Toolkit templates file is one of the hubs of the Toolkit configuration. There is always one
 of these files per project and it resides inside the **config/core** folder inside your pipeline
