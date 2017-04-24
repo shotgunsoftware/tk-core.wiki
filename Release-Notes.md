@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.71
+# v0.18.72
 Improved publish path resolve logic. Other small changes.
 
 Improves the `Hook.get_publish_path()` logic to handle smarter resolves and better error reporting. 
