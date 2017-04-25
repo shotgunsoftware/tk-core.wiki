@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.73
+Fixes an issue with the OS http proxy settings and local installs of Shotgun.
+
+This fix allows to disable the OS level proxy settings when accessing Shotgun so that local installs can opt out of using their proxy when accessing their local site. In order to do so, you can edit `toolkit.ini` or `shotgun.yml` and add an empty `http_proxy` setting. This will disable access to your proxy when connecting to the Shotgun site. Please note that you will then need to set the `app_store_http_proxy` setting to restore access to the Toolkit AppStore.
+
+For more information on `toolkit.ini`, please visit our [Toolkit Core reference](http://developer.shotgunsoftware.com/tk-core/utils.html#centralizing-your-settings).
+
+For more information on `shotgun.yml`, please visit out [support page](https://support.shotgunsoftware.com/hc/en-us/articles/219040668-Shotgun-Desktop-Download-and-Setup#Advanced%20Installation%20Topics) and scroll down to `Connecting to the Toolkit app store with a locally hosted site`.
+
 # v0.18.72
 Improved publish path resolve logic. Other small changes.
 
