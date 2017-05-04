@@ -7,6 +7,42 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.74
+Software Launch API. Bootstrap and Plugin utilities.
+
+This is a larger release which contains a number of different fixes and improvements
+in a number of different areas. Most of the change is additive, however we advise
+extra testing for this release since it touches multiple areas of core.
+
+### Software launch API
+- Adds a new software launch API, allowing engines to implement logic for automatic software discovery. This creates an official core interface for launching DCCs and other integrations, making it easy to build "launch apps" that are used to start up toolkit integrations. The official toolkit launch app is being upgraded to phase out existing interfaces and transition to this API. A number of our engines are being prepared, implementing this interfaces, allowing for easy launch and introspection of software installs.
+
+### Developer related
+- Adds `developer.build_bundle_cache` script which can be used to construct a bundle cache given a plugin manifest.
+- Improved dev reference docs and structure.
+
+### Browser integration
+- Adds new core hooks for browser integration, allowing for greater flexibility and customization. These changes are in preparation of updates to the websockets server framework.
+
+### Toolkit manager/bootstrap
+- Improved progress feedback during bootstrap
+- Manager now supports setting pipeline configs both by name and id
+- Adds config override property to control if bootstrap override environment variables should be used or not.
+- Adds a `pre_engine_start_callback` property which allows for better integration with plugins.
+- Adds `prepare_engine` method which can be used to prepare for complex bootstrap scenarios.
+- Adds `get_pipeline_configurations()` methods for handling enumeration of pipeline configs for a project.
+- Adds helper method `get_entity_from_environment()` to help streamline common plugin patterns.
+- Adds helper method `resolve_descriptor()` to help streamline common plugin patterns.
+
+### Miscellany
+- Adds `Descriptor.check_version_constraints()` and a `CheckVersionConstraintsError` exception.
+- Adds `get_python_interpreter_for_config()` helper method.
+- Upgraded to a WIP Shotgun API, including better mockgun and new navigation methods.
+
+### Tests
+- Adds basic travis CI integration
+- Improved tests and extended coverage
+
 # v0.18.73
 Fixes an issue with the OS http proxy settings and local installs of Shotgun.
 
