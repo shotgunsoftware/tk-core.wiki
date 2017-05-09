@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.74
+# v0.18.75
 Software Launch API. Bootstrap and Plugin utilities.
 
 This is a larger release which contains a number of different fixes and improvements
