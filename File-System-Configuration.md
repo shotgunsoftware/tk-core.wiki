@@ -1140,14 +1140,14 @@ Let's say you have been working on feature animations and shorts on your Shotgun
 ![episode_hierarchy](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_hierarchy.jpg)
 </center>
 
-_Note: see the [Create with parent folder section above] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Create%20With%20Parent%20Folder) to revisit nesting relationships in Toolkit (which is completely independent from the project hierarchy in Shotgun)._
+_Note: see the [Create with parent folder section above](https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Create%20With%20Parent%20Folder) to revisit nesting relationships in Toolkit (which is completely independent from the project hierarchy in Shotgun)._
 
 **Additional Reference:**
-* [How does the Episode entity work?] (https://support.shotgunsoftware.com/hc/en-us/articles/115000019414)
-* [Customizing an entity's hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828)
+* [How does the Episode entity work?](https://support.shotgunsoftware.com/hc/en-us/articles/115000019414)
+* [Customizing an entity's hierarchy](https://support.shotgunsoftware.com/hc/en-us/articles/219030828)
 
 ### Shotgun fields required for the Episode > Sequence > Shot hierarchy 
-You can choose to use any [Custom Entity] (https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) for `Episode` (Site Preferences > Entities), or you can use the official Episode entity that was made available in Shotgun [7.0.7.0] (https://support.shotgunsoftware.com/hc/en-us/articles/220062367-7-0-Release-Notes#7_0_7_0). If you signed up for Shotgun pre-7.0.7.0 (before 2017), the "TV Show" template uses `CustomEntity02` for Episodes. If you decide to use another entity that is not `CustomEntity02` or the official Episode entity, no worries! Shotgun and Toolkit are flexible. Let's walk through both cases. 
+You can choose to use any [Custom Entity](https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) for `Episode` (Site Preferences > Entities), or you can use the official Episode entity that was made available in Shotgun [7.0.7.0](https://support.shotgunsoftware.com/hc/en-us/articles/220062367-7-0-Release-Notes#7_0_7_0). If you signed up for Shotgun pre-7.0.7.0 (before 2017), the "TV Show" template uses `CustomEntity02` for Episodes. If you decide to use another entity that is not `CustomEntity02` or the official Episode entity, no worries! Shotgun and Toolkit are flexible. Let's walk through both cases. 
 
 For the purpose of this exercise, we will use Episode (`CustomEntity02`) and the official Episode entity as examples of how to incorporate Episodes with the project hierarchy update (you can use either/or). First, the way to properly set up our Project's **Episode > Sequence > Shot** hierarchy is to ensure the following fields are in Shotgun:
 
@@ -1170,18 +1170,22 @@ b) **Using a custom entity:** `CustomEntity02` may be the custom entity used whe
 A single entity link called Episode (`sg_episode`) that links to the Episode entity is required.
 
 **Using the official `Episode` Entity**
+
 <iframe src="https://fast.wistia.net/embed/iframe/n9q0fx1q9p" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
 
 **Using `CustomEntity02`**
+
 <iframe src="https://fast.wistia.net/embed/iframe/r3xetbj4ff" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
 
 #### Shot
 A single entity field called Sequence (`sg_sequence`) that links to the Sequence entity. This should already exist as part of the TV Show Project Template in Shotgun.
 
 **Using the official `Episode` Entity**
+
 <iframe src="https://fast.wistia.net/embed/iframe/qcsrn3sy0a" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
 
 **Using `CustomEntity02`**
+
 <iframe src="https://fast.wistia.net/embed/iframe/juebp6yjn8" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
 
 ### Toolkit schema definition
@@ -1302,7 +1306,7 @@ After you've done this, your schema should reflect the following:
 </center>
 
 #### Toolkit template definitions
-In order to tell Toolkit that you are using Episodes in your schema, you need to create a new key in the [keys section] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#The%20Keys%20Section) at the top to define it:
+In order to tell Toolkit that you are using Episodes in your schema, you need to create a new key in the [keys section](https://support.shotgunsoftware.com/hc/en-us/articles/219039868#The%20Keys%20Section) at the top to define it:
 
 **Using the official `Episode` Entity**
 
@@ -1346,9 +1350,9 @@ Then, in your template paths below, update the `shot_root` template, as well as 
 That's all you need for the basic **Episode > Sequence > Shot** workflow!
 
 ## How can I set up a branch in my structure? 
-This relates to [Different file system layouts for different Pipeline Steps] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Different%20file%20system%20layouts%20for%20different%20pipeline%20steps), more specifically, if you are looking to add a branch to your structure. For example, you can have one structure for "Pipeline Step A" and another for all other Pipeline Steps.
+This relates to [Different file system layouts for different Pipeline Steps](https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Different%20file%20system%20layouts%20for%20different%20pipeline%20steps), more specifically, if you are looking to add a branch to your structure. For example, you can have one structure for "Pipeline Step A" and another for all other Pipeline Steps.
 
-Let's say you are adding another kind of [Asset Type] (https://support.shotgunsoftware.com/hc/en-us/articles/219030738-Customizing-existing-fields) to your Pipeline, and that new Asset Type is a Vehicle. You want to change the file structure for Vehicles so that it has different folders for different Pipeline Steps; for example, "geoprep" and "lookdev", with additional folders inside each of those Pipeline Step folders. In parallel to this update, the way that you create Assets currently should remain the same. Let's walk through how to update your pipeline to accommodate this new flow.
+Let's say you are adding another kind of [Asset Type](https://support.shotgunsoftware.com/hc/en-us/articles/219030738-Customizing-existing-fields) to your Pipeline, and that new Asset Type is a Vehicle. You want to change the file structure for Vehicles so that it has different folders for different Pipeline Steps; for example, "geoprep" and "lookdev", with additional folders inside each of those Pipeline Step folders. In parallel to this update, the way that you create Assets currently should remain the same. Let's walk through how to update your pipeline to accommodate this new flow.
 
 **Step 1: Modify the schema**
 
@@ -1366,9 +1370,9 @@ At this point, you have a directory structure for the new Asset Type, and you ha
 * Finally, you'll need to teach Toolkit when to pick your new environment. To do this, modify the [pick_environment] (https://github.com/shotgunsoftware/tk-config-default/blob/master/core/hooks/pick_environment.py) core hook to return `asset_vehicle` or `asset_vehicle_step` when the asset in context is of type `vehicle` . Now, when you are working with an Asset of this new type (vehicle), Toolkit will know to use its environment configuration, and to therefore save and publish files to its alternate file system structure.
 
 ## How can I create a custom Pipeline Step using a custom entity?
-In Shotgun 7.0.6.0, [managing Pipeline Steps via the Admin menu] (https://support.shotgunsoftware.com/hc/en-us/articles/222766227#managing_pipeline_steps) was introduced. With this feature, you can easily add custom fields to Pipeline Steps. **Pro Tip: In most cases, utilizing custom fields on Pipeline Steps helps keep your pipeline more organized than creating a custom entity to manage those Pipeline Steps.**
+In Shotgun 7.0.6.0, [managing Pipeline Steps via the Admin menu](https://support.shotgunsoftware.com/hc/en-us/articles/222766227#managing_pipeline_steps) was introduced. With this feature, you can easily add custom fields to Pipeline Steps. **Pro Tip: In most cases, utilizing custom fields on Pipeline Steps helps keep your pipeline more organized than creating a custom entity to manage those Pipeline Steps.**
 
-However, in more advanced cases, it may be useful to have an alternative Pipeline Step. For instance, you might like to have the flexibility of different naming conventions and structures for production versus pipeline in the area of Pipeline Steps, as well as flexibility in naming and structuring them independently. While typically Shotgun's built-in Pipeline Steps are used for scheduling purposes, you may want to use another [Custom Entity] (https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) to structure the file system and group individual tasks together in the pipeline. You can accomplish this by creating a custom link field from a Task to a custom entity. This is then used by the system to group tasks together, via the step node.
+However, in more advanced cases, it may be useful to have an alternative Pipeline Step. For instance, you might like to have the flexibility of different naming conventions and structures for production versus pipeline in the area of Pipeline Steps, as well as flexibility in naming and structuring them independently. While typically Shotgun's built-in Pipeline Steps are used for scheduling purposes, you may want to use another [Custom Entity](https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) to structure the file system and group individual tasks together in the pipeline. You can accomplish this by creating a custom link field from a Task to a custom entity. This is then used by the system to group tasks together, via the step node.
 
 In the folder configuration, add two special options to tell it to use your custom step setup rather than Shotgun's built-in Pipeline Step:
 
