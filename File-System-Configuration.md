@@ -1152,7 +1152,7 @@ You can choose to use any [Custom Entity](https://support.shotgunsoftware.com/hc
 For the purpose of this exercise, we will use Episode (`CustomEntity02`) and the official Episode entity as examples of how to incorporate Episodes with the project hierarchy update (you can use either/or). First, the way to properly set up our Project's **Episode > Sequence > Shot** hierarchy is to ensure the following fields are in Shotgun:
 
 #### Episode
-a) **Using the official Episode entity:*** the "Episode" entity may be the entity used when creating a TV Show project from the Project Template.
+a) **Using the official Episode entity:** the "Episode" entity may be the entity used when creating a TV Show project from the Project Template.
 
 <center>
 ![official_episode_entity](https://github.com/shotgunsoftware/tk-core/wiki/images/official_episode_entity.png)
