@@ -1131,3 +1131,244 @@ As you pass in a dictionary of fields, Toolkit will choose the right version of 
 >>> template.apply_fields({"Shot":"ABC_123"}
 /project/sequences/ABC_123/work/ABC_123.ma
 ```
+# Advanced questions and troubleshooting
+
+## How can I add a new entity type to my file structure?
+Let's say you have been working on feature animations and shorts on your Shotgun site, and now you have been awarded episodic work. Let's walk through how you can incorporate an episodic workflow to Toolkit.  The first thing to do is to set up your hierarchy in Shotgun for episodic work following the instructions [here](https://support.shotgunsoftware.com/hc/en-us/articles/115000019414).
+
+<center>
+![episode_hierarchy](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_hierarchy.jpg)
+</center>
+
+_Note: see the [Create with parent folder section above] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Create%20With%20Parent%20Folder) to revisit nesting relationships in Toolkit (which is completely independent from the project hierarchy in Shotgun)._
+
+**Additional Reference:**
+* [How does the Episode entity work?] (https://support.shotgunsoftware.com/hc/en-us/articles/115000019414)
+* [Customizing an entity's hierarchy] (https://support.shotgunsoftware.com/hc/en-us/articles/219030828)
+
+### Shotgun fields required for the Episode > Sequence > Shot hierarchy 
+You can choose to use any [Custom Entity] (https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) for `Episode` (Site Preferences > Entities), or you can use the official Episode entity that was made available in Shotgun [7.0.7.0] (https://support.shotgunsoftware.com/hc/en-us/articles/220062367-7-0-Release-Notes#7_0_7_0). If you signed up for Shotgun pre-7.0.7.0 (before 2017), the "TV Show" template uses `CustomEntity02` for Episodes. If you decide to use another entity that is not `CustomEntity02` or the official Episode entity, no worries! Shotgun and Toolkit are flexible. Let's walk through both cases. 
+
+For the purpose of this exercise, we will use Episode (`CustomEntity02`) and the official Episode entity as examples of how to incorporate Episodes with the project hierarchy update (you can use either/or). First, the way to properly set up our Project's **Episode > Sequence > Shot** hierarchy is to ensure the following fields are in Shotgun:
+
+####Episode
+a) **Using the official Episode entity:*** the "Episode" entity may be the entity used when creating a TV Show project from the Project Template.
+
+<center>
+![official_episode_entity](https://github.com/shotgunsoftware/tk-core/wiki/images/official_episode_entity.png)
+</center>
+
+**OR**
+
+b) **Using a custom entity:** `CustomEntity02` may be the custom entity used when creating a TV Show project from the Project Template. _As noted previously, you can enable another custom entity and use it instead of `CustomEntity02`—just make sure to replace all `CustomEntity02`'s with the specific one that you have enabled._
+
+<center>
+![episode_custom_entity](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_custom_entity.png)
+</center>
+
+####Sequence
+A single entity link called Episode (`sg_episode`) that links to the Episode entity is required.
+
+**Using the official `Episode` Entity**
+<iframe src="https://fast.wistia.net/embed/iframe/n9q0fx1q9p" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
+
+**Using `CustomEntity02`**
+<iframe src="https://fast.wistia.net/embed/iframe/r3xetbj4ff" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
+
+####Shot
+A single entity field called Sequence (`sg_sequence`) that links to the Sequence entity. This should already exist as part of the TV Show Project Template in Shotgun.
+
+**Using the official `Episode` Entity**
+<iframe src="https://fast.wistia.net/embed/iframe/qcsrn3sy0a" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
+
+**Using `CustomEntity02`**
+<iframe src="https://fast.wistia.net/embed/iframe/juebp6yjn8" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
+
+### Toolkit schema definition
+Let's assume a hierarchy as follows (where the folders in `{}`s are dynamically named based on their name in Shotgun):
+
+```
+- {project_name}
+    - shots
+          episode.yml
+        - {episode_name}
+              sequence.yml
+            - {sequence_name}
+                  shot.yml
+                - {shot_name}
+                    ...
+                    …
+```
+<center>
+![episode_schema](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_schema.png)
+</center>
+
+####Episodes
+In your `config/core/schema/project/shots` folder, create a folder named `episode` with a corresponding `episode.yml` file in the same directory with the following content:
+
+**Using the official `Episode` Entity**
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Episode"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
+
+**Using `CustomEntity02`**
+```yaml
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "CustomEntity02"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
+
+This tells Toolkit to create folders for every Episode in this project.
+
+####Sequence
+In your `config/core/schema/project/shots/episode` folder, create a folder named `sequence` with a corresponding `sequence.yml` file in the same directory with the following content:
+
+```yaml
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Sequence"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "sg_episode", "relation": "is", "values": [ "$episode" ] } ]
+```
+
+This tells Toolkit to create folders for every Sequence that is linked to the Episode above it in the directory tree.
+
+####Shots
+In your `config/core/schema/project/shots/episode/sequence` folder, create a folder named `shot` with a corresponding `shot.yml` file in the same directory with the following content:
+
+```yaml
+# the type of dynamic content
+type: "shotgun_entity"
+
+# the shotgun field to use for the folder name
+name: "code"
+
+# the shotgun entity type to connect to
+entity_type: "Shot"
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing 
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "sg_sequence", "relation": "is", "values": [ "$sequence" ] } ]
+```
+
+This tells Toolkit to create folders for every Shot that is linked to the Sequence above it in the directory tree.
+
+After you've done this, your schema should reflect the following:
+
+<center>
+![episode_schema](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_schema.png)
+</center>
+
+####Toolkit template definitions
+In order to tell Toolkit that you are using Episodes in your schema, you need to create a new key in the [keys section] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#The%20Keys%20Section) at the top to define it:
+
+**Using the official `Episode` Entity**
+
+```yaml
+keys:
+    ...
+    Episode:
+        type: str
+    ...
+```
+
+Then, in your template paths below, update the `shot_root` template, as well as any other template paths that are in the shot hierarchy, to match your episodic hierarchy by inserting `{Episode}` in the proper place to specify the episode in the directory structure:
+
+```yaml
+...
+    paths:
+        shot_root: shots/{Episode}/{Sequence}/{Shot}/{Step}
+        …
+```
+
+**Using `CustomEntity02`**
+
+```yaml
+keys:
+    ...
+    CustomEntity02:
+        type: str
+    ...
+```
+
+Then, in your template paths below, update the `shot_root` template, as well as any other template paths that are in the shot hierarchy, to match your episodic hierarchy by inserting `{CustomEntity02}` in the proper place to specify the episode in the directory structure:
+
+```yaml
+...
+    paths:
+        shot_root: shots/{CustomEntity02}/{Sequence}/{Shot}/{Step}
+        …
+```
+
+
+That's all you need for the basic **Episode > Sequence > Shot** workflow!
+
+## How can I set up a branch in my structure? 
+This relates to [Different file system layouts for different Pipeline Steps] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#Different%20file%20system%20layouts%20for%20different%20pipeline%20steps), more specifically, if you are looking to add a branch to your structure. For example, you can have one structure for "Pipeline Step A" and another for all other Pipeline Steps.
+
+Let's say you are adding another kind of [Asset Type] (https://support.shotgunsoftware.com/hc/en-us/articles/219030738-Customizing-existing-fields) to your Pipeline, and that new Asset Type is a Vehicle. You want to change the file structure for Vehicles so that it has different folders for different Pipeline Steps; for example, "geoprep" and "lookdev", with additional folders inside each of those Pipeline Step folders. In parallel to this update, the way that you create Assets currently should remain the same. Let's walk through how to update your pipeline to accommodate this new flow.
+
+**Step 1: Modify the schema**
+
+First, modify your schema to reflect the way your folder structure will look with the new Asset Type.
+* Start by creating a new branch in the schema for this new Asset Type: vehicle. 
+  * At the same level as `asset/` and `asset.yml`, add an `asset_vehicle/` folder and `asset_vehicle.yml`. 
+  * These YAML files also have a filter setting in them. Modify the filter in your `asset.yml` so that it applies to all assets _except for_ vehicle, and then modify `asset_vehicle.yml` to apply _only to_ assets of type vehicle. [Here is an example of what those filters look like] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Configuration-Reference#Different%20file%20system%20layouts%20for%20different%20pipeline%20steps).
+  * Now that you have two folders to represent `asset` and `asset_vehicles`, add all the folders underneath `asset_vehicle` that you expect to be created for those assets (e.g., `geoprep`, `lookdev`, etc.).
+* If you are saving and publishing files for these assets, you'll want to create templates, in `core/templates.yml`, that describe the file paths for saved and publish files. For example, in addition to [`maya_asset_work`] (https://github.com/shotgunsoftware/tk-config-default/blob/v0.17.3/core/templates.yml#L480), you may create a template called `maya_asset_work_vehicle`, and its definition will be the templated path where you want to save Maya work files for vehicle assets.
+
+**Step 2: Create a new environment file**
+At this point, you have a directory structure for the new Asset Type, and you have templates that describe where to save and publish files in the new directory structure. Now, you need to tell Toolkit when to use these new templates. To do this, create a new environment file.
+
+* Create a copy of `env/asset_step.yml` called `env/asset_vehicle_step.yml`. These two files will be identical, except `env/asset_vehicle_step.yml` will use your new templates. Replace any instances of `maya_asset_work` with `maya_asset_work_vehicle`. Do the same for any other vehicle templates you've created.
+* Finally, you'll need to teach Toolkit when to pick your new environment. To do this, modify the [pick_environment] (https://github.com/shotgunsoftware/tk-config-default/blob/master/core/hooks/pick_environment.py) core hook to return `asset_vehicle` or `asset_vehicle_step` when the asset in context is of type `vehicle` . Now, when you are working with an Asset of this new type (vehicle), Toolkit will know to use its environment configuration, and to therefore save and publish files to its alternate file system structure.
+
+## How can I create a custom Pipeline Step using a custom entity?
+In Shotgun 7.0.6.0, [managing Pipeline Steps via the Admin menu] (https://support.shotgunsoftware.com/hc/en-us/articles/222766227#managing_pipeline_steps) was introduced. With this feature, you can easily add custom fields to Pipeline Steps. **Pro Tip: In most cases, utilizing custom fields on Pipeline Steps helps keep your pipeline more organized than creating a custom entity to manage those Pipeline Steps.**
+
+However, in more advanced cases, it may be useful to have an alternative Pipeline Step. For instance, you might like to have the flexibility of different naming conventions and structures for production versus pipeline in the area of Pipeline Steps, as well as flexibility in naming and structuring them independently. While typically Shotgun's built-in Pipeline Steps are used for scheduling purposes, you may want to use another [Custom Entity] (https://support.shotgunsoftware.com/hc/en-us/articles/114094182834) to structure the file system and group individual tasks together in the pipeline. You can accomplish this by creating a custom link field from a Task to a custom entity. This is then used by the system to group tasks together, via the step node.
+
+In the folder configuration, add two special options to tell it to use your custom step setup rather than Shotgun's built-in Pipeline Step:
+
+```yaml
+entity_type: "CustomNonProjectEntity05"
+task_link_field: "sg_task_type"
+```
