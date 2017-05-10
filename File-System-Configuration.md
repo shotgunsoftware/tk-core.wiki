@@ -1207,6 +1207,8 @@ Let's assume a hierarchy as follows (where the folders in `{}`s are dynamically 
 In your `config/core/schema/project/shots` folder, create a folder named `episode` with a corresponding `episode.yml` file in the same directory with the following content:
 
 **Using the official `Episode` Entity**
+
+```yaml
 # the type of dynamic content
 type: "shotgun_entity"
 
@@ -1225,6 +1227,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
 
 **Using `CustomEntity02`**
+
 ```yaml
 # the type of dynamic content
 type: "shotgun_entity"
@@ -1246,6 +1249,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 This tells Toolkit to create folders for every Episode in this project.
 
 ####Sequence
+
 In your `config/core/schema/project/shots/episode` folder, create a folder named `sequence` with a corresponding `sequence.yml` file in the same directory with the following content:
 
 ```yaml
