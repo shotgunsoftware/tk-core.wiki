@@ -1151,7 +1151,7 @@ You can choose to use any [Custom Entity] (https://support.shotgunsoftware.com/h
 
 For the purpose of this exercise, we will use Episode (`CustomEntity02`) and the official Episode entity as examples of how to incorporate Episodes with the project hierarchy update (you can use either/or). First, the way to properly set up our Project's **Episode > Sequence > Shot** hierarchy is to ensure the following fields are in Shotgun:
 
-####Episode
+#### Episode
 a) **Using the official Episode entity:*** the "Episode" entity may be the entity used when creating a TV Show project from the Project Template.
 
 <center>
@@ -1166,7 +1166,7 @@ b) **Using a custom entity:** `CustomEntity02` may be the custom entity used whe
 ![episode_custom_entity](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_custom_entity.png)
 </center>
 
-####Sequence
+#### Sequence
 A single entity link called Episode (`sg_episode`) that links to the Episode entity is required.
 
 **Using the official `Episode` Entity**
@@ -1175,7 +1175,7 @@ A single entity link called Episode (`sg_episode`) that links to the Episode ent
 **Using `CustomEntity02`**
 <iframe src="https://fast.wistia.net/embed/iframe/r3xetbj4ff" title="Wistia video player" allowtransparency="true" frameborder="0" scrolling="no" class="wistia_embed" name="wistia_embed" allowfullscreen mozallowfullscreen webkitallowfullscreen oallowfullscreen msallowfullscreen width="640" height="400"></iframe>
 
-####Shot
+#### Shot
 A single entity field called Sequence (`sg_sequence`) that links to the Sequence entity. This should already exist as part of the TV Show Project Template in Shotgun.
 
 **Using the official `Episode` Entity**
@@ -1203,7 +1203,7 @@ Let's assume a hierarchy as follows (where the folders in `{}`s are dynamically 
 ![episode_schema](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_schema.png)
 </center>
 
-####Episodes
+#### Episodes
 In your `config/core/schema/project/shots` folder, create a folder named `episode` with a corresponding `episode.yml` file in the same directory with the following content:
 
 **Using the official `Episode` Entity**
@@ -1248,7 +1248,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 This tells Toolkit to create folders for every Episode in this project.
 
-####Sequence
+#### Sequence
 
 In your `config/core/schema/project/shots/episode` folder, create a folder named `sequence` with a corresponding `sequence.yml` file in the same directory with the following content:
 
@@ -1272,7 +1272,7 @@ filters: [ { "path": "sg_episode", "relation": "is", "values": [ "$episode" ] } 
 
 This tells Toolkit to create folders for every Sequence that is linked to the Episode above it in the directory tree.
 
-####Shots
+#### Shots
 In your `config/core/schema/project/shots/episode/sequence` folder, create a folder named `shot` with a corresponding `shot.yml` file in the same directory with the following content:
 
 ```yaml
@@ -1301,7 +1301,7 @@ After you've done this, your schema should reflect the following:
 ![episode_schema](https://github.com/shotgunsoftware/tk-core/wiki/images/episode_schema.png)
 </center>
 
-####Toolkit template definitions
+#### Toolkit template definitions
 In order to tell Toolkit that you are using Episodes in your schema, you need to create a new key in the [keys section] (https://support.shotgunsoftware.com/hc/en-us/articles/219039868#The%20Keys%20Section) at the top to define it:
 
 **Using the official `Episode` Entity**
