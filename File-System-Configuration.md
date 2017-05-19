@@ -1,4 +1,4 @@
-<blockquote class="note"><strong>Note:</strong> Testing a note with [link](https://support.shotgunsoftware.com/hc/en-us/articles/219039878-App-and-Engine-Reference#Introduction), please disregard.</blockquote>
+>> **Note:** Testing a note with [link](https://support.shotgunsoftware.com/hc/en-us/articles/219039878-App-and-Engine-Reference#Introduction), please disregard.</blockquote>
 
 # Introduction
 
