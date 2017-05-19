@@ -1,5 +1,3 @@
-<blockquote class="note"><strong>Note:</strong><a href="https://support.shotgunsoftware.com/hc/en-us/articles/115000068574-User-Guide-WIP-#Getting%20Started%20with%20Shotgun%20Desktop"> Please refer to the Shotgun Integrations User Guide</a> if you do not have a more advanced configuration.</blockquote>
-
 # Introduction
 
 This document explains how to configure the part of Toolkit's configuration related to your file system, including examples. Toolkit handles a lot of files and directories, and you can leverage Toolkit's configuration as a way of expressing how paths are put together and what they mean. The file system is typically accessed in two different and completely separate ways:
