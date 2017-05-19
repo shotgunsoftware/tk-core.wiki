@@ -1,4 +1,4 @@
-<blockquote class="note"><strong>Note:</strong> Testing a note with <a href="https://support.shotgunsoftware.com/hc/en-us/articles/219039878-App-and-Engine-Reference#Introduction ">link to reference</a>, please disregard.</blockquote>
+<blockquote class="note"><strong>Note:</strong><a href="https://support.shotgunsoftware.com/hc/en-us/articles/115000068574-User-Guide-WIP-#Getting%20Started%20with%20Shotgun%20Desktop"> Please refer to the Shotgun Integrations User Guide</a> if you do not have a more advanced configuration.</blockquote>
 
 # Introduction
 
