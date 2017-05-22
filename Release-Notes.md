@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.80
+Removes the browser_integration core hook, which now lives in tk-framework-desktopserver.
+
 # v0.18.79
 Software Launch API. Bootstrap and Plugin utilities.
 
