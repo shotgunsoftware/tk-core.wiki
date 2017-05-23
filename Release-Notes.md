@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.81
+[minor] Changes a warning log message into a debug log message.
+
 # v0.18.80
 Removes the browser_integration core hook, which now lives in tk-framework-desktopserver.
 
