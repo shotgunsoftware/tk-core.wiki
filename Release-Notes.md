@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.84
+Bug fixes for bootstrapping the Shotgun engine using a legacy tk-core.
+
+*Details:*
+
+An edge case existed where a locked-off site configuration housing a tk-core that did not originate from the Toolkit app store could fool the Shotgun engine bootstrap logic into thinking it was a post-v0.18.77 tk-core.
+
 # v0.18.83
 Software Launch API. Bootstrap and Plugin utilities.
 
