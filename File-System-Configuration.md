@@ -24,7 +24,7 @@ Digging further inside the sequences folder, there is a **sequence** folder and 
 
 1. **Normal folders and files:** these are simply copied across to the target location.
 2. **A folder with a YAML file** (having the same name as the folder): this represents dynamic content. For example, there may be a **shot** and **shot.yml** and when folders are created, this **shot** folder is the template used to generate a number of folders-one folder per shot.
-3. **A file named name.symlink.yml** which will generate a symbolic link as folders are being processed. [Symbolic links are covered later in this document] (#Symbolic%20Links).
+3. **A file named name.symlink.yml** which will generate a symbolic link as folders are being processed. [Symbolic links are covered later in this document](https://support.shotgunsoftware.com/hc/en-us/articles/219039868-File-System-Reference#Symbolic%20Links).
 
 The dynamic configuration setup expressed in the YAML files currently supports the following modes:
 
