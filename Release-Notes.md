@@ -8,7 +8,8 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.86
-This fixes an issue where bad values would be written to the `interpreter_*.yml` files when the Shotgun Desktop is not installed at the default location on any platform.
+This fixes an issue where the incorrect path to the Shotgun Desktop's python interpreter would be written to the interpreter_*.yml files if it is not installed at the default location.
+
 # v0.18.85
 A minor fix to v0.18.84 that ensures that an exception is caught that could lead to the need to bootstrap using a legacy code path.
 
