@@ -8,8 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.86
-Fixes an issue where installing the Shotgun Desktop in a non-default location would raise `TankInvalidInterpreterLocationError` when invoking `sgtk.get_python_interpreter_for_config`.
-
+This fixes an issue where bad values would be written to the `interpreter_*.yml` files when the Shotgun Desktop is not installed at the default location on any platform.
 # v0.18.85
 A minor fix to v0.18.84 that ensures that an exception is caught that could lead to the need to bootstrap using a legacy code path.
 
