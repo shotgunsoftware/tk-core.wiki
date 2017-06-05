@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.86
+Fixes an issue where installing the Shotgun Desktop in a non-default location would raise `TankInvalidInterpreterLocationError` when invoking `sgtk.get_python_interpreter_for_config`.
+
 # v0.18.85
 A minor fix to v0.18.84 that ensures that an exception is caught that could lead to the need to bootstrap using a legacy code path.
 
