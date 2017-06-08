@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.90
+
+Fixes a bug that prevented the ToolkitManager to run a configuration if the app store credentials were invalid.
+
+*Details:*
+
+Back in v0.18.56 an exception was introduced to report invalid app store credential. This way of reporting the error is too aggressive and prevents the Shotgun Desktop from working when those credentials are missing or incorrect. We're rolling back this change in the hope of introducing back a less disruptive way of reporting this error in the future.
+
 # v0.18.89
 Software entity launch doc tweaks.
 
