@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.91
+
+Product comparison while scanning for software is now case-insensitive.
+
 # v0.18.90
 
 Fixes a bug that prevented the ToolkitManager to run a configuration if the app store credentials were invalid.
