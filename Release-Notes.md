@@ -9,7 +9,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.91
 
-Product comparison while scanning for software is now case-insensitive.
+Product name comparison while scanning for software is now case-insensitive.
 
 # v0.18.90
 
