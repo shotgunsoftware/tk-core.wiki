@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.92
+
+Fixes an issue where launched software wouldn't use the current pipeline configuration with the Shotgun Integrations.
+
 # v0.18.91
 
 Product name comparison while scanning for software is now case-insensitive.
