@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.93
-Fixes for Shotgun engine bootstrapping by way of `shotgun_xxx.yml` environments, and corrects a descriptor bug when looking up the latest version of a bundle.
+Fixes for Shotgun engine bootstrapping by way of shotgun_xxx.yml environments, and corrects a descriptor bug when looking up the latest version of a bundle.
 
 *Details:*
 
