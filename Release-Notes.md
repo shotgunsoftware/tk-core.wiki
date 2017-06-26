@@ -12,7 +12,14 @@ Fixes for Shotgun engine bootstrapping by way of `shotgun_xxx.yml` environments,
 
 *Details:*
 
-When a pipeline configuration was overridden in Shotgun, it previously had to be an absolute reference to a version. Omitting the version number keyword didn't work correctly. Also, when the tk-shotgun engine was bootstrapped, if the legacy code path was required to complete the engine startup by way of a `shotgun_xxx.yml` environment, it was possible for the incorrect entity type to be used to determine the name of the environment to be used.
+- When a pipeline configuration was overridden in Shotgun, it previously had to be an absolute reference to a version. Omitting the version number keyword didn't work correctly. When the tk-shotgun engine was bootstrapped, if the legacy code path was required to complete the engine startup by way of a `shotgun_xxx.yml` environment, it was possible for the incorrect entity type to be used to determine the name of the environment to be used.
+- The `ToolkitManager` now supports automatic tracking of latest versions for descriptors supporting this concept.
+Previously, a bug prevented this from working and only absolute version numbers would be supported. Now, by omitting the version number from the descriptor defined for a Shotgun `PipelineConfiguration`, the startup logic will attempt to determine the most recent version available and use that.
+- Similarly, the `core/core_api.yml` file supports versionless references to the core API, implying that the most recent version should be used.
+- Upgraded app store label logic resolution to utilize the new `tags` syntax rather than the soon to be deprecated `tag_list` syntax.
+- Tweaks to reduce excess debug logging.
+- Tweaks to exception handling in the toolkit manager in order to improve callstack formatting.
+- Added support for html coverage reporting when running unit tests with `--with-coverage` flag. 
 
 # v0.18.92
 Fixes an issue where launched software wouldn't use the current pipeline configuration with the Shotgun Integrations.
