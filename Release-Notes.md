@@ -8,24 +8,20 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.93
-
-Fixes for Shotgun engine bootstrapping by way of shotgun_xxx.yml environments, and corrects a descriptor bug when looking up the latest version of a bundle.
+Fixes for Shotgun engine bootstrapping by way of `shotgun_xxx.yml` environments, and corrects a descriptor bug when looking up the latest version of a bundle.
 
 *Details:*
 
-When a pipeline configuration was overridden in Shotgun, it previously had to be an absolute reference to a version. Omitting the version number keyword didn't work correctly. Also, when the tk-shotgun engine was bootstrapped, if the legacy code path was required to complete the engine startup by way of a shotgun_xxx.yml environment, it was possible for the incorrect entity type to be used to determine the name of the environment to be used.
+When a pipeline configuration was overridden in Shotgun, it previously had to be an absolute reference to a version. Omitting the version number keyword didn't work correctly. Also, when the tk-shotgun engine was bootstrapped, if the legacy code path was required to complete the engine startup by way of a `shotgun_xxx.yml` environment, it was possible for the incorrect entity type to be used to determine the name of the environment to be used.
 
 # v0.18.92
-
 Fixes an issue where launched software wouldn't use the current pipeline configuration with the Shotgun Integrations.
 
 # v0.18.91
-
 Product name comparison while scanning for software is now case-insensitive.
 
 # v0.18.90
-
-Fixes a bug that prevented the ToolkitManager to run a configuration if the app store credentials were invalid.
+Fixes a bug that prevented the `ToolkitManager` to run a configuration if the app store credentials were invalid.
 
 *Details:*
 
