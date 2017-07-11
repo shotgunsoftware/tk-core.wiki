@@ -8,7 +8,17 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.94
-Fixes backups folders being left behind by the Shotgun bootstrapping process when a version update of core occurs. Now these backups will be deleted if the update is successful, freeing up disk space.
+No backups when bootstrapping. Misc. minor changes and bug fixes.
+
+*Details:*
+
+- Fixes backups folders being left behind by the Shotgun bootstrapping process when a version update of core occurs. Now these backups will be deleted if the update is successful, freeing up disk space. 
+- Improved resilience for the case when an app store download succeeds but the writing of event log entries back to the app store fail.
+- Fixed a bug where if you had more than one instance of an app configured on an engine, it would initially show all app instances in the menu, but after changing context it would only show one of them.
+- Demoted some warning messages down to be debug instead.
+- Improved exception bubbling and logging in some cases where the bootstrap would log an exception and re-raise it. This was causing issues in the Shotgun integration where the logged exception was incorrectly appearing as an error message.
+- Improved handling of empty yaml files.
+- Improved linting and CI.
 
 # v0.18.93
 Fixes for Shotgun engine bootstrapping by way of shotgun_xxx.yml environments, and corrects a descriptor bug when looking up the latest version of a bundle.
