@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.95
+Misc. minor changes and bug fixes.
+
+*Details:*
+
+- Added debug log messages for bootstrapping update backups cleanup. 
+- Switched off 2 unit tests.
+- Properly handle non-ascii characters in entity names when building tooltips.
+
 # v0.18.94
 No backups when bootstrapping. Misc. minor changes and bug fixes.
 
