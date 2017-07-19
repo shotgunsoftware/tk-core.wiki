@@ -7,17 +7,8 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.95
-Misc. minor changes and bug fixes.
-
-*Details:*
-
-- Added debug log messages for bootstrapping update backups cleanup. 
-- Switched off 2 unit tests.
-- Properly handle non-ascii characters in entity names when building tooltips.
-
-# v0.18.94
-No backups when bootstrapping. Misc. minor changes and bug fixes.
+# v0.18.96
+No backups when bootstrapping, offline mode, minor changes and bug fixes.
 
 *Details:*
 
@@ -27,7 +18,8 @@ No backups when bootstrapping. Misc. minor changes and bug fixes.
 - Demoted some warning messages down to be debug instead.
 - Improved exception bubbling and logging in some cases where the bootstrap would log an exception and re-raise it. This was causing issues in the Shotgun integration where the logged exception was incorrectly appearing as an error message.
 - Improved handling of empty yaml files.
-- Improved linting and CI.
+- The bundle cache is properly propagated from one process to another which means a configuration can now properly run without the Internet to download bundles.
+- Refactored the resolver and descriptor APIs so they can be used to represent installed configurations as well as cached configurations.
 
 # v0.18.93
 Fixes for Shotgun engine bootstrapping by way of shotgun_xxx.yml environments, and corrects a descriptor bug when looking up the latest version of a bundle.
