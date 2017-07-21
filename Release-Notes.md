@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.96
+# v0.18.97
 No backups when bootstrapping, offline mode, minor changes and bug fixes.
 
 *Details:*
@@ -20,6 +20,7 @@ No backups when bootstrapping, offline mode, minor changes and bug fixes.
 - Improved handling of empty yaml files.
 - The bundle cache is properly propagated from one process to another which means a configuration can now properly run without the Internet to download bundles.
 - Refactored the resolver and descriptor APIs so they can be used to represent installed configurations as well as cached configurations.
+- Cached configurations that have been partially written to disk are now considered as invalid during bootstrap and updated.
 
 # v0.18.93
 Fixes for Shotgun engine bootstrapping by way of shotgun_xxx.yml environments, and corrects a descriptor bug when looking up the latest version of a bundle.
