@@ -7,13 +7,6 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.98
-When bootstrapping, we don't want an individual bundle download problem to stop the process.
-
-*Details:*
-
-When a download to local storage fails for a bundle during bootstrap, we don't stop the bootstrap process. Instead, we now log the exception and continue downloading other bundles. This allows for descriptor configuration for a specific app to be incorrect without breaking the bootstrap process for the config entirely. The net result is that the specific app that is improperly configured will not be initialized, but all others will be.
-
 # v0.18.97
 No backups when bootstrapping, offline mode, minor changes and bug fixes.
 
