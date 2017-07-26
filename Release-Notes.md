@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.99
+# v0.18.100
 The ToolkitManager can now be used to bootstrap into projects using core v0.15.20.
 
 # v0.18.98
