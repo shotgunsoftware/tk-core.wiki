@@ -9,7 +9,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.101
 
-Improved core update message to specify the newer version of Toolkit and upgraded the Shotgun API v3.0.33.
+Improved core update message to specify the newer version of Toolkit and upgraded the Shotgun API to v3.0.33.
 
 *Details:*
 
