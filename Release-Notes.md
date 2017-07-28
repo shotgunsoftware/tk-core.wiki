@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.101
+
+Improved core update message to specify the current version of Toolkit and upgraded the Shotgun API v3.0.33.
+
+*Details:*
+
+The new Shotgun API update adds support for direct upload to S3 which will translate into faster uploads.
+
 # v0.18.100
 The ToolkitManager can now be used to bootstrap into projects using core v0.15.20.
 
