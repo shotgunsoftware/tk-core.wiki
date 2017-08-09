@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.102
+Added style sheet file watchers for interactive styling when developing apps.
+
+*Details:*
+
+If the environment variable `SGTK_QSS_FILE_WATCHER` is set to `1` when running TK apps, standard bundle style sheet `style.qss` files will be watched and reloaded on changes, allowing apps to be interactively styled.
+
 # v0.18.101
 Improved core update message to specify the newer version of Toolkit and upgraded the Shotgun API to v3.0.33.
 
