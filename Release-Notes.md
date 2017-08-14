@@ -12,7 +12,7 @@ avoiding such releases in production as they may not be completely stable.
 
 *Details:*
 
-- Renamed `SGTK_QSS_FILE_WATCHER` environment variable to trigger `style.qss` file watching to `SHOTGUN_QSS_FILE_WATCHER`.
+- Renamed `SGTK_QSS_FILE_WATCHER` environment variable used to trigger `style.qss` file watching to `SHOTGUN_QSS_FILE_WATCHER`.
 - The `push_config` command can now be run in non-interactive mode from the API.
 - The `push_config` command is now more robust and ensure that the target pipeline configuration is either preserved on errors, or available in a backup folder. Previously, the target pipeline configuration could be corrupted if errors happened during its backup.
 
