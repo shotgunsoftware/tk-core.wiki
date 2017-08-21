@@ -12,7 +12,8 @@ avoiding such releases in production as they may not be completely stable.
 
 *Details:*
 
-- Renamed `SGTK_QSS_FILE_WATCHER` environment variable used to trigger `style.qss` file watching to `SHOTGUN_QSS_FILE_WATCHER`.
+- If the environment variable `SHOTGUN_QSS_FILE_WATCHER ` is set to `1` when running TK apps, standard bundle style sheet `style.qss` files will be watched and reloaded on changes, allowing apps to be interactively styled.
+  - _Note: Style sheet file watching does not work if the files are on a network shared storage and should only be used when developing apps._
 - The `push_config` command can now be run in non-interactive mode from the API.
 - The `push_config` command is now more robust and ensure that the target pipeline configuration is either preserved on errors, or available in a backup folder. Previously, the target pipeline configuration could be corrupted if errors happened during its backup.
 
