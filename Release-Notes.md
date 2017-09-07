@@ -17,7 +17,7 @@ Bug fixes and minor improvements.
 
 
 # v0.18.103
-`SHOTGUN_QSS_FILE_WATCHER` and improved `push_config` command.
+SHOTGUN_QSS_FILE_WATCHER and improved push_config command.
 
 *Details:*
 
