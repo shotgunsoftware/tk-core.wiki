@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.104
+
+- Improved logging on tank commands. They now log the environment name before trying to load the environment obj, which means you now know which environment it fails at if the loading fails. Affected commands: `updates`, `validate`, `app_info`, `cache_apps` and `push_configuration.
+
 # v0.18.103
 `SHOTGUN_QSS_FILE_WATCHER` and improved `push_config` command.
 
