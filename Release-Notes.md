@@ -8,9 +8,13 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.104
+Bug fixes and minor improvements.
 
-- Improved logging on tank commands. They now log the environment name before trying to load the environment obj, which means you now know which environment it fails at if the loading fails. Affected commands: `updates`, `validate`, `app_info`, `cache_apps` and `push_configuration.
+*Details:*
+
+- Improved logging on tank commands. They now log the environment name before trying to load the environment obj, which means you now know which environment it fails at if the loading fails. Affected commands: `updates`, `validate`, `app_info`, `cache_apps` and `push_configuration`.
 - Fixes an issue where clicking the 'Documentation' button in an app's info sidebar does not perform any action unless set in the app's info.yml. The Documentation button now defaults to the toolkit user guide if none is specified by the app.
+
 
 # v0.18.103
 `SHOTGUN_QSS_FILE_WATCHER` and improved `push_config` command.
