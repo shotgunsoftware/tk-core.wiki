@@ -7,10 +7,8 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.105
-Faster `find` queries using the Shotgun API.
+# v0.18.106
 
-# v0.18.104
 Bug fixes and minor improvements.
 
 *Details:*
