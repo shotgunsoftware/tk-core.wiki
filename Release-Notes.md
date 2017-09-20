@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.107
+Updated Shotgun API to v3.0.34 and better URL parsing and validation at login.
+
 # v0.18.106
 
 Bug fixes and minor improvements.
