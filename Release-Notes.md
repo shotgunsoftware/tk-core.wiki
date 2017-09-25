@@ -7,17 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.108
-
-Adds the ability to skip importing QtWebEngineWidgets when loading up PySide2.
+# v0.18.109
+Fixes an issue with PySide 2, Shotgun API update and better URL filtering on the login screen.
 
 *Details:*
 
-We have an issue where it is possible to deadlock Maya on import of QtWebEngineWidgets. To work around that issue, we allow an environment variable to disable the import of that submodule. This environment variable is set by the tk-maya engine when it detects that we're in a situation where there might be a problem.
+- We have an issue where it is possible to deadlock Maya on import of QtWebEngineWidgets. To work around that issue, we allow an environment variable to disable the import of that submodule. This environment variable is set by the tk-maya engine when it detects that we're in a situation where there might be a problem.
 
-# v0.18.107
+- The Shotgun API has been updated to v3.0.34, which speeds up big queries for thousands of entities.
 
-Updated Shotgun API to v3.0.34 and better URL parsing and validation at login.
+- Better filtering and clean up of URLs on the login screen.
 
 # v0.18.106
 
