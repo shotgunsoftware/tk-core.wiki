@@ -26,7 +26,6 @@ Bug fixes and minor improvements.
 
 - Improved logging on tank commands. They now log the environment name before trying to load the environment obj, which means you now know which environment it fails at if the loading fails. Affected commands: `updates`, `validate`, `app_info`, `cache_apps` and `push_configuration`.
 - Fixes an issue where clicking the 'Documentation' button in an app's info sidebar does not perform any action unless set in the app's info.yml. The Documentation button now defaults to the toolkit user guide if none is specified by the app.
-- The interpreter found inside `interpreter_<platform>.cfg` can now be a shell function on Linux and macOS.
 - The Context API now provides a source_entity property on Context objects. This keeps track of the source entity dictionary passed in to various factory functions when constructing a new context object. This might differ from the context's entity, as the factories transform some entity types into what they're linked to, rather than building a context from the entity itself. In the case of a PublishedFile, the context's entity will be the Shot/Asset that it's linked to, and the source entity will be the PublishedFile itself.
 
 # v0.18.103
