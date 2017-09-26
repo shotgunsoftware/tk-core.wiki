@@ -127,7 +127,7 @@ Possible values for the *deny_platforms* parameter are `windows`, `linux`, and `
 Each app, engine or framework explicitly defines a number of settings which you can 
 override in the configuration file. These settings are strongly typed into 
 strings, integers, lists, etc. For details, 
-see the [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/platform.html#configuration-and-manifest).
+see the [Toolkit reference documentation](http://developer.shotgunsoftware.com/tk-core/platform.html#configuration-and-info-yml-manifest).
 
 
 
