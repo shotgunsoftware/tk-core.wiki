@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.110
+A context's source entity is not used to determine equality.
+
+*Details:*
+
+Two contexts compared to one another will no longer take the source_entity property into consideration. This causes problems with context changes tied to context_from_path. Conceptually, it also makes sense for two contexts representing the same location in the pipeline to compare equal, regardless of what source_entity the context was constructed from.
+
 # v0.18.109
 Fixes an issue with PySide 2, Shotgun API update and better URL filtering on the login screen.
 
