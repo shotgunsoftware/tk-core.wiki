@@ -8,11 +8,11 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.115
-Makes code parsable by the Python3 interpreter, fixes hook path inheritance, adds a bundle cache environment variable, adds a new metrics endpoint.
+Makes code parsable by the Python3 interpreter, fixes hook-related bug, adds a bundle cache environment variable, adds a new metrics endpoint.
 
 *Details:*
 
-- Updates all tk-core code to be parsable with a Python 3 interpreter. Note that this does not mean Toolkit is Python 3 compatible, it only means that the code is lexically correct. This check however, is not applied to the third-party packages yet.
+- Updates all tk-core code to be parsable with a Python 3 interpreter. Note that this does not mean Toolkit is Python 3 compatible, it only means that the code is lexically correct. Note that this check however, is not applied to the third-party packages yet.
 
 - Fixes a bug related to template-type settings controlled by core hooks. Previously, if one of these settings was configured to used a hook to determine its value it would fail complaining about an undefined variable.
 
