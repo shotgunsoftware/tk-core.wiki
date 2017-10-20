@@ -7,6 +7,19 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.115
+Makes code parsable by the Python3 interpreter, fixes hook path inheritance, adds a bundle cache environment variable, adds a new metrics endpoint.
+
+*Details:*
+
+- Updates all tk-core code to be parsable with a Python 3 interpreter. Note that this does not mean Toolkit is Python 3 compatible, far from it. It only means that the code is lexically correct. 
+
+- Fixes a bug related to template-type settings controlled by core hooks. Previously, if one of these settings was configured to used a hook to determine its value it would fail complaining about an undefined variable.
+
+- Adds support for the SHOTGUN_BUNDLE_CACHE_PATH environment variable that allows one to specify the location of the path on disk (possibly shared) to which all bundles would be downloaded to and made available from.
+
+- Revisits metrics logging with new endpoint.
+
 # v0.18.114
 Fixes the tank updates command when it's run on configs with multi-tiered includes.
 
