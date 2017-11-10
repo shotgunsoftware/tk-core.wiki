@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.117
+Misc features, docs, tweaks
+
+*Details:*
+
+- Adds support for environment variables inside `shotgun.yml`, `pipeline_configuration.yml` and `interpreter_*.cfg`
+- Adds doc about using style sheet files and `SHOTGUN_QSS_FILE_WATCHER` for interactive styling
+- Support for global toggle for debug logging
+
 # v0.18.116
 Makes code parsable by the Python3 interpreter, fixes hook-related bug, adds a bundle cache environment variable, adds a new metrics endpoint.
 
