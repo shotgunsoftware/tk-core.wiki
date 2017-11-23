@@ -7,6 +7,17 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.118
+Improvements to test fixtures, relaxed validation of startup settings
+
+*Details:*
+
+- Unit test fixtures now clean up after they run, fixing issues with 
+  leaking tests where temp space would fill up over time.
+- When using the app launch interfaces in core, bundle manifest settings 
+  validation has been relaxed in order to better handle the situation when
+  complex types such as templates are validated.
+
 # v0.18.117
 Misc features, docs, tweaks
 
