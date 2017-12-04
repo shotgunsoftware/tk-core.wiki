@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+
+# v0.18.119
+Ability to share data caching at the site level, additional metrics.
+
+*Details:*
+
+- It is now possible to share data caching at the site level by using `bundle.site_cache_location`.
+
+
 # v0.18.118
 Improvements to test fixtures, relaxed validation of startup settings
 
