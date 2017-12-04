@@ -14,6 +14,7 @@ Ability to share data caching at the site level, additional metrics.
 *Details:*
 
 - It is now possible to share data caching at the site level by using `bundle.site_cache_location`.
+- Basic operating system information is now added to internal metrics being emitted.
 
 
 # v0.18.118
