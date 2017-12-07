@@ -10,6 +10,8 @@ avoiding such releases in production as they may not be completely stable.
 # v0.18.120
 Support for uploaded configurations and improved descriptor download resilience.
 
+*Details:*
+
 - Adds support for new Shotgun fields `PipelineConfiguration.uploaded_config` and `PipelineConfiguraton.sg_uploaded_config` which configurations can be zipped and uploaded directly to.
 - Adds support for id based shotgun descriptors.
 - Improvements and cleanup of bootstrap resolver logic.
