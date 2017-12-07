@@ -7,6 +7,20 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.120
+Support for uploaded configurations and improved descriptor download resilience.
+
+- Adds support for new Shotgun fields `PipelineConfiguration.uploaded_config` and `PipelineConfiguraton.sg_uploaded_config` which configurations can be zipped and uploaded directly to.
+- Adds support for id based shotgun descriptors.
+- Improvements and cleanup of bootstrap resolver logic.
+- Improved documentation around descriptors.
+- Adds smarts to unzipping so that it can detect if a bundle resides in a subfolder within the zip and in that case 'explode' it. These are enabled for Shotgun descriptors in order to make the workflow where you right click on a folder, zip it up and upload it to Shotgun as simple as possible.
+- Adds method to config descriptor to attempt to determine if the associated core is before a certain version.
+- Descriptors are currently downloaded into a `bundle_cache/tmp` folder and then moved into their final location using a rename operation. This atomic rename operation can fail (seen in the wild on windows 8.1) where file locking may prevent the files to be removed out of the original temp location. This version of core change adds a fallback path where if the atomic rename fails, a copy-then-graceful-delete approach is attempted.
+- If this in turn fails and in case of concurrent access, a transaction marker has been added to ensure stability. A `tk-metadata` folder is written into each bundle cache item and once the content has been moved into place, a `install_complete` file is written into this folder.
+- This release also adds a `--no-hardlinks` option to all git clone commands, ensuring that no hard links are created when handling local repos. This ensures better i/o integrity for all repo operations and avoid python raising 'file is the same' exceptions when trying to copy files.
+- Adds a `--debug` flag to the test runner for easy access to debug logging and consistency with the `tank` command.
+
 
 # v0.18.119
 Ability to share data caching at the site level, additional metrics.
