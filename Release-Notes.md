@@ -25,12 +25,12 @@ Support for uploaded configurations and improved descriptor download resilience.
 
 
 # v0.18.119
-Ability to share data caching at the site level, additional metrics.
+Ability to share data caching at the site level.
 
 *Details:*
 
-- It is now possible to share data caching at the site level by using `bundle.site_cache_location`.
-- Basic operating system information is now added to internal metrics being emitted.
+- It is now possible to share data caching at the site level by using a new [`bundle.site_cache_location`](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine.site_cache_location) property. This property is similar to the existing [`cache_location`](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine.cache_location) property but instead of caching items per pipeline configuration and plugin id, the new `site_cache_location` property returns a path which is shared by app projects and configuration for a site. This path cache be used to store cached resources which are shareable, for example thumbnails.
+- Basic operating system information is now included in internal metrics.
 
 
 # v0.18.118
