@@ -14,6 +14,7 @@ Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
 - It is now possible to use any arbitrary name for the primary storage in single root configurations.
 - A storage named "primary" is still required for multi-root configurations to identify which of the storages is the primary one.
 - A `get_sg_entity_name_field` method is now available in `sgtk.util` to retrieve the field name holding the Entity name for a given Entity type.
+- A more meaningful error is raised when trying to use path templates without any storage being defined.
 
 # v0.18.120
 Support for uploaded configurations and improved descriptor download resilience.
