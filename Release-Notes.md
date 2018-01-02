@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.122
+Adds the ability to inject a custom hook base class when creating hook instances.
+
 # v0.18.121
 Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
 
