@@ -7,8 +7,22 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.123
-Project setup now recognizes the `core_api.yml` file and will localize the specified core after setup is complete.
+# v0.18.124
+SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook interfaces.
+
+*Details:*
+- Updating the python-api from v.3.0.34 to v3.0.35 (#570)
+- Project setup now recognizes the `core_api.yml` file and will localize the specified core after setup is complete.
+- Improved error messages in startup and bootstrap.
+- Git support for UNC paths
+- Now copies the `.git` folder again during maintenance operations
+- Improved git related error messages
+- Setup wizard supports zip downloaded directly from github
+- Added support for base class restriction for hook interfaces.
+- SSO (single signon support), beta level.
+- Support for bootstrapping classic configs.
+- Support for `core/core_api.yml` file for classic project setup workflows.
+
 
 # v0.18.121
 Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
