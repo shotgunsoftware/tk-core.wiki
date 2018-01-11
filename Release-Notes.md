@@ -7,6 +7,8 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.123
+Project setup now recognizes the `core_api.yml` file and will localize the specified core after setup is complete.
 
 # v0.18.121
 Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
