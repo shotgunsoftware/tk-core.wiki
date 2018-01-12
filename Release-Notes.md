@@ -11,18 +11,16 @@ avoiding such releases in production as they may not be completely stable.
 SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook interfaces.
 
 *Details:*
-- Updating the python-api from v.3.0.34 to v3.0.35 (#570)
-- Project setup now recognizes the `core_api.yml` file and will localize the specified core after setup is complete.
-- Improved error messages in startup and bootstrap.
-- Git support for UNC paths
-- Now copies the `.git` folder again during maintenance operations
-- Improved git related error messages
-- Setup wizard supports zip downloaded directly from github
-- Added support for base class restriction for hook interfaces.
-- SSO (single signon support), beta level.
-- Support for bootstrapping classic configs.
-- Support for `core/core_api.yml` file for classic project setup workflows.
-
+- Shotgun API was updated from v.3.0.34 to v3.0.35. The release includes some new SSO-related functionality.
+- The toolkit project setup wizard and project setup command now recognizes the `[config]/core/core_api.yml` file. This means that the project setup logic is consistent with the bootstrapping APIs - if such a file is present, the project setup wizard will automatically localize the new project and pull in whatever core is defined in the file.
+- Clearer error messages in startup and bootstrap. We have cleaned up several places where technical, unhelpful or misleading error messages where being displayed when toolkit was starting up.
+- Git support for UNC paths on windows.
+- Now copies the `.git` folder again during maintenance operations. A regression was introduced in `v0.18`, causing the `.git` folder not to be copied in certain situations (clone config, push config etc). 
+- Improved git related error messages.
+- Setup wizard supports zip downloaded directly from github - It is now possible to download a zipped up tag or branch from github's webui and use that in the desktop setup wizard.
+- Added support for base class restriction for hook interfaces. This change adds a new, optional `base_class` argument to the various methods in core. This argument allows the calling code to override the hook base class used when loading the supplied hook paths. Having the ability to set the base class means bundles can define default hook implementations that do not require configuration.
+- SSO (single sign-on support), beta level. Adds the necessary authentication logic for toolkit to be able to interact with Shotgun SSO-enabled sites.
+- Support for bootstrapping classic configs. Bug fixes to `sgtk_from_path` and `sgtk_from_entity` - previously, it was not possible to bootstrap into our default configs because these methods were not working correctly if a configuration had been launched via the bootstrap API rather than via a traditional 'project setup' route. With this bug fix, all types of configuration arrangements should be supported by bootstrap and descriptor based pipeline configurations.
 
 # v0.18.121
 Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
