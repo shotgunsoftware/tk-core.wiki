@@ -11,6 +11,7 @@ avoiding such releases in production as they may not be completely stable.
 SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook interfaces.
 
 *Details:*
+
 - Shotgun API was updated from v.3.0.34 to v3.0.35. The release includes some new SSO-related functionality.
 - The toolkit project setup wizard and project setup command now recognizes the `[config]/core/core_api.yml` file. This means that the project setup logic is consistent with the bootstrapping APIs - if such a file is present, the project setup wizard will automatically localize the new project and pull in whatever core is defined in the file.
 - Clearer error messages in startup and bootstrap. We have cleaned up several places where technical, unhelpful or misleading error messages where being displayed when toolkit was starting up.
@@ -26,6 +27,7 @@ SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook int
 Flexible `primary` root name and `get_sg_entity_name_field` Shotgun helper.
 
 *Details:*
+
 - It is now possible to use any arbitrary name for the primary storage in single root configurations.
 - A storage named "primary" is still required for multi-root configurations to identify which of the storages is the primary one.
 - A `get_sg_entity_name_field` method is now available in `sgtk.util` to retrieve the field name holding the Entity name for a given Entity type.
