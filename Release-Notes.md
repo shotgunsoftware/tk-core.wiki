@@ -7,6 +7,18 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.125
+Updated login dialog and config-based bundle cache.
+
+### Startup speed improvements
+When using a descriptor-based pipeline configuration, the contents of the `env` and `hooks` folder are no longer copied inside the pipeline configuration, providing a small speed boost and reduces the risk of locked files when updating the pipeline configuration. Those folders will be read directly from where they are stored on disk, i.e. the bundle cache for a `shotgun`, `git` or `app_store` descriptor or at the location where `path` and `dev` descriptors point to.
+
+### Self-contained configurations
+When using a descriptor-based pipeline configuration, it is possible to put all its bundle dependencies inside a sub-folder named `bundle_cache`, which will be added to the search path for Toolkit bundles. Used in conjunction with a `shotgun` descriptor, it means that you can now store an entire pipeline configuration (hooks, environment  and bundles) inside Shotgun so it can be deployed anywhere in the world when someone uses Toolkit.
+
+### Login dialog update
+The login dialog now holds the list of the 8 most recent sites and users you have used and displays them in the UI's drop-down widgets.
+
 # v0.18.124
 SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook interfaces.
 
