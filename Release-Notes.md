@@ -10,6 +10,8 @@ avoiding such releases in production as they may not be completely stable.
 # v0.18.125
 Updated login dialog and config-based bundle cache.
 
+*Details:*
+
 ### Startup speed improvements
 When using a descriptor-based pipeline configuration, the contents of the configuration (e.g. [tk-config-basic](https://github.com/shotgunsoftware/tk-config-basic)) are no longer copied inside the pipeline configuration, providing a small speed boost and reduces the risk of locked files when updating the pipeline configuration. Those folders will be read directly from where they are stored on disk, i.e. the bundle cache for a `shotgun`, `git` or `app_store` descriptor or at the location where `path` and `dev` descriptors point to.
 
