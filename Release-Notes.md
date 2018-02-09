@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.126
+# v0.18.127
 Updated login dialog and config-based bundle cache.
 
 *Details:*
@@ -20,6 +20,14 @@ When using a descriptor-based pipeline configuration, it is possible to put all 
 
 ### Login dialog update
 The login dialog now remembers the list of the 8 most recent sites and users you have used and displays them. You can also start typing the name of a site or user to filter down the list's content.
+
+### Misc features/fixes:
+- Allows Toolkit to specify the storage into which a file need to be stored. This solves issues encountered when multiple storages overlap in Shotgun and Shotgun would pick one that is not used by Toolkit.
+- Bug fix for bootstrap when a pipeline configuration in SG does not have a `tank_name` defined
+- This ensures that the ShotgunUser instantiated with a previous version of the API is reinstantiated with a newer version of the API eliminating risks of cross talk between old code and new code because of local imports, as well as ensuring that after core swaps the Shotgun connection objects are created with the newer Core API.
+- The path to the log file is now exposed via a `log_file` property on core `Logger` objects
+- Updated descriptor documentation
+
 
 # v0.18.124
 SSO Support, git improvements, Classic bootstrap, Upgraded Shotgun API, Hook interfaces.
