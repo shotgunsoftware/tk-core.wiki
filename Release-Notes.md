@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.128
+Improved bootstrap and init documentation.
+
+*Details:*
+
+Improved documentation of the [Initialization and startup](http://developer.shotgunsoftware.com/tk-core/initializing.html) of toolkit, including typical examples for bootstrapping and configuration management.
+
 # v0.18.127
 Updated login dialog and config-based bundle cache.
 
