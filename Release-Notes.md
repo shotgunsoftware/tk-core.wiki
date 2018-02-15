@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.129
+Fixes a regression introduced by v0.18.127 when launching projects using older cores.
+
+*Details:*
+
+Fixes an regression introduced in `v0.18.127` where Toolkit wouldn't be able to bootstrap a pipeline configuration using a core from the `v0.16.x` or `v0.17.x` series.
+
 # v0.18.128
 Improved bootstrap and init documentation.
 
