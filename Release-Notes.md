@@ -12,7 +12,7 @@ Improved bootstrap and init documentation.
 
 *Details:*
 
-Improved documentation of the [Initialization and startup](http://developer.shotgunsoftware.com/tk-core/initializing.html) of toolkit, including typical examples for bootstrapping and configuration management.
+Improved documentation of the [initialization and startup](http://developer.shotgunsoftware.com/tk-core/initializing.html) of Toolkit, including typical examples for bootstrapping and configuration management.
 
 # v0.18.127
 Updated login dialog and config-based bundle cache.
