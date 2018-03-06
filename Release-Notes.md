@@ -7,6 +7,19 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.130
+Introduces a new token in environment files and improvements to folder creation.
+
+*Details:*
+
+### Introduction of the `CONFIG_FOLDER` token.
+
+Path-based descriptors in environment files can now use the `CONFIG_FOLDER` to refer to the folder containing the configuration files (`core`, `hooks`, `env`) in a pipeline configuration. To learn more about this, see our [documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#pointing-to-a-path-on-disk).
+
+### Improvements to folder creation
+
+<insert doc here>
+
 # v0.18.129
 Fixes a regression introduced by v0.18.127 when launching projects using older cores.
 
