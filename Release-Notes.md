@@ -16,7 +16,21 @@ New descriptor tokens, multi-level folder creation and dark styling for QT5.
 Path-based descriptors in environment files can now use the `CONFIG_FOLDER` to refer to the folder containing the configuration files (`core`, `hooks`, `env`) in a pipeline configuration. To learn more about this, see our [documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#pointing-to-a-path-on-disk). [46721]
 
 ### Folder creation regex and multi level support
-It is now possible 
+It is now possible to define Shotgun Entity folder schemas that span span across multiple folders [46177]:
+
+```
+type: "shotgun_entity"
+name: "{sg_asset_type}/{code}"
+entity_type: "Asset"
+```
+
+It is also possible to include a regular expression syntax to allow for the extraction of substrings from Shotgun values. This follows the same syntax and format as the [subset](http://developer.shotgunsoftware.com/tk-core/core.html#sgtk.StringKey.subset) token in the template system. The following example will assume that all assets are following a naming convention `XXX_assetname` and split this across two folders on disk:
+
+```
+type: "shotgun_entity"
+name: "{code:^([^_]+)}/{code:^[^_]+_(.*)}"
+entity_type: "Asset"
+```
 
 ### Dark Look and feel for QT5
 Adds QT5 support to the [dark look and feel](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine._initialize_dark_look_and_feel) method. When this is executed in a PySide2 runtime environment, a tweaked Fusion style will be initialized. [46224]
