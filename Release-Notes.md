@@ -8,17 +8,36 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.130
-Introduces a new token in environment files and improvements to folder creation.
+New descriptor tokens, multi-level folder creation and dark styling for QT5.
 
 *Details:*
 
 ### Introduction of the `CONFIG_FOLDER` token.
+Path-based descriptors in environment files can now use the `CONFIG_FOLDER` to refer to the folder containing the configuration files (`core`, `hooks`, `env`) in a pipeline configuration. To learn more about this, see our [documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#pointing-to-a-path-on-disk). [46721]
 
-Path-based descriptors in environment files can now use the `CONFIG_FOLDER` to refer to the folder containing the configuration files (`core`, `hooks`, `env`) in a pipeline configuration. To learn more about this, see our [documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#pointing-to-a-path-on-disk).
+### Folder creation regex and multi level support
+It is now possible 
 
-### Improvements to folder creation
+### Dark Look and feel for QT5
+Adds QT5 support to the [dark look and feel](http://developer.shotgunsoftware.com/tk-core/platform.html#sgtk.platform.Engine._initialize_dark_look_and_feel) method. When this is executed in a PySide2 runtime environment, a tweaked Fusion style will be initialized. [46224]
 
-<insert doc here>
+### Bug Fixes and improvements
+- Fixed a bug causing publishes in projects where the project 
+  contains multiple folders to register incorrectly in Shotgun. [46674]
+- The clone command has been adjusted so that it will fail quickly 
+  if the user does not have permissions to modify/create PC entities 
+  in Shotgun, and it'll do so without having copied any data on disk 
+  prior to the failure. [46365]
+- Improvements to unit tests execution and performance.
+- Baked configurations are no longer built with a `pipeline_configuration.yml` source descriptor.
+- Fixes a [Qt bug](https://bugreports.qt.io/browse/QTBUG-48248) calling `show()` and `exec_()` might lead
+  to having an invisible modal `QDialog`, causing the host applicatio to freeze.
+- Improvements to baked plugin workflows and added a `--bake` parameter to the plugin build script. [46250]
+- Fixes a bug which previously prevented the use of procedural hook based evaluation on 
+  complex environment properties such as list and dicts. [46693]
+
+
+
 
 # v0.18.129
 Fixes a regression introduced by v0.18.127 when launching projects using older cores.
