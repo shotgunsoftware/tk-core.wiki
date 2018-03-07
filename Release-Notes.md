@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.130
+# v0.18.131
 New descriptor tokens, multi-level folder creation and dark styling for QT5.
 
 *Details:*
