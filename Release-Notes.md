@@ -16,7 +16,7 @@ New descriptor tokens, multi-level folder creation and dark styling for QT5.
 Path-based descriptors in environment files can now use the `CONFIG_FOLDER` to refer to the folder containing the configuration files (`core`, `hooks`, `env`) in a pipeline configuration. To learn more about this, see our [documentation](http://developer.shotgunsoftware.com/tk-core/descriptor.html#pointing-to-a-path-on-disk). [46721]
 
 ### Folder creation regex and multi level support
-It is now possible to define Shotgun Entity folder schemas that span span across multiple folders:
+It is now possible to define Shotgun Entity folder schemas that can span across multiple folders:
 
 ```
 type: "shotgun_entity"
