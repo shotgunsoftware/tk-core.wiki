@@ -68,6 +68,28 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
     * If you want to include fields from other linked entities, you can use the standard Shotgun dot syntax (e.g., `name: "{sg_sequence.Sequence.code}_{code}"`).
 * The **filters** field is a Shotgun Query. It follows the [Shotgun API syntax](http://developer.shotgunsoftware.com/python-api/reference.html) relatively closely. It is a list of dictionaries, and each dictionary needs to have the keys *path*, *relation*, and *values*. Valid values for $syntax are any ancestor folder that has a corresponding Shotgun entity (e.g., `"$project"` for the Project and `"$sequence"` if you have a sequence.yml higher up the directory hierarchy). For Shotgun entity links, you can use the $syntax (e.g., `{ "path": "project", "relation": "is", "values": [ "$project" ] }`) to refer to a parent folder in the configuration-this is explained more in depth in the [examples below](#Examples).
 
+## Multiple folders
+
+Include a slash in your name definition in order for an expression which creates multiple folders at once:
+
+```yaml
+# the type of dynamic content
+type: shotgun_entity
+
+# the shotgun entity type to connect to
+entity_type: Asset
+
+# the shotgun field to use for the folder name
+name: {asset_type}/{code}
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
+
 ## Create With Parent Folder
 
 In Shotgun, there is nesting within Shotgun data structures. This nesting can be referred to as a Parent to Child relationship, and vice versa. For instance, Sequences are typically parents to Shots in the file system, and likewise, Shots are typically Children to Sequences.
@@ -108,6 +130,39 @@ You define optional fields using square brackets, like: `{code}[_{sg_extra_field
 </center>
 
 *Note: optional fields can only be used to define part of the name of a folder in your schema. An entire folder can not be optional.*
+
+## Regular expression token matching
+
+It is possible to extract parts of a Shotgun field name by using regular expressions. This makes it possible
+to create simple expressions where a value in Shotgun can drive the folder creation. For example, if all assets
+in Shotgun are named with a three letter prefix followed by an underscore (e.g `AAT_Boulder7`), this can split 
+into two filesystem folder levels, e.g. `AAT/Boulder7`:
+
+```yaml
+# the type of dynamic content
+type: shotgun_entity
+
+# the shotgun entity type to connect to
+entity_type: Asset
+
+# Extract parts of the name using regular expressions
+name: {code:^([^_]+)}/{code^[^_]+_(.*)}
+
+# shotgun filters to apply when getting the list of items
+# this should be a list of dicts, each dict containing
+# three fields: path, relation and values
+# (this is std shotgun API syntax)
+# any values starting with $ are resolved into path objects
+filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
+```
+
+The syntax is similar to the `subset` tokens in the Template system; Simply add a colon after 
+the Shotgun field name, then followed by a regular expression. Any groups (e.g. sections 
+surrounded by `()`s) defined in the regular expression will be used to extract values. If there 
+are multiple groups in the regext, these will be concatenated together. For example, the following
+expression would extract the intials for the user who created an 
+object: `{created_by.HumanUser.code:^([A-Z])[a-z]* ([A-Z])[a-z]*}`
+
 
 ## Examples
 
@@ -1044,7 +1099,7 @@ sequence_work_area: {sequence}/{shot}/work
 asset_work_area: assets/{asset}/work
 ```
 
-### Example - Substrings
+### Example - Subsets of strings
 
 The following example extends a previous example and shows how to prefix
 filenames with a user's initials.
