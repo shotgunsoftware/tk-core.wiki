@@ -159,7 +159,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 The syntax is similar to the `subset` tokens in the Template system; Simply add a colon after 
 the Shotgun field name, then followed by a regular expression. Any groups (e.g. sections 
 surrounded by `()`s) defined in the regular expression will be used to extract values. If there 
-are multiple groups in the regext, these will be concatenated together. For example, the following
+are multiple groups in the regex, these will be concatenated together. For example, the following
 expression would extract the intials for the user who created an 
 object: `{created_by.HumanUser.code:^([A-Z])[a-z]* ([A-Z])[a-z]*}`
 
