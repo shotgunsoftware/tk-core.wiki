@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.132
+# v0.18.133
 New descriptor tokens, multi-level folder creation and dark styling for QT5.
 
 *Details:*
@@ -51,8 +51,8 @@ Adds QT5 support to the [dark look and feel](http://developer.shotgunsoftware.co
 - Improvements to baked plugin workflows and added a `--bake` parameter to the plugin build script. [46250]
 - Fixes a bug which previously prevented the use of procedural hook based evaluation on 
   complex environment properties such as list and dicts. [46693]
-
-
+- Shortens the file names used by the Shotgun descriptor to avoid running into the infamous filename length limit on Windows [46894]
+- Downloads of Toolkit coming from the AppStore will now be stripped of documentation and tests.
 
 
 # v0.18.129
