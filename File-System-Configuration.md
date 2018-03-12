@@ -70,7 +70,7 @@ filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 
 ## Multiple folders
 
-Include a slash in your name definition in order for an expression which creates multiple folders at once:
+Include a slash in your name definition in order to create an expression which creates multiple folders at once:
 
 ```yaml
 # the type of dynamic content
