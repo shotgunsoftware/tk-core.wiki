@@ -133,7 +133,7 @@ You define optional fields using square brackets, like: `{code}[_{sg_extra_field
 
 ## Regular expression token matching
 
-It is possible to extract parts of a Shotgun field name by using regular expressions. This makes it possible
+Toolkit supports the extraction of parts of a Shotgun field name using regular expressions. This makes it possible
 to create simple expressions where a value in Shotgun can drive the folder creation. For example, if all assets
 in Shotgun are named with a three letter prefix followed by an underscore (e.g `AAT_Boulder7`), this can split 
 into two filesystem folder levels, e.g. `AAT/Boulder7`:
