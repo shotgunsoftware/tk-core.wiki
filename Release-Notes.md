@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.133
+File name optimization with Shotgun descriptor and tk-core downloads from the AppStore will be smaller.
+
+*Details:*
+
+- Shortens the file names used by the Shotgun descriptor to avoid running into the infamous filename length limit on Windows [46894]
+- Downloads of Toolkit coming from the AppStore will now be stripped of documentation and tests. [46849]
+ 
 # v0.18.132
 New descriptor tokens, multi-level folder creation and dark styling for QT5.
 
