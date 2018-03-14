@@ -80,7 +80,7 @@ type: shotgun_entity
 entity_type: Asset
 
 # the shotgun field to use for the folder name
-name: {asset_type}/{code}
+name: {sg_asset_type}/{code}
 
 # shotgun filters to apply when getting the list of items
 # this should be a list of dicts, each dict containing
@@ -89,6 +89,18 @@ name: {asset_type}/{code}
 # any values starting with $ are resolved into path objects
 filters: [ { "path": "project", "relation": "is", "values": [ "$project" ] } ]
 ```
+
+When creating a file system template (see for a Part 2 of this document for details) for this 
+kind of path, the *last* folder will represent the Shotgun entity. The example above could for
+example be expressed with the following template 
+
+```
+asset_step_folder: assets/asset_type/{asset_type}/{Asset}/{Step}
+```
+
+`{asset_type}` and `{Asset}` are both defined as string template keys and the `{Asset}` token will be used in 
+context calculations when determining the context for a given path.
+
 
 ## Create With Parent Folder
 
