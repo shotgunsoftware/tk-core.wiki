@@ -95,7 +95,7 @@ kind of path, the *last* folder will represent the Shotgun entity. The example a
 example be expressed with the following template 
 
 ```
-asset_step_folder: assets/asset_type/{asset_type}/{Asset}/{Step}
+asset_step_folder: assets/{asset_type}/{Asset}/{Step}
 ```
 
 `{asset_type}` and `{Asset}` are both defined as string template keys and the `{Asset}` token will be used in 
