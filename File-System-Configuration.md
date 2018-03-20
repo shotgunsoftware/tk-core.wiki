@@ -80,7 +80,7 @@ type: shotgun_entity
 entity_type: Asset
 
 # the shotgun field to use for the folder name
-name: {sg_asset_type}/{code}
+name: "{sg_asset_type}/{code}"
 
 # shotgun filters to apply when getting the list of items
 # this should be a list of dicts, each dict containing
@@ -158,7 +158,7 @@ type: shotgun_entity
 entity_type: Asset
 
 # Extract parts of the name using regular expressions
-name: {code:^([^_]+)}/{code^[^_]+_(.*)}
+name: "{code:^([^_]+)}/{code^[^_]+_(.*)}"
 
 # shotgun filters to apply when getting the list of items
 # this should be a list of dicts, each dict containing
