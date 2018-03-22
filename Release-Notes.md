@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.18.134
+# v0.18.135
 Fixes an issue with zipped configurations where a core cached inside it's `bundle_cache` folder would still be downloaded from the AppStore or Git instead of being pulled from the cache.
 
 # v0.18.133
