@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.137
+
+Adds the ability to be explicit about storage mappings in `roots.yml` file.
+
+*Details:*
+- Can specify a shotgun id to map a required root to a local file storage defined in SG
+- Can explicitly mark a required root as the default
+
 # v0.18.136
 Delivery entities for folders and internal fixes and improvements.
 
