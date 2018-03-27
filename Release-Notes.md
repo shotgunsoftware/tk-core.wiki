@@ -9,7 +9,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.139
 
-Fix for Toolkit initialization with side-wide configurations and clearer error handling.
+Fix for Toolkit initialization with site-wide configurations and clearer error handling.
 
 *Details:*
 
