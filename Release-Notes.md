@@ -8,7 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.139
-
 Fix for Toolkit initialization with site-wide configurations and clearer error handling.
 
 *Details:*
