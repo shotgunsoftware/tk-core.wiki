@@ -9,11 +9,17 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.139
 
-Introduces sgtk.bootstrap.TankMissingTankNameError.
+Better error handling and bug fixes during bootstrap.
 
 *Details:*
 
+### TankMissingTankNameError
+
 `ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError` when bootstrapping into a configuration that uses `roots.yml` if the `tank_name` field is not set on the project.
+
+### sgtk_from_path fix
+
+`sgtk_from_path` can now be used with side-wide pipeline configurations.
 
 # v0.18.138
 
