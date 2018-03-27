@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.139
+
+Introduces sgtk.bootstrap.TankMissingTankNameError.
+
+*Details:*
+
+`ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError` when bootstrapping into a configuration that uses `roots.yml` if the `tank_name` property is not set on the project.
+
 # v0.18.138
 
 Optimisation for baked configs and unregister folder improvement.
