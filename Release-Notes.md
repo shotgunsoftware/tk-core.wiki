@@ -7,13 +7,22 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.138
+
+Optimisation for baked configs and unregister folder improvement.
+
+*Details*
+- When building plugins, if no core is specified for bootstrapping and a core is specified by the config, this core is re-used it instead of getting latest core. For baked config, the installed core is directly used to avoid core swapping on bootstrap.
+- When unregistering folders via entity type and id, if the entity is retired (or just doesn't exist), we now suggest to the user that they try to unregister the folder(s) by path instead of by entity.
+
 # v0.18.137
 
-Adds the ability to be explicit about storage mappings in `roots.yml` file.
+Adds the ability to be explicit about storage mappings in `roots.yml` file and multiple templates for paths.
 
 *Details:*
 - Can specify a shotgun id to map a required root to a local file storage defined in SG
 - Can explicitly mark a required root as the default
+- A `Sgtk.templates_from_path` method is now available to retrieve all templates which match a given path.
 
 # v0.18.136
 Delivery entities for folders and internal fixes and improvements.
