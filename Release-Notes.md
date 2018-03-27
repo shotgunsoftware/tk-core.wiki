@@ -13,7 +13,7 @@ Introduces sgtk.bootstrap.TankMissingTankNameError.
 
 *Details:*
 
-`ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError` when bootstrapping into a configuration that uses `roots.yml` if the `tank_name` property is not set on the project.
+`ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError` when bootstrapping into a configuration that uses `roots.yml` if the `tank_name` field is not set on the project.
 
 # v0.18.138
 
