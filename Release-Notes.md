@@ -13,13 +13,8 @@ Fix for Toolkit initialization with side-wide configurations and clearer error h
 
 *Details:*
 
-### `sgtk_from_path` fix for site-wide pipeline configurations
-
-`sgtk_from_path` can now be used with site-wide pipeline configurations.
-
-### `TankMissingTankNameError`
-
-`ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError` when bootstrapping into a configuration that uses `roots.yml` if the `tank_name` field is not set on the project.
+- `sgtk_from_path` can now be used with site-wide pipeline configurations.
+- If a pipeline configuration uses a `roots.yml` but it's project does not have a `tank_name` set, the `ToolkitManager` now raises `TankMissingTankNameError` instead of `TankBootstrapError`.
 
 # v0.18.138
 
