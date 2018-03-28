@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.140
+- Fix for command line `setup_project` root to storage mapping
+- Sort `./tank` commands when listing all commands
+
 # v0.18.139
 Fix for Toolkit initialization with site-wide configurations and clearer error handling.
 
