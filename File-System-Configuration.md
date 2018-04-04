@@ -444,7 +444,9 @@ create_with_parent: false
 
 ## Symbolic Links
 
-You can create symbolic links (symlink) as part of the dynamic folder creation. If you want to create a symbolic link with the name `artwork`, create a file in your schema configuration named `artwork.symlink.yml`. This will be identified by the system as a symbolic link request and will not be copied across, but will instead be processed.
+You can create symbolic links (symlink) as part of the dynamic folder creation. If you want to create a symbolic link with 
+the name `artwork`, create a file in your schema configuration named `artwork.symlink.yml`. This will be identified by 
+the system as a symbolic link request and will not be copied across, but will instead be processed.
 
 The `artwork.symlink.yml` file must, at the very least, contain a `target` key:
 
@@ -461,9 +463,24 @@ additional_param1: abc
 additional_param2: def
 ```
 
-If the target parameter contains `$EntityType` tokens such as `$Asset`, `$Shot`, or `$Project`, these will attempt to be resolved with the name of the folder representing that entity (Asset, Shot, Project, etc.). Toolkit will look up the filesystem tree for these values and if they are not defined higher up in the tree, an error will be reported.
+If the target parameter contains `$EntityType` tokens such as `$Asset`, `$Shot`, or `$Project`, these will attempt 
+to be resolved with the name of the folder representing that entity (Asset, Shot, Project, etc.). Toolkit will look 
+up the filesystem tree for these values and if they are not defined higher up in the tree, an error will be reported.
 
-Symlink creation happens (like all input/output, or I/O) inside the folder processing hook. A special `symlink` action is passed from the system into the hook, and you will get the name of the symlink, the fully resolved target, and all the YAML metadata contained within the definition file along with this request. For our `artwork` example above, we create the folder under the Shot like this:
+List fields, such as asset type on assets, are expressed with a syntax that includes the entity type, 
+e.g. `$Asset.sg_asset_type`. For example:
+
+```
+# Example of a .symlink.yml file
+
+# A target parameter is required.
+target: "../renders/$Project/$Asset.sg_asset_type/$Asset"
+```
+
+Symlink creation happens (like all input/output, or I/O) inside the folder processing hook. 
+A special `symlink` action is passed from the system into the hook, and you will get the name of the symlink, 
+the fully resolved target, and all the YAML metadata contained within the definition file along with this request. 
+For our `artwork` example above, we create the folder under the Shot like this:
 
 ```python
  {'action': 'symlink',
