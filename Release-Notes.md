@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.143
+Fixes regressions introduced recently with shared cores and empty storage roots files.
+
 # v0.18.141
 - Fix for command line `setup_project` root to storage mapping
 - Sort `./tank` commands when listing all commands
