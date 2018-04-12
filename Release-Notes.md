@@ -13,7 +13,7 @@ API enhancements and regression fixes.
 *Details:*
 - Fixes regressions introduced recently with shared cores and empty storage roots files.
 - `ToolkitManager.get_pipeline_configurations()` will now return the unmodified descriptor URI from a pipeline configuration in addition to the resolved descriptor object.
--  Copying the core into a configuration will no longer carry over tests and documentation, which fixes path length issue on Windows.
+-  Copying the core into a configuration will no longer carry over tests and documentation, which fixes path length issues on Windows.
 - Updated the Python API to 3.0.36, which adds support for downloads and uploads when using `SHOTGUN_API_CACERTS` and properly handles malware scanning error codes from the server.
 - TODO: Provide comment for https://github.com/shotgunsoftware/tk-core/commit/75c4987bcc496412d632171ccae6bda66be7a314
 
