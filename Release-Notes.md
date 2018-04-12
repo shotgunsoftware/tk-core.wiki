@@ -15,7 +15,7 @@ API enhancements and regression fixes.
 - `ToolkitManager.get_pipeline_configurations()` will now return the unmodified descriptor URI from a pipeline configuration in addition to the resolved descriptor object.
 -  Copying the core into a configuration will no longer carry over tests and documentation, which fixes path length issues on Windows.
 - Updated the Python API to 3.0.36, which adds support for downloads and uploads when using `SHOTGUN_API_CACERTS` and properly handles malware scanning error codes from the server.
-- TODO: Provide comment for https://github.com/shotgunsoftware/tk-core/commit/75c4987bcc496412d632171ccae6bda66be7a314
+- Fixes a bug where folder creation [symbolic links](https://github.com/shotgunsoftware/tk-core/wiki/File-System-Configuration#symbolic-links) did not correctly support references to list fields. It is now possible to define symbolic links referencing for example `Asset.sg_asset_type` as part of the folder schema.
 
 # v0.18.141
 - Fix for command line `setup_project` root to storage mapping
