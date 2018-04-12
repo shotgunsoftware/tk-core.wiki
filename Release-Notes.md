@@ -10,7 +10,7 @@ avoiding such releases in production as they may not be completely stable.
 # v0.18.143
 API enhancements and regression fixes.
 
-* Details:*
+*Details:*
 - Fixes regressions introduced recently with shared cores and empty storage roots files.
 - `ToolkitManager.get_pipeline_configurations()` will now return the unmodified descriptor URI from a pipeline configuration in addition to the resolved descriptor object.
 -  Copying the core into a configuration will no longer carry over tests and documentation, which remove path length issue on Windows.
