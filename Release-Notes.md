@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.144
+Bug fixes and polish.
+
+*Details:*
+- Fixes an issue in the bootstrap code where an isinstance() check would fail 
+  when core swapping multiple times [SG-3022].
+- Removed warning about missing default if no roots defined [SG-6208].
+- Fixed bug related to forking subprocesses when using baked configurations.
+- Misc tweaks and polish.
+
 # v0.18.143
 API enhancements and regression fixes.
 
