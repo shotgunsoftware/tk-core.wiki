@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.145
+Minor tweak to how the Open Sans font family is installed to address a Windows 10 font weight issue.
+
+*Details:*
+
+On Windows in PySide2 environments, we were seeing "condensed light" being used for Open Sans when font-weight was set instead of "light." Experimentation showed that Windows was preferring the first font style of a matching weight to be installed. To work with this behavior, we're now installing font ttf files in reverse-alphanumeric order to ensure that "light" is installed before "condensed light."
+
 # v0.18.144
 Bug fixes and polish.
 
