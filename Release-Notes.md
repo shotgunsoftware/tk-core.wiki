@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.146
+Fixes an issue with framework resolution by name and adds an icon to Toolkit dialog when the DCC supports it.
+
+*Details:*
+
+- Frameworks on `app.frameworks` are now properly named after the name of the framework dependencies inside an application's `info.yml` and not after the descriptor's `system_name`. This would cause issues if for example an application bundle uploaded to Shotgun and retrieved through the `shotgun` had used a `code` different than the framework name or if a `dev` descriptor didn't use the name of the framework as the folder name.
+- Toolkit dialogs will now display their icon, if available, in the title bar. Note that for certain combinations of OSes and versions of PySide2, the icon may not appear due to bugs in PySide2 and/or Qt5.
+
 # v0.18.145
 Minor tweak to how the Open Sans font family is installed to address a Windows 10 font weight issue.
 
