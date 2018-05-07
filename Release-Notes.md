@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.18.146
-Fixes an issue with framework resolution by name and adds an icon to Toolkit dialog when the DCC supports it.
+Fixes an issue with framework resolution by name and adds an icon to Toolkit dialog when the host application supports it.
 
 *Details:*
 
