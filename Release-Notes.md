@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.147
+Bug fixes and tweaks.
+
+*Details:*
+
+- Fixes an issue where the `PublishedFile.path_cache` field would not be correctly populated when 
+  using a windows local storage with a drive letter on the form `X:\` [SG-6314]
+
 # v0.18.146
 Fixes an issue with framework resolution by name and adds an icon to Toolkit dialog when the host application supports it.
 
