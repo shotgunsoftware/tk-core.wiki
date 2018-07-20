@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.149
+Bundles shotgun_api3 v3.0.37.
+
+*Details:*
+
+This version of shotgun_api3 includes a new preferences_read method and fixes around non-ascii file names when given to various upload methods.
+
 # v0.18.148
 Site urls are now lowercased during sanitization when logging into Shotgun.
 
