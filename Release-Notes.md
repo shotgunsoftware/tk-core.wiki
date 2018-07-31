@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.150
+Documentation improvements.
+
+*Details:*
+
+Minor documentation improvements related to uploaded configs.
+
 # v0.18.149
 Bundles shotgun_api3 v3.0.37.
 
