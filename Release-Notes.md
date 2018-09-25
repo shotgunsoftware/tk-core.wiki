@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.153
+Introduces a new core hook called `Bootstrap` that can be used to cache Toolkit bundles from another location than the original one, i.e. Git or the Toolkit AppStore.
+
+*Details:*
+
+If you want to cache custom application code that may only be accessible for users on your local network or from developers who have access keys to the Git repositories, you could upload individual bundles to Shotgun and then take over the `Bootstrap` hook in order to retrieve these applications from your Shotgun site instead of the original repositories.
+
 # v0.18.152
 Allows a parent object to be given when bootstrapping asynchronously. Minor tweaks to the Qt5 color palette provided out of the box.
 
