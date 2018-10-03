@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.154
+Fixes a bug that caused unnecessary disk operations when using the ToolkitManager to launch an engine.
+
 # v0.18.153
 Introduces a new core hook called `Bootstrap` that can be used to cache Toolkit bundles from another location than the original one, i.e. Git or the Toolkit AppStore.
 
