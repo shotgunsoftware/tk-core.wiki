@@ -13,6 +13,7 @@ Improved the setup_project command and path cache usage has been streamlined whe
 *Details:*
 - The `setup_project` command can now be used with distributed configurations.
 - The `setup_project` command API now supports redirecting standard input and output to a helper class.
+- Added `util.filesystem.open_file_browser()` utility method which opens a standard file browser.
 - The path cache is now shared between all engines for a given pipeline configuration instead of being sandboxed per engine.
 
 # v0.18.155
