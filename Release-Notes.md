@@ -1,11 +1,19 @@
 This page holds the release Notes for the Toolkit Core API.
 
 <small>
-Note: Version numbers not appearing in this list have not been publically released - 
+Note: Version numbers not appearing in this list have not been publicly released - 
 usually due to issues discovered in our Release QA process. While such versions will never
 be available through the Toolkit App Store, they may still exist as tags within Github. We recommend
 avoiding such releases in production as they may not be completely stable.
 </small>
+
+# v0.18.157
+Improved the setup_project command and path cache usage has been streamlined when using distributed configurations.
+
+*Details:*
+- The `setup_project` command can now be used with distributed configurations.
+- The `setup_project` command API now supports redirecting standard input and output to a helper class.
+- The path cache is now shared between all engines for a given pipeline configuration instead of being sandboxed per engine.
 
 # v0.18.155
 Removes a dependency on install_locations.yml existing when the setup project wizard is run. Also now triggers interpreter_*.cfg files to be built into baked config setups when an SGTK plugin is built. This allows the setup project wizard to be run from an app launched from a baked configuration.
