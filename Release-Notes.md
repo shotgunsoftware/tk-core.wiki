@@ -11,6 +11,7 @@ avoiding such releases in production as they may not be completely stable.
 Improved the setup_project command and path cache usage has been streamlined when using distributed configurations.
 
 *Details:*
+
 - The `setup_project` command can now be used with distributed configurations.
 - Added a new [`CommandInteraction`](https://developer.shotgunsoftware.com/tk-core/core.html#commandinteraction) class  which allows for more sophisticated API based input/output interaction with `tank` commands. 
 - Added `util.filesystem.open_file_browser()` utility method which opens a standard file browser.
