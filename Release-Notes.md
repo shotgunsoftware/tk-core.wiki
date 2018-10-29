@@ -7,13 +7,27 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.158
+Improvements and additions to the tank command. Misc utils.
+
+*Details:*
+
+- Added a new [`CommandInteraction`](https://developer.shotgunsoftware.com/tk-core/core.html#commandinteraction) class  which allows for more sophisticated API based input/output interaction with `tank` commands. 
+- Added [`tk.configuration_mode`](https://developer.shotgunsoftware.com/tk-core/core.html#sgtk.Sgtk.configuration_mode) property which indicates how a given tk instance was bootstrapped.
+- Added [`tk.configuration_id`](https://developer.shotgunsoftware.com/tk-core/core.html#sgtk.Sgtk.configuration_id) property which holds the pipeline configuration id of the current session.
+- Removes the published file migration tank command
+- Added a [`ShotgunPath.as_descriptor_uri()`](https://developer.shotgunsoftware.com/tk-core/utils.html#sgtk.util.ShotgunPath.as_descriptor_uri) method to turn a Shotgun path into a string based descriptor URI.
+- Relaxed the escaping rules around descriptor string uris, meaning that standard dev and git descriptors become more readable.
+- Docstring updates for bootstrap callbacks.
+- Fixes path cache logging message issues.
+
+
 # v0.18.157
 Improved the setup_project command and path cache usage has been streamlined when using distributed configurations.
 
 *Details:*
 
 - The `setup_project` command can now be used with distributed configurations.
-- Added a new [`CommandInteraction`](https://developer.shotgunsoftware.com/tk-core/core.html#commandinteraction) class  which allows for more sophisticated API based input/output interaction with `tank` commands. 
 - Added `util.filesystem.open_file_browser()` utility method which opens a standard file browser.
 - The path cache is now shared between all engines for a given pipeline configuration instead of being sandboxed per engine.
 
