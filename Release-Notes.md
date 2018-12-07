@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.160
+Fixes a regression recently introduced that would stop the `tank validate` command from running.
+
 # v0.18.159
 Cloning repositories on Windows will now display a terminal only if authentication is required with the Git server.
 
