@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.161
+Added support for Unified Login Flow. This will not be used, unless `sgtk.authentication.set_shotgun_authenticator_support_web_login(True)` is called before authentication is attempted.
+
 # v0.18.160
 Fixes a regression recently introduced that would stop the `tank validate` command from running.
 
