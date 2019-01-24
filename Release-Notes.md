@@ -9,6 +9,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.18.161
 Added support for the Shotgun Unified Login Flow. Instead of using custom QT GUI to enter their credentials, the Shotgun site login page is presented to the user. This requires a QApplication to exist.
+
 This will not be used, unless `sgtk.authentication.set_shotgun_authenticator_support_web_login(True)` is called before authentication is attempted.
 
 # v0.18.160
