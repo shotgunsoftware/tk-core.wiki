@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.162
+Small fix for a Windows-specific edge case that could result in an infinite loop.
+
+*Details:*
+
+A change in behavior in Python 2.7.14 compared to earlier 2.7.x releases resulted in the potential for an infinite loop in one place in tk-core when a project's root resided at the root level of a UNC path.
+
 # v0.18.161
 Added support for the Shotgun Unified Login Flow.
 
