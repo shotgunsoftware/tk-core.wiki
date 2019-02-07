@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.163
+Upgrades the Shotgun API to v3.0.38.
+
+*Details:*
+
+This new version of the Shotgun API updated the version of ``httplib2`` to ``0.12.0``, which fixes SNI issues. Note this version contains a more recent list of certificate authorities. If you are running Shotgun locally and have signed your https certificate with an outdated certificate authority, the Shotgun connection will be rejected.
+
 # v0.18.162
 Small fix for a Windows-specific edge case that could result in an infinite loop.
 
