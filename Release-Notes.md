@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.164
+Upgrades the Shotgun API to v3.0.39.
+
+*Details:*
+
+This new version of the Shotgun API fixes some certificate errors when uploading files to Shotgun.
+
 # v0.18.163
 Upgrades the Shotgun API to v3.0.38.
 
