@@ -7,6 +7,21 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.165
+Adds github_release descriptor.
+
+*Details:*
+
+Adds a new descriptor to allow downloading a tagged release directly from Github.
+
+Syntax will look like:
+```
+type: github_release
+organization: shotgunsoftware
+repository: tk-config-default2
+version: v1.1.15
+```
+
 # v0.18.164
 Upgrades the Shotgun API to v3.0.39.
 
