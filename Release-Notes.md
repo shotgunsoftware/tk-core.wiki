@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.166
+Bug fixes.
+
+*Details:*
+
+- Fixes a bug where the bootstrap process failed to update configs on Windows. Previous to this fix, when the bootstrap process attempted to update a config, the process could fail due to QT holding a file lock on the core's font files. This caused the user to not receive the latest config.
+- A fix to stop a `Found unsupported parameters` warning from being shown when using `deny_platforms` or `disable` parameters on a descriptor.
+
 # v0.18.165
 Adds github_release descriptor.
 
