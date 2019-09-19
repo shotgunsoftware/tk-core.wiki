@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.168
+Resolves an issue with Single Sign-On when using NTLM on a domain-bound macOS or Linux computer.
+
+*Details:*
+
+A bug in Qt's `QAuthenticator` prevents Toolkit from authenticating with Shotgun when using NTLM on a domain-bound macOS or Linux computer. In order to authenticate with Shotgun, Toolkit will now request your operating system credentials in order to sign-in.
+
 # v0.18.167
 Resolves an SSO login issue for an upcoming release of Okta.
 
