@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.169
+Updates an internal whitelist of metric names. This change is for internal Shotgun use and has no impact on client-facing features or tools.
+
 # v0.18.168
 Resolves an issue with Single Sign-On when using NTLM on a domain-bound macOS or Linux computer.
 
