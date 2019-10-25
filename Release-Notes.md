@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.170
+Path cache bug fix.
+
+*Details:*
+
+Fixes a path cache bug specifically to do with Task folders. If you had a Task folder in your schema, and then created folders for a task, it would incorrectly register these in the local path cache. This mean't that if you unregistered the Task folder it wouldn't clear up all the registries properly. This could then lead to database concurrency problems.
+
 # v0.18.169
 Updates an internal whitelist of metric names. This change is for internal Shotgun use and has no impact on client-facing features or tools.
 
