@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.171
+
+Fixes an issue where includes were not processed in order. This caused issues when includes were used to override template or environment parameters.
+
 # v0.18.170
 Path cache bug fix.
 
