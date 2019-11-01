@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.18.172
+
+Works around a bug in some releases of PySide2 v5.12.x that resulted in our integrations failing to initialize. The workaround does not cause any change in behavior, so should be entirely transparent to users.
+
 # v0.18.171
 
 Fixes an issue where includes were not processed in order. This caused issues when includes were used to override template or environment parameters.
