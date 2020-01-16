@@ -7,30 +7,42 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.19.0
+# v0.19.1
 Adds support for Python 3.7.
 
-*Details:*
+**This is a major update and we strongly recommend testing prior to studio rollout.**
 
-All the functionality of the Toolkit core can now be used with Python 2 and 3. The types accepted and returned by the API have not changed.
+### What's new in v0.19.0?
 
-In order to ease the port of Toolkit applications to Python 3, a few changes were made to the API.
+This release of the Toolkit core allows it to be imported and used with Python 3.7. New APIs were introduced to help porting Toolkit applications to Python 3.
+
+### Backwards Compatibility
+
+Core v0.19 is fully backwards compatible with previous releases of Toolkit. Its documented
+and public facing API is fully backwards compatible. Any method or class that is documented at https://developer.shotgunsoftware.com/tk-core can be considered public facing. Any method or class that is not should be considered private and there is no guarantee that their interface won't change between versions of the Toolkit core.
 
 ### six
 
-The `six` [module](https://six.readthedocs.io/) can be used to iron out the differences between Python 2 and 3. It can be imported using `from tank_vendor import six`. We are committing to distributing the module with Toolkit, as Toolkit itself relies on `six` to provide Python 3 support.
+The `six` [package](https://six.readthedocs.io/) can be used to iron out the differences between Python 2 and 3. It can be imported using `from tank_vendor import six`. Toolkit itself relies on this package to provide Python 3 support.
 
 ### Context serialization
 
 Context serialization to an environment variable should now be done by passing the `use_json=True` argument to [Context.serialize](https://developer.shotgunsoftware.com/tk-core/core.html#sgtk.Context.serialize). Due to an incompatibility in the pickle format between Python 2 and 3 and some limitations of what can be stored inside environment variables in Python 3, failure to pass `use_json=True` can introduce problems, especially when dealing with unicode characters.
 
-### pickling
+### Pickling
 
 To avoid issues exchanging pickled data between different Python versions, some methods of the `pickle` module have been wrapped in [sgtk.util.pickle](https://developer.shotgunsoftware.com/tk-core/utils.html#sgtk-util-pickle). Doing so ensures that the unserialized data always contains utf-8 encoded `str` objects and that the serialized data is reloadable in any Python version.
 
+### OS detection
+
+Due to the value of `sys.platform` being different between flavors and versions of Python, [three helper methods](https://developer.shotgunsofware.com/tk-core/utils.html#os-detection), `sgtk.util.is_windows()`, `sgtk.util.is_linux()` and `sgtk.util.is_macos()`, were introduced to help deal with those inconsistencies.
+
+### Porting an application to Python 3
+Note that merely updating a pipeline configuration use this version of the Toolkit core does not make any Toolkit application compatible with Python 3. Each Toolkit bundle has to be fixed so it respects the changes made to the Python language in Python 3 as well as deal with the API differences between Python 2 and 3. This [page](http://python3porting.com/) is a good starting point to learn how to port Python 2 code to Python 3.
+
 # v0.18.172
 
-Works around a bug in some releases of PySide2 v5.12.x that resulted in our integrations failing to initialize. The workaround does not cause any change in behavior, so should be entirely transparent to users.
+Works around a bug in some releases of PySide2 v5.12.x that resulted in our integrations failing to initialize. The workaround does not cause any change in behaviour, so should be entirely transparent to users.
 
 # v0.18.171
 
