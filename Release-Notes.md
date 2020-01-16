@@ -12,7 +12,7 @@ Adds support for Python 3.7.
 
 **This is a major update and we strongly recommend testing prior to studio rollout.**
 
-### What's new in v0.19.0?
+### What's new in v0.19?
 
 This release of the Toolkit core allows it to be imported and used with Python 3.7. New APIs were introduced to help porting Toolkit applications to Python 3.
 
