@@ -19,7 +19,7 @@ This release of the Toolkit core allows it to be imported and used with Python 3
 ### Backwards Compatibility
 
 Core v0.19 is fully backwards compatible with previous releases of Toolkit. Its documented
-and public facing API is fully backwards compatible. Any method or class that is documented at https://developer.shotgunsoftware.com/tk-core can be considered public facing. Any method or class that is not should be considered private and there is no guarantee that their interface won't change between versions of the Toolkit core.
+and public facing API is fully backwards compatible. Any method or class that is documented at https://developer.shotgunsoftware.com/tk-core can be considered public facing. Any method or class that is not should be considered private. There is no guarantee that the interface of private methods won't change between versions of the Toolkit core.
 
 ### six
 
@@ -38,7 +38,8 @@ To avoid issues exchanging pickled data between different Python versions, some 
 Due to the value of `sys.platform` being different between flavors and versions of Python, [three helper methods](https://developer.shotgunsofware.com/tk-core/utils.html#os-detection), `sgtk.util.is_windows()`, `sgtk.util.is_linux()` and `sgtk.util.is_macos()`, were introduced to help deal with those inconsistencies.
 
 ### Porting an application to Python 3
-Note that merely updating a pipeline configuration use this version of the Toolkit core does not make any Toolkit application compatible with Python 3. Each Toolkit bundle has to be fixed so it respects the changes made to the Python language in Python 3 as well as deal with the API differences between Python 2 and 3. This [page](http://python3porting.com/) is a good starting point to learn how to port Python 2 code to Python 3.
+
+Note that merely updating a pipeline configuration to use this version of the Toolkit core does not make any Toolkit application compatible with Python 3. Each Toolkit bundle has to be fixed so it respects the changes made to the Python language in Python 3 as well as deal with the API differences between Python 2 and 3. This [page](http://python3porting.com/) is a good starting point to learn how to port Python 2 code to Python 3.
 
 # v0.18.172
 
