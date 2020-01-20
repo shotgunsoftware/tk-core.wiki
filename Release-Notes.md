@@ -10,7 +10,7 @@ avoiding such releases in production as they may not be completely stable.
 # v0.19.1.rc3
 Adds support for Python 3.7.
 
-**This is a major update and we strongly recommend testing prior to studio rollout.**
+**This is a major update and we strongly recommend testing prior to studio roll out.**
 
 ### What's new in v0.19?
 
