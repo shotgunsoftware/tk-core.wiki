@@ -7,7 +7,7 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.19.1.rc3
+# v0.19.1.rc4
 Adds support for Python 3.7.
 
 **This is a major update and we strongly recommend testing prior to studio roll out.**
