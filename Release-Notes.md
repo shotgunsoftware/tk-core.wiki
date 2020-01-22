@@ -35,7 +35,7 @@ To avoid issues exchanging pickled data between different Python versions, some 
 
 ### OS detection
 
-Due to the value of `sys.platform` being different between flavors and versions of Python, [three helper methods](https://developer.shotgunsofware.com/tk-core/utils.html#os-detection), `sgtk.util.is_windows()`, `sgtk.util.is_linux()` and `sgtk.util.is_macos()`, were introduced to help deal with those inconsistencies.
+Due to the value of `sys.platform` being different between flavors and versions of Python, [three helper methods](https://developer.shotgunsoftware.com/tk-core/utils.html#os-detection), `sgtk.util.is_windows()`, `sgtk.util.is_linux()` and `sgtk.util.is_macos()`, were introduced to help deal with those inconsistencies.
 
 ### Porting an application to Python 3
 
