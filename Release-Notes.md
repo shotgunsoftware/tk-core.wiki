@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.2
+Fixes an issue with unicode character when using Python 3.
+
+**Details:**
+
+When using the `tank` command, printing out unicode characters would generate warnings from the logger in the shell.
+
 # v0.19.1
 Adds support for Python 3.7.
 
