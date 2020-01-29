@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.3
+Fixes an issue when unloading a mismatched tank_vendor during import of Toolkit.
+
+**Details:**
+
+Due to legacy tools, `tank_vendor` sometimes needs to be unloaded before being used by Toolkit. The previous implementation of that unload logic was a bit too invasive and tried to unload builtin modules imported via `six`. This is no longer the case.
+
 # v0.19.2
 Fixes an issue with unicode character when using Python 3.
 
