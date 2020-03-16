@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.4
+
+Bug fixes.
+
+**Details:**
+
+- Fixes bugs with resolving paths when the template contains optional keys with default values. A big thank you to  Alex Hughes for his help with this!
+- Adds a fix to allow a `Context` object to be hashable in Python 3.
+
 # v0.19.3
 Fixes an issue when unloading a mismatched tank_vendor during import of Toolkit.
 
