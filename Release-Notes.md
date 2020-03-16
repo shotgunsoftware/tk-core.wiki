@@ -8,7 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.19.4
-
 Bug fixes.
 
 **Details:**
