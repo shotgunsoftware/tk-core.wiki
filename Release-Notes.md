@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.5
+Fixes an issue where tuples weren't properly sanitized after unpickling data using sgtk.util.pickle.
+
 # v0.19.4
 Bug fixes.
 
