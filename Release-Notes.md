@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.19.6
-Better error reporting and bug fixes
+Better error reporting and bug fixes.
 
 **Details:**
 - Better error reporting for invalid app/framework/engine settings
