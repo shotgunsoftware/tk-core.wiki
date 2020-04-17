@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.6
+- Better error reporting for invalid app/framework/engine settings
+- setup.py fix for Python 3
+- Fixes broken metrics in Python 3
+- Fixes small bug with variable scope
+
 # v0.19.5
 Fixes an issue where tuples weren't properly sanitized after unpickling data using sgtk.util.pickle.
 
