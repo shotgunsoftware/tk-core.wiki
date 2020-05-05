@@ -15,7 +15,7 @@ Miscellaneous bug fixes.
 - Fixes an issue when launching the `tank` command from a folder containing an apostrophe, e.g. `C:\Users\O'Connell`.
 - [`sgtk.util.get_sg_entity_name_field`](http://developer.shotgunsoftware.com/tk-core/utils.html#sgtk.util.get_sg_entity_name_field) now supports all entity types.
 
-Thank you to @ahroneknf who provided the initial fix for `sgtk.util.get_sg_entity_name_field`.
+Thank you to [@ahroneknf](https://github.com/ahroneknf) who provided the initial fix for `sgtk.util.get_sg_entity_name_field`.
 
 # v0.19.6
 Better error reporting and bug fixes.
