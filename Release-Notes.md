@@ -8,7 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.19.8
-
 Fixes an issue with Toolkit app styling in Nuke 12.1.
 
 # v0.19.7
