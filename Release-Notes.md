@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.9
+Bug Fixes.
+
+**Details:**
+
+- Fixes an issue with duplicated YesToAll and NoToAll message box buttons when using PySide2.
+- Fixes an issue where running a core update on a configuration setup with a dev descriptor, it would not update the `core_api.yml` in the source dev configuration.
+
 # v0.19.8
 Fixes an issue with Toolkit app styling in Nuke 12.1.
 
