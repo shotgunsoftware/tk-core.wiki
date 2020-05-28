@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.10
+Updates the Shotgun API to v3.2.4.
+
 # v0.19.9
 Bug Fixes.
 
