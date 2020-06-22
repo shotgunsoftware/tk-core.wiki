@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.19.11
-Fixed issue with session_metadata serialization.
+Fixes an issue where users using SSO might sometimes be prompted for their credentials multiple times.
 
 # v0.19.10
 Updates the Shotgun API to v3.2.4.
