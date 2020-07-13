@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.12
+Fixes an issue with the Okta Sign In Widget 4.2.0 which prevented an users from logging into Toolkit.
+
 # v0.19.11
 Fixes an issue where users using SSO might sometimes be prompted for their credentials multiple times.
 
