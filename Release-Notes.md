@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.14
+Adds ability to use env vars when specifying a path/dev descriptor version
+
 # v0.19.13
 Improves performance when updating the config via the `tank updates` command or with the `tk-multi-devutils` action.
 
