@@ -8,7 +8,6 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.19.15
-
 Introduces a set of methods to compare version strings.
 
 **Details:**
