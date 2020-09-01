@@ -11,7 +11,7 @@ avoiding such releases in production as they may not be completely stable.
 
 Introduces a set of methods to compare version strings.
 
-*Details:*
+**Details:**
 
 See our the [tk-core documentation](developer.shotgunsoftware.com/tk-core) for [more information](developer.shotgunsoftware.com/tk-core/utils.html#version-comparison-related).
 
