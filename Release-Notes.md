@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.15
+
+Introduces a set of methods to compare version strings.
+
+*Details:*
+
+See our the [tk-core documentation](developer.shotgunsoftware.com/tk-core) for [more information](developer.shotgunsoftware.com/tk-core/utils.html#version-comparison-related).
+
 # v0.19.14
 Adds ability to use env vars when specifying a path/dev descriptor version
 
