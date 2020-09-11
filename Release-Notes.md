@@ -134,7 +134,7 @@ Path cache bug fix.
 Fixes a path cache bug specifically relating to Task folders. If you had a Task folder in your schema, and then created folders for a task, it would incorrectly register these in the local path cache. This mean't that if you unregistered the Task folder later it wouldn't clear up all the registries properly. This could then lead to database concurrency problems.
 
 # v0.18.169
-Updates an internal whitelist of metric names. This change is for internal Shotgun use and has no impact on client-facing features or tools.
+Updates an internal allowed list of metric names. This change is for internal Shotgun use and has no impact on client-facing features or tools.
 
 # v0.18.168
 Resolves an issue with Single Sign-On when using NTLM on a domain-bound macOS or Linux computer.
