@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.16
+Adds support for single-sign on in Python 3.
+
 # v0.19.15
 Introduces a set of methods to compare version strings.
 
