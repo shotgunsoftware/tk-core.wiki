@@ -7,9 +7,6 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
-# v0.19.18
-Swaps support links from support@shotgunsoftware.com to the new address
-
 # v0.19.17
 Fixes an issue for single-sign on with older versions of PySide2.
 
