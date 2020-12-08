@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.18
+Performance increase for copying files on Windows and some cleanup.
+
+**Details:**
+- Adds accessibility name to Desktop login widgets
+- Updates software credits
+- Increases performance for copying files on Windows
+- Updates python API to v3.2.6
+- Switches from using the support email alias to pointing to the support site
+
 # v0.19.17
 Fixes an issue for single-sign on with older versions of PySide2.
 
