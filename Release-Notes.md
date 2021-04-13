@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.19.19
+Minor change to exception handling for pick_environment.
+
+**Details:**
+In the event that a pick_environment hook returns None for a given environment name, we now raise a more specific exception. This allows us to more gracefully handle that situation from the desktopserver framework.
+
 # v0.19.18
 Performance increase for copying files on Windows and some cleanup.
 
