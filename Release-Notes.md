@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.0
+Rebranded to ShotGrid
+
 # v0.19.19
 Minor change to exception handling for pick_environment.
 
