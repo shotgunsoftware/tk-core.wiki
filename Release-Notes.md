@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.2
+The ShotGrid API will now retry whenever the server returns a 502.
+
 # v0.20.1
 Updates the Shotgun API to v3.3.0.
 
