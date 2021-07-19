@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.3
+Fixed tk-core's behaviour with regards to sites using Autodesk Identity.
+
+*Details:*
+
+- Logging into ShotGrid using a username and a passphrase is now avaible from the command line when using a personnal access token.
+- When using GUI based authentication, it is now possible to use the login/passphrase dialog outside of ShotGrid Desktop. This is dictated by the value of `sgtk.authentication.get_shotgun_authenticator_support_web_login()`.
+
+Web login support is off by default, and must be enabled with a call to `sgtk.authenticator.set_shotgun_authenticator_support_web_login(True)`, except inside ShotGrid desktop, where it is always enabled.
+
 # v0.20.2
 The ShotGrid API will now retry whenever the server returns a 502.
 
