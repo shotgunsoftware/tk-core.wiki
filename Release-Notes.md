@@ -7,6 +7,9 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.4
+By setting the environment variable `SGTK_FORCE_STANDARD_LOGIN_DIALOG`, the SG Desktop will use the login/password dialog instead of the Web login, for site not using the ShotGrid-based SSO integration.
+
 # v0.20.3
 Fixed tk-core's behaviour with regards to sites using Autodesk Identity.
 
