@@ -9,9 +9,7 @@ avoiding such releases in production as they may not be completely stable.
 
 # v0.20.5
 
-Upgraded PyYaml vendor package to latest version.
-
-Fixed spelling mistake in `_shotgun_run_action` docstring.
+Upgraded PyYaml vendor package to latest version and fixed spelling mistake in _shotgun_run_action docstring.
 
 # v0.20.4
 By setting the environment variable `SGTK_FORCE_STANDARD_LOGIN_DIALOG`, the SG Desktop will use the login/password dialog instead of the Web login, for site not using the ShotGrid-based SSO integration.
