@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.6
+
+Updated core's python-api to the latest version (v3.3.2).
+
 # v0.20.5
 
 Upgraded PyYaml vendor package to latest version and fixed spelling mistake in _shotgun_run_action docstring.
