@@ -7,6 +7,16 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.7
+
+Allow shallow git clones when using git descriptors.
+
+**Details:**
+
+- Skipping a complete clone of the repository by sorting tags by their version string. Which makes the process of getting the latest version faster.  
+- Git clones is now getting the greatest tag version value from the git repository and not the most recent created tag.
+- Versions are going to be created using semantic versioning format.
+
 # v0.20.6
 
 Updated core's python-api to the latest version (v3.3.2).
