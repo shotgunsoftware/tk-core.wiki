@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.8
+
+Replace old support urls with Autodesk Knowledge Network and Developer Documentation pages.
+
 # v0.20.7
 
 Allow shallow git clones when using git descriptors.
