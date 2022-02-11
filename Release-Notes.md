@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.9
+
+Fixed an issue which could occur when executing dump_config with --sparse parameter.
+
 # v0.20.8
 
 Replace old support urls with Autodesk Knowledge Network and Developer Documentation pages.
