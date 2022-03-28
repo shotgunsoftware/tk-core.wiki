@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.12
+
+ShotGrid branding updates.
+
 # v0.20.11
 
 Improve the Autodesk identity login UX adding new environment variables.
