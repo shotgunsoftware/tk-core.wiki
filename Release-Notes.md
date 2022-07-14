@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.13
+
+Updated core's python-api to the latest version (v3.3.4).
+
 # v0.20.12
 
 ShotGrid branding updates.
