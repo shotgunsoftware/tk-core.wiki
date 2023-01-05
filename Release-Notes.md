@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.15
+
+- Add a check to stop auto-updating SG Desktop's basic config when running with python 2.
+- Shotgrid branding updates.
+- Fix an issue when there's a whitespace in the "Login" field.
+
 # v0.20.14
 
 Fix unicode issues whe login and working with files.
