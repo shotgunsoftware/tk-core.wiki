@@ -7,6 +7,17 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.17
+
+* Add logging and retries for URLError
+* Remove six.ensure_str to formatter function
+* Update SSO domain env var
+* Update outdated third-party
+* Bump setuptools from 36.0.1 to 65.5.1 in /tests/python
+* Bump certifi from 2020.06.20 to 2022.12.7 in /python/tank_vendor/shotgun_api3/lib
+* Fix Memory Growth Issue (Thanks to @blambright)
+* Fix: utf-8 in pickle dumps (Thanks to @zavinator)
+
 # v0.20.16
 
 Fix the logic in the resolver so that Python 2 users do not depend on having 'SGTK_CONFIG_LOCK_VERSION' environment variable set to block auto update to the latest config version.
