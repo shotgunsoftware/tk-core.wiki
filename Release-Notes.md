@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.19
+
+- Added SGTK_PROJ_THUMB_OLD to environment_variables.
+- Update object copy syntax to be compatible with older Pythons.
+
 # v0.20.18
 
 Remove test dependencies (400+ files removed). Update to warning message for plugin ids.
