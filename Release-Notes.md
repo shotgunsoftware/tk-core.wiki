@@ -7,6 +7,17 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.20
+**2023-Jul-06**
+
+## What's Changed
+* App Session Launcher foundation
+* Specify 'utf8' encoding when reading YAML data from disk
+* First step to supporting PySide6
+
+
+**Full Changelog**: https://github.com/shotgunsoftware/tk-core/compare/v0.20.19...v0.20.20
+
 # v0.20.19
 
 - Added SGTK_PROJ_THUMB_OLD to environment_variables.
