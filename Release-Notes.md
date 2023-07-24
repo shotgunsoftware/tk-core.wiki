@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.21
+**2023-Jul-24**
+
+## What's Changed
+* Fix the issue when Nuke <=13 crashes on exit confirm message box.
+* Fix the TankError error due to a Python 2 syntax when launching  DCC's from SG Desktop.
+
 # v0.20.20
 **2023-Jul-06**
 
