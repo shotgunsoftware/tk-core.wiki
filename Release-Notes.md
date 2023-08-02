@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.22
+**2023-Aug-2**
+
+## What's Changed
+* Fix the issue introduced in tk-core v0.20.21 happening on Windows where the login confirmation dialog is hidden in the foreground behind the new SG Desktop login dialog.
+* Remove external tests dependencies for Python3.
+
 # v0.20.21
 **2023-Jul-24**
 
