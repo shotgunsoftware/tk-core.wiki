@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.23
+**2023-Aug-14**
+
+## What's Changed
+* App Session Launcher fixups and improvements
+
 # v0.20.22
 **2023-Aug-2**
 
