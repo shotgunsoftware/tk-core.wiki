@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.24
+**2023-Sep-6**
+
+- Improve developer documentation regarding tk-core hooks
+- Detect the application name sent to ShotGrid
+- Remove warnings raised by CI tests 
+- Bump python-api to v3.3.6
+
 # v0.20.23
 **2023-Aug-14**
 
