@@ -12,10 +12,10 @@ avoiding such releases in production as they may not be completely stable.
 
 - Improve unit tests.
 - Send metrics to ShotGrid regarding the authentication experience. This includes:
-* * user_authentication_method (default, oxygen, saml, ...)
-* * auth UX (basic login/password, web login, local browser)
-* * client UI (qt_dialog, console)
-* * renewal (true/false)
+>  user_authentication_method (default, oxygen, saml, ...)
+>  auth UX (basic login/password, web login, local browser)
+>  client UI (qt_dialog, console)
+>  renewal (true/false)
 
 # v0.20.24
 **2023-Sep-6**
