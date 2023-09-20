@@ -10,12 +10,17 @@ avoiding such releases in production as they may not be completely stable.
 # v0.20.25
 **2023-Sep-20**
 
+## What's Changed
 - Improve unit tests.
 - Send metrics to ShotGrid regarding the authentication experience. This includes:
->  user_authentication_method (default, oxygen, saml, ...)
->  auth UX (basic login/password, web login, local browser)
->  client UI (qt_dialog, console)
->  renewal (true/false)
+  * user_authentication_method (default, oxygen, saml, ...)
+  * auth UX (basic login/password, web login, local browser)
+  * client UI (qt_dialog, console)
+  * renewal (true/false)
+- Fixup Python 2 compatibility.
+- Introduces the 'default_storage_root' hook that makes it possible to use a single configuration to switch between different storage roots per project.
+## Known Issues
+The 'Jump to File System' menu action from the ShotGrid menu may end up opening more than one filesystem path associated with the current context entity.
 
 # v0.20.24
 **2023-Sep-6**
