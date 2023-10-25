@@ -7,6 +7,15 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.26
+**2023-Oct-25**
+
+- Add default_storage_root hook in the list of core hooks
+- Add support for Python 3.10
+- Add default_storage_root hook in the list of core hooks
+- Fix PySide6 patch for QPalette.Background and PySide import ordering
+- Add compatibility with PySide6 for the web login
+
 # v0.20.25
 **2023-Sep-20**
 
