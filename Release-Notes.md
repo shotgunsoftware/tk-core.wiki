@@ -10,9 +10,7 @@ avoiding such releases in production as they may not be completely stable.
 # v0.20.26
 **2023-Oct-25**
 
-- Add default_storage_root hook in the list of core hooks
 - Add support for Python 3.10
-- Add default_storage_root hook in the list of core hooks
 - Fix PySide6 patch for QPalette.Background and PySide import ordering
 - Add compatibility with PySide6 for the web login
 
@@ -31,7 +29,7 @@ avoiding such releases in production as they may not be completely stable.
 
 ## Known Issues
 
-- The "Jump to File System" menu action from the ShotGrid menu may ends up opening more than one filesystem path associated with the current context entity when the "default_storage_root" hook is implemented (SG-32038).
+- The "Jump to File System" menu action from the ShotGrid menu may ends up opening more than one filesystem path associated with the current context entity when the "default_storage_root" hook is implemented ().
 
 # v0.20.24
 **2023-Sep-6**
@@ -463,7 +461,7 @@ Bug fixes and tweaks.
 *Details:*
 
 - Fixes an issue where the `PublishedFile.path_cache` field would not be correctly populated when 
-  using a windows local storage with a drive letter on the form `X:\` [SG-6314]
+  using a windows local storage with a drive letter on the form `X:\` []
 
 # v0.18.146
 Fixes an issue with framework resolution by name and adds an icon to Toolkit dialog when the host application supports it.
@@ -485,8 +483,8 @@ Bug fixes and polish.
 
 *Details:*
 - Fixes an issue in the bootstrap code where an isinstance() check would fail 
-  when core swapping multiple times [SG-3022].
-- Removed warning about missing default if no roots defined [SG-6208].
+  when core swapping multiple times [].
+- Removed warning about missing default if no roots defined [].
 - Fixed bug related to forking subprocesses when using baked configurations.
 - Misc tweaks and polish.
 
