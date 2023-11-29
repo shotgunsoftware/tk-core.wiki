@@ -7,6 +7,10 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.28
+**2023-Nov-29**
+
+* Minor fixups for the App Session Launcher authentication 
 
 # v0.20.27
 **2023-Nov-16**
