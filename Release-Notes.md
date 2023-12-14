@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.29
+**2023-Dec-14**
+
+* Allow a client to override the behavior of `ShotgunAuthenticator.get_user_from_prompt`.
+
 # v0.20.28
 **2023-Nov-29**
 
