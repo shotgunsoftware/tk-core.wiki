@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.30
+**2024-Jan-18**
+
+* Allow a client to bypass the HTTPS requirement for the authentication methods.
+
 # v0.20.29
 **2023-Dec-14**
 
