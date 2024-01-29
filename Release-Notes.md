@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.31
+**2024-Jan-29**
+
+* Add support for private repositories in Gitub Release descriptor
+* Bump python-api to v3.4.1
+
 # v0.20.30
 **2024-Jan-18**
 
