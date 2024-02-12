@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.32
+**2024-Feb-12**
+
+* Improve logs on the authentication dialog
+* Display all available methods in the authentication dialog
+
 # v0.20.31
 **2024-Jan-29**
 
