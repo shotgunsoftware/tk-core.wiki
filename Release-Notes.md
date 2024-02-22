@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.33
+**2024-Feb-22**
+
+* Fixup App Session Launcher issue when using a proxy server
+* Make App Session Launcher the default authentication method
+
 # v0.20.32
 **2024-Feb-12**
 
