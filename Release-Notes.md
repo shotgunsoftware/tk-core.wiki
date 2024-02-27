@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.20.35
+**2024-Feb-27**
+
+* Add PySide6 patch for QWheelEvent::delta method
+
 # v0.20.34
 **2024-Feb-22**
 
