@@ -11,6 +11,8 @@ avoiding such releases in production as they may not be completely stable.
 **2024-Apr-4**
 
 * Bump python-api to v3.5.1
+* Add shiboken module to tk core qtimporter class
+* Fix compatibility with PySide6 by patching QCoreApplication.flush()
 
 # v0.21.0
 **2024-Mar-26**
