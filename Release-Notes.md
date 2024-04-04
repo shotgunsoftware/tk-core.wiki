@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.1
+**2024-Apr-4**
+
+* Bump python-api to v3.5.1
+
 # v0.21.0
 **2024-Mar-26**
 
