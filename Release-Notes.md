@@ -7,6 +7,14 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.2
+**2024-Apr-19**
+
+* Fix authentication method UI selector wrong behavior when using SGD 1.5/PySide/Qt4
+* Fix wrongly submitted TK_SHOTGRID_SSO_DOMAIN variable by sanitizing the URL
+* Add missing legacy login/password authentication in console mode
+* Stop masking SSL related exceptions
+
 # v0.21.1
 **2024-Apr-4**
 
