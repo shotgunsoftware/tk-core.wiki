@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.3
+**2024-May-22**
+
+* Add missing import TankGitError
+* Update python-api to v3.6.0
+* Add default argument to anonymous function (Qt6 patcher)
+
 # v0.21.2
 **2024-Apr-19**
 
