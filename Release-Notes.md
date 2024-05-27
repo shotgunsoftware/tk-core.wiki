@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.4
+**2024-May-27**
+
+* Patch QIcon.pixmap method
+
 # v0.21.3
 **2024-May-22**
 
