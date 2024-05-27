@@ -10,7 +10,7 @@ avoiding such releases in production as they may not be completely stable.
 # v0.21.4
 **2024-May-27**
 
-* Patch QIcon.pixmap method
+* Patch QIcon.pixmap method to be compatible with PySide6.
 
 # v0.21.3
 **2024-May-22**
