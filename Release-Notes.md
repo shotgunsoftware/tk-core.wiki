@@ -8,7 +8,7 @@ avoiding such releases in production as they may not be completely stable.
 </small>
 
 # v0.21.5
-**2024-Jun-6**
+**2024-Jun-18**
 
 * Make the QtImporter logic easier to read.
 * Initialize the dark look and feel for Qt6.
