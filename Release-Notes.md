@@ -7,6 +7,12 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.6
+**2024-Jun-20**
+
+* Flip the arrow icon when "Click for app details".
+* PySide and Qt4 code cleanup.
+
 # v0.21.5
 **2024-Jun-18**
 
