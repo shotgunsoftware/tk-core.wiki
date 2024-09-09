@@ -7,6 +7,13 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.7
+**2024-Sep-9**
+
+* Bump python-api to v3.6.2
+* Remove compatibility with Python 2 (part 1)
+* New YML build UI resources
+
 # v0.21.6
 **2024-Jun-20**
 
