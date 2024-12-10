@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.21.8
+**2024-Dec-10**
+
+* Make the "Forgot your password" link visible only when using legacy authentication
+
 # v0.21.7
 **2024-Sep-9**
 
