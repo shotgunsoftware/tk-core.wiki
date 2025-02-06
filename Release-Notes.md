@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.22.0
+**2025-Feb-06**
+
+- Formalize the end of CentOS support.
+
 # v0.21.8
 **2024-Dec-10**
 
