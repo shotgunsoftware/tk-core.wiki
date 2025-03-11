@@ -10,7 +10,10 @@ avoiding such releases in production as they may not be completely stable.
 # v0.22.2
 **2025-Mar-11**
 
-- Update python-api to v3.8.2, which prevents a flaky disconnection when uploading thumbnails on publish.
+* Minor improvement in pre-commit configuration file.
+* Update repository badges.
+* PySide/Qt4 is no longer supported.
+* Update python-api to v3.8.2, which prevents a flaky disconnection when uploading thumbnails on publish.
 
 # v0.22.1
 **2025-Mar-05**
