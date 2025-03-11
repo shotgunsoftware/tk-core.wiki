@@ -7,6 +7,11 @@ be available through the Toolkit App Store, they may still exist as tags within 
 avoiding such releases in production as they may not be completely stable.
 </small>
 
+# v0.22.2
+**2025-Mar-11**
+
+- Update python-api to v3.8.2, which prevents a flaky disconnection when uploading thumbnails on publish.
+
 # v0.22.1
 **2025-Mar-05**
 
